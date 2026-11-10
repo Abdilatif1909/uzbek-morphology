@@ -1,0 +1,8 @@
+﻿# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Cloned treebank repositories (URL and commit recorded in docs/data_sources.md)
+data/raw/UD_Uzbek-UT/
+data/raw/UD_Uzbek-UzUDT/
