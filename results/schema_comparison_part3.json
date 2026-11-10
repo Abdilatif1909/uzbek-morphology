@@ -1,0 +1,2252 @@
+{
+  "seed": 42,
+  "treebanks": {
+    "UzUDT": {
+      "sec2": {
+        "2a_compound_svc_total": 8,
+        "2a_compound_svc": [
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Vnoun",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Part",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "ADJ",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Part",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep<head (oldin)",
+            "count": 1
+          }
+        ],
+        "2b_root_conv_total": 5,
+        "2b_root_conv_examples": [
+          {
+            "sent_id": "s2",
+            "file": "uz_uzudt-ud-test.conllu",
+            "text": "Shu paytgacha bizda shevalar böyicha tadqiqotlarda ularning adabiy tildan farqi qancha köp körsatilsa, shuncha ijobiy baholanib kelinmoqda.",
+            "root_form": "baholanib",
+            "children": [
+              "körsatilsa(advcl)",
+              "ijobiy(advmod)",
+              "kelinmoqda(advcl)"
+            ]
+          },
+          {
+            "sent_id": "s68",
+            "file": "uz_uzudt-ud-test.conllu",
+            "text": "mamkap guli yumulib qolgan boʻlsa , oltin rangli barglarini o'rab olar ekan - da , yaylov yashil rangga qaytar ekan .",
+            "root_form": "qaytar",
+            "children": [
+              "yaylov(nsubj)",
+              "rangga(obl)",
+              "ekan(aux)"
+            ]
+          },
+          {
+            "sent_id": "s564",
+            "file": "uz_uzudt-ud-train.conllu",
+            "text": "bola endi uni ketmonga dasta qilmoqchi bo'libdi .",
+            "root_form": "qilmoqchi",
+            "children": [
+              "bola(nsubj)",
+              "endi(obl)",
+              "uni(obj)",
+              "ketmonga(obl)",
+              "dasta(compound)",
+              "bo'libdi(xcomp)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "s577",
+            "file": "uz_uzudt-ud-train.conllu",
+            "text": "savatda suv tashisang .",
+            "root_form": "tashisang",
+            "children": [
+              "savatda(obl)",
+              "suv(obj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "s605",
+            "file": "uz_uzudt-ud-train.conllu",
+            "text": "gohi chogʻlarda , bo'yidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib bo'sh torlarni taranglashtirardi .",
+            "root_form": "turib",
+            "children": [
+              "tortar(conj)"
+            ]
+          }
+        ],
+        "2c_conv_total": 328,
+        "2c_conv_by_head_vf_deprel_order": [
+          {
+            "head_vf": "yo'q",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 110
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 90
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 27
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 16
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "advcl",
+            "order": "dep>head (keyin)",
+            "count": 11
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "xcomp",
+            "order": "dep<head (oldin)",
+            "count": 8
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "xcomp",
+            "order": "dep<head (oldin)",
+            "count": 6
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "advcl",
+            "order": "dep>head (keyin)",
+            "count": 6
+          },
+          {
+            "head_vf": "ROOT",
+            "deprel": "root",
+            "order": "ROOT",
+            "count": 5
+          },
+          {
+            "head_vf": "Vnoun",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 4
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "advcl",
+            "order": "dep>head (keyin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "nmod",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "compound:lvc",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Vnoun",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "obl",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "xcomp",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "case",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "conj",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "compound:lvc",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "mark",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "dep",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "dep",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Vnoun",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "acl",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "dep",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "parataxis",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound:lvc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "csubj",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "xcomp",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "obl",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "conj",
+            "order": "dep>head (keyin)",
+            "count": 1
+          }
+        ],
+        "2d_ib_tokens_total": 394,
+        "2d_top15_head_lemma": [
+          {
+            "head_lemma": "qol",
+            "head_Conv": 0,
+            "head_Fin": 18,
+            "head_other": 19,
+            "dep_before": 37,
+            "dep_after": 0,
+            "total": 37
+          },
+          {
+            "head_lemma": "ket",
+            "head_Conv": 0,
+            "head_Fin": 13,
+            "head_other": 20,
+            "dep_before": 33,
+            "dep_after": 0,
+            "total": 33
+          },
+          {
+            "head_lemma": "kel",
+            "head_Conv": 5,
+            "head_Fin": 1,
+            "head_other": 16,
+            "dep_before": 22,
+            "dep_after": 0,
+            "total": 22
+          },
+          {
+            "head_lemma": "ol",
+            "head_Conv": 5,
+            "head_Fin": 10,
+            "head_other": 6,
+            "dep_before": 20,
+            "dep_after": 1,
+            "total": 21
+          },
+          {
+            "head_lemma": "ber",
+            "head_Conv": 0,
+            "head_Fin": 14,
+            "head_other": 6,
+            "dep_before": 20,
+            "dep_after": 0,
+            "total": 20
+          },
+          {
+            "head_lemma": "de",
+            "head_Conv": 0,
+            "head_Fin": 5,
+            "head_other": 13,
+            "dep_before": 9,
+            "dep_after": 9,
+            "total": 18
+          },
+          {
+            "head_lemma": "tur",
+            "head_Conv": 2,
+            "head_Fin": 3,
+            "head_other": 12,
+            "dep_before": 17,
+            "dep_after": 0,
+            "total": 17
+          },
+          {
+            "head_lemma": "qoʻy",
+            "head_Conv": 0,
+            "head_Fin": 1,
+            "head_other": 10,
+            "dep_before": 11,
+            "dep_after": 0,
+            "total": 11
+          },
+          {
+            "head_lemma": "chiq",
+            "head_Conv": 0,
+            "head_Fin": 4,
+            "head_other": 6,
+            "dep_before": 10,
+            "dep_after": 0,
+            "total": 10
+          },
+          {
+            "head_lemma": "qo'y",
+            "head_Conv": 0,
+            "head_Fin": 0,
+            "head_other": 10,
+            "dep_before": 10,
+            "dep_after": 0,
+            "total": 10
+          },
+          {
+            "head_lemma": "ROOT",
+            "head_Conv": 0,
+            "head_Fin": 0,
+            "head_other": 9,
+            "dep_before": 0,
+            "dep_after": 0,
+            "total": 9
+          },
+          {
+            "head_lemma": "bor",
+            "head_Conv": 3,
+            "head_Fin": 0,
+            "head_other": 5,
+            "dep_before": 7,
+            "dep_after": 1,
+            "total": 8
+          },
+          {
+            "head_lemma": "yur",
+            "head_Conv": 1,
+            "head_Fin": 2,
+            "head_other": 4,
+            "dep_before": 7,
+            "dep_after": 0,
+            "total": 7
+          },
+          {
+            "head_lemma": "bo'l",
+            "head_Conv": 1,
+            "head_Fin": 3,
+            "head_other": 3,
+            "dep_before": 7,
+            "dep_after": 0,
+            "total": 7
+          },
+          {
+            "head_lemma": "qara",
+            "head_Conv": 3,
+            "head_Fin": 2,
+            "head_other": 1,
+            "dep_before": 6,
+            "dep_after": 0,
+            "total": 6
+          }
+        ]
+      },
+      "sec3": {
+        "invisible": {
+          "form": {},
+          "text": {},
+          "examples_form": {
+            "U+00AD": [],
+            "U+200B": [],
+            "U+200C": [],
+            "U+200D": [],
+            "U+FEFF": [],
+            "U+00A0": [],
+            "U+00B4": []
+          },
+          "examples_text": {
+            "U+00AD": [],
+            "U+200B": [],
+            "U+200C": [],
+            "U+200D": [],
+            "U+FEFF": [],
+            "U+00A0": [],
+            "U+00B4": []
+          }
+        },
+        "cyrillic_tokens": 0,
+        "cyrillic_sentences": 0,
+        "cyrillic_and_latin_sentences": 0,
+        "cyrillic_examples": []
+      },
+      "sec4": {
+        "treebank": {
+          "random_pairs": 2000,
+          "random_mean": 0.018203813310646435,
+          "random_se": 0.0009147602045150755,
+          "random_upper_mean_plus_2se": 0.020033333719676586,
+          "converged_at_k": 25,
+          "lags": {
+            "1": {
+              "pairs": 682,
+              "mean": 0.06294585276761942,
+              "close_to_random": false
+            },
+            "2": {
+              "pairs": 680,
+              "mean": 0.055119931087982785,
+              "close_to_random": false
+            },
+            "3": {
+              "pairs": 678,
+              "mean": 0.04582343962351327,
+              "close_to_random": false
+            },
+            "4": {
+              "pairs": 676,
+              "mean": 0.04148338510685249,
+              "close_to_random": false
+            },
+            "5": {
+              "pairs": 674,
+              "mean": 0.03993057221255589,
+              "close_to_random": false
+            },
+            "6": {
+              "pairs": 672,
+              "mean": 0.035987789689153116,
+              "close_to_random": false
+            },
+            "7": {
+              "pairs": 670,
+              "mean": 0.03508902951417343,
+              "close_to_random": false
+            },
+            "8": {
+              "pairs": 668,
+              "mean": 0.03362747504432599,
+              "close_to_random": false
+            },
+            "9": {
+              "pairs": 666,
+              "mean": 0.03619619535463923,
+              "close_to_random": false
+            },
+            "10": {
+              "pairs": 664,
+              "mean": 0.03237050454717019,
+              "close_to_random": false
+            },
+            "11": {
+              "pairs": 662,
+              "mean": 0.031710222913764616,
+              "close_to_random": false
+            },
+            "12": {
+              "pairs": 660,
+              "mean": 0.02865531917369001,
+              "close_to_random": false
+            },
+            "13": {
+              "pairs": 658,
+              "mean": 0.028274161775423568,
+              "close_to_random": false
+            },
+            "14": {
+              "pairs": 656,
+              "mean": 0.02445110453685972,
+              "close_to_random": false
+            },
+            "15": {
+              "pairs": 654,
+              "mean": 0.027677725535428726,
+              "close_to_random": false
+            },
+            "16": {
+              "pairs": 652,
+              "mean": 0.02418714378586913,
+              "close_to_random": false
+            },
+            "17": {
+              "pairs": 650,
+              "mean": 0.02389940602659432,
+              "close_to_random": false
+            },
+            "18": {
+              "pairs": 648,
+              "mean": 0.025763647350053615,
+              "close_to_random": false
+            },
+            "19": {
+              "pairs": 646,
+              "mean": 0.023191228562547916,
+              "close_to_random": false
+            },
+            "20": {
+              "pairs": 644,
+              "mean": 0.023743091909096868,
+              "close_to_random": false
+            },
+            "21": {
+              "pairs": 642,
+              "mean": 0.02140973289486352,
+              "close_to_random": false
+            },
+            "22": {
+              "pairs": 640,
+              "mean": 0.023772172659127705,
+              "close_to_random": false
+            },
+            "23": {
+              "pairs": 638,
+              "mean": 0.023243820373707445,
+              "close_to_random": false
+            },
+            "24": {
+              "pairs": 636,
+              "mean": 0.021522143259294597,
+              "close_to_random": false
+            },
+            "25": {
+              "pairs": 634,
+              "mean": 0.019636625860679224,
+              "close_to_random": true
+            },
+            "26": {
+              "pairs": 632,
+              "mean": 0.02029124349553468,
+              "close_to_random": false
+            },
+            "27": {
+              "pairs": 630,
+              "mean": 0.022208471020374432,
+              "close_to_random": false
+            },
+            "28": {
+              "pairs": 628,
+              "mean": 0.019786055922073827,
+              "close_to_random": true
+            },
+            "29": {
+              "pairs": 626,
+              "mean": 0.019818631682626004,
+              "close_to_random": true
+            },
+            "30": {
+              "pairs": 624,
+              "mean": 0.02195889019990745,
+              "close_to_random": false
+            }
+          }
+        },
+        "uz_uzudt-ud-test.conllu": {
+          "random_pairs": 2000,
+          "random_mean": 0.01718708657092416,
+          "random_se": 0.0009015849269554086,
+          "random_upper_mean_plus_2se": 0.018990256424834977,
+          "converged_at_k": 16,
+          "lags": {
+            "1": {
+              "pairs": 200,
+              "mean": 0.07155432884875104,
+              "close_to_random": false
+            },
+            "2": {
+              "pairs": 199,
+              "mean": 0.06030917329917763,
+              "close_to_random": false
+            },
+            "3": {
+              "pairs": 198,
+              "mean": 0.05004705858496877,
+              "close_to_random": false
+            },
+            "4": {
+              "pairs": 197,
+              "mean": 0.045343802138908894,
+              "close_to_random": false
+            },
+            "5": {
+              "pairs": 196,
+              "mean": 0.04068022125337156,
+              "close_to_random": false
+            },
+            "6": {
+              "pairs": 195,
+              "mean": 0.028029902803364783,
+              "close_to_random": false
+            },
+            "7": {
+              "pairs": 194,
+              "mean": 0.032291309362141765,
+              "close_to_random": false
+            },
+            "8": {
+              "pairs": 193,
+              "mean": 0.029907255336956727,
+              "close_to_random": false
+            },
+            "9": {
+              "pairs": 192,
+              "mean": 0.04192299392975038,
+              "close_to_random": false
+            },
+            "10": {
+              "pairs": 191,
+              "mean": 0.03289146660481334,
+              "close_to_random": false
+            },
+            "11": {
+              "pairs": 190,
+              "mean": 0.02888789378564513,
+              "close_to_random": false
+            },
+            "12": {
+              "pairs": 189,
+              "mean": 0.02753100119194917,
+              "close_to_random": false
+            },
+            "13": {
+              "pairs": 188,
+              "mean": 0.028960643754835508,
+              "close_to_random": false
+            },
+            "14": {
+              "pairs": 187,
+              "mean": 0.02164091752641431,
+              "close_to_random": false
+            },
+            "15": {
+              "pairs": 186,
+              "mean": 0.025363263313802613,
+              "close_to_random": false
+            },
+            "16": {
+              "pairs": 185,
+              "mean": 0.018548216257194584,
+              "close_to_random": true
+            },
+            "17": {
+              "pairs": 184,
+              "mean": 0.022501574765869285,
+              "close_to_random": false
+            },
+            "18": {
+              "pairs": 183,
+              "mean": 0.02380595128179363,
+              "close_to_random": false
+            },
+            "19": {
+              "pairs": 182,
+              "mean": 0.01719124160644916,
+              "close_to_random": true
+            },
+            "20": {
+              "pairs": 181,
+              "mean": 0.018840737763557026,
+              "close_to_random": true
+            },
+            "21": {
+              "pairs": 180,
+              "mean": 0.01896877511311935,
+              "close_to_random": true
+            },
+            "22": {
+              "pairs": 179,
+              "mean": 0.019683632987193472,
+              "close_to_random": false
+            },
+            "23": {
+              "pairs": 178,
+              "mean": 0.019157447994891903,
+              "close_to_random": false
+            },
+            "24": {
+              "pairs": 177,
+              "mean": 0.016497693407752704,
+              "close_to_random": true
+            },
+            "25": {
+              "pairs": 176,
+              "mean": 0.01571714426423284,
+              "close_to_random": true
+            },
+            "26": {
+              "pairs": 175,
+              "mean": 0.015431653534926423,
+              "close_to_random": true
+            },
+            "27": {
+              "pairs": 174,
+              "mean": 0.021485337941380432,
+              "close_to_random": false
+            },
+            "28": {
+              "pairs": 173,
+              "mean": 0.01940988783344199,
+              "close_to_random": false
+            },
+            "29": {
+              "pairs": 172,
+              "mean": 0.018452252773253207,
+              "close_to_random": true
+            },
+            "30": {
+              "pairs": 171,
+              "mean": 0.018433477109087704,
+              "close_to_random": true
+            }
+          }
+        },
+        "uz_uzudt-ud-train.conllu": {
+          "random_pairs": 2000,
+          "random_mean": 0.019485220535847374,
+          "random_se": 0.0009049234879629723,
+          "random_upper_mean_plus_2se": 0.02129506751177332,
+          "converged_at_k": 25,
+          "lags": {
+            "1": {
+              "pairs": 482,
+              "mean": 0.059373870991216264,
+              "close_to_random": false
+            },
+            "2": {
+              "pairs": 481,
+              "mean": 0.05297303046422442,
+              "close_to_random": false
+            },
+            "3": {
+              "pairs": 480,
+              "mean": 0.04408119680191287,
+              "close_to_random": false
+            },
+            "4": {
+              "pairs": 479,
+              "mean": 0.039895697935004665,
+              "close_to_random": false
+            },
+            "5": {
+              "pairs": 478,
+              "mean": 0.0396231847397528,
+              "close_to_random": false
+            },
+            "6": {
+              "pairs": 477,
+              "mean": 0.03924101388774583,
+              "close_to_random": false
+            },
+            "7": {
+              "pairs": 476,
+              "mean": 0.036229276803026664,
+              "close_to_random": false
+            },
+            "8": {
+              "pairs": 475,
+              "mean": 0.035139059051741285,
+              "close_to_random": false
+            },
+            "9": {
+              "pairs": 474,
+              "mean": 0.033876479476113185,
+              "close_to_random": false
+            },
+            "10": {
+              "pairs": 473,
+              "mean": 0.032160137204654674,
+              "close_to_random": false
+            },
+            "11": {
+              "pairs": 472,
+              "mean": 0.03284632997805,
+              "close_to_random": false
+            },
+            "12": {
+              "pairs": 471,
+              "mean": 0.02910647861859238,
+              "close_to_random": false
+            },
+            "13": {
+              "pairs": 470,
+              "mean": 0.027999568983658792,
+              "close_to_random": false
+            },
+            "14": {
+              "pairs": 469,
+              "mean": 0.025571584219062905,
+              "close_to_random": false
+            },
+            "15": {
+              "pairs": 468,
+              "mean": 0.02859757590556218,
+              "close_to_random": false
+            },
+            "16": {
+              "pairs": 467,
+              "mean": 0.026420980173031426,
+              "close_to_random": false
+            },
+            "17": {
+              "pairs": 466,
+              "mean": 0.02445133939992781,
+              "close_to_random": false
+            },
+            "18": {
+              "pairs": 465,
+              "mean": 0.02653409548014303,
+              "close_to_random": false
+            },
+            "19": {
+              "pairs": 464,
+              "mean": 0.02554467172205217,
+              "close_to_random": false
+            },
+            "20": {
+              "pairs": 463,
+              "mean": 0.0256595629681524,
+              "close_to_random": false
+            },
+            "21": {
+              "pairs": 462,
+              "mean": 0.022360755407231384,
+              "close_to_random": false
+            },
+            "22": {
+              "pairs": 461,
+              "mean": 0.0253596967399872,
+              "close_to_random": false
+            },
+            "23": {
+              "pairs": 460,
+              "mean": 0.02482506881594476,
+              "close_to_random": false
+            },
+            "24": {
+              "pairs": 459,
+              "mean": 0.023459676208581994,
+              "close_to_random": false
+            },
+            "25": {
+              "pairs": 458,
+              "mean": 0.02114280219468482,
+              "close_to_random": true
+            },
+            "26": {
+              "pairs": 457,
+              "mean": 0.0221521368064897,
+              "close_to_random": false
+            },
+            "27": {
+              "pairs": 456,
+              "mean": 0.02248440337946425,
+              "close_to_random": false
+            },
+            "28": {
+              "pairs": 455,
+              "mean": 0.01992908247005912,
+              "close_to_random": true
+            },
+            "29": {
+              "pairs": 454,
+              "mean": 0.020336290652696754,
+              "close_to_random": true
+            },
+            "30": {
+              "pairs": 453,
+              "mean": 0.023289675273925493,
+              "close_to_random": false
+            }
+          }
+        }
+      }
+    },
+    "UT": {
+      "sec2": {
+        "2a_compound_svc_total": 138,
+        "2a_compound_svc": [
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Fin",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 41
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 33
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Part",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 11
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Part",
+            "order": "dep<head (oldin)",
+            "count": 10
+          },
+          {
+            "dep_upos": "NOUN",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 9
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Vnoun",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 5
+          },
+          {
+            "dep_upos": "NOUN",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Part",
+            "order": "dep<head (oldin)",
+            "count": 4
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 3
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Fin",
+            "head_upos": "VERB",
+            "head_vf": "Part",
+            "order": "dep>head (keyin)",
+            "count": 3
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "yo'q",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Inf",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Fin",
+            "head_upos": "VERB",
+            "head_vf": "yo'q",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Inf",
+            "head_upos": "VERB",
+            "head_vf": "Part",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "NOUN",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Inf",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Inf",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Vnoun",
+            "head_upos": "VERB",
+            "head_vf": "Vnoun",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Fin",
+            "head_upos": "VERB",
+            "head_vf": "Vnoun",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "NUM",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Conv",
+            "head_upos": "VERB",
+            "head_vf": "Vnoun",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "Part",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "yo'q",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Conv",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "dep_upos": "VERB",
+            "dep_vf": "yo'q",
+            "head_upos": "VERB",
+            "head_vf": "Fin",
+            "order": "dep>head (keyin)",
+            "count": 1
+          }
+        ],
+        "2b_root_conv_total": 55,
+        "2b_root_conv_examples": [
+          {
+            "sent_id": "5",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Tadbirkor keyingi yillarda Yaponiyadan 100 xil noyob gul navlaridan olib kelib, mahalliy iqlim sharoitimizga moslashtirdi.",
+            "root_form": "olib",
+            "children": [
+              "Tadbirkor(nsubj)",
+              "yillarda(obl)",
+              "Yaponiyadan(obl)",
+              "navlaridan(obj)",
+              "kelib(compound)",
+              "moslashtirdi(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "18",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Pekin shahrida Oʻzbekiston va Xitoy aviatsiya hukumatlari oʻrtasida muzokaralar boʻlib oʻtdi.",
+            "root_form": "boʻlib",
+            "children": [
+              "shahrida(obl)",
+              "hukumatlari(obl)",
+              "muzokaralar(nsubj)",
+              "oʻtdi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "22",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Istiqlol yillarida paxta maydonlari qisqarib, boshqa ekinlar uchun ajratilgan maydon tobora kengaymoqda.",
+            "root_form": "qisqarib",
+            "children": [
+              "yillarida(obl)",
+              "maydonlari(nsubj)",
+              "kengaymoqda(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "27",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Bugungi kunda ommaviy axborot vositalarisiz insonlar hayotini tasavvur qilib boʻlmaydi va ularda axborot va soʻz erkinligi taʼminlanmoqda.",
+            "root_form": "qilib",
+            "children": [
+              "kunda(obl)",
+              "vositalarisiz(obl)",
+              "hayotini(obj)",
+              "tasavvur(compound:lvc)",
+              "boʻlmaydi(compound)",
+              "taʼminlanmoqda(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "29",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Samarqandda viloyat epidemiyaga qarshi kurashish favqulodda komissiyasining navbatdagi yigʻilishi boʻlib oʻtdi.",
+            "root_form": "boʻlib",
+            "children": [
+              "Samarqandda(obl)",
+              "yigʻilishi(nsubj)",
+              "oʻtdi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "60",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Anjumanda Respublika Maʼnaviyat va maʼrifat markazi rahbari Minhojiddin Mirzo onlayn ravishda ishtirok etib, tadbirni kirish soʻzi bilan ochib berdi.",
+            "root_form": "etib",
+            "children": [
+              "Anjumanda(obl)",
+              "rahbari(nsubj)",
+              "onlayn(advmod)",
+              "ishtirok(compound:lvc)",
+              "berdi(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "65",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Tuman tibbiyot birlashmasida mazkur tashabbus boʻyicha donorlik aksiyasi boʻlib oʻtmoqda.",
+            "root_form": "boʻlib",
+            "children": [
+              "birlashmasida(obl)",
+              "aksiyasi(nsubj)",
+              "oʻtmoqda(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "71",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Hukumatga nisbatan ishonchsizlik votumi haqidagi qarorni 50 nafar deputat qoʻllab-quvvatladi, bir nafar parlamentariy betaraf qoldi.",
+            "root_form": "qoʻllab",
+            "children": [
+              "qarorni(obj)",
+              "deputat(nsubj)",
+              "-(punct)",
+              "quvvatladi(compound)",
+              "qoldi(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "79",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Tashrif doirasida Pamela Spratlen Samarqand davlat universitetiga borib, rektor Olimjon Xolmuhammedov bilan uchrashdi.",
+            "root_form": "borib",
+            "children": [
+              "Tashrif(obl)",
+              "Pamela(nsubj)",
+              "universitetiga(obl)",
+              "uchrashdi(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "80",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Tashrif davomida elchi Samarqand tarixiga bagʻishlangan “Afrosiyob” muzeyini ham borib koʻrdi.",
+            "root_form": "borib",
+            "children": [
+              "Tashrif(obl)",
+              "elchi(nsubj)",
+              "muzeyini(obj)",
+              "ham(advmod)",
+              "koʻrdi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "96",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Neymar oʻng oyogʻidagi mushaklarini shikastlab olgan, Mbappening oʻng yelkasi jarohatlangan.",
+            "root_form": "shikastlab",
+            "children": [
+              "Neymar(nsubj)",
+              "mushaklarini(obj)",
+              "olgan(compound:svc)",
+              "jarohatlangan(parataxis)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "111",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "AQShga smartfonlar yetkazib berish boʻyicha 4-raqamli kompaniya hisoblanuvchi ZTE jarima sifatida 892 mln dollar toʻlab beradi.",
+            "root_form": "toʻlab",
+            "children": [
+              "ZTE(nsubj)",
+              "jarima(obl)",
+              "dollar(obl)",
+              "beradi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "125",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "U yetib kelayotgan fayllarni boshlangʻich hajmining 10 foizigacha kichraytirib beradi.",
+            "root_form": "kichraytirib",
+            "children": [
+              "U(nsubj)",
+              "fayllarni(obj)",
+              "foizigacha(obl)",
+              "beradi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "138",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Ushbu jamgʻarma mablagʻlarni sakkizta kasalxonaga boʻlib bergan.",
+            "root_form": "boʻlib",
+            "children": [
+              "jamgʻarma(nsubj)",
+              "mablagʻlarni(obj)",
+              "kasalxonaga(iobj)",
+              "bergan(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "139",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "11-may kuni Frankfurt shahridan charter reys orqali 168 nafar yurtdoshimiz ham olib kelindi.",
+            "root_form": "olib",
+            "children": [
+              "kuni(obl)",
+              "shahridan(obl)",
+              "reys(obl)",
+              "yurtdoshimiz(nsubj)",
+              "ham(advmod)",
+              "kelindi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "144",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Haydovchilar bunga ishonib, koʻchaga chiqib ketishyapti.",
+            "root_form": "ishonib",
+            "children": [
+              "Haydovchilar(nsubj)",
+              "bunga(obj)",
+              "chiqib(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "150",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Shu kuni unga turmush oʻrtogʻi Nodira Haydarova va oʻgʻli Sharofiddin Daminov bilan uchrashuv tashkil qilib berilgan.",
+            "root_form": "qilib",
+            "children": [
+              "kuni(obl)",
+              "unga(iobj)",
+              "uchrashuv(obj)",
+              "tashkil(compound:lvc)",
+              "berilgan(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "153",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Agentlikdan aytishlaricha, Abe asosiy vazirlarni saqlab qoladi va radikal oʻzgarishlardan voz kechishi mumkin.",
+            "root_form": "saqlab",
+            "children": [
+              "aytishlaricha(parataxis)",
+              "Abe(nsubj)",
+              "vazirlarni(obj)",
+              "qoladi(compound:svc)",
+              "kechishi(conj)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "166",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Prezidentlik saylovining birinchi turi butun Chexiya boʻylab 12–13–yanvar kunlari boʻlib oʻtdi.",
+            "root_form": "boʻlib",
+            "children": [
+              "turi(nsubj)",
+              "Chexiya(obl)",
+              "kunlari(obl)",
+              "oʻtdi(compound:svc)",
+              ".(punct)"
+            ]
+          },
+          {
+            "sent_id": "168",
+            "file": "uz_ut-ud-test.conllu",
+            "text": "Ular oʻzlari bilan koʻplab tarixiy artefaktlarni olib qaytgan boʻlib, ular Misr institutiga saqlash uchun topshirilgan.",
+            "root_form": "olib",
+            "children": [
+              "Ular(nsubj)",
+              "oʻzlari(obl)",
+              "artefaktlarni(obj)",
+              "qaytgan(compound:svc)",
+              "boʻlib(compound:svc)",
+              "topshirilgan(conj)",
+              ".(punct)"
+            ]
+          }
+        ],
+        "2c_conv_total": 192,
+        "2c_conv_by_head_vf_deprel_order": [
+          {
+            "head_vf": "ROOT",
+            "deprel": "root",
+            "order": "ROOT",
+            "count": 55
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 33
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 33
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 10
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "acl",
+            "order": "dep<head (oldin)",
+            "count": 9
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 6
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "case",
+            "order": "dep>head (keyin)",
+            "count": 5
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 5
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "advcl",
+            "order": "dep<head (oldin)",
+            "count": 4
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "ccomp",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "conj",
+            "order": "dep>head (keyin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound:svc",
+            "order": "dep>head (keyin)",
+            "count": 3
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 3
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "ccomp",
+            "order": "dep<head (oldin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "compound",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "parataxis",
+            "order": "dep>head (keyin)",
+            "count": 2
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "mark",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Inf",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "mark",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Part",
+            "deprel": "compound",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "compound:lvc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "advcl",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Fin",
+            "deprel": "conj",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Vnoun",
+            "deprel": "compound:svc",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "compound:lvc",
+            "order": "dep>head (keyin)",
+            "count": 1
+          },
+          {
+            "head_vf": "yo'q",
+            "deprel": "csubj",
+            "order": "dep<head (oldin)",
+            "count": 1
+          },
+          {
+            "head_vf": "Conv",
+            "deprel": "compound:redup",
+            "order": "dep<head (oldin)",
+            "count": 1
+          }
+        ],
+        "2d_ib_tokens_total": 142,
+        "2d_top15_head_lemma": [
+          {
+            "head_lemma": "ROOT",
+            "head_Conv": 0,
+            "head_Fin": 0,
+            "head_other": 46,
+            "dep_before": 0,
+            "dep_after": 0,
+            "total": 46
+          },
+          {
+            "head_lemma": "ol",
+            "head_Conv": 3,
+            "head_Fin": 2,
+            "head_other": 1,
+            "dep_before": 3,
+            "dep_after": 3,
+            "total": 6
+          },
+          {
+            "head_lemma": "yubor",
+            "head_Conv": 0,
+            "head_Fin": 5,
+            "head_other": 1,
+            "dep_before": 6,
+            "dep_after": 0,
+            "total": 6
+          },
+          {
+            "head_lemma": "ket",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 3,
+            "dep_before": 6,
+            "dep_after": 0,
+            "total": 6
+          },
+          {
+            "head_lemma": "bor",
+            "head_Conv": 0,
+            "head_Fin": 4,
+            "head_other": 0,
+            "dep_before": 4,
+            "dep_after": 0,
+            "total": 4
+          },
+          {
+            "head_lemma": "oʻt",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 0,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "ber",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 0,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "kel",
+            "head_Conv": 0,
+            "head_Fin": 1,
+            "head_other": 2,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "qil",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 0,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "chiq",
+            "head_Conv": 2,
+            "head_Fin": 1,
+            "head_other": 0,
+            "dep_before": 2,
+            "dep_after": 1,
+            "total": 3
+          },
+          {
+            "head_lemma": "qol",
+            "head_Conv": 0,
+            "head_Fin": 2,
+            "head_other": 1,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "boʻl",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 0,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "tur",
+            "head_Conv": 0,
+            "head_Fin": 3,
+            "head_other": 0,
+            "dep_before": 3,
+            "dep_after": 0,
+            "total": 3
+          },
+          {
+            "head_lemma": "qoʻy",
+            "head_Conv": 0,
+            "head_Fin": 2,
+            "head_other": 0,
+            "dep_before": 2,
+            "dep_after": 0,
+            "total": 2
+          },
+          {
+            "head_lemma": "yugur",
+            "head_Conv": 0,
+            "head_Fin": 2,
+            "head_other": 0,
+            "dep_before": 2,
+            "dep_after": 0,
+            "total": 2
+          }
+        ]
+      },
+      "sec3": {
+        "invisible": {
+          "form": {
+            "U+00AD": 2
+          },
+          "text": {
+            "U+00AD": 2
+          },
+          "examples_form": {
+            "U+00AD": [
+              {
+                "sent_id": "367",
+                "form": "yang­rab"
+              },
+              {
+                "sent_id": "390",
+                "form": "bosh­qa"
+              }
+            ],
+            "U+200B": [],
+            "U+200C": [],
+            "U+200D": [],
+            "U+FEFF": [],
+            "U+00A0": [],
+            "U+00B4": []
+          },
+          "examples_text": {
+            "U+00AD": [
+              {
+                "sent_id": "367",
+                "text": "Qishloq chetidagi masjid tomondan azon ovozi yang­rab turardi."
+              },
+              {
+                "sent_id": "390",
+                "text": "Dala shiyponida qorovuldan bosh­qa hech kim yoʻq ekan."
+              }
+            ],
+            "U+200B": [],
+            "U+200C": [],
+            "U+200D": [],
+            "U+FEFF": [],
+            "U+00A0": [],
+            "U+00B4": []
+          }
+        },
+        "cyrillic_tokens": 0,
+        "cyrillic_sentences": 0,
+        "cyrillic_and_latin_sentences": 0,
+        "cyrillic_examples": []
+      },
+      "sec4": {
+        "treebank": {
+          "random_pairs": 2000,
+          "random_mean": 0.01396426079792465,
+          "random_se": 0.0007600804851838655,
+          "random_upper_mean_plus_2se": 0.01548442176829238,
+          "converged_at_k": 13,
+          "lags": {
+            "1": {
+              "pairs": 499,
+              "mean": 0.02441164331920302,
+              "close_to_random": false
+            },
+            "2": {
+              "pairs": 498,
+              "mean": 0.019728381084392017,
+              "close_to_random": false
+            },
+            "3": {
+              "pairs": 497,
+              "mean": 0.016800177597780554,
+              "close_to_random": false
+            },
+            "4": {
+              "pairs": 496,
+              "mean": 0.020608915215734817,
+              "close_to_random": false
+            },
+            "5": {
+              "pairs": 495,
+              "mean": 0.019057030086348035,
+              "close_to_random": false
+            },
+            "6": {
+              "pairs": 494,
+              "mean": 0.018094706525706224,
+              "close_to_random": false
+            },
+            "7": {
+              "pairs": 493,
+              "mean": 0.019382571163163748,
+              "close_to_random": false
+            },
+            "8": {
+              "pairs": 492,
+              "mean": 0.01727671269271795,
+              "close_to_random": false
+            },
+            "9": {
+              "pairs": 491,
+              "mean": 0.016291737545764465,
+              "close_to_random": false
+            },
+            "10": {
+              "pairs": 490,
+              "mean": 0.019618877080951384,
+              "close_to_random": false
+            },
+            "11": {
+              "pairs": 489,
+              "mean": 0.017523060360211153,
+              "close_to_random": false
+            },
+            "12": {
+              "pairs": 488,
+              "mean": 0.018350651466657167,
+              "close_to_random": false
+            },
+            "13": {
+              "pairs": 487,
+              "mean": 0.015034027073268926,
+              "close_to_random": true
+            },
+            "14": {
+              "pairs": 486,
+              "mean": 0.01821859121698839,
+              "close_to_random": false
+            },
+            "15": {
+              "pairs": 485,
+              "mean": 0.016285723368196902,
+              "close_to_random": false
+            },
+            "16": {
+              "pairs": 484,
+              "mean": 0.019442120469261425,
+              "close_to_random": false
+            },
+            "17": {
+              "pairs": 483,
+              "mean": 0.018294511207482784,
+              "close_to_random": false
+            },
+            "18": {
+              "pairs": 482,
+              "mean": 0.019807380959426687,
+              "close_to_random": false
+            },
+            "19": {
+              "pairs": 481,
+              "mean": 0.018038313022237767,
+              "close_to_random": false
+            },
+            "20": {
+              "pairs": 480,
+              "mean": 0.016902728489478894,
+              "close_to_random": false
+            },
+            "21": {
+              "pairs": 479,
+              "mean": 0.018655258615557096,
+              "close_to_random": false
+            },
+            "22": {
+              "pairs": 478,
+              "mean": 0.016297394725328398,
+              "close_to_random": false
+            },
+            "23": {
+              "pairs": 477,
+              "mean": 0.016268786044481832,
+              "close_to_random": false
+            },
+            "24": {
+              "pairs": 476,
+              "mean": 0.018213771266769624,
+              "close_to_random": false
+            },
+            "25": {
+              "pairs": 475,
+              "mean": 0.015262380474812551,
+              "close_to_random": true
+            },
+            "26": {
+              "pairs": 474,
+              "mean": 0.01691614731060514,
+              "close_to_random": false
+            },
+            "27": {
+              "pairs": 473,
+              "mean": 0.016363738332787404,
+              "close_to_random": false
+            },
+            "28": {
+              "pairs": 472,
+              "mean": 0.01626850982607583,
+              "close_to_random": false
+            },
+            "29": {
+              "pairs": 471,
+              "mean": 0.01654903519045421,
+              "close_to_random": false
+            },
+            "30": {
+              "pairs": 470,
+              "mean": 0.01842225724162026,
+              "close_to_random": false
+            }
+          }
+        },
+        "uz_ut-ud-test.conllu": {
+          "random_pairs": 2000,
+          "random_mean": 0.01396426079792465,
+          "random_se": 0.0007600804851838655,
+          "random_upper_mean_plus_2se": 0.01548442176829238,
+          "converged_at_k": 13,
+          "lags": {
+            "1": {
+              "pairs": 499,
+              "mean": 0.02441164331920302,
+              "close_to_random": false
+            },
+            "2": {
+              "pairs": 498,
+              "mean": 0.019728381084392017,
+              "close_to_random": false
+            },
+            "3": {
+              "pairs": 497,
+              "mean": 0.016800177597780554,
+              "close_to_random": false
+            },
+            "4": {
+              "pairs": 496,
+              "mean": 0.020608915215734817,
+              "close_to_random": false
+            },
+            "5": {
+              "pairs": 495,
+              "mean": 0.019057030086348035,
+              "close_to_random": false
+            },
+            "6": {
+              "pairs": 494,
+              "mean": 0.018094706525706224,
+              "close_to_random": false
+            },
+            "7": {
+              "pairs": 493,
+              "mean": 0.019382571163163748,
+              "close_to_random": false
+            },
+            "8": {
+              "pairs": 492,
+              "mean": 0.01727671269271795,
+              "close_to_random": false
+            },
+            "9": {
+              "pairs": 491,
+              "mean": 0.016291737545764465,
+              "close_to_random": false
+            },
+            "10": {
+              "pairs": 490,
+              "mean": 0.019618877080951384,
+              "close_to_random": false
+            },
+            "11": {
+              "pairs": 489,
+              "mean": 0.017523060360211153,
+              "close_to_random": false
+            },
+            "12": {
+              "pairs": 488,
+              "mean": 0.018350651466657167,
+              "close_to_random": false
+            },
+            "13": {
+              "pairs": 487,
+              "mean": 0.015034027073268926,
+              "close_to_random": true
+            },
+            "14": {
+              "pairs": 486,
+              "mean": 0.01821859121698839,
+              "close_to_random": false
+            },
+            "15": {
+              "pairs": 485,
+              "mean": 0.016285723368196902,
+              "close_to_random": false
+            },
+            "16": {
+              "pairs": 484,
+              "mean": 0.019442120469261425,
+              "close_to_random": false
+            },
+            "17": {
+              "pairs": 483,
+              "mean": 0.018294511207482784,
+              "close_to_random": false
+            },
+            "18": {
+              "pairs": 482,
+              "mean": 0.019807380959426687,
+              "close_to_random": false
+            },
+            "19": {
+              "pairs": 481,
+              "mean": 0.018038313022237767,
+              "close_to_random": false
+            },
+            "20": {
+              "pairs": 480,
+              "mean": 0.016902728489478894,
+              "close_to_random": false
+            },
+            "21": {
+              "pairs": 479,
+              "mean": 0.018655258615557096,
+              "close_to_random": false
+            },
+            "22": {
+              "pairs": 478,
+              "mean": 0.016297394725328398,
+              "close_to_random": false
+            },
+            "23": {
+              "pairs": 477,
+              "mean": 0.016268786044481832,
+              "close_to_random": false
+            },
+            "24": {
+              "pairs": 476,
+              "mean": 0.018213771266769624,
+              "close_to_random": false
+            },
+            "25": {
+              "pairs": 475,
+              "mean": 0.015262380474812551,
+              "close_to_random": true
+            },
+            "26": {
+              "pairs": 474,
+              "mean": 0.01691614731060514,
+              "close_to_random": false
+            },
+            "27": {
+              "pairs": 473,
+              "mean": 0.016363738332787404,
+              "close_to_random": false
+            },
+            "28": {
+              "pairs": 472,
+              "mean": 0.01626850982607583,
+              "close_to_random": false
+            },
+            "29": {
+              "pairs": 471,
+              "mean": 0.01654903519045421,
+              "close_to_random": false
+            },
+            "30": {
+              "pairs": 470,
+              "mean": 0.01842225724162026,
+              "close_to_random": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "sec1_s132_s443": {
+    "A_file": "uz_uzudt-ud-test.conllu",
+    "B_file": "uz_uzudt-ud-train.conllu",
+    "head_only_equal": true,
+    "deprel_diff_positions": [
+      1,
+      5
+    ],
+    "deprel_diff_count": 2,
+    "upos_diff_positions": [],
+    "shape_equal_as_in_schema_comparison2": false,
+    "tokens_A": 8,
+    "tokens_B": 8
+  },
+  "sec5_UT_blocks": [
+    {
+      "block": 1,
+      "sent_from": 1,
+      "sent_to": 50,
+      "sentences": 50,
+      "capitalized_share": 0.1851,
+      "avg_len_tokens": 13.58,
+      "propn_share": 0.0913
+    },
+    {
+      "block": 2,
+      "sent_from": 51,
+      "sent_to": 100,
+      "sentences": 50,
+      "capitalized_share": 0.1838,
+      "avg_len_tokens": 13.18,
+      "propn_share": 0.0895
+    },
+    {
+      "block": 3,
+      "sent_from": 101,
+      "sent_to": 150,
+      "sentences": 50,
+      "capitalized_share": 0.1831,
+      "avg_len_tokens": 11.5,
+      "propn_share": 0.0765
+    },
+    {
+      "block": 4,
+      "sent_from": 151,
+      "sent_to": 200,
+      "sentences": 50,
+      "capitalized_share": 0.1493,
+      "avg_len_tokens": 13.78,
+      "propn_share": 0.0595
+    },
+    {
+      "block": 5,
+      "sent_from": 201,
+      "sent_to": 250,
+      "sentences": 50,
+      "capitalized_share": 0.1358,
+      "avg_len_tokens": 12.26,
+      "propn_share": 0.0408
+    },
+    {
+      "block": 6,
+      "sent_from": 251,
+      "sent_to": 300,
+      "sentences": 50,
+      "capitalized_share": 0.1376,
+      "avg_len_tokens": 11.38,
+      "propn_share": 0.0439
+    },
+    {
+      "block": 7,
+      "sent_from": 301,
+      "sent_to": 350,
+      "sentences": 50,
+      "capitalized_share": 0.1447,
+      "avg_len_tokens": 11.1,
+      "propn_share": 0.0486
+    },
+    {
+      "block": 8,
+      "sent_from": 351,
+      "sent_to": 400,
+      "sentences": 50,
+      "capitalized_share": 0.1326,
+      "avg_len_tokens": 11.12,
+      "propn_share": 0.0234
+    },
+    {
+      "block": 9,
+      "sent_from": 401,
+      "sent_to": 450,
+      "sentences": 50,
+      "capitalized_share": 0.1224,
+      "avg_len_tokens": 10.24,
+      "propn_share": 0.0039
+    },
+    {
+      "block": 10,
+      "sent_from": 451,
+      "sent_to": 500,
+      "sentences": 50,
+      "capitalized_share": 0.1341,
+      "avg_len_tokens": 10.46,
+      "propn_share": 0.0191
+    }
+  ]
+}
