@@ -1,0 +1,922 @@
+{
+  "1_duplicates_UzUDT": {
+    "duplicates": [
+      {
+        "text": "yaqinlashib qarasa , bir yonayotgan gulxan ekan .",
+        "count": 2,
+        "sent_ids": [
+          "s132",
+          "s443"
+        ],
+        "files": [
+          "uz_uzudt-ud-test.conllu",
+          "uz_uzudt-ud-train.conllu"
+        ]
+      }
+    ],
+    "train_test_leakage_texts": [
+      "yaqinlashib qarasa , bir yonayotgan gulxan ekan ."
+    ]
+  },
+  "2_metadata": {
+    "UzUDT": {
+      "meta_keys": {
+        "sent_id": 684,
+        "text": 684
+      },
+      "sent_id_groups_top20": [
+        {
+          "group": "s",
+          "count": 684,
+          "examples": [
+            "s1",
+            "s2"
+          ]
+        }
+      ]
+    },
+    "UT": {
+      "meta_keys": {
+        "sent_id": 500,
+        "text": 500
+      },
+      "sent_id_groups_top20": [
+        {
+          "group": "(bo'sh)",
+          "count": 500,
+          "examples": [
+            "1",
+            "2"
+          ]
+        }
+      ]
+    }
+  },
+  "3_xpos_missing_UzUDT": {
+    "total": 73,
+    "examples": [
+      {
+        "sent_id": "s1",
+        "form": "Shevalarni",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s1",
+        "form": "saqlash",
+        "upos": "VERB"
+      },
+      {
+        "sent_id": "s1",
+        "form": "shevasi",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s1",
+        "form": ".",
+        "upos": "PUNCT"
+      },
+      {
+        "sent_id": "s2",
+        "form": "Shu",
+        "upos": "PRON"
+      },
+      {
+        "sent_id": "s2",
+        "form": "paytgacha",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s2",
+        "form": "bizda",
+        "upos": "PRON"
+      },
+      {
+        "sent_id": "s2",
+        "form": "shevalar",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s2",
+        "form": "böyicha",
+        "upos": "ADP"
+      },
+      {
+        "sent_id": "s2",
+        "form": "tadqiqotlarda",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s2",
+        "form": "ularning",
+        "upos": "PRON"
+      },
+      {
+        "sent_id": "s2",
+        "form": "adabiy",
+        "upos": "ADJ"
+      },
+      {
+        "sent_id": "s2",
+        "form": "tildan",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s2",
+        "form": "farqi",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s2",
+        "form": "qancha",
+        "upos": "PRON"
+      },
+      {
+        "sent_id": "s2",
+        "form": "köp",
+        "upos": "ADV"
+      },
+      {
+        "sent_id": "s2",
+        "form": "körsatilsa",
+        "upos": "VERB"
+      },
+      {
+        "sent_id": "s2",
+        "form": ",",
+        "upos": "PUNCT"
+      },
+      {
+        "sent_id": "s2",
+        "form": "shuncha",
+        "upos": "PRON"
+      },
+      {
+        "sent_id": "s2",
+        "form": "ijobiy",
+        "upos": "ADJ"
+      },
+      {
+        "sent_id": "s2",
+        "form": "baholanib",
+        "upos": "VERB"
+      },
+      {
+        "sent_id": "s2",
+        "form": "kelinmoqda",
+        "upos": "VERB"
+      },
+      {
+        "sent_id": "s2",
+        "form": ".",
+        "upos": "PUNCT"
+      },
+      {
+        "sent_id": "s3",
+        "form": "Aslida",
+        "upos": "ADV"
+      },
+      {
+        "sent_id": "s3",
+        "form": "bunday",
+        "upos": "DET"
+      },
+      {
+        "sent_id": "s3",
+        "form": "tadqiqotlarda",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s3",
+        "form": "biror",
+        "upos": "DET"
+      },
+      {
+        "sent_id": "s3",
+        "form": "sheva",
+        "upos": "NOUN"
+      },
+      {
+        "sent_id": "s3",
+        "form": "yoki",
+        "upos": "CCONJ"
+      },
+      {
+        "sent_id": "s3",
+        "form": "lahjaning",
+        "upos": "NOUN"
+      }
+    ]
+  },
+  "4_dep": {
+    "UzUDT": {
+      "total": 125,
+      "examples": [
+        {
+          "sent_id": "s4",
+          "text": "buni sezib qolgan afandi xatning oxiriga yozibdi :",
+          "form": "sezib",
+          "upos": "VERB",
+          "head_form": "qolgan"
+        },
+        {
+          "sent_id": "s4",
+          "text": "buni sezib qolgan afandi xatning oxiriga yozibdi :",
+          "form": "xatning",
+          "upos": "NOUN",
+          "head_form": "oxiriga"
+        },
+        {
+          "sent_id": "s9",
+          "text": "- ogʻrilikcha oʻqimagan boʻlsangiz , haqorat qilganligimni qayerdan bildingiz ? - debdi afandi .",
+          "form": "oʻqimagan",
+          "upos": "VERB",
+          "head_form": "boʻlsangiz"
+        },
+        {
+          "sent_id": "s14",
+          "text": "bola boyning uyiga borib , kelish maqsadini aytganidan keyin soʻrabdi .",
+          "form": "boyning",
+          "upos": "NOUN",
+          "head_form": "uyiga"
+        },
+        {
+          "sent_id": "s15",
+          "text": "- siz bu yil teriladigan hosilning qaysi qismini oldingiz ?",
+          "form": "hosilning",
+          "upos": "NOUN",
+          "head_form": "qismini"
+        },
+        {
+          "sent_id": "s16",
+          "text": "« dadasi hamaqatning mushtdek shumni advokatini qaranglar , - deb kulibdi boy ichida ,",
+          "form": "hamaqatning",
+          "upos": "NOUN",
+          "head_form": "advokatini"
+        },
+        {
+          "sent_id": "s19",
+          "text": "bola qaytib kelib , oilasidagilarga bugʻdoy ekishni maslahat beribdi .",
+          "form": "qaytib",
+          "upos": "VERB",
+          "head_form": "kelib"
+        },
+        {
+          "sent_id": "s21",
+          "text": "dehqon bugʻdoylarining boshogʻini uzib olib , gʻoʻlasini boyga qoldiribdi .",
+          "form": "bugʻdoylarining",
+          "upos": "NOUN",
+          "head_form": "boshogʻini"
+        },
+        {
+          "sent_id": "s26",
+          "text": "- bu yil hosilning usti qisminimu , pastki qisminimu olaman , - debdi .",
+          "form": "hosilning",
+          "upos": "NOUN",
+          "head_form": "usti"
+        },
+        {
+          "sent_id": "s29",
+          "text": "bu holni koʻrib arvohi uchgan boy baqiribdi .",
+          "form": "arvohi",
+          "upos": "NOUN",
+          "head_form": "uchgan"
+        },
+        {
+          "sent_id": "s30",
+          "text": "- men bu yilgi hosilning usti qisminimi , pastki qisminimi olaman degan edimku !",
+          "form": "hosilning",
+          "upos": "NOUN",
+          "head_form": "qisminimi"
+        },
+        {
+          "sent_id": "s32",
+          "text": "- bu qonaq shoxlarining ustimu , ostimu shu payti turibdimi !",
+          "form": "qonaq",
+          "upos": "NOUN",
+          "head_form": "shoxlarining"
+        },
+        {
+          "sent_id": "s32",
+          "text": "- bu qonaq shoxlarining ustimu , ostimu shu payti turibdimi !",
+          "form": "shoxlarining",
+          "upos": "NOUN",
+          "head_form": "ustimu"
+        },
+        {
+          "sent_id": "s35",
+          "text": "- yerdan unib chiqqanning hammasini olaman ! - debdi .",
+          "form": "chiqqanning",
+          "upos": "NOUN",
+          "head_form": "hammasini"
+        },
+        {
+          "sent_id": "s37",
+          "text": "dehqon ogʻlining maslahati boʻyicha piyoz ekibdi .",
+          "form": "ogʻlining",
+          "upos": "NOUN",
+          "head_form": "maslahati"
+        }
+      ]
+    },
+    "UT": {
+      "total": 0,
+      "examples": []
+    }
+  },
+  "5_feats_propn_noun": {
+    "UzUDT": {
+      "feats_keys_by_upos": {
+        "NOUN": [
+          "Case",
+          "Number",
+          "Number[psor]",
+          "Person[psor]",
+          "Poss"
+        ],
+        "VERB": [
+          "Aspect",
+          "Case",
+          "Evident",
+          "Mood",
+          "Number",
+          "Number[psor]",
+          "Person",
+          "Person[psor]",
+          "Polarity",
+          "Tense",
+          "VerbForm",
+          "Voice"
+        ],
+        "PROPN": [
+          "Case",
+          "Number"
+        ],
+        "ADJ": [
+          "Case",
+          "Number",
+          "Number[psor]",
+          "Person[psor]"
+        ]
+      },
+      "noun_total": 2526,
+      "noun_with_number": 311,
+      "propn_total": 26,
+      "propn_examples": [
+        {
+          "sent_id": "s618",
+          "text": "- habballi , toʻgʻri yozibsiz , qizim , - dedi mirza mahmud suyunib ,",
+          "form": "mirza",
+          "lemma": "mirza"
+        },
+        {
+          "sent_id": "s54",
+          "text": "shimolda tangritogʻ , janubda qoraqurutogʻi , sharqda taklimakan choʻli , gʻarbda pomir togʻlari bilan tutashgan .",
+          "form": "taklimakan",
+          "lemma": "Taklimakan"
+        },
+        {
+          "sent_id": "s50",
+          "text": "tatilda ota - onam bilan qashqarga bormoqchiligimizni anglagan muallim dedi .",
+          "form": "qashqarga",
+          "lemma": "qashqar"
+        },
+        {
+          "sent_id": "s62",
+          "text": "qashqarni elimizning « gʻarbiy darvozasi » deyishgan edi .",
+          "form": "qashqarni",
+          "lemma": "qashqar"
+        },
+        {
+          "sent_id": "s61",
+          "text": "tarixda dengiz yoʻli ochilmasdan oldin , qashqar qadimgi « ipak yoʻlining muhim savdo markazi boʻlgan .",
+          "form": "qashqar",
+          "lemma": "qashqar"
+        },
+        {
+          "sent_id": "s625",
+          "text": "omonniso chiqib ketgandan keyin mirza mahmud oʻz ishiga tutindi .",
+          "form": "mirza",
+          "lemma": "mirza"
+        },
+        {
+          "sent_id": "s54",
+          "text": "shimolda tangritogʻ , janubda qoraqurutogʻi , sharqda taklimakan choʻli , gʻarbda pomir togʻlari bilan tutashgan .",
+          "form": "pomir",
+          "lemma": "Pomir"
+        },
+        {
+          "sent_id": "s631",
+          "text": "ajoyib , shunday aqlli bo'ling , qizim , - dedi mirza mahmud ich kuyarlik bilan qizining peshonasidan oʻpib qoʻyib ,",
+          "form": "mirza",
+          "lemma": "mirza"
+        },
+        {
+          "sent_id": "s612",
+          "text": "qani boshladik , qogʻoz qalamingizni tayyorlang , qizim , - dedi mirza mahmud .",
+          "form": "mirza",
+          "lemma": "mirza"
+        },
+        {
+          "sent_id": "s53",
+          "text": "va sayohatga chiqishdan oldin qashqarga doir bir muncha ashyolarni koʻrib , bu haqida hali savodli boʻlib qoldim .",
+          "form": "qashqarga",
+          "lemma": "qashqar"
+        }
+      ],
+      "noun_examples": [
+        {
+          "sent_id": "s459",
+          "text": "u Kompyuter orqali oy sharidagi eng katta savdo markaziga kirdi .",
+          "form": "Kompyuter",
+          "lemma": "Kompyuter"
+        },
+        {
+          "sent_id": "s1",
+          "text": "Shevalarni saqlash shevasi.",
+          "form": "Shevalarni",
+          "lemma": "sheva"
+        }
+      ]
+    },
+    "UT": {
+      "feats_keys_by_upos": {
+        "PROPN": [
+          "Abbr",
+          "Case",
+          "Foreign",
+          "Number",
+          "Poss"
+        ],
+        "NOUN": [
+          "Abbr",
+          "Case",
+          "Foreign",
+          "Number",
+          "Poss"
+        ],
+        "VERB": [
+          "Aspect",
+          "Case",
+          "Mood",
+          "Number",
+          "Person",
+          "Polarity",
+          "Tense",
+          "VerbForm",
+          "Voice"
+        ],
+        "ADJ": [
+          "Case",
+          "Degree",
+          "ExtPos",
+          "Foreign",
+          "Number",
+          "Person"
+        ]
+      },
+      "noun_total": 2152,
+      "noun_with_number": 2107,
+      "propn_total": 308,
+      "propn_examples": [
+        {
+          "sent_id": "12",
+          "text": "Vladimir Zelenskiy 10-noyabr kuni Ukraina Qurolli kuchlari Ukraina janubidagi 40 dan ortiq aholi punktlarini ozod qilganini maʼlum qildi.",
+          "form": "Zelenskiy",
+          "lemma": "Zelenskiy"
+        },
+        {
+          "sent_id": "38",
+          "text": "U AQSHga Ukraina suvereniteti va hududiy yaxlitligini himoya qilishda yordam bergani uchun minnatdorlik bildirgan.",
+          "form": "Ukraina",
+          "lemma": "Ukraina"
+        },
+        {
+          "sent_id": "99",
+          "text": "“Kamolot” yoshlar ijtimoiy harakati tomonidan ham ayni yoʻnalishda bir qator xayrli ishlar amalga oshirilmoqda.",
+          "form": "Kamolot",
+          "lemma": "Kamolot"
+        },
+        {
+          "sent_id": "100",
+          "text": "Oʻzbekiston terma jamoasi aʼzolaridan Sharofiddin Lutfullayev, Jonibek Muqimov, Olim Xudoyqulov va Botir Xoʻjayev bronza medal bilan taqdirlandi.",
+          "form": "Botir",
+          "lemma": "Botir"
+        },
+        {
+          "sent_id": "302",
+          "text": "Zuhraning koʻzlari yumuq, qalin kipriklari orasidan yosh sizar edi.",
+          "form": "Zuhraning",
+          "lemma": "Zuhra"
+        },
+        {
+          "sent_id": "11",
+          "text": "Alloh taolo yaqinlashayotgan Ramazon hayitini barchalarimizga muborak qilsin!",
+          "form": "Alloh",
+          "lemma": "Alloh"
+        },
+        {
+          "sent_id": "378",
+          "text": "Bir kuni xoʻjayin Jek Londonning kitobini ovoz chiqarib oʻqiyotganimni koʻrib qoldi.",
+          "form": "Jek",
+          "lemma": "Jek"
+        },
+        {
+          "sent_id": "92",
+          "text": "Perulik sudya Mario Gerra Bonifasio mamlakat sobiq prezidenti Alexandro Toledo va uning turmush oʻrtogʻi Eliane Karpni hibsga olishga order berdi.",
+          "form": "Gerra",
+          "lemma": "Gerra"
+        },
+        {
+          "sent_id": "347",
+          "text": "Qirq kun deganda Jayxunning Xorazm sohillarida Amir Temur lashkarlarining toʻzon bulutlari va “suron” sadolari osmonni tutdi.",
+          "form": "Xorazm",
+          "lemma": "Xorazm"
+        },
+        {
+          "sent_id": "209",
+          "text": "Mirzaobod tumanida Sirdaryo viloyati iqtisodiyotini rivojlantirishga doir loyihalar taqdimoti oʻtkazildi.",
+          "form": "Sirdaryo",
+          "lemma": "Sirdaryo"
+        }
+      ],
+      "noun_examples": [
+        {
+          "sent_id": "110",
+          "text": "Odam choʻkishni ixtiyor qilgan boʻlsa, uni qutqarishning imkoni yoʻq.",
+          "form": "Odam",
+          "lemma": "odam"
+        },
+        {
+          "sent_id": "238",
+          "text": "Suv tejovchi texnologiyalarni keng joriy qilish sohadagi eng asosiy vazifadir.",
+          "form": "Suv",
+          "lemma": "suv"
+        },
+        {
+          "sent_id": "319",
+          "text": "Maktabda shunaqa narsalarni oʻrgatmasa nimani oʻrgatadi?",
+          "form": "Maktabda",
+          "lemma": "maktab"
+        },
+        {
+          "sent_id": "143",
+          "text": "Yigʻilishda mutasaddilar sohadagi chora-tadbirlar ijrosi yuzasidan hisobot berdi.",
+          "form": "Yigʻilishda",
+          "lemma": "yigʻilish"
+        },
+        {
+          "sent_id": "420",
+          "text": "Qishloq xotinlarining mehnatda qavargan qoʻllari, qizargan ol yonoqlari, kampirlarning bujur kaftlarini tamsil etadigan mumsik va oʻksik buta timsolga aylandi.",
+          "form": "Qishloq",
+          "lemma": "qishloq"
+        },
+        {
+          "sent_id": "457",
+          "text": "Oriyati bor odam erdan chiqqan xotinga oshiq boʻladimi?",
+          "form": "Oriyati",
+          "lemma": "oriyat"
+        },
+        {
+          "sent_id": "3",
+          "text": "Qirgʻiziston Respublikasi prezidenti Sadir Japarov 10-noyabr kuni Turkiy davlatlar tashkiloti Davlat rahbarlari kengashi yigʻilishida ishtirok etish uchun Oʻzbekistonga keldi.",
+          "form": "Davlat",
+          "lemma": "davlat"
+        },
+        {
+          "sent_id": "401",
+          "text": "Odamlar pishirgan taomlaridan boshqalarga ilinishardi.",
+          "form": "Odamlar",
+          "lemma": "odam"
+        },
+        {
+          "sent_id": "418",
+          "text": "Qish sovuqlarida odamlar ogʻzidan hovur chiqa-chiqa toʻy-tomosha qilishadi.",
+          "form": "Qish",
+          "lemma": "qish"
+        },
+        {
+          "sent_id": "77",
+          "text": "Pensionerlar pensiyaning butun miqdori yoki uning bir qismi plastik kartaga oʻtkazilishidan bosh tortish huquqiga egami?",
+          "form": "Pensionerlar",
+          "lemma": "pensioner"
+        }
+      ]
+    }
+  },
+  "6_relations": {
+    "UzUDT": {
+      "compound:lvc": {
+        "total": 21,
+        "examples": [
+          {
+            "text": "biz bu boʻlimdagi matnlarni oʻqish orqali , hayotning go'zal va rangdorligini shunday his qila olamiz .",
+            "form": "his",
+            "head_form": "qila"
+          },
+          {
+            "text": "seni shuhratparaslikning qalami  qilishni xayol qilganlarga hargiz ochilmaysan .",
+            "form": "xayol",
+            "head_form": "qilganlarga"
+          },
+          {
+            "text": "yaxshilab uzoqqa nazar soladigan boʻlsangiz , koʻkka talpinuvchi burgut , bolasini bagʻrigʻa bosib yotgan ona , qatorlashib bir - biriga o'ralashib yotgan ilon - ilon ajdaho , sher , yoʻlbarslar koʻz oldingizga keladi . …",
+            "form": "nazar",
+            "head_form": "soladigan"
+          },
+          {
+            "text": "- kema choʻkib ketishga yana qancha daqiqa bor ?",
+            "form": "choʻkib",
+            "head_form": "ketishga"
+          },
+          {
+            "text": "kishilar shumlik purkab turadigan nafis bir qatlam tuman ichida bu qora rangli haykalning dengiz qo'yniga kirib katganiga qarab turdi .",
+            "form": "purkab",
+            "head_form": "turadigan"
+          },
+          {
+            "text": "kishilar shumlik purkab turadigan nafis bir qatlam tuman ichida bu qora rangli haykalning dengiz qo'yniga kirib katganiga qarab turdi .",
+            "form": "kirib",
+            "head_form": "katganiga"
+          },
+          {
+            "text": "nima uchun birov uni shuncha koʻp pulga sotib oldi ? › ›",
+            "form": "sotib",
+            "head_form": "oldi"
+          },
+          {
+            "text": "yoʻl ustidagi muzlar pora - pora bo'lib ketgan shisha parchalaridek sochilib yotadi .",
+            "form": "bo'lib",
+            "head_form": "ketgan"
+          }
+        ]
+      },
+      "compound:svc": {
+        "total": 8,
+        "examples": [
+          {
+            "text": "Aslida bunday tadqiqotlarda biror sheva yoki lahjaning adabiy tildan farqidan oldin umumiyligini körsatib berish kerak.",
+            "form": "körsatib",
+            "head_form": "berish"
+          },
+          {
+            "text": "u yetishtirilgan hamma piyozni yigʻib olmoqchi bo'lgan ekan , bola shartnomani koʻrsitib turib debdi .",
+            "form": "bo'lgan",
+            "head_form": "ekan"
+          },
+          {
+            "text": "biz turmushda har xil muammolarga duch kelib turamiz .",
+            "form": "duch",
+            "head_form": "kelib"
+          },
+          {
+            "text": "eng tanish zamondoshlaringni tasvirlash orqali ularga odam boshidan oʻtkazib kelishi mumkin boʻlgan qiyinchiliklarni soʻzlatasan .",
+            "form": "oʻtkazib",
+            "head_form": "kelishi"
+          },
+          {
+            "text": "birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga o'xshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yo'g'on chopon kiyib olgan zabardast polvonlarga o'xshaydi .",
+            "form": "kiyib",
+            "head_form": "olgan"
+          },
+          {
+            "text": "kunlarning birda dalada ishlayotgan dehqon nihoyatda asl bir marmar haykalni qazib oldi – da , uni olib borib xilma-xil noyob sanʼat buyumlarini yigʻib saqlaguvchiga sotdi .",
+            "form": "olib",
+            "head_form": "borib"
+          },
+          {
+            "text": "shuning bilan hasharotlarning barcha turi muzlab oʻlib ketdi .",
+            "form": "oʻlib",
+            "head_form": "ketdi"
+          },
+          {
+            "text": "siz « yetti oʻlchab bir kes » , « yaxshi chora ishning yarmi » , « savob qilsang savatda suv to'xtaydi » degan maqollarni tushunib olganmisiz ?",
+            "form": "tushunib",
+            "head_form": "olganmisiz"
+          }
+        ]
+      },
+      "iobj": {
+        "total": 3,
+        "examples": [
+          {
+            "text": "Shu paytgacha bizda shevalar böyicha tadqiqotlarda ularning adabiy tildan farqi qancha köp körsatilsa, shuncha ijobiy baholanib kelinmoqda.",
+            "form": "tildan",
+            "head_form": "farqi"
+          },
+          {
+            "text": "eng tanish zamondoshlaringni tasvirlash orqali ularga odam boshidan oʻtkazib kelishi mumkin boʻlgan qiyinchiliklarni soʻzlatasan .",
+            "form": "ularga",
+            "head_form": "soʻzlatasan"
+          },
+          {
+            "text": "ularga kishilik hayotining haqiqatini tanitasan .",
+            "form": "ularga",
+            "head_form": "tanitasan"
+          }
+        ]
+      }
+    },
+    "UT": {
+      "compound:lvc": {
+        "total": 215,
+        "examples": [
+          {
+            "text": "Oʻzbekistonda yil boshidan beri soliq tushumlari qanday oʻzgargani tahlil qilindi.",
+            "form": "tahlil",
+            "head_form": "qilindi"
+          },
+          {
+            "text": "Qirgʻiziston Respublikasi prezidenti Sadir Japarov 10-noyabr kuni Turkiy davlatlar tashkiloti Davlat rahbarlari kengashi yigʻilishida ishtirok etish uchun Oʻzbekistonga keldi.",
+            "form": "ishtirok",
+            "head_form": "etish"
+          },
+          {
+            "text": "Chilonzor tumanida 58 tup daraxtni kesib tashlab, tabiatga qariyb 800 mln soʻmlik zarar yetkazgani uchun Dream House Stroy kompaniyasi mansabdorlariga nisbatan jinoyat ishi ochildi.",
+            "form": "zarar",
+            "head_form": "yetkazgani"
+          },
+          {
+            "text": "Soʻnggi ikki yil ichidagi voqealar dunyodagi milliardlab odamlarning hayotiga halokatli taʼsir koʻrsatdi.",
+            "form": "taʼsir",
+            "head_form": "koʻrsatdi"
+          },
+          {
+            "text": "Ispaniya kutilmaganda Oʻrtayer dengizidan Italiyaga kirib kelayotgan muhojirlarni oʻziga qabul qilish toʻgʻrisidagi taklif bilan chiqqan.",
+            "form": "qabul",
+            "head_form": "qilish"
+          },
+          {
+            "text": "Alloh taolo yaqinlashayotgan Ramazon hayitini barchalarimizga muborak qilsin!",
+            "form": "muborak",
+            "head_form": "qilsin"
+          },
+          {
+            "text": "Vladimir Zelenskiy 10-noyabr kuni Ukraina Qurolli kuchlari Ukraina janubidagi 40 dan ortiq aholi punktlarini ozod qilganini maʼlum qildi.",
+            "form": "ozod",
+            "head_form": "qilganini"
+          },
+          {
+            "text": "Vladimir Zelenskiy 10-noyabr kuni Ukraina Qurolli kuchlari Ukraina janubidagi 40 dan ortiq aholi punktlarini ozod qilganini maʼlum qildi.",
+            "form": "maʼlum",
+            "head_form": "qildi"
+          }
+        ]
+      },
+      "compound:svc": {
+        "total": 138,
+        "examples": [
+          {
+            "text": "Ichki ishlar vazirligi, “UzAuto Motors” AJ tomonidan yuqorida keltirilgan chora-tadbirlar ijrosi bajarilishi hamda natijasi boʻyicha Agentlikka axborot kiritib borilishiga kelishildi.",
+            "form": "borilishiga",
+            "head_form": "kiritib"
+          },
+          {
+            "text": "Pekin shahrida Oʻzbekiston va Xitoy aviatsiya hukumatlari oʻrtasida muzokaralar boʻlib oʻtdi.",
+            "form": "oʻtdi",
+            "head_form": "boʻlib"
+          },
+          {
+            "text": "46 yoshli mutaxassis bunga qadar “Mahalla” xayriya fondining Toshkent shahar boʻlimiga boshliq vazifasida ishlab kelayotgandi.",
+            "form": "ishlab",
+            "head_form": "kelayotgandi"
+          },
+          {
+            "text": "Samarqandda viloyat epidemiyaga qarshi kurashish favqulodda komissiyasining navbatdagi yigʻilishi boʻlib oʻtdi.",
+            "form": "oʻtdi",
+            "head_form": "boʻlib"
+          },
+          {
+            "text": "Qolgan turlardan soʻng futbolchilar bilan yangi shartnomalar borasida muzokaralar olib boramiz.",
+            "form": "muzokaralar",
+            "head_form": "boramiz"
+          },
+          {
+            "text": "Qolgan turlardan soʻng futbolchilar bilan yangi shartnomalar borasida muzokaralar olib boramiz.",
+            "form": "olib",
+            "head_form": "boramiz"
+          },
+          {
+            "text": "U portlash paytida metroda boʻlgan hamda voqeadan soʻng aloqaga chiqmay qoʻygan.",
+            "form": "aloqaga",
+            "head_form": "qoʻygan"
+          },
+          {
+            "text": "U portlash paytida metroda boʻlgan hamda voqeadan soʻng aloqaga chiqmay qoʻygan.",
+            "form": "chiqmay",
+            "head_form": "qoʻygan"
+          }
+        ]
+      },
+      "iobj": {
+        "total": 69,
+        "examples": [
+          {
+            "text": "Chilonzor tumanida 58 tup daraxtni kesib tashlab, tabiatga qariyb 800 mln soʻmlik zarar yetkazgani uchun Dream House Stroy kompaniyasi mansabdorlariga nisbatan jinoyat ishi ochildi.",
+            "form": "mansabdorlariga",
+            "head_form": "ochildi"
+          },
+          {
+            "text": "Soʻnggi ikki yil ichidagi voqealar dunyodagi milliardlab odamlarning hayotiga halokatli taʼsir koʻrsatdi.",
+            "form": "hayotiga",
+            "head_form": "koʻrsatdi"
+          },
+          {
+            "text": "Ispaniya kutilmaganda Oʻrtayer dengizidan Italiyaga kirib kelayotgan muhojirlarni oʻziga qabul qilish toʻgʻrisidagi taklif bilan chiqqan.",
+            "form": "oʻziga",
+            "head_form": "qabul"
+          },
+          {
+            "text": "Ispaniya kutilmaganda Oʻrtayer dengizidan Italiyaga kirib kelayotgan muhojirlarni oʻziga qabul qilish toʻgʻrisidagi taklif bilan chiqqan.",
+            "form": "taklif",
+            "head_form": "chiqqan"
+          },
+          {
+            "text": "Alloh taolo yaqinlashayotgan Ramazon hayitini barchalarimizga muborak qilsin!",
+            "form": "barchalarimizga",
+            "head_form": "qilsin"
+          },
+          {
+            "text": "Samarqandda viloyat epidemiyaga qarshi kurashish favqulodda komissiyasining navbatdagi yigʻilishi boʻlib oʻtdi.",
+            "form": "epidemiyaga",
+            "head_form": "kurashish"
+          },
+          {
+            "text": "Barcha avtosalonlar avtomobillarni xaridorlarga berishni qayta tikladi va odatiy tartibda oʻz faoliyatini davom ettirmoqda.",
+            "form": "xaridorlarga",
+            "head_form": "berishni"
+          },
+          {
+            "text": "Janubiy Koreya hukumati mamlakat prezidentiga tuhfa qilingan delikates qoʻziqorinlarga javob tariqasida Shimoliy Koreyaga 200 tonna mandarin joʻnatdi.",
+            "form": "qoʻziqorinlarga",
+            "head_form": "javob"
+          }
+        ]
+      }
+    }
+  },
+  "7_multivalued_feats": {
+    "UzUDT": {
+      "count": 353,
+      "distinct_values": {
+        "Number[psor]=Plur,Sing": 353
+      },
+      "examples": [
+        {
+          "sent_id": "s37",
+          "form": "maslahati",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s41",
+          "form": "koʻki",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s44",
+          "form": "qishloqdagi",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s44",
+          "form": "qutulganiga",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s56",
+          "form": "aholisi",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s57",
+          "form": "aholisining",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s57",
+          "form": "qismini",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s58",
+          "form": "shahri",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s58",
+          "form": "viloyatining",
+          "feat": "Number[psor]=Plur,Sing"
+        },
+        {
+          "sent_id": "s58",
+          "form": "markazi",
+          "feat": "Number[psor]=Plur,Sing"
+        }
+      ]
+    },
+    "UT": {
+      "count": 0,
+      "distinct_values": {},
+      "examples": []
+    }
+  }
+}
