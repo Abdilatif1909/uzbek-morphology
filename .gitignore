@@ -6,3 +6,4 @@ __pycache__/
 # Cloned treebank repositories (URL and commit recorded in docs/data_sources.md)
 data/raw/UD_Uzbek-UT/
 data/raw/UD_Uzbek-UzUDT/
+docs/ext_list_May_2026.xlsx
