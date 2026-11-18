@@ -1,6 +1,1 @@
-literature_title,author,year,source,notes
-"Title of the first literature","Author Name 1",2023,"Journal Name 1","Notes about the first literature"
-"Title of the second literature","Author Name 2",2022,"Journal Name 2","Notes about the second literature"
-"Title of the third literature","Author Name 3",2021,"Journal Name 3","Notes about the third literature"
-"Title of the fourth literature","Author Name 4",2020,"Journal Name 4","Notes about the fourth literature"
-"Title of the fifth literature","Author Name 5",2019,"Journal Name 5","Notes about the fifth literature"
+citation,doi_or_url,year,language,dataset,method,metric,finding,limitation,verified_date
