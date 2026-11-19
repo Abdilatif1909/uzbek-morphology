@@ -62,11 +62,50 @@ punktuatsiya ekanini tasdiqlamaydi.
 
 ## Foydalanuvchi taqdim etgan fayllar kelib chiqishi
 
+### 2026-11-19: reviziyalar qayta solishtirildi
+
+Tanlangan reviziya `ba08f75ce2680c5fe35921ff45905f8c709db534`.
+Lokal `00025` va `00030`
+fayllarining hajmi va SHA-256 qiymati aynan ushbu reviziyaga mos keldi;
+ular pastdagi eski `7bf3ad4047159a64d78d9266e2a52e94b9b06a3e` reviziyasiga
+mos emas. [Tanlangan reviziya fayl metadatasi](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus/tree/ba08f75ce2680c5fe35921ff45905f8c709db534/data?recursive=false&limit=200)
+va pastdagi eski API ro'yxati bilan taqqoslandi.
+
+| Fayl | Hajm (bayt) | SHA-256 | Reviziya |
+|---|---:|---|---|
+| `train-00025-of-00136.parquet` | 130247333 | `c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b` | `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+| `train-00030-of-00136.parquet` | 125604190 | `2dfe8ef4710c3446c0c5378c532bdfcc12836b0aa27aa4eb5f4a9b9625775d96` | `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+
+| Ko'rsatkich | Version 1: eskirgan `7bf3ad4047159a64d78d9266e2a52e94b9b06a3e` | Version 1.1.1: `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+|---|---:|---:|
+| Hujjat | 5,638,325 | 5,637,393 |
+| So'z | 6,072,581,063 | 6,062,316,993 |
+| Parquet fayl | 136 | 136 |
+| Karta hajmi | 16.3 GB | 16.2 GB |
+| Wikipedia hujjat | 122,798 | 122,764 |
+| Wikipedia so'z | 31,344,026 | 31,339,440 |
+
+[Tanlangan reviziya kartasi](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/ba08f75ce2680c5fe35921ff45905f8c709db534/README.md)
+hajmni 16.2 GB deb ko'rsatadi; API fayl o'lchamlari yig'indisi
+16,194,519,297 bayt. API ro'yxatlaridagi barcha 136 fayl nomi bir xil,
+ammo ularning har biri uchun hajm va SHA-256 o'zgargan.
+Avval shu lokal fayllar uchun sanalgan Wikipedia/Digital sonlari endi
+aynan tekshirilgan reviziya shardlari bilan bog'lanadi; butun dataset yoki
+filtr soni sifatida talqin qilinmasin.
+
+Foydalanuvchi keyingi ishlarda `ba08f75ce2680c5fe35921ff45905f8c709db534`
+reviziyasini pin qilishni tanladi; extraction hali boshlanmagan.
+Har ikki lokal faylda faqat Parquet schema ustunlari qayta o'qildi: sarlavha,
+sahifa nomi yoki URL uchun alohida ustun yo'q. Bu tekshiruv haqiqiy matndan
+manbani tiklash mumkin yoki mumkin emasligini isbotlamaydi.
+
+### Oldingi tekshiruv qaydi
+
+Quyidagi yozuv **eskirgan Version 1** bilan tarixiy solishtirishdir.
 Foydalanuvchi bergan `00025` va `00030` fayllari o'qildi. Lokal fayllarda
 `source == "Wikipedia"` va `format_origin == "Digital"` uchun mos ravishda
 7,797 va 8,016 hujjat sanaldi. Bu sonlar **faqat taqdim etilgan fayllar**
-uchun; quyidagi nomuvofiqlik sabab ularni qayd etilgan Hugging Face
-reviziyasining sonlari deb bo'lmaydi.
+uchun; ular eski reviziya emas, yuqoridagi tanlangan reviziyaga mos.
 
 | Shard | Lokal bayt | API bayt | Lokal SHA-256 | API LFS SHA-256 |
 |---|---:|---:|---|---|

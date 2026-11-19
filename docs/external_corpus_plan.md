@@ -19,45 +19,59 @@ ko'ra eski XML dump tizimi 2027-yil yanvarida to'xtatilishi rejalashtirilgan;
 o'rnini bosuvchi yo'l sifatida ko'rsatilgan. Ushbu yangi eksportning aniq
 uzwiki nashri mavjudligi mustaqil tekshirilmagan.
 
-Parquet footerlarini cheklangan HTTP byte-range so'rovlari bilan tekshirish
+Eski `7bf3ad4047159a64d78d9266e2a52e94b9b06a3e` reviziyasi Parquet
+footerlarini cheklangan HTTP byte-range so'rovlari bilan tekshirish
 136 sharddan 84 tasida muvaffaqiyatli bo'ldi, 52 tasida HTTP 403/404 xatosi
 qaytdi. Tekshirilgan footerlarning 16 ta shardida `source` bo'yicha row-group
 minimum yoki maksimum qiymati aynan `Wikipedia` bo'lgani shu shardlarda
 Wikipedia qiymati mavjudligini ko'rsatadi. Jumladan, `00025` va `00030`
 shardlari ikkalasi ham Wikipedia qiymatiga ega; ular orasidagi boshqa
 manbali row-group diapazonlari oddiy bitta uzluksiz shard bloki farazini
-tasdiqlamaydi. `format_origin == "Digital"` uchun mavjudlik va sonlar,
-qolgan shardlar hamda haqiqiy namunalar **hali tekshirilmagan**.
+tasdiqlamaydi. Bu tekshiruv tanlangan yangi reviziyani qamramaydi.
 Manba bo'yicha min/max oralig'iga Wikipedia tushishi o'z-o'zidan shu
 qiymat mavjudligini isbotlamaydi.
 
 Dataset viewerning Wikipedia va Digital bo'yicha filtr so'rovi HTTP 500,
 so'nggi shard byte-range so'rovi HTTP 403 `AccessDenied` qaytardi.
-Shu sababli hujjat sahifasi/URLini namunadan tiklash ham, kerakli shardni
-to'liq yuklab haqiqiy gaplarga ajratish ham bu tekshiruvda bajarilmadi.
+Shu sababli hujjat sahifasi/URLini namunadan tiklash va haqiqiy gaplarga
+ajratish bajarilmadi. Keyinroq foydalanuvchi bergan ikki shard yangi
+reviziyaning hashiga mosligi bilan tasdiqlandi.
 
 ## Tekshirilgan korpus va versiya
 
-Manba: [Digitaluz/uzbek-language-corpus dataset kartasi, qayd etilgan reviziya](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/7bf3ad4047159a64d78d9266e2a52e94b9b06a3e/README.md).
-[Hugging Face API](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus/revision/7bf3ad4047159a64d78d9266e2a52e94b9b06a3e)
-2026-11-19 kuni `7bf3ad4047159a64d78d9266e2a52e94b9b06a3e` HEADni
-va oxirgi yangilanish vaqtini `2026-11-18T14:03:15Z` deb ko'rsatdi. Bu
-treebank commitlari emas, tashqi korpusning o'z Git reviziyasidir.
+Tanlangan korpus reviziyasi:
+`ba08f75ce2680c5fe35921ff45905f8c709db534` (Version 1.1.1).
+[Karta](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/ba08f75ce2680c5fe35921ff45905f8c709db534/README.md)
+va [eski karta](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/7bf3ad4047159a64d78d9266e2a52e94b9b06a3e/README.md)
+2026-11-19 kuni taqqoslandi. Karta hajmi yuklab olingan fayllarni o'lchash
+natijasi emas.
 
-- Karta Version 1 (2026-yil noyabr), 5,638,325 hujjat, 6,072,581,063
-  so'z, faqat `train` nomli split va 136 ta Parquet faylni bildiradi.
-  Kartadagi hajm 16.3 GB; API fayl ro'yxatidagi o'lchamlar yig'indisi
-  16,273,241,111 bayt. Bular kartadagi/API dagi qiymatlar, yuklab olingan
-  fayllarni o'lchash natijasi emas.
-- [Reviziyalangan fayl ro'yxati](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus/tree/7bf3ad4047159a64d78d9266e2a52e94b9b06a3e/data?recursive=false&limit=200)
+| Ko'rsatkich | Version 1: eskirgan `7bf3ad4047159a64d78d9266e2a52e94b9b06a3e` | Version 1.1.1: `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+|---|---:|---:|
+| Hujjat | 5,638,325 | 5,637,393 |
+| So'z | 6,072,581,063 | 6,062,316,993 |
+| Parquet fayl | 136 | 136 |
+| Karta hajmi | 16.3 GB | 16.2 GB |
+| Wikipedia hujjat | 122,798 | 122,764 |
+| Wikipedia so'z | 31,344,026 | 31,339,440 |
+
+Yangi [reviziya fayl ro'yxati](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus/tree/ba08f75ce2680c5fe35921ff45905f8c709db534/data?recursive=false&limit=200)
+bayt o'lchamlari yig'indisi 16,194,519,297; bu barcha 136 fayl yuklab
+olinganini anglatmaydi. Fayllar:
   136 ta `data/train-00000-of-00136.parquet` dan
   `data/train-00135-of-00136.parquet` gacha bo'lgan faylni ko'rsatdi.
   `README.md`, `.gitattributes` va Tahrirchi litsenziya matni ham mavjud.
+| Fayl | Hajm (bayt) | SHA-256 | Reviziya |
+|---|---:|---|---|
+| `train-00025-of-00136.parquet` | 130247333 | `c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b` | `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+| `train-00030-of-00136.parquet` | 125604190 | `2dfe8ef4710c3446c0c5378c532bdfcc12836b0aa27aa4eb5f4a9b9625775d96` | `ba08f75ce2680c5fe35921ff45905f8c709db534` |
+
 - Kartadagi maydonlar: `id`, `text`, `source`, `domain`, `topics`,
   `register`, `script`, `format_origin`, `publication_year`, `word_count`,
   `processed_at`. Ro'yxatda gap chegaralari yoki UD `HEAD`, `DEPREL`,
-  `UPOS`, `FEATS`, `lemma` maydonlari yo'q. Shardlar mazmuni mustaqil
-  tekshirilmadi. HF `train` nomi tadqiqotning leakage'siz train splitiga
+  `UPOS`, `FEATS`, `lemma` maydonlari yo'q. Ikki lokal shardda
+  Wikipedia/Digital qiymatlari sanaldi; qolgan shardlar tekshirilmadi.
+  HF `train` nomi tadqiqotning leakage'siz train splitiga
   teng emas.
 - Karta hujjatlar source bo'yicha tartiblanganini, ayrim matnlar OCR
   xatolarini va ehtimoliy mashina tarjimasini o'z ichiga olishini aytadi.
@@ -81,7 +95,7 @@ asl matn huquqlarini bekor qilmaydi.
 | Karta source qiymati | Manbada ko'rsatilgan huquq va ehtiyot chorasi | Annotatsiyalangan matnni ochiq tarqatish holati |
 |---|---|---|
 | Wikipedia | Karta [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) deydi. Tegishli kredit, litsenziya havolasi, o'zgarishlarni ko'rsatish va mos ShareAlike shartlari muhim. | **Shartli nomzod:** har bir matnning asl sahifasi va yetarli attribution ma'lumoti topilib, shartlar bajarilgandan keyin. Tekshirilgan maydonlar ro'yxatida asl URL/sahifa reviziyasi yoki mualliflar maydoni ko'rsatilmagan; mavjud `id`ning o'zi yetarliligi isbotlanmagan. |
-| Tahrirchi | Karta va [Tahrirchi kartasi](https://huggingface.co/datasets/tahrirchi/uz-books-v2) MIT deydi; [korpusdagi MIT matni](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/7bf3ad4047159a64d78d9266e2a52e94b9b06a3e/LICENSES/tahrirchi-uz-books-v2-MIT.txt) copyright va ruxsat matnini nusxa yoki muhim qismlarda saqlashni talab qiladi. Asl kitoblar turli manbalardan yig'ilgan va OCR qilingan. | **Shartli nomzod:** MIT notice va ODC-By attribution bilan birga asl kitob huquqlari va nashr manbasi bo'yicha yetarli ruxsat tasdiqlangandan keyin; faqat dataset yorlig'i barcha uchinchi tomon huquqlarini tasdiqlamaydi. |
+| Tahrirchi | Karta va [Tahrirchi kartasi](https://huggingface.co/datasets/tahrirchi/uz-books-v2) MIT deydi; [korpusdagi MIT matni](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/blob/ba08f75ce2680c5fe35921ff45905f8c709db534/LICENSES/tahrirchi-uz-books-v2-MIT.txt) copyright va ruxsat matnini nusxa yoki muhim qismlarda saqlashni talab qiladi. Asl kitoblar turli manbalardan yig'ilgan va OCR qilingan. | **Shartli nomzod:** MIT notice va ODC-By attribution bilan birga asl kitob huquqlari va nashr manbasi bo'yicha yetarli ruxsat tasdiqlangandan keyin; faqat dataset yorlig'i barcha uchinchi tomon huquqlarini tasdiqlamaydi. |
 | Lex.uz | Karta yuridik aktlar deydi, alohida qayta tarqatish litsenziyasini bermaydi. O'zbekiston [mualliflik huquqi qonunining 8-moddasi](https://lex.uz/docs/1023494) rasmiy hujjatlar va ularning rasmiy tarjimalarini mualliflik huquqi obyektlari qatoriga kiritmaydi. | **Alohida tekshiruv:** har bir yozuv haqiqiy rasmiy hujjat yoki rasmiy tarjima ekani, boshqa qo'shimchalar, ma'lumotlar bazasi va boshqa tegishli huquqlar aniqlanmaguncha ochiq tarqatishga ruxsat tasdiqlanmagan. |
 | Web | Karta [Common Crawl shartlari](https://commoncrawl.org/terms-of-use)ga havola beradi; bu har bir uchinchi tomon sahifasini ochiq litsenziyalash degani emas. | Manba sahifasi, huquq egasi va ruxsat hujjat bo'yicha tekshirilmaguncha **tasdiqlanmagan**. |
 | National Library | Karta skan qilingan kitoblar, davriy nashrlar va dissertatsiya avtoreferatlarini sanaydi; matnlar uchun alohida ruxsat ko'rsatilmagan. | Har bir asarning huquqlari va provenansi tekshirilmaguncha **tasdiqlanmagan**. |
@@ -158,8 +172,8 @@ Tasdiq kerak yoki topilmadi:
 - Wikipedia matnlari uchun asl sahifa va tegishli mualliflik atributsiyasini
   hujjat bo'yicha qayta tiklash imkoniyati; Tahrirchi kitoblarining alohida
   huquqlari va Lex.uz yozuvlarining maqomi.
-- Kirillni chiqarish yoki transliteratsiya qilish qarori; bu qaror keyingi
-  bosqichda foydalanuvchiga variantlar bilan taqdim etiladi.
+- Kirill va aralash gaplar alohida faylga, asosiy namuna faqat lotin yozuvida:
+  foydalanuvchi tanlovi. Transliteratsiya rejalashtirilmagan.
 - Hujjatlar bo'yicha mustaqil sifat, maxfiylik tekshiruvi va ruxsat.
   Ushbu bosqichda korpus shardlari yuklab olinmadi, gaplar ajratilmadi va
   kod, parser yoki model ishga tushirilmadi.
