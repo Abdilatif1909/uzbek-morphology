@@ -3,6 +3,55 @@
 Holat: 1-bosqich; tavsiyalar, ma'lumot yuklash yoki annotatsiya bajarilgani emas.
 Manbalar 2026-11-19 kuni tekshirildi. Bu huquqiy maslahat emas.
 
+## 2-bosqich: kichik pipeline sinovi
+
+2026-11-19 kuni faqat `ba08f75ce2680c5fe35921ff45905f8c709db534`
+reviziyasidagi, SHA-256 `c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b`
+bo'lgan `train-00025-of-00136.parquet` lokal nusxasi tekshirildi.
+`source=Wikipedia`, `format_origin=Digital` bo'yicha oldindan ajratilib,
+1,000 ta lotin gap qabul qilingach to'xtatildi. Bu shard boshidan olingan
+namuna, butun korpus bo'yicha baho emas.
+
+Chiqishlar `data/external/` da lokal saqlanadi va Gitga kiritilmaydi.
+Asl Wikipedia sahifasi va mualliflik attributioni aniqlanmagani sababli
+bu matnlar faqat pipeline sinovi va keyingi silver ishiga nomzod; ommaga
+tarqatiladigan yangi gold matnni rasmiy Wikipedia dumpidan, attribution va
+tegishli litsenziya shartlarini saqlagan holda olish rejalashtiriladi.
+Bu foydalanishga doir ehtiyot chorasi, huquqiy ruxsat kafolati emas.
+`domain` va `register` avtomatik yorliqlar bo'lib, gold fakt emas.
+
+Lokal [extraction_report.json](../data/external/extraction_report.json):
+51 Wikipedia/Digital hujjatdan 1,047 gap nomzodi ko'rildi; 1,000 qabul
+qilindi; 35 qisqa, 3 uzun, 6 placeholderli, 2 takror va 0 shovqin bo'yicha
+chiqarildi; 1 aralash alohida saqlandi, 0 kirill va 0 boshqa yozuv ajratildi.
+Filtrlar ketma-ketligi JSONda ko'rsatilgan; sonlar o'zaro eksklyuziv.
+R2 bayrog'i bilan 2 qabul qilingan gap saqlandi.
+Qabul qilingan token uzunliklari min 4, median 14, o'rtacha 17.11, max 80.
+Xom aynan teng, normallashtirilgan aynan teng va belgi trigram Jaccard
+`>= 0.85` gold o'xshashliklaridan har biri 0 ta; bu tanlangan prefix uchun
+natija va leakage to'liq yo'qligining isboti emas.
+
+[segmentation_examples.json](../data/external/segmentation_examples.json)
+seed 42 bilan 20 ta qabul qilingan gapning asl parchasini va qoidaviy
+segmentlarini beradi. Bu avtomatik namuna: inson tomonidan chegaralarning
+to'g'riligi baholanmagan, xatolar yoki xatosizlik deb da'vo qilinmaydi.
+Shovqin filtri Unicode control/format/replacement belgilar ulushini
+tekshiradi; barcha OCR yoki lingvistik xatolarni aniqlamaydi.
+Kirill va aralash yozuvlar alohida lokal JSONL fayllariga saqlanadi,
+asosiy JSONL faqat lotin.
+
+Takrorlash (mavjud chiqishlarni ustiga yozmaydi):
+
+```powershell
+.\venv\Scripts\python.exe -B -m unittest discover -s tests -v
+.\venv\Scripts\python.exe -B src\extract_sentences.py --shard D:\data\train-00025-of-00136.parquet
+```
+
+`data/normalized/` va `data/external/` lokal ishlab chiqarilgan matn
+nusxalari; hajm va attribution xavfi sabab Gitdan chiqarilgan. Kod,
+versiya/hash, normalizatsiya o'zgarishlari va statistika Gitda qayd etilgan.
+Mahalliy chiqish mavjud bo'lsa, skript qayta ishga tushirishda xato beradi.
+
 ## 2-bosqich: Wikimedia dump va dastlabki tekshiruv
 
 2026-11-19 kuni rasmiy [Uzbek Wikipedia dump indeksi](https://dumps.wikimedia.org/uzwiki/)

@@ -13,8 +13,8 @@ Gaplar ketma-ket bloklarga bo'linadi; train va test bloklari orasida kamida 30 g
 ## D4. Takroriy gap (tasdiqlangan topilma)
 "yaqinlashib qarasa , bir yonayotgan gulxan ekan ." UzUDT test (s132) va train (s443) da. HEAD lar bir xil, DEPREL 2 ta tokenda farq qiladi. Baholashda test dagi nusxa chiqariladi va holat hisobotda qayd etiladi.
 
-## D5. Normalizatsiya (taklif, kutilmoqda)
-Apostrof variantlari (U+0027, U+02BB, U+02BC, U+2018, U+0060) bir belgiga, ö -> oʻ va hokazo, bir xil qoida barcha modellarga; asl forma saqlanadi. Kichik/bosh harf va ko'rinmas belgilar qoidasi schema_comparison_part3 ning 3-bo'limi ko'rilgach belgilanadi.
+## D5. Apostrof normalizatsiyasi (tasdiqlangan)
+U+0027, U+02BB, U+02BC, U+2018, U+2019: o/g/O/G dan keyin U+02BB, boshqa lotin harfidan keyin so'z ichida U+02BC. o/g/O/G dan boshqa harfdan keyingi so'z oxiri, oldida harf bo'lmagan holat, U+0060 va U+00B4 o'zgartirilmaydi va belgilanadi. Xom ma'lumot saqlanadi; kod va tekshiruv `src/normalize_apostrophes.py`, `results/apostrophe_report.json`da. Boshqa imlo, katta-kichik harf va ko'rinmas belgilarni o'zgartirish ushbu qarorga kirmaydi.
 
 ## D6. FEATS moslashtirish (taklif)
 XPOS ishlatilmaydi (UT da hammasi "_"). Egalik: UzUDT dagi Person[psor]/Number[psor] va UT dagi Poss=Yes umumiy belgiga keltiriladi. Number=Sing UT da nominallarda doim yoziladi, UzUDT da faqat belgilanganda; yagona qoida tanlanadi. Vergulli qiymatlar (Number[psor]=Plur,Sing) ajratiladi.
