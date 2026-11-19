@@ -8,23 +8,23 @@ Parser o'qitilmagan.
 | Manba | Roli | Dalil | Xavf va cheklov |
 |---|---|---|---|
 | UzUDT `r2.19` train (483 gap) | Asosiy gold train manbasi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison_r219.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
-| UzUDT `r2.19` test (201 gap) | `s132` final testdan chiqarilgan, 200 gap baholanadi | [V3 auditi](sampling_v3_audit.md), [qarorlar jurnali](decisions.md) | `s132` manba faylda qoladi; `s443` train'da qoladi |
+| UzUDT `r2.19` test (201 gap) | `s130` va `s132` chiqarilgan, 199 gap baholanadi | [Qarorlar jurnali](decisions.md), [leakage auditi](../results/split_leakage_audit_v2.json) | Har ikkisi manbada qoladi; `s442` va `s443` train'da qoladi |
 | UT `r2.19` test (500 gap) | Faqat qo'shimcha test; train/dev emas; `as released` | [Data source qaydlari](data_sources.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi |
 | Keyinchalik yaratiladigan Wikipedia gold | Alohida, provenance saqlangan gold to'plam; testga qo'shilmaydi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
 | Parser yoki avtomatik vosita chiqargan silver | Faqat alohida, tasdiqlangan train tajribasi | [Silver vositalar tahlili](silver_tools.md) | Dev/testga kiritilmaydi; gold natijasi deb berilmaydi |
 
 ### UzUDT test varianti
 
-Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s132`ni
-chiqarib tashlagan 200 gap. Train to'plamidagi `s443` o'zgarishsiz qoladi.
-`s132` raw yoki normallashtirilgan fayldan o'chirilmaydi; keyinchalik
-split manifestida `excluded_from_primary_test` kabi maqom bilan belgilanadi.
+Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s130` va
+`s132` chiqarilgan 199 gap. Train'dagi `s442` va `s443` qoladi.
+Ikkala gap raw yoki normallashtirilgan fayldan o'chirilmaydi; manifestda
+`excluded_from_primary_test` sifatida qayd etilgan.
 
 **Dalil:** [V3 auditi](sampling_v3_audit.md) `s443` → `s132` ni UzUDT
 train-test orasidagi yagona aynan/normalizatsiyadan keyin teng gap jufti
 deb qayd etadi.
 
-**Xavf:** 200 gaplik test natijasi dublikatni chiqarish qaroriga
+**Xavf:** 199 gaplik test natijasi dublikatni chiqarish qaroriga
 bog'liq. Test natijasiga qarab model yoki sozlamalarni tanlash mumkin emas.
 
 ## 2. Hyperparameter tanlash: train ichida 5-fold cross-validation
@@ -162,7 +162,7 @@ bo'lmaydi: UDPipe 2 UzUDT modeli UD 2.17 ma'lumotidan olingan, lokal
 klon esa `r2.18` fayllariga mos. [Treebank release auditi](treebank_release_audit.md)
 relizlararo ID map va matn mosligini ko'rsatadi. UDPipe 2.17 train/dev
 manba to'plamiga r2.18 testdan `s132`ni kiritganda 1/201 gap mos keladi;
-tasdiqlangan 200-gap test variantida exact normalized-text kesishuvi
+oldingi v1 200-gap test variantida exact normalized-text kesishuvi
 0/200. Yaqin duplicate overlap va UT kesishuvi noma'lum. r2.18 train bilan
 r2.17 train/dev manba to'plamining mosligi 356/483. Bu hisoblar
 [silver vositalar tahlilida](silver_tools.md) berilgan; aniq optimizer
@@ -170,14 +170,15 @@ subseti uchun modelning dev ID ro'yxati topilmagan.
 
 | Qaror | Dalil | Xavf / kerakli nazorat |
 |---|---|---|
-| Tayyor modellarni faqat tashqi data point deb belgilash | UDPipe 2 UD 2.17 model hujjati va [treebank release auditi](treebank_release_audit.md) | `s132` chiqarilgan testda exact overlap 0/200; near duplicate va UT overlap noma'lum |
+| Tayyor modellarni faqat tashqi data point deb belgilash | UDPipe 2 UD 2.17 model hujjati va [treebank release auditi](treebank_release_audit.md) | Oldingi V1 testda `s132` chiqarilganda exact overlap 0/200; near duplicate va UT overlap noma'lum |
 | Ochiq parserlarni tasdiqlangan splitda qayta o'qitish | [Silver vositalar tahlili](silver_tools.md) va yuqoridagi split rollari | Litsenziya, treebank sxemasi, seed, versiya va hyperparameter oldindan qayd etiladi; testga moslash taqiqlanadi |
 | UT'ni qo'shimcha test sifatida alohida ko'rsatish | UT faqat test, sxema farqlari mavjud | LAS schema mapping'ga sezgir; mapping variantlari alohida va oldindan belgilangan bo'lishi kerak |
 
 ## 7. Yaratilgan split va aniqlangan cheklov
 
-[Manifest](../data/splits/manifest.json) va
-[skript](../src/make_splits.py): train 483, test 200, UT test 500.
+[V2 manifest](../data/splits/v2/manifest.json),
+[v1 arxiv](../data/splits/manifest_v1.json) va
+[skript](../src/make_splits.py): train 483, test 199, UT test 500.
 Train ichida 483 ta connected-component guruh; validation foldlar
 97, 97, 97, 96, 96 gap. Har bir fold train/validation kesishuvi
 exact va threshold bo'yicha 0.
@@ -185,10 +186,43 @@ exact va threshold bo'yicha 0.
 UzUDT train `s442` va test `s130` orasida bitta yaqin juft bor:
 casefold, R1/R2 va whitespace collapse'dan keyingi character 3-gram
 Jaccard `0.88235294`. Gaplardan biri boshlang'ich tire bilan farqlanadi.
-Raw yoki normalized exact match emas. Bu potentsial leakage; tasdiqlangan
-483/200 tarkibni saqlash uchun avtomatik chiqarilmadi. UzUDT train–UT
-va UzUDT test–UT bo'yicha bunday juft yo'q. Hisoblar juftliklar soni,
+Raw yoki normalized exact match emas. Foydalanuvchi `s130`ni chiqarishni
+tasdiqladi; `s442` train'da qoladi. V2 da threshold `>=0.85` bo'yicha
+train–test, train–UT va test–UT juftliklari 0. Hisoblar juftliklar soni,
 yaqinlik mazmuniy aynanlik isboti emas.
+
+### Chuqur leakage auditi
+
+[JSON natija](../results/split_leakage_audit_v2.json) va
+[skript](../src/audit_split_leakage.py). Scope: `s132` chiqarilgan,
+`s130` hali mavjud 200 test gapi. Har bir gap barcha 483 train gapi bilan
+solishtirildi; R1/R2, whitespace collapse, casefold va character 3-gram
+set Jaccard. Quyidagi oraliqlarning chap cheti kiritilgan, o'ng cheti
+kiritilmagan.
+
+| Eng yaqin train gapiga o'xshashlik | Test gaplari |
+|---|---:|
+| `<0.5` | 195 |
+| `0.5–<0.6` | 2 |
+| `0.6–<0.7` | 1 |
+| `0.7–<0.85` | 1 |
+| `>=0.85` | 1 |
+
+`>=0.6` bo'lgan **barcha juftliklar**, faqat eng yaqinlari emas:
+
+| Test | Train | Jaccard | Matn farqi |
+|---|---|---:|---|
+| `s110` | `s438` | 0.702703 | So'z shakllari farqi (`aytganini`/`aytganlarini`, `xalqi`/`xalq`) |
+| `s129` | `s441` | 0.629032 | Testdagi matn train gapining ichida, train'da qo'shimcha matn bor |
+| `s130` | `s442` | 0.882353 | Boshlang'ich tire |
+
+`s110` va `s129` V2 testida saqlangan; ularni chiqarish tasdiqlanmagan.
+Qo'shni oynada `s129`–`s441` va `s130`–`s442` ikki ketma-ket yaqin
+juft, `s132`–`s443` esa aynan teng. `s131` ning `s440`–`s443` bilan
+eng yuqori o'xshashligi 0.072727; to'rt gapli uzluksiz takror blok
+tasdiqlanmaydi. Butun korpus bo'ylab blok identifikatsiyasi qilinmagan.
+UT ↔ train va UT ↔ yuqoridagi 200 gaplik test bo'yicha `>=0.7` juftlik
+0; demak uning 199 gaplik subsetida ham 0.
 
 CoNLL-U splitlar Git'dan tashqarida; kichik bo'lsa ham manba matni va
 CC BY-SA 4.0 attribution talablarini qayta tarqatishda saqlash kerak.

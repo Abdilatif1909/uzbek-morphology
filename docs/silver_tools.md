@@ -31,7 +31,7 @@ bo'shliqlarni birlashtirish qo'llandi.
 * Lokal r2.18 testdagi `s132` matni r2.17 train'dagi `s440` bilan mos.
   Train tartibida `s440` 242/483-o'rinda; hujjatlashtirilgan oxirgi 10%
   dev ajratmasidan oldinda.
-* Tasdiqlangan final test variantidagi 200 ta r2.18 test gapi r2.17
+* Oldingi v1 test variantidagi 200 ta r2.18 test gapi r2.17
   train/dev manba to'plamidagi matnlar bilan 0 ta exact, apostrophe-normalized
   matchga ega. `s132` testda qoldirilsa, exact match 1/201 bo'ladi.
   `s132` testdan chiqariladi; `s443` train'da qoladi.

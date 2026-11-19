@@ -29,6 +29,29 @@ Both repositories were cloned with `git clone` (default branch, full history) on
 blobs match the identical `r2.18` and `r2.19` tag commits.
 The historical local pins below are retained for the `r2.18` snapshot.
 
+## Windows newline reproducibility
+
+2026-11-19: both existing clones now have local `core.autocrlf=false`.
+Changing this setting did not rewrite raw files: the three CoNLL-U file
+SHA-256 values were checked before and after. Their existing working-tree
+bytes still contain CRLF. Consequently Git reports 7 UzUDT and 2 UT files
+as modified; each reported file was compared with its HEAD blob after
+CRLF-to-LF conversion, and the bytes matched. This is a working-tree
+newline difference, not a local annotation edit. Do not silently restore or
+rewrite these files. Existing r2.19 UT raw validation still reports the
+CRLF FORMAT error.
+
+For a future setup script, configure the clone **before checkout**, e.g.:
+
+```powershell
+git clone -c core.autocrlf=false https://github.com/UniversalDependencies/UD_Uzbek-UzUDT.git data\raw\UD_Uzbek-UzUDT
+git clone -c core.autocrlf=false https://github.com/UniversalDependencies/UD_Uzbek-UT.git data\raw\UD_Uzbek-UT
+```
+
+Use fresh destinations only; pin and verify the chosen release commits,
+file hashes and LF endings after checkout. The future setup script is
+not yet implemented.
+
 ### 1. UD_Uzbek-UzUDT
 
 - Repository URL: https://github.com/UniversalDependencies/UD_Uzbek-UzUDT

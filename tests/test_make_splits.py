@@ -77,17 +77,22 @@ class SplitTests(unittest.TestCase):
                 self.assertEqual([s.metadata["sent_id"] for s in sentences], metadata["sent_ids"])
             self.assertEqual([files[n]["sentences"] for n in
                               ("uzudt_train.conllu", "uzudt_test.conllu", "ut_test.conllu")],
-                             [483, 200, 500])
+                             [483, 199, 500])
+            self.assertEqual(manifest["version"], "v2")
+            self.assertEqual(manifest["excluded_from_primary_test"], ["s130", "s132"])
+            self.assertIn("s442", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s443", files["uzudt_train.conllu"]["sent_ids"])
             self.assertNotIn("s132", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertNotIn("s130", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertIn("s129", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertIn("s110", files["uzudt_test.conllu"]["sent_ids"])
             validations = [files[f"fold{i}_valid.conllu"]["sent_ids"] for i in range(1, 6)]
             self.assertEqual(sorted(sid for fold in validations for sid in fold),
                              sorted(files["uzudt_train.conllu"]["sent_ids"]))
             self.assertTrue(all(f["cross_fold_matches"] == 0 for f in manifest["fold_summary"]))
             self.assertEqual(manifest["overlaps"]["train_vs_ut"], [])
             self.assertEqual(manifest["overlaps"]["test_vs_ut"], [])
-            self.assertEqual([(x["left"], x["right"]) for x in manifest["overlaps"]["train_vs_test"]],
-                             [("s442", "s130")])
+            self.assertEqual(manifest["overlaps"]["train_vs_test"], [])
 
 
 if __name__ == "__main__":

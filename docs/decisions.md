@@ -88,7 +88,7 @@ da uchragan matn [treebank auditida](treebank_release_audit.md), ID
 mosliklari esa [CSV'da](../results/uzudt_r217_r218_idmap.csv).
 
 UDPipe 2.17 train/dev manba to'plami bilan exact normalized-text overlap
-`s132` chiqarilgan final testda 0/200; `s132` kiritilsa 1/201 (`s132` ↔
+oldingi v1 testda `s132` chiqarilganda 0/200; `s132` kiritilsa 1/201 (`s132` ↔
 `s440`). Yaqin duplicate overlap va
 UT test bilan kesishuv noma'lum; 0/200 exact match boshqa leakage turi
 yo'qligini isbotlamaydi. Dalil: [silver vositalar tahlili](silver_tools.md)
@@ -135,8 +135,18 @@ Foydalanuvchi UD `r2.19`, `K=5` va `seed=42` ni tasdiqladi.
 Dalil: 2026-11-19 dagi foydalanuvchi ko'rsatmasi;
 [reliz auditi](treebank_release_audit.md).
 
+### C14. Testdan ikkinchi yaqin gapni chiqarish
+
+Foydalanuvchi `s130`ni ham testdan chiqarishni tasdiqladi; `s442`
+train'da qoladi. `s132` ham chiqarilgan, `s443` train'da qoladi.
+V2 test 199 gap. `s110` va `s129` uchun qo'shimcha chiqarish qarori
+qabul qilinmagan. Dalil: [split auditi](split_protocol.md) va 2026-11-19
+foydalanuvchi qarori.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
+- `s110`–`s438` va `s129`–`s441` yaqin juftlariga munosabat;
+  qo'shimcha gaplarni chiqarish tasdiqlanmagan.

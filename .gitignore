@@ -17,3 +17,4 @@ data/pilot/
 
 # Split manifests are tracked; derived CoNLL-U data stays local.
 data/splits/*.conllu
+data/splits/**/*.conllu

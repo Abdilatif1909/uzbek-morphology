@@ -136,10 +136,12 @@ def run(output):
                         "treebank_revision": REVISIONS[treebank]}
     if [len(data[k]) for k in ("train", "test", "ut")] != [483, 201, 500]:
         raise ValueError("Unexpected release sentence counts")
-    excluded = [r for r in data["test"] if r["id"] == "s132"]
-    if len(excluded) != 1 or not any(r["id"] == "s443" for r in data["train"]):
-        raise ValueError("Expected s132 and s443 not found")
-    data["test"] = [r for r in data["test"] if r["id"] != "s132"]
+    excluded = {"s130", "s132"}
+    if {r["id"] for r in data["test"] if r["id"] in excluded} != excluded:
+        raise ValueError("Expected s130 and s132 not found")
+    if not {"s442", "s443"} <= {r["id"] for r in data["train"]}:
+        raise ValueError("Expected s442 and s443 not found")
+    data["test"] = [r for r in data["test"] if r["id"] not in excluded]
     folds, group_count = make_folds(data["train"])
     outputs = {"uzudt_train.conllu": data["train"],
                "uzudt_test.conllu": data["test"],
@@ -167,11 +169,11 @@ def run(output):
                          "sha256": hashlib.sha256(payload).hexdigest(),
                          "sent_ids": [r["id"] for r in records]}
     manifest = {
-        "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
+        "version": "v2", "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
         "similarity": "R1/R2, whitespace collapse, casefold, character 3-gram set Jaccard",
         "threshold": THRESHOLD, "grouping": "connected components; seeded shuffle and greedy balancing",
         "train_group_count": group_count, "fold_summary": fold_info,
-        "excluded_from_primary_test": ["s132"], "sources": sources, "files": entries,
+        "excluded_from_primary_test": sorted(excluded), "sources": sources, "files": entries,
         "overlaps": overlaps,
         "overlap_policy": "flag only; do not remove additional source sentences",
         "license": "CC BY-SA 4.0; retain source attribution and license notices",
@@ -185,4 +187,4 @@ def run(output):
 
 
 if __name__ == "__main__":
-    run(ROOT / "data" / "splits")
+    run(ROOT / "data" / "splits" / "v2")
