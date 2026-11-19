@@ -70,6 +70,23 @@ rasmiy relizi e'lon qilingan, lekin loyiha klonlari v2.18 ma'lumot
 snapshotiga mos. Dalil: [treebank reliz auditi](treebank_release_audit.md),
 mahalliy pin commitlar va `r2.18` taglar.
 
+### C8. Relizlararo matn mosligi va UDPipe leakage qayta hisobi
+
+`r2.17` va `r2.18` relizlari R1/R2 apostrof qoidasi hamda bo'shliqlarni
+birlashtirishdan keyin `# text` bo'yicha solishtirildi. `sent_id` bo'yicha
+chiqarilgan avvalgi "480 train / 198 test matni o'zgargan" xulosasi
+noto'g'ri: ID'lar relizlar orasida qayta raqamlangan. Matn bo'yicha
+matritsa, 542 umumiy noyob matn, 138 faqat r2.17 da va 141 faqat r2.18
+da uchragan matn [treebank auditida](treebank_release_audit.md), ID
+mosliklari esa [CSV'da](../results/uzudt_r217_r218_idmap.csv).
+
+UDPipe 2.17 train/dev manba to'plami bilan r2.18 testning kesishuvi
+`s132` chiqarilgan variantda 0/200; `s132` kiritilsa, 1/201 (`s132` ↔
+`s440`). r2.18 train'dagi 356/483 gap r2.17 train/dev manba to'plamiga
+mos. Bu matn mosligining qayta hisobi; `s132`ni chiqarish qarori ham,
+modelning aniq optimizer ma'lumotlari ham shu bilan tasdiqlanmaydi. Dalil:
+[silver vositalar tahlili](silver_tools.md) va yuqoridagi ID map.
+
 ## Takliflar — foydalanuvchi tasdig'i kutiladi
 
 ### P1. `s132` test nusxasini baholashdan chiqarish

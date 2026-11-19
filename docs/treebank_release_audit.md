@@ -29,83 +29,63 @@ README history:
 * UT README changelog va metadata `UD v2.15` initial release/data since
   deb ko'rsatadi. UT CoNLL-U test fayli 2.18 tagida ham aynan bir xil.
 
-## UzUDT test: UD 2.17 (UDPipe 2 modeli) va lokal 201 gap
+## UzUDT r2.17 va r2.18: `# text` bo'yicha moslik
 
-Lokal `uz_uzudt-ud-test.conllu` 201 gap; UD `r2.17` tagida 198 gap.
-`sent_id` bo'yicha farq:
+Raw CoNLL-U fayllari `r2.17` va `r2.18` Git taglaridan xotirada
+solishtirildi; fayllar o'zgartirilmadi. Har bir `# text` qiymatiga
+tasdiqlangan R1/R2 apostrof normalizatsiyasi qo'llanib, ketma-ket
+bo'shliqlar bitta bo'shliqqa keltirildi va chetdagi bo'shliqlar olib
+tashlandi. So'zlar orasidagi bo'shliqlar, harf registri va tinish
+belgilari saqlandi. Moslik `sent_id` emas, normallashtirilgan matn
+bo'yicha topildi.
 
-| Taqqoslash | Faqat shu tomonda |
-|---|---|
-| Lokal r2.18 snapshotda bor, r2.17 da yo'q | `s199`, `s200`, `s201` |
-| r2.17 da bor, lokalda yo'q | Hech biri |
+Matritsadagi har bir katak ikki split orasidagi bir xil normallashtirilgan
+gap nusxalarining birma-bir moslangan sonini bildiradi:
 
-Lokal test faylining `r2.18` test fayli bilan blob aynan teng. `sent_id`
-to'plami taqqoslanganda r2.18 da 3 yangi ID (`s199`–`s201`) bor; r2.17
-ID'lari olib tashlanmagan. Lekin umumiy 198 ta test ID uchun ham `# text`
-qiymatlari r2.17 va r2.18 orasida o'zgargan; demak, butun treebank
-yangilanishini faqat uchta yangi gap deb talqin qilib bo'lmaydi. Train
-splitida ham 480 ta umumiy `sent_id` bor; ularning `# text` qiymati
-o'zgargan, r2.17 dagi 3 ID olib tashlanib, r2.18 da 3 yangi ID
-(`s682`–`s684`) qo'shilgan. Bu — matn/metama'lumot yangilanishi
-borligining dalili, lekin o'zgarishlarning sababini ushbu tekshiruv
-aniqlamadi. UDPipe 2 hisoboti UD 2.17 ma'lumoti va uning test splitida
-o'lchangan; shuning uchun 198 soni lokal r2.18 klonini ifodalamaydi.
-`s199`–`s201` gaplarining annotation sifati yoki parserga kirgan-kirmagani
-alohida aniqlanmagan.
+| r2.17 split \ r2.18 split | Train (483) | Test (201) |
+|---|---:|---:|
+| Train (483) | 356 | 1 |
+| Test (198) | 1 | 187 |
 
-## `# text` o'zgarish turlari: UD 2.17 va 2.18
+Bir xil normallashtirilgan gap har bir relizda train va testda takror
+uchragani uchun matritsa kataklarini qo'shish bitta gapni bir necha bor
+sanashga olib kelishi mumkin. Butun relizlar bo'yicha 543 gap nusxasi
+birma-bir mos keldi; ular 542 noyob normallashtirilgan matndir.
 
-Taqqoslash usuli: `sent_id` ikkala snapshotda ham mavjud bo'lgan gaplar
-uchun `# text` qiymatlari birma-bir solishtirildi. Toifa faqat bitta
-o'zgarish amali butun satrlarni tenglashtirganda berildi:
+| Butun reliz bo'yicha hisob | r2.17 | r2.18 |
+|---|---:|---:|
+| Gap nusxalari | 681 | 684 |
+| Takroriy matnni bitta deb olgandagi noyob normallashtirilgan matnlar | 680 | 683 |
+| Ikki relizda mos kelgan noyob matnlar | 542 | 542 |
+| Faqat shu relizda bo'lgan gap nusxalari va matnlar | 138 | 141 |
 
-* **Apostrof/belgi almashtirish** — U+0027, U+02BB, U+02BC, U+2018,
-  U+2019, U+0060, U+00B4, U+02BD, U+02BE va U+FF07 belgilarini bitta
-  belgiga keltirganda satrlar teng.
-* **Bo'shliq** — bo'shliqlarni olib tashlaganda satrlar teng.
-* **Bosh/kichik harf** — Unicode `casefold` dan keyin satrlar teng.
-* **Tinish belgisi** — Unicode tinish belgilarini olib tashlaganda satrlar
-  teng.
-* **Boshqa** — yuqoridagi yakka o'zgarishlardan biri bilan teng bo'lmagan
-  holat; bir nechta o'zgarish aralashgan yoki matnning o'zi almashgan
-  holatlar ham shu yerga kiradi. Toifalar o'zaro istisno.
+Mos kelgan yagona takroriy matn guruhi:
 
-| Split | Umumiy `sent_id` | Apostrof/belgi almashtirish | Bo'shliq | Bosh/kichik harf | Tinish belgisi | Boshqa |
-|---|---:|---:|---:|---:|---:|---:|
-| UzUDT train | 480 | 0 | 0 | 0 | 0 | 480 |
-| UzUDT test | 198 | 0 | 0 | 0 | 0 | 198 |
-
-Shu sababli nol chiqqan toifalar uchun misol yo'q. Quyidagi misollar
-`sent_id` bo'yicha solishtirilgan "boshqa" satrlardan o'zgartirishsiz olindi:
-
-### Train: 5 ta "boshqa" misol
-
-| `sent_id` | r2.17 `# text` | r2.18 `# text` |
+| Reliz | Train `sent_id` | Test `sent_id` |
 |---|---|---|
-| `s202` | `eng tanish zamondoshlaringni tasvirlash orqali ularga odam boshidan oʻtkazib kelishi mumkin boʻlgan qiyinchiliklarni soʻzlatasan .` | `sen kishilarga kishilik hayotining naqadar rango-rang va egri - to'g'riligini aytib berasan .` |
-| `s203` | `odamlar senda aks etgan quvonch va qaygʻu , baxt va qayg'ularning tasirida ba'zan shodlanib kulsa , baʻzan azoblanib achchiq yosh toʻkadi .` | `sen oʻz sahnangda har xil odamlarni rol o'ynatib , ularga yurakni larzaga soladigan komediya va tragediyilarni o'ynatasan .` |
-| `s204` | `sen — uzoq oʻtmish , shuningdek odmillab oʻtayotgan tunu kun .` | `necha ming yil burun yashagan kishilarni tilga kirgizib , ularning hissiyotli holda suratlarini chizasan .` |
-| `s205` | `sen — cheki yoʻq kelajak .` | `eng tanish zamondoshlaringni tasvirlash orqali ularga odam boshidan oʻtkazib kelishi mumkin boʻlgan qiyinchiliklarni soʻzlatasan .` |
-| `s206` | `nafis varaqlardan bitilgan kitob agar bir yelkanli kemaga yelkan qilinsa , sen o'qurmanlaringni shu kemaga solib , cheksiz vaqt oqimlarida erta-yu - kech sayr qildirasan .` | `odamlar senda aks etgan quvonch va qaygʻu , baxt va qayg'ularning tasirida ba'zan shodlanib kulsa , baʻzan azoblanib achchiq yosh toʻkadi .` |
+| r2.17 | `s440` | `s129` |
+| r2.18 | `s443` | `s132` |
 
-### Test: 5 ta "boshqa" misol
+Bu duplicate `# text` R1/R2 va bo'shliq normalizatsiyasidan keyin ham
+mos. Ikki reliz bo'yicha ID-matn mosligiga yana bir misol: `r2.17`
+test `s1` → `r2.18` test `s4`; `r2.17` train `s199` → `r2.18` train
+`s202`. To'liq ID mosliklarining hash va ID ro'yxatlari
+[uzudt_r217_r218_idmap.csv](../results/uzudt_r217_r218_idmap.csv)
+faylida saqlangan; to'liq gap matnlari CSV'ga kiritilmagan.
 
-| `sent_id` | r2.17 `# text` | r2.18 `# text` |
-|---|---|---|
-| `s1` | `buni sezib qolgan afandi xatning oxiriga yozibdi :` | `Shevalarni saqlash shevasi.` |
-| `s2` | `« aziz agʻina , senga yozadigan gaplarim koʻp edi ,` | `Shu paytgacha bizda shevalar böyicha tadqiqotlarda ularning adabiy tildan farqi qancha köp körsatilsa, shuncha ijobiy baholanib kelinmoqda.` |
-| `s3` | `biroq nomusni bilmaydigan bir odam yonimda turib xatimni ogʻrilikcha oʻqiyapti » .` | `Aslida bunday tadqiqotlarda biror sheva yoki lahjaning adabiy tildan farqidan oldin umumiyligini körsatib berish kerak.` |
-| `s4` | `- afandim , odamni nimaga haqorat qilasiz ,` | `buni sezib qolgan afandi xatning oxiriga yozibdi :` |
-| `s5` | `xatingizni kim oʻqibdi ? - debdi haligi odam tikilib .` | `« aziz aka , senga yozadigan gaplarim koʻp edi ,` |
+Shu sababli oldingi "bir xil 480 train va 198 test ID uchun matn
+o'zgargan" xulosasi bekor qilinadi: u qayta raqamlangan `sent_id`larni
+gap identifikatori deb noto'g'ri qabul qilgan. ID to'plamlaridagi farqlar
+faqat ID farqi, yangi yoki o'chirilgan gaplar soni emas. Matn bo'yicha
+aniq moslik, olib tashlangan va qo'shilgan matnlar yuqorida alohida
+hisoblangan.
 
-**Muhim ID izohi:** Bir xil `sent_id` bo'yicha solishtirganda barcha umumiy
-ID qatorlarining `# text` qiymati farq qiladi. Bu barcha gaplarning matni
-almashtirilgan degani emas. ID'ni hisobga olmasdan aynan bir xil `# text`
-qiymatlari solishtirilganda, train'da 483 gapdan 356 tasi, test'da esa
-eski 198 va yangi 201 gapdan 187 tasi ikki relizda mos keldi. Masalan,
-testdagi eski `s1` matni yangi snapshotda `s4` ID'siga ega. Shuning uchun
-ID o'zgarishi va matn o'zgarishini alohida ko'rish kerak; yuqoridagi
-toifalar jadvali faqat bir xil ID'lardagi `# text` juftlarini qamrab oladi.
+UDPipe 2 leakage hisobida r2.18 testdan `s132` chiqarilgandan keyin
+r2.17 train/dev manba to'plami bilan normallashtirilgan matn kesishuvi
+0/200. `s132` testda qolsa, kesishuv 1/201 (`s132` ↔ r2.17 train `s440`).
+r2.18 train bilan r2.17 train/dev manba to'plamining kesishuvi 356/483;
+bu oxirgi 10% ichki dev bo'linishini ham qamrab olgan manba to'plamidagi
+kesishuvdir.
 
 ## Dalil manbalari
 
@@ -113,5 +93,5 @@ toifalar jadvali faqat bir xil ID'lardagi `# text` juftlarini qamrab oladi.
   (2026-11-19 tekshirildi).
 - Treebank README va Git `r2.17` / `r2.18` tags; yuqoridagi pinned
   local commitlar va blob qiymatlari.
-- Lokal `sent_id` ro'yxatlarini tegishli tag fayllari bilan taqqoslash;
-  fayllar o'qildi, lekin saqlanmadi yoki tahrirlanmadi.
+- Matn taqqoslash natijasi: [ID mapping CSV](../results/uzudt_r217_r218_idmap.csv);
+  raw fayllar o'qildi, lekin o'zgartirilmadi.

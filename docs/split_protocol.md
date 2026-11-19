@@ -158,17 +158,18 @@ UzUDT test yoki yangi gold test ishlatilmaydi.
 
 Tayyor parser ko'rsatkichlari faqat tashqi ma'lumot nuqtasi sifatida
 beriladi. Ularni qayta o'qitilgan model bilan bevosita taqqoslab
-bo'lmaydi:
-UDPipe 2 hujjatidagi UzUDT modeli UD 2.17 ma'lumotidan olingan, lokal
+bo'lmaydi: UDPipe 2 UzUDT modeli UD 2.17 ma'lumotidan olingan, lokal
 klon esa `r2.18` fayllariga mos. [Treebank release auditi](treebank_release_audit.md)
-umumiy ID matnlari ham relizlar orasida farq qilishini ko'rsatadi.
-Bundan tashqari, UDPipe modeli train ichida `s132` bilan dublikat bo'lgan
-gapni ko'rgan
-([silver_tools.md](silver_tools.md)).
+relizlararo ID map va matn mosligini ko'rsatadi. UDPipe 2.17 train/dev
+manba to'plamiga r2.18 testdan `s132`ni kiritganda 1/201 gap mos keladi;
+taklif qilingan 200-gap test variantida moslik 0. r2.18 train bilan
+r2.17 train/dev manba to'plamining mosligi 356/483. Bu hisoblar
+[silver vositalar tahlilida](silver_tools.md) berilgan; aniq optimizer
+subseti uchun modelning dev ID ro'yxati topilmagan.
 
 | Qaror | Dalil | Xavf / kerakli nazorat |
 |---|---|---|
-| Tayyor modellarni alohida, tashqi ma'lumot nuqtasi deb belgilash | UDPipe 2 UD 2.17 model hujjati va [treebank release auditi](treebank_release_audit.md) | UD release va `# text` farqlari sabab natijalar bevosita taqqoslanmaydi; `s132` leakage xavfi ham bor |
+| Tayyor modellarni alohida, tashqi ma'lumot nuqtasi deb belgilash | UDPipe 2 UD 2.17 model hujjati va [treebank release auditi](treebank_release_audit.md) | UD relizlari va `# text` to'plamlari farq qiladi; `s132` testga kiritilsa, model manba train bilan 1/201 matn mosligi bor |
 | Ochiq parserlarni tasdiqlangan train ma'lumotida qayta o'qitish | [Silver vositalar tahlili](silver_tools.md) va yuqoridagi split rollari | Litsenziya, treebank sxemasi, seed, versiya va hyperparameter oldindan qayd etiladi; testga moslash taqiqlanadi |
 | UT'ni qo'shimcha test sifatida alohida ko'rsatish | UT faqat test, sxema farqlari mavjud | LAS schema mapping'ga sezgir; mapping variantlari alohida va oldindan belgilangan bo'lishi kerak |
 

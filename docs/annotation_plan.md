@@ -113,11 +113,13 @@ oldin litsenziya shartlari va korpusning o'z huquqlarini mutaxassis bilan
 tekshirish zarur; bu hujjat yuridik xulosa bermaydi. Ochiq tarqatishga
 mos deb avtomatik hisoblanmaydi.
 
-Model UD 2.17 UzUDTda o'qitilgan va train qismida bizning test `s132`
-gapimiz bilan dublikat bor
-([silver_tools.md](silver_tools.md)). `s132`ni yakuniy baholashda
-ishlatish alohida qaror. UT testi bilan tekshirilgan, aynan
-normallashtirilgan kesishuv 0; bu yaqin matn yoki noma'lum qo'shimcha
+Model UD 2.17 UzUDTda o'qitilgan va uning train manba to'plamida
+r2.18 test `s132` bilan normallashtirilgan matn mosligi bor
+([silver_tools.md](silver_tools.md)). `s132` chiqarilgan taklifdagi
+200-gap r2.18 test to'plamining r2.17 train/dev manba to'plami bilan
+matn kesishuvi 0; `s132` kiritilsa, 1/201. `s132`ni yakuniy baholashdan
+chiqarish alohida tasdiq talab qiladi. UT testi bilan tekshirilgan,
+aynan normallashtirilgan kesishuv 0; bu yaqin matn yoki noma'lum qo'shimcha
 training data kesishuvini inkor etmaydi. Shuning uchun UDPipe natijasini
 gold test bahosi deb ko'rsatib bo'lmaydi.
 

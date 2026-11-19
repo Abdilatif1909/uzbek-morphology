@@ -14,6 +14,11 @@
 - At the end of each task, state: what was done, which files were created or changed, and what was not verified.
 - Do not modify the existing folder structure unless asked. Add missing files only; do not overwrite existing files unless asked.
 
+## Til qoidasi
+- Barcha javoblar, hisobotlar va hujjatlar o'zbek tilida, lotin yozuvida yozilsin; inglizcha texnik atamalardan foydalanish mumkin.
+- Kirill, mongol yoki boshqa yozuvlardan foydalanilmasin.
+- Har bir hisobotni yuborishdan oldin shu talabga mosligini tekshir.
+
 ## Code conventions
 - Python 3.11+. Use relative paths from the project root (resolved from `__file__`).
 - Write reproducible code: fixed seeds, pinned versions in `requirements.txt`.
