@@ -186,13 +186,38 @@ hisoblanadi:
 2. `s110` va `s131` chiqarilgan 195 test gapi bilan (sensitivity).
 
 Ikkala metrika bir xil muzlatilgan prediction'dan olinadi va ikkinchi
-variantda qayta training qilinmaydi. Registr ablation tanlovi hali
-ochiq. Dalil: 2026-11-19 foydalanuvchi qarori, [V4 manifest](../data/splits/v4/manifest.json),
+variantda qayta training qilinmaydi. Dalil: 2026-11-19 foydalanuvchi
+qarori, [V4 manifest](../data/splits/v4/manifest.json),
 [registr/domen auditi](../results/case_domain_audit.md).
+
+### C19. Registr, gold FORM va yangi gold split
+
+2026-11-19 foydalanuvchi quyidagi qarorlarni tasdiqladi:
+
+1. Asosiy tajribalarda model kirishi `NFC → R1/R2 apostrof
+   normalizatsiyasi → lower()` tartibida qayta ishlanadi. Raw va gold
+   fayllardagi asl `FORM` o'zgartirilmaydi; kichik harf preprocessing
+   kirishida vaqtinchalik qiymat bo'ladi.
+2. Registr ablation hozir o'tkazilmaydi, chunki UzUDT train'da bosh harfli
+   o'qitish namunasi yetarli emas. Robustlik uchun kichik harfda
+   o'qitilgan model UT'da (a) asl registrda va (b) kichik harfga
+   keltirilgan kirishda baholanadi.
+3. Yangi gold `FORM` asl registrda yoziladi. Bu UzUDT konvensiyasidan
+   ataylab qilingan yagona registr farqidir.
+4. Yangi Wikipedia gold hajm aniqlangandan keyin page/revision
+   guruhlarini buzmasdan train/dev/testga bo'linadi.
+5. Uchta mustaqil test saqlanadi: UzUDT (hikoya), UT (yangilik + badiiy)
+   va Wikipedia gold (ensiklopedik).
+
+Dalil: [registr/domen auditi](../results/case_domain_audit.md). UzUDT
+train'da bosh harfli FORM 4/4304 (0,09%) va gap boshidagi bosh
+harf 0/483; UT'da mos ravishda 775/4981 (15,6%) va 492/500 (98,4%).
+UzUDT train/testdagi `" ,"` bilan belgilangan oldindan tokenizatsiya
+qilingan gaplar 49,482402% va 53,299492%, UTda 0%.
 
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
-- Harf registri: kichik harf, asl registr yoki ablation tanlovi.
+- Yangi Wikipedia goldning hajmi va train/dev/test nisbatlari.

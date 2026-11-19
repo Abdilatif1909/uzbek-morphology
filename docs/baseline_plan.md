@@ -11,16 +11,22 @@ testda qoladi. `s563`/`s566` bir foldda.
 
 [Registr/domen auditi](../results/case_domain_audit.md) UzUDT train/test,
 UT test va V3 Wikipedia namunasi bo'yicha faqat tavsifiy hisob beradi.
-Hozir tanlov qabul qilinmagan. Quyidagi uch variant CV da ablation
-sifatida oldindan ro'yxatga olinadi, foydalanuvchi tanlovidan so'ng:
+Asosiy tajribalarda tasdiqlangan kirish zanjiri:
+`NFC → R1/R2 apostrof normalizatsiyasi → lower()`. Raw/gold `FORM`
+o'zgarmaydi; lower faqat model preprocessingida qo'llanadi.
 
-1. barcha kirishlarni kichik harfga keltirish;
-2. asl registrni saqlash;
-3. bir xil split/model/seed bilan ikkalasini qat'iy solishtirish.
+Dalil: UzUDT train'da bosh harfli FORM 4/4304 (0,09%) va gap boshi
+0/483; UTda 775/4981 (15,6%) va 492/500 (98,4%). Shu sabab registr
+ablation hozir o'tkazilmaydi: UzUDTda bosh harf bo'yicha o'qitish
+ma'lumoti deyarli yo'q. Uning o'rniga kichik harfda o'qitilgan model
+UTda asl registrda va lower qilingan kirishda alohida robustlik tekshiruvi
+bo'ladi; bu model tanlashga ishlatilmaydi.
 
-FORM, `# text`, gap boshi, PROPN va punctuation/tire metriclari ta'rif va
-count/total bilan saqlanadi. Tanlov yakuniy test natijasiga qarab
-o'zgartirilmaydi.
+UzUDT `# text` oldindan tokenizatsiyalangan: verguldan oldin bo'shliq
+49,482402% train va 53,299492% V4 test gaplarda uchraydi. UT va V3
+Wikipedia oddiy matn. Asosiy UAS/LAS gold token chegarilarida hisoblanadi.
+Xom matn tokenizerining UzUDT va UT gold tokenizatsiyasiga mosligi
+kelajakdagi alohida baholash bosqichidir.
 
 ## 1. Sodda baseline nomzodlari
 
@@ -218,8 +224,9 @@ commit/hash qo'llanadi; ularning tengligi taxmin qilinmaydi.
    `42, 43, 44, 45, 46`; split seed `42` o'zgarmaydi. Har vositada
    seed haqiqatan boshqarilishini tekshirish kerak; UDPipe 1 cheklovi yuqorida.
 3. Yakuniy model(lar) tanlangan sozlamalar bilan to'liq 483 train gapida
-   qayta o'qitiladi. UzUDT va UT bitta yakuniy baholash bosqichida alohida
-   testlarda tekshiriladi; seedlar oldindan belgilangan bo'ladi, natijaga
+   qayta o'qitiladi. Yakuniy baholash uchta test to'plamida alohida
+   hisoblanadi: UzUDT (hikoya), UT (yangilik + badiiy) va yangi Wikipedia
+   gold (ensiklopedik). Seedlar oldindan belgilangan bo'ladi, natijaga
    qarab qayta tanlanmaydi.
 4. Muzlatilgan UzUDT testning ikki hisob varianti:
    (a) asosiy: barcha 197 gap, shu jumladan belgilangan `s110` va `s131`;

@@ -13,6 +13,10 @@ bir nechta token bo'lsa, shu gap faqat bir marta ko'rsatilgan.
 Birgina misol ko'rsatilgan qiymat uchun train'da ikkinchi alohida
 gap topilmadi. Test gapidan misol olinmadi.
 
+FORM registri bo'yicha yangi gold qarori: **UzUDT FORM kichik harfda,
+yangi gold FORM asl registrda**. Faqat model kirishi
+`NFC → R1/R2 → lower()` preprocessingdan o'tadi; gold fayl o'zgarmaydi.
+
 Rasmiy UD r2.19 manbalari (2026-11-19 tekshirildi):
 [UPOS](https://github.com/UniversalDependencies/docs/tree/r2.19/_u-pos),
 [DEPREL](https://github.com/UniversalDependencies/docs/tree/r2.19/_u-dep),

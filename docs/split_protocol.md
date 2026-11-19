@@ -10,7 +10,7 @@ Parser o'qitilmagan.
 | UzUDT `r2.19` train (483 gap) | Asosiy gold train manbasi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison_r219.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
 | UzUDT `r2.19` test (201 gap) | `s117`, `s129`, `s130`, `s132` chiqarilgan, 197 gap baholanadi | [Qarorlar jurnali](decisions.md), [containment auditi](../results/containment_block_audit_v3.json) | To'rtala gap manbada; `s439`, `s441`, `s442`, `s443` train'da qoladi |
 | UT `r2.19` test (500 gap) | Faqat qo'shimcha test; train/dev emas; `as released` | [Data source qaydlari](data_sources.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi |
-| Keyinchalik yaratiladigan Wikipedia gold | Alohida, provenance saqlangan gold to'plam; testga qo'shilmaydi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
+| Keyinchalik yaratiladigan Wikipedia gold | Provenance saqlanadi; hajm aniqlangach train/dev/testga bo'linadi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
 | Parser yoki avtomatik vosita chiqargan silver | Faqat alohida, tasdiqlangan train tajribasi | [Silver vositalar tahlili](silver_tools.md) | Dev/testga kiritilmaydi; gold natijasi deb berilmaydi |
 
 ### UzUDT test varianti
@@ -102,11 +102,11 @@ va 2 ta `obl` → `advcl` o'zgarishi bor
 4-bosqichda qo'lda annotatsiya va sifat nazoratidan o'tgan gaplar gold
 hisoblanadi. Ular mavjud UzUDT train/test va UT testdan alohida
 bo'limda saqlanadi. **Yangi gold gaplar UzUDT yoki UT testiga
-qo'shilmaydi.** Dastlab alohida to'plamda saqlash; faqat keyingi
-tasdiq va leakage tekshiruvidan so'ng UzUDT train'ga qo'shish variantini
-ko'rib chiqish.
+qo'shilmaydi**, biroq ularning o'zining page/revision guruhlangan
+train/dev/test bo'linishi bo'ladi. Hajm va nisbatlar gold hajmi
+aniqlangandan keyin, test ko'rilmasidan oldin tasdiqlanadi.
 
-Gold gap train tajribasiga qo'shiladigan bo'lsa:
+Wikipedia goldni bo'lish va train tajribasiga qo'shishda:
 
 * `page_id`, `revision_id`, URL, sentence index va matn hash'i
   provenance bilan saqlanadi ([annotation plan](annotation_plan.md)).
@@ -118,6 +118,11 @@ Gold gap train tajribasiga qo'shiladigan bo'lsa:
 * Har bir topilma flag va misol bilan hisobotga yoziladi; avtomatik
   o'chirish bo'lmaydi. Qarorni tasdiqlangan annotatsiya/provenance
   jarayoni hal qiladi.
+
+Baholashda uch alohida test: UzUDT (hikoya), UT (yangilik + badiiy) va
+Wikipedia gold (ensiklopedik). Yangi gold train/dev faqat tanlangan
+tasdiqlangan rejimlarda ishlatiladi; uning testi model tanlashga
+ishlatilmaydi.
 
 **Dalil:** [Annotation plan](annotation_plan.md) Wikipedia rasmiy
 dumpsidan foydalanishni va HF pilot gaplarini ochiq gold sifatida
@@ -164,9 +169,9 @@ Qayta o'qitiladigan UDPipe 2, Stanza yoki boshqa ochiq parserlar uchun
 baseline'larni tasdiqlangan loyiha splitida qayta o'qitish qarori qabul
 qilingan. Ma'lumot rollari: UzUDT train va
 cross-validation foldlari sozlash uchun; UzUDT test yakuniy test uchun;
-UT faqat alohida qo'shimcha test; Wikipedia gold faqat alohida va
-tasdiqlangan bo'linishdan keyin train uchun. Model o'qitishda UT test,
-UzUDT test yoki yangi gold test ishlatilmaydi.
+UT alohida test; Wikipedia goldning train/dev qismi faqat tasdiqlangan
+splitdan keyin yangi domen uchun, testi esa yakuniy alohida baholash
+uchun. Model o'qitishda UT, UzUDT yoki yangi gold test ishlatilmaydi.
 
 Tayyor parser ko'rsatkichlari faqat tashqi ma'lumot nuqtasi sifatida
 beriladi. Ularni qayta o'qitilgan model bilan bevosita taqqoslab
@@ -241,7 +246,8 @@ CoNLL-U splitlar Git'dan tashqarida; kichik bo'lsa ham manba matni va
 CC BY-SA 4.0 attribution talablarini qayta tarqatishda saqlash kerak.
 Manifest manba URL, reviziya, hash va litsenziya qaydini beradi.
 Splitlar normallashtirilgan fayllardan yaratiladi; raw manbalar saqlanadi.
-Wikipedia gold'ni train'ga qo'shish alohida tasdiqlanishi kerak.
+Wikipedia goldning train qismi faqat tasdiqlangan page/revision group
+splitdan keyin ishlatiladi; uning dev/test qismi trainingga kirmaydi.
 
 ## 8. V3 containment va blok auditi
 

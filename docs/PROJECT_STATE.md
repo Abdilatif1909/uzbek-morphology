@@ -48,6 +48,39 @@ Baholash bir xil prediction faylidan ikki variantda:
 
 Ikkinchi variantni hisoblash uchun model qayta o'qitilmaydi.
 
+## Registr va tokenizatsiya qarori
+
+- Asosiy tajriba kirishi: `NFC → R1/R2 apostrof normalizatsiyasi → lower()`.
+  Bu faqat preprocessing; raw va gold `FORM` o'zgarmaydi.
+- Dalil: UzUDT train'da bosh harfli FORM 4/4304 (0,09%) va gap boshi
+  0/483; UTda 775/4981 (15,6%) va gap boshi 492/500 (98,4%).
+- Registr ablation hozir yo'q. UT robustlik tekshiruvi bir xil, kichik
+  harfda o'qitilgan modelni UT asl registrida va lower qilingan kirishda
+  baholaydi.
+- Yangi gold `FORM` asl registrda: UzUDTning kichik harfli FORM
+  amaliyotidan ataylab qilingan yagona registr farqi.
+- UzUDT `# text` oldindan tokenizatsiyalangan: verguldan oldin bo'shliq
+  49–53% gaplarda. UT va Wikipedia oddiy matn tokenizatsiyasi bilan
+  keladi. Asosiy baholash gold token chegarilarida.
+- Kelajak qadami: xom matn tokenizerining UzUDT va UT gold
+  tokenizatsiyasiga mosligini alohida o'lchash.
+
+Yangi Wikipedia goldning hajmi aniqlangach page/revision guruhlari buzilmay
+train/dev/testga bo'linadi. Maqoladagi uch test: UzUDT hikoya, UT
+yangilik+badiiy, Wikipedia ensiklopedik.
+
+## Dataset bo'limiga qisqa yozuv
+
+- **UzUDT:** badiiy adabiyot va ta'lim yozuvi; `Genre: fiction academic`.
+  Manba: [UzUDT README](https://github.com/UniversalDependencies/UD_Uzbek-UzUDT/tree/170a1b303619b58273b4bc84fe45c241a039101f),
+  2026-11-19 tekshirildi.
+- **UT:** 500 gap, 250 yangilik va 250 badiiy; `Genre: news fiction`.
+  Manba: [UT README](https://github.com/UniversalDependencies/UD_Uzbek-UT/tree/95d31e8a28d999365c5f241d6a2731745ce70234),
+  2026-11-19 tekshirildi.
+- **Wikipedia V3:** asosan Arts/Culture (414), Science (241), Geography
+  (147); register Academic (475) va Educational (275). Labelar avtomatik,
+  qo'lda tasdiqlanmagan.
+
 ## Bajarilgan bosqichlar
 
 - UD r2.19 manba/reviziya pinlari va LF reproduktivligi.
@@ -59,7 +92,7 @@ Ikkinchi variantni hisoblash uchun model qayta o'qitilmaydi.
 
 ## Qolgan/open masalalar
 
-- Foydalanuvchi harf registri variantini tanlaydi.
+- Yangi gold hajmi va train/dev/test nisbatlari.
 - PyTorch/CUDA versiyasi rasmiy selector va haqiqiy GPU bo'yicha pinlanadi.
 - Parser tanlash, pilot annotatsiya, parser o'rnatish va training hali
   boshlanmagan; faqat keyingi tasdiqdan so'ng.

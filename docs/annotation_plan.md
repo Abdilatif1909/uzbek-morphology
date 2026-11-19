@@ -5,6 +5,29 @@ qarorlari tasdiqlangan; gold hajmi va to'liq QA tartibi ochiq. Wikipedia
 dump yuklanmadi va annotation vositasi o'rnatilmadi. Tashqi manbalar
 2026-11-19 kuni tekshirildi.
 
+## FORM registri va preprocessing
+
+Yangi gold `FORM` manba gapidagi asl registrda yoziladi. Bu UzUDTning
+kichik harfga yaqin amaliyotidan ataylab qilingan farq va A+C sxemasidagi yagona
+registr farqidir. Raw/gold fayl o'zgarmaydi.
+
+Asosiy tajribalarda model kirishi fayldan ko'chirilganda
+`NFC → R1/R2 apostrof normalizatsiyasi → lower()` zanjiridan o'tadi.
+Lowercase faqat preprocessing darajasida; fayldagi `FORM` asosiy
+registrini saqlaydi.
+
+Dalil: [registr/domen auditi](../results/case_domain_audit.md) UzUDT
+train'da bosh harfli FORM 4/4304 (0,09%) va gap boshi 0/483, UTda
+775/4981 (15,6%) va 492/500 (98,4%) ekanini ko'rsatadi. Registr ablation
+hozir o'tkazilmaydi. Kichik harfda o'qitilgan model UTda asl registrli va
+lower qilingan kirish bilan robustness tekshiruvida baholanadi.
+
+Tokenizatsiya qoidasi: UzUDT `# text` oldindan tokenizatsiyalangan
+(vergul oldidan bo'shliq trainning 49,482402% va V4 testning 53,299492%
+gaplarida), UT va Wikipedia oddiy matndir. Asosiy baholash gold token
+chegarilarida; xom matn tokenizerining UzUDT/UT gold tokenizatsiyasiga
+mosligi keyingi alohida bosqichda tekshiriladi.
+
 ## 1. Manba, versiya va attribution
 
 Ochiq tarqatish rejasida manba — Wikimedia rasmiy
@@ -103,6 +126,20 @@ evaluation view'da ishlatiladi. Asl gold o'zgarmaydi. Variant B
 tanlanmadi. `obl` ni `nmod` ga o'tkazish, `dep` ni olib tashlash,
 compound relationlarni ko'chirish yoki FEATSni avtomatik birlashtirish
 gold annotationda qo'llanmaydi.
+
+### Yangi gold split va testlar
+
+Gold hajmi pilotdan keyin aniqlangach, yangi Wikipedia gaplari page va
+revision guruhlarini buzmasdan train/dev/testga bo'linadi. Split
+nisbatlari va minimal hajmlar gold hajmiga qarab oldindan belgilanadi.
+Maqolada uchta test alohida ko'rsatiladi:
+
+1. UzUDT test — hikoya;
+2. UT test — yangilik va badiiy;
+3. yangi Wikipedia gold test — ensiklopedik.
+
+UzUDT/UT testlari model tanlashda va yangi goldning train/dev qismida
+ishlatilmaydi. Barcha gold annotation va token chegaralari saqlanadi.
 
 ## 3. Parser pre-annotation — pilot manual-first
 
