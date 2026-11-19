@@ -119,6 +119,12 @@ qo'llandi. `Jaccard >= 0.85` bo'lgan 108 juft qabul qilindi; 30 ta
 r2.17 va 33 ta r2.18 matniga chegaradan yuqori juft topilmadi. Bu
 30/33 ta matn tasdiqlangan qo'shilish yoki olib tashlash emas; ular
 tanlangan matching chegarasida juftlanmay qoldi.
+Barcha ID'lar, 108 qabul qilingan juft va 63 ta unpaired matnning
+threshold ostidagi eng yaqin counterpart'i
+[CSV'da](../results/uzudt_r217_r218_nearest_pairs.csv) berilgan.
+Unpaired qatorlardagi counterpart one-to-one match emas; CSV to'liq
+gap matnini saqlamaydi. R2.17 va r2.18 noyob matnlar orasidagi shared
+key'larda multiplicity farqi topilmadi.
 
 Quyidagi tur tasnifi juft darajasidagi automatic pre-classification;
 `imlo tuzatishi` va `so'z almashtirish` farqi leksik jihatdan alohida

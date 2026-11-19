@@ -1,0 +1,172 @@
+r217_ids,r218_ids,char_3gram_jaccard,category,status
+"[""train:s224""]","[""train:s227""]",0.946429,spelling correction,matched_ge_0.85
+"[""train:s228""]","[""train:s231""]",0.946667,spelling correction,matched_ge_0.85
+"[""train:s230""]","[""train:s233""]",0.967949,spelling correction,matched_ge_0.85
+"[""train:s231""]","[""train:s234""]",0.957143,spelling correction,matched_ge_0.85
+"[""train:s233""]","[""train:s236""]",0.943005,spelling correction,matched_ge_0.85
+"[""train:s235""]","[""train:s238""]",0.941520,spelling correction,matched_ge_0.85
+"[""train:s243""]","[""train:s246""]",0.901961,spelling correction,matched_ge_0.85
+"[""train:s246""]","[""train:s249""]",0.903226,spelling correction,matched_ge_0.85
+"[""train:s250""]","[""train:s253""]",0.946429,spelling correction,matched_ge_0.85
+"[""train:s251""]","[""train:s254""]",0.868687,spelling correction,matched_ge_0.85
+"[""train:s253""]","[""train:s256""]",0.950413,spelling correction,matched_ge_0.85
+"[""train:s257""]","[""train:s260""]",0.851852,spelling correction,matched_ge_0.85
+"[""train:s260""]","[""train:s263""]",0.929577,spelling correction,matched_ge_0.85
+"[""train:s265""]","[""train:s268""]",0.916667,spelling correction,matched_ge_0.85
+"[""train:s269""]","[""train:s272""]",0.923077,spelling correction,matched_ge_0.85
+"[""train:s270""]","[""train:s273""]",0.916667,spelling correction,matched_ge_0.85
+"[""train:s272""]","[""train:s275""]",0.852459,spelling correction,matched_ge_0.85
+"[""train:s275""]","[""train:s278""]",0.853659,spelling correction,matched_ge_0.85
+"[""train:s280""]","[""train:s283""]",0.852941,spelling correction,matched_ge_0.85
+"[""train:s283""]","[""train:s286""]",0.953846,spelling correction,matched_ge_0.85
+"[""train:s304""]","[""train:s307""]",0.901961,spelling correction,matched_ge_0.85
+"[""train:s306""]","[""train:s309""]",0.867257,word replacement,matched_ge_0.85
+"[""train:s308""]","[""train:s311""]",0.903226,spelling correction,matched_ge_0.85
+"[""train:s310""]","[""train:s313""]",0.956140,spelling correction,matched_ge_0.85
+"[""train:s314""]","[""train:s317""]",0.994845,word replacement,matched_ge_0.85
+"[""train:s336""]","[""train:s339""]",0.917647,spelling correction,matched_ge_0.85
+"[""train:s338""]","[""train:s341""]",0.951613,spelling correction,matched_ge_0.85
+"[""train:s344""]","[""train:s347""]",0.923077,apostrophe/symbol,matched_ge_0.85
+"[""train:s350""]","[""train:s353""]",0.961290,other,matched_ge_0.85
+"[""train:s351""]","[""train:s354""]",0.915254,spelling correction,matched_ge_0.85
+"[""train:s352""]","[""train:s355""]",0.925373,spelling correction,matched_ge_0.85
+"[""train:s354""]","[""train:s357""]",0.960000,spelling correction,matched_ge_0.85
+"[""train:s356""]","[""train:s359""]",0.880000,other,matched_ge_0.85
+"[""train:s363""]","[""train:s366""]",0.850000,spelling correction,matched_ge_0.85
+"[""train:s366""]","[""train:s369""]",0.953271,spelling correction,matched_ge_0.85
+"[""train:s370""]","[""train:s373""]",0.911765,spelling correction,matched_ge_0.85
+"[""train:s371""]","[""train:s374""]",0.904762,spelling correction,matched_ge_0.85
+"[""train:s380""]","[""train:s383""]",0.967480,spelling correction,matched_ge_0.85
+"[""train:s385""]","[""train:s388""]",0.858586,punctuation,matched_ge_0.85
+"[""train:s387""]","[""train:s390""]",0.858824,spelling correction,matched_ge_0.85
+"[""train:s395""]","[""train:s398""]",0.933333,punctuation,matched_ge_0.85
+"[""train:s402""]","[""train:s405""]",0.911111,spelling correction,matched_ge_0.85
+"[""train:s411""]","[""train:s414""]",0.933333,punctuation,matched_ge_0.85
+"[""train:s416""]","[""train:s419""]",0.861111,spelling correction,matched_ge_0.85
+"[""train:s433""]","[""train:s436""]",0.901639,spelling correction,matched_ge_0.85
+"[""train:s434""]","[""train:s437""]",0.982456,spelling correction,matched_ge_0.85
+"[""train:s451""]","[""train:s454""]",0.896552,spelling correction,matched_ge_0.85
+"[""train:s456""]","[""train:s459""]",0.909091,spelling correction,matched_ge_0.85
+"[""train:s459""]","[""train:s462""]",0.922078,spelling correction,matched_ge_0.85
+"[""train:s460""]","[""train:s463""]",0.882353,spelling correction,matched_ge_0.85
+"[""train:s462""]","[""train:s465""]",0.888889,spelling correction,matched_ge_0.85
+"[""train:s468""]","[""train:s471""]",0.946809,punctuation,matched_ge_0.85
+"[""train:s471""]","[""train:s474""]",0.959596,spelling correction,matched_ge_0.85
+"[""train:s476""]","[""train:s479""]",0.960000,spelling correction,matched_ge_0.85
+"[""train:s478""]","[""train:s481""]",0.919708,spelling correction,matched_ge_0.85
+"[""train:s484""]","[""train:s487""]",0.864286,spelling correction,matched_ge_0.85
+"[""train:s485""]","[""train:s488""]",0.924051,spelling correction,matched_ge_0.85
+"[""train:s487""]","[""train:s490""]",0.931034,spelling correction,matched_ge_0.85
+"[""train:s488""]","[""train:s491""]",0.914286,spelling correction,matched_ge_0.85
+"[""train:s489""]","[""train:s492""]",0.960938,spelling correction,matched_ge_0.85
+"[""train:s490""]","[""train:s493""]",0.956204,spelling correction,matched_ge_0.85
+"[""train:s506""]","[""train:s509""]",0.942857,spelling correction,matched_ge_0.85
+"[""train:s511""]","[""train:s514""]",0.930556,spelling correction,matched_ge_0.85
+"[""train:s518""]","[""train:s521""]",0.878049,word replacement,matched_ge_0.85
+"[""train:s519""]","[""train:s522""]",0.875000,apostrophe/symbol,matched_ge_0.85
+"[""train:s523""]","[""train:s526""]",0.947917,apostrophe/symbol,matched_ge_0.85
+"[""train:s524""]","[""train:s527""]",0.948718,apostrophe/symbol,matched_ge_0.85
+"[""train:s535""]","[""train:s538""]",0.901961,apostrophe/symbol,matched_ge_0.85
+"[""train:s543""]","[""train:s546""]",0.925926,apostrophe/symbol,matched_ge_0.85
+"[""train:s544""]","[""train:s547""]",0.902913,word replacement,matched_ge_0.85
+"[""train:s547""]","[""train:s550""]",0.967742,apostrophe/symbol,matched_ge_0.85
+"[""train:s556""]","[""train:s559""]",0.950495,spelling correction,matched_ge_0.85
+"[""train:s564""]","[""train:s567""]",0.939759,spelling correction,matched_ge_0.85
+"[""train:s578""]","[""train:s581""]",0.956835,spelling correction,matched_ge_0.85
+"[""train:s580""]","[""train:s583""]",0.855263,other,matched_ge_0.85
+"[""train:s581""]","[""train:s584""]",0.950820,spelling correction,matched_ge_0.85
+"[""train:s592""]","[""train:s595""]",0.901961,spelling correction,matched_ge_0.85
+"[""train:s598""]","[""train:s601""]",0.869565,spelling correction,matched_ge_0.85
+"[""train:s600""]","[""train:s603""]",0.936842,spelling correction,matched_ge_0.85
+"[""train:s601""]","[""train:s604""]",0.889908,spelling correction,matched_ge_0.85
+"[""train:s604""]","[""train:s607""]",0.900000,spelling correction,matched_ge_0.85
+"[""train:s608""]","[""train:s611""]",0.898305,spelling correction,matched_ge_0.85
+"[""train:s609""]","[""train:s612""]",0.921053,spelling correction,matched_ge_0.85
+"[""train:s610""]","[""train:s613""]",0.926471,spelling correction,matched_ge_0.85
+"[""train:s611""]","[""train:s614""]",0.961538,spelling correction,matched_ge_0.85
+"[""train:s612""]","[""train:s615""]",0.863636,spelling correction,matched_ge_0.85
+"[""train:s614""]","[""train:s617""]",0.893805,spelling correction,matched_ge_0.85
+"[""train:s619""]","[""train:s622""]",0.900000,spelling correction,matched_ge_0.85
+"[""train:s621""]","[""train:s624""]",0.863636,spelling correction,matched_ge_0.85
+"[""train:s623""]","[""train:s626""]",0.940594,spelling correction,matched_ge_0.85
+"[""train:s625""]","[""train:s628""]",0.915493,spelling correction,matched_ge_0.85
+"[""train:s627""]","[""train:s630""]",0.866667,spelling correction,matched_ge_0.85
+"[""train:s631""]","[""train:s634""]",0.945946,spelling correction,matched_ge_0.85
+"[""train:s639""]","[""train:s642""]",0.883721,apostrophe/symbol,matched_ge_0.85
+"[""train:s649""]","[""train:s652""]",0.925000,spelling correction,matched_ge_0.85
+"[""train:s653""]","[""train:s656""]",0.939394,spelling correction,matched_ge_0.85
+"[""train:s654""]","[""train:s657""]",0.954023,spelling correction,matched_ge_0.85
+"[""train:s659""]","[""train:s662""]",0.939394,spelling correction,matched_ge_0.85
+"[""train:s672""]","[""train:s675""]",0.860465,spelling correction,matched_ge_0.85
+"[""train:s675""]","[""train:s678""]",0.863636,spelling correction,matched_ge_0.85
+"[""test:s76""]","[""test:s79""]",0.928571,spelling correction,matched_ge_0.85
+"[""test:s84""]","[""test:s87""]",0.955882,spelling correction,matched_ge_0.85
+"[""test:s98""]","[""test:s101""]",0.925373,spelling correction,matched_ge_0.85
+"[""test:s108""]","[""test:s111""]",0.961905,spelling correction,matched_ge_0.85
+"[""test:s153""]","[""test:s156""]",0.886792,spelling correction,matched_ge_0.85
+"[""test:s177""]","[""test:s180""]",0.925926,spelling correction,matched_ge_0.85
+"[""test:s187""]","[""test:s190""]",0.971014,spelling correction,matched_ge_0.85
+"[""test:s192""]","[""test:s195""]",0.903846,spelling correction,matched_ge_0.85
+"[""train:s216""]","[""train:s219""]",0.806452,,r217_unpaired_best_below_0.85
+"[""train:s225""]","[""train:s228""]",0.700000,,r217_unpaired_best_below_0.85
+"[""train:s266""]","[""train:s269""]",0.727273,,r217_unpaired_best_below_0.85
+"[""train:s285""]","[""train:s288""]",0.837838,,r217_unpaired_best_below_0.85
+"[""train:s321""]","[""train:s324""]",0.827586,,r217_unpaired_best_below_0.85
+"[""train:s375""]","[""train:s378""]",0.774648,,r217_unpaired_best_below_0.85
+"[""train:s381""]","[""train:s384""]",0.823529,,r217_unpaired_best_below_0.85
+"[""train:s392""]","[""train:s395""]",0.842105,,r217_unpaired_best_below_0.85
+"[""train:s393""]","[""train:s396""]",0.791667,,r217_unpaired_best_below_0.85
+"[""train:s399""]","[""train:s402""]",0.777778,,r217_unpaired_best_below_0.85
+"[""train:s406""]","[""train:s409""]",0.818182,,r217_unpaired_best_below_0.85
+"[""train:s407""]","[""train:s410""]",0.714286,,r217_unpaired_best_below_0.85
+"[""train:s408""]","[""train:s411""]",0.744681,,r217_unpaired_best_below_0.85
+"[""train:s409""]","[""train:s412""]",0.830769,,r217_unpaired_best_below_0.85
+"[""train:s412""]","[""train:s415""]",0.760000,,r217_unpaired_best_below_0.85
+"[""train:s415""]","[""train:s418""]",0.666667,,r217_unpaired_best_below_0.85
+"[""train:s419""]","[""train:s422""]",0.704918,,r217_unpaired_best_below_0.85
+"[""train:s420""]","[""train:s423""]",0.727273,,r217_unpaired_best_below_0.85
+"[""train:s424""]","[""train:s427""]",0.791045,,r217_unpaired_best_below_0.85
+"[""train:s442""]","[""train:s445""]",0.842105,,r217_unpaired_best_below_0.85
+"[""train:s472""]","[""train:s475""]",0.822917,,r217_unpaired_best_below_0.85
+"[""train:s479""]","[""train:s482""]",0.777778,,r217_unpaired_best_below_0.85
+"[""train:s521""]","[""train:s524""]",0.837838,,r217_unpaired_best_below_0.85
+"[""train:s526""]","[""train:s529""]",0.827586,,r217_unpaired_best_below_0.85
+"[""train:s540""]","[""train:s543""]",0.823529,,r217_unpaired_best_below_0.85
+"[""train:s549""]","[""train:s552""]",0.780000,,r217_unpaired_best_below_0.85
+"[""train:s622""]","[""train:s625""]",0.823529,,r217_unpaired_best_below_0.85
+"[""test:s2""]","[""test:s5""]",0.826923,,r217_unpaired_best_below_0.85
+"[""test:s26""]","[""test:s29""]",0.770833,,r217_unpaired_best_below_0.85
+"[""test:s92""]","[""test:s95""]",0.714286,,r217_unpaired_best_below_0.85
+"[""train:s216""]","[""train:s219""]",0.806452,,r218_unpaired_best_below_0.85
+"[""train:s225""]","[""train:s228""]",0.700000,,r218_unpaired_best_below_0.85
+"[""train:s266""]","[""train:s269""]",0.727273,,r218_unpaired_best_below_0.85
+"[""train:s285""]","[""train:s288""]",0.837838,,r218_unpaired_best_below_0.85
+"[""train:s321""]","[""train:s324""]",0.827586,,r218_unpaired_best_below_0.85
+"[""train:s375""]","[""train:s378""]",0.774648,,r218_unpaired_best_below_0.85
+"[""train:s381""]","[""train:s384""]",0.823529,,r218_unpaired_best_below_0.85
+"[""train:s392""]","[""train:s395""]",0.842105,,r218_unpaired_best_below_0.85
+"[""train:s393""]","[""train:s396""]",0.791667,,r218_unpaired_best_below_0.85
+"[""train:s399""]","[""train:s402""]",0.777778,,r218_unpaired_best_below_0.85
+"[""train:s406""]","[""train:s409""]",0.818182,,r218_unpaired_best_below_0.85
+"[""train:s407""]","[""train:s410""]",0.714286,,r218_unpaired_best_below_0.85
+"[""train:s408""]","[""train:s411""]",0.744681,,r218_unpaired_best_below_0.85
+"[""train:s409""]","[""train:s412""]",0.830769,,r218_unpaired_best_below_0.85
+"[""train:s412""]","[""train:s415""]",0.760000,,r218_unpaired_best_below_0.85
+"[""train:s415""]","[""train:s418""]",0.666667,,r218_unpaired_best_below_0.85
+"[""train:s419""]","[""train:s422""]",0.704918,,r218_unpaired_best_below_0.85
+"[""train:s420""]","[""train:s423""]",0.727273,,r218_unpaired_best_below_0.85
+"[""train:s424""]","[""train:s427""]",0.791045,,r218_unpaired_best_below_0.85
+"[""train:s442""]","[""train:s445""]",0.842105,,r218_unpaired_best_below_0.85
+"[""train:s472""]","[""train:s475""]",0.822917,,r218_unpaired_best_below_0.85
+"[""train:s479""]","[""train:s482""]",0.777778,,r218_unpaired_best_below_0.85
+"[""train:s521""]","[""train:s524""]",0.837838,,r218_unpaired_best_below_0.85
+"[""train:s526""]","[""train:s529""]",0.827586,,r218_unpaired_best_below_0.85
+"[""train:s540""]","[""train:s543""]",0.823529,,r218_unpaired_best_below_0.85
+"[""train:s549""]","[""train:s552""]",0.780000,,r218_unpaired_best_below_0.85
+"[""train:s622""]","[""train:s625""]",0.823529,,r218_unpaired_best_below_0.85
+"[""train:s549""]","[""test:s1""]",0.098361,,r218_unpaired_best_below_0.85
+"[""train:s235""]","[""test:s2""]",0.133858,,r218_unpaired_best_below_0.85
+"[""train:s549""]","[""test:s3""]",0.115108,,r218_unpaired_best_below_0.85
+"[""test:s2""]","[""test:s5""]",0.826923,,r218_unpaired_best_below_0.85
+"[""test:s26""]","[""test:s29""]",0.770833,,r218_unpaired_best_below_0.85
+"[""test:s92""]","[""test:s95""]",0.714286,,r218_unpaired_best_below_0.85
