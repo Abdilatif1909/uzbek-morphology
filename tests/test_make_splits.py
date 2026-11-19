@@ -47,6 +47,19 @@ class SplitTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_splits.make_folds([record("a", "a"), record("a", "b")], count=2)
 
+    def test_raw_line_endings_do_not_change_sentence_records(self):
+        content = "# sent_id = s1\n# text = salom\n1\tsalom\t_\t_\t_\t_\t0\troot\t_\t_\n\n"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            normalized = root / "normalized.conllu"
+            lf = root / "lf.conllu"
+            crlf = root / "crlf.conllu"
+            normalized.write_bytes(content.encode("utf-8"))
+            lf.write_bytes(content.encode("utf-8"))
+            crlf.write_bytes(content.replace("\n", "\r\n").encode("utf-8"))
+            self.assertEqual(make_splits.read_records(lf, normalized),
+                             make_splits.read_records(crlf, normalized))
+
     @unittest.skipUnless(
         all((make_splits.ROOT / "data" / "normalized" / "r2.19" / tb / name).exists()
             and (make_splits.ROOT / "data" / "raw" / tb / name).exists()
@@ -77,15 +90,22 @@ class SplitTests(unittest.TestCase):
                 self.assertEqual([s.metadata["sent_id"] for s in sentences], metadata["sent_ids"])
             self.assertEqual([files[n]["sentences"] for n in
                               ("uzudt_train.conllu", "uzudt_test.conllu", "ut_test.conllu")],
-                             [483, 199, 500])
-            self.assertEqual(manifest["version"], "v2")
-            self.assertEqual(manifest["excluded_from_primary_test"], ["s130", "s132"])
+                             [483, 198, 500])
+            self.assertEqual(manifest["version"], "v3")
+            self.assertEqual(manifest["excluded_from_primary_test"], ["s129", "s130", "s132"])
+            self.assertIn("s441", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s442", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s443", files["uzudt_train.conllu"]["sent_ids"])
             self.assertNotIn("s132", files["uzudt_test.conllu"]["sent_ids"])
             self.assertNotIn("s130", files["uzudt_test.conllu"]["sent_ids"])
-            self.assertIn("s129", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertNotIn("s129", files["uzudt_test.conllu"]["sent_ids"])
             self.assertIn("s110", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertIn("s117", files["uzudt_test.conllu"]["sent_ids"])
+            flags = manifest["review_flags"]
+            self.assertEqual({(p["left"], p["right"]) for p in flags["test_vs_train"]},
+                             {("s110", "s438"), ("s117", "s439")})
+            self.assertEqual([(p["left"], p["right"]) for p in flags["cross_fold_train"]],
+                             [("s563", "s566")])
             validations = [files[f"fold{i}_valid.conllu"]["sent_ids"] for i in range(1, 6)]
             self.assertEqual(sorted(sid for fold in validations for sid in fold),
                              sorted(files["uzudt_train.conllu"]["sent_ids"]))

@@ -8,23 +8,24 @@ Parser o'qitilmagan.
 | Manba | Roli | Dalil | Xavf va cheklov |
 |---|---|---|---|
 | UzUDT `r2.19` train (483 gap) | Asosiy gold train manbasi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison_r219.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
-| UzUDT `r2.19` test (201 gap) | `s130` va `s132` chiqarilgan, 199 gap baholanadi | [Qarorlar jurnali](decisions.md), [leakage auditi](../results/split_leakage_audit_v2.json) | Har ikkisi manbada qoladi; `s442` va `s443` train'da qoladi |
+| UzUDT `r2.19` test (201 gap) | `s129`, `s130`, `s132` chiqarilgan, 198 gap baholanadi | [Qarorlar jurnali](decisions.md), [containment auditi](../results/containment_block_audit_v3.json) | Uchala gap manbada; `s441`, `s442`, `s443` train'da qoladi |
 | UT `r2.19` test (500 gap) | Faqat qo'shimcha test; train/dev emas; `as released` | [Data source qaydlari](data_sources.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi |
 | Keyinchalik yaratiladigan Wikipedia gold | Alohida, provenance saqlangan gold to'plam; testga qo'shilmaydi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
 | Parser yoki avtomatik vosita chiqargan silver | Faqat alohida, tasdiqlangan train tajribasi | [Silver vositalar tahlili](silver_tools.md) | Dev/testga kiritilmaydi; gold natijasi deb berilmaydi |
 
 ### UzUDT test varianti
 
-Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s130` va
-`s132` chiqarilgan 199 gap. Train'dagi `s442` va `s443` qoladi.
-Ikkala gap raw yoki normallashtirilgan fayldan o'chirilmaydi; manifestda
+Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s129`,
+`s130` va `s132` chiqarilgan 198 gap. Train'dagi `s441`, `s442` va
+`s443` qoladi. Uchala gap raw yoki normallashtirilgan fayldan
+o'chirilmaydi; manifestda
 `excluded_from_primary_test` sifatida qayd etilgan.
 
 **Dalil:** [V3 auditi](sampling_v3_audit.md) `s443` → `s132` ni UzUDT
 train-test orasidagi yagona aynan/normalizatsiyadan keyin teng gap jufti
 deb qayd etadi.
 
-**Xavf:** 199 gaplik test natijasi dublikatni chiqarish qaroriga
+**Xavf:** 198 gaplik test natijasi dublikatni chiqarish qaroriga
 bog'liq. Test natijasiga qarab model yoki sozlamalarni tanlash mumkin emas.
 
 ## 2. Hyperparameter tanlash: train ichida 5-fold cross-validation
@@ -174,7 +175,7 @@ subseti uchun modelning dev ID ro'yxati topilmagan.
 | Ochiq parserlarni tasdiqlangan splitda qayta o'qitish | [Silver vositalar tahlili](silver_tools.md) va yuqoridagi split rollari | Litsenziya, treebank sxemasi, seed, versiya va hyperparameter oldindan qayd etiladi; testga moslash taqiqlanadi |
 | UT'ni qo'shimcha test sifatida alohida ko'rsatish | UT faqat test, sxema farqlari mavjud | LAS schema mapping'ga sezgir; mapping variantlari alohida va oldindan belgilangan bo'lishi kerak |
 
-## 7. Yaratilgan split va aniqlangan cheklov
+## 7. V2 split va oldingi audit
 
 [V2 manifest](../data/splits/v2/manifest.json),
 [v1 arxiv](../data/splits/manifest_v1.json) va
@@ -216,7 +217,8 @@ kiritilmagan.
 | `s129` | `s441` | 0.629032 | Testdagi matn train gapining ichida, train'da qo'shimcha matn bor |
 | `s130` | `s442` | 0.882353 | Boshlang'ich tire |
 
-`s110` va `s129` V2 testida saqlangan; ularni chiqarish tasdiqlanmagan.
+`s110` va `s129` V2 testida saqlangan edi; keyinchalik `s129`ni chiqarish
+tasdiqlandi, `s110` esa V3 da saqlanadi.
 Qo'shni oynada `s129`–`s441` va `s130`–`s442` ikki ketma-ket yaqin
 juft, `s132`–`s443` esa aynan teng. `s131` ning `s440`–`s443` bilan
 eng yuqori o'xshashligi 0.072727; to'rt gapli uzluksiz takror blok
@@ -229,3 +231,48 @@ CC BY-SA 4.0 attribution talablarini qayta tarqatishda saqlash kerak.
 Manifest manba URL, reviziya, hash va litsenziya qaydini beradi.
 Splitlar normallashtirilgan fayllardan yaratiladi; raw manbalar saqlanadi.
 Wikipedia gold'ni train'ga qo'shish alohida tasdiqlanishi kerak.
+
+## 8. V3 containment va blok auditi
+
+[Audit JSON](../results/containment_block_audit_v3.json) va
+[skript](../src/audit_containment.py) to'liq r2.19 release: 483 train,
+201 test, 500 UT gapini hisoblaydi. Containment: R1/R2 va casefold'dan
+keyingi CoNLL-U integer-ID FORM tokenlari, punctuation bilan; bir gapning
+**barcha** tokenlari boshqa gapda ketma-ket, kamida 4 token. Quyidagi
+test/train jadvali chiqarilgan gaplarni ham tarixiy aniqlik uchun ko'rsatadi.
+
+| Test | Train | Yo'nalish; token uzunliklari | Jaccard | V3 holati |
+|---|---|---|---:|---|
+| `s117` | `s439` | test train ichida; 6 / 16 | 0.463768 | **Yangi**, testda qoladi; qaror kutiladi |
+| `s129` | `s441` | test train ichida; 8 / 14 | 0.629032 | Testdan chiqarilgan |
+| `s130` | `s442` | train test ichida; 6 / 5 | 0.882353 | Testdan chiqarilgan |
+| `s132` | `s443` | ikki yo'nalishda teng; 8 / 8 | 1.000000 | Testdan chiqarilgan |
+
+`s110`–`s438` containment emas, ammo Jaccard 0.702703 va so'z shakllari
+farq qiladi; testda qoladi. Train ichida containment 0; `>=0.6` juftlik
+`s563`–`s566`, Jaccard 0.65, validation fold 4 va 5. Ular uchun foldlarni
+o'zgartirish tasdiqlanmagan. Test ichida `s27`–`s31` Jaccard
+0.603175; bu train/test leakage emas. UT bilan to'liq UzUDT train yoki
+test orasida containment 0, `>=0.6` Jaccard juftlik ham 0.
+
+Blok nomzodi: kamida ikki mos juft, moslik containment yoki Jaccard
+`>=0.6`; ID yo'nalishi parallel yoki teskari. Strict rejimda har ikki
+ID 1 qadam siljiydi; gap rejimida bir tomonda har qadamda ko'pi bilan
+bitta ID o'tkazilishi mumkin. Maksimal yo'llar hisobotga olinadi:
+
+| Rejim | Test oralig'i | Train oralig'i | Juftlik |
+|---|---|---|---:|
+| Strict | `s129`–`s130` | `s441`–`s442` | 2 |
+| Gap | `s129`–`s132` | `s441`–`s443` | 3 |
+
+Ikkinchi blok birinchisini qamraydi; `s131` mos emas. Boshqa train,
+test, UT ichki yoki o'zaro blok nomzodi ushbu qoidalarda topilmadi.
+Bu qidiruv ixtiyoriy uzun ID oraliqlari yoki tartibsiz bloklar uchun
+isbot emas.
+
+[V3 manifest](../data/splits/v3/manifest.json): train 483, test 198,
+UT 500; 483 guruh va V2 bilan bir xil 97/97/97/96/96 fold. `>=0.85`
+bo'yicha fold va to'plamlararo kesishuv 0; bu `s117` containment yoki
+`s563`–`s566`ning pastroq threshold'dagi xavfini inkor etmaydi.
+Manifestdagi review flaglar qo'shimcha chiqarish yoki qayta guruhlash
+qarori emas.

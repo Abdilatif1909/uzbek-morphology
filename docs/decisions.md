@@ -140,13 +140,24 @@ Dalil: 2026-11-19 dagi foydalanuvchi ko'rsatmasi;
 Foydalanuvchi `s130`ni ham testdan chiqarishni tasdiqladi; `s442`
 train'da qoladi. `s132` ham chiqarilgan, `s443` train'da qoladi.
 V2 test 199 gap. `s110` va `s129` uchun qo'shimcha chiqarish qarori
-qabul qilinmagan. Dalil: [split auditi](split_protocol.md) va 2026-11-19
-foydalanuvchi qarori.
+o'sha paytda qabul qilinmagan. Dalil: [split auditi](split_protocol.md)
+va 2026-11-19 foydalanuvchi qarori. Keyingi qaror: C15.
+
+### C15. V3 test va tekshirish flaglari
+
+Foydalanuvchi `s129`ni ham testdan chiqarishni tasdiqladi; `s441`
+train'da qoladi. V3 test 198 gap. `s110` testda qoladi va `s438` bilan
+yaqin juft sifatida manifestda belgilanadi. Yangi aniqlangan `s117` va
+foldlararo `s563`/`s566` uchun qo'shimcha chiqarish yoki foldni
+o'zgartirish tasdiqlanmagan.
+Dalil: 2026-11-19 foydalanuvchi ko'rsatmasi,
+[containment auditi](../results/containment_block_audit_v3.json),
+[V3 manifest](../data/splits/v3/manifest.json).
 
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
-- `s110`–`s438` va `s129`–`s441` yaqin juftlariga munosabat;
-  qo'shimcha gaplarni chiqarish tasdiqlanmagan.
+- `s117`–`s439` containment va `s563`–`s566` foldlararo yaqinlikka
+  munosabat; qo'shimcha chiqarish yoki fold o'zgartirish tasdiqlanmagan.

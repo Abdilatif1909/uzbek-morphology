@@ -1,0 +1,283 @@
+{
+  "release": "UD r2.19",
+  "scope": "Full release: train 483, test 201, UT 500; no sentences excluded",
+  "v2_test_excluded": [
+    "s130",
+    "s132"
+  ],
+  "v3_test_excluded": [
+    "s129",
+    "s130",
+    "s132"
+  ],
+  "tokenization": "CoNLL-U integer-ID FORM tokens; punctuation included; R1/R2 and casefold",
+  "containment": "whole sentence is contiguous token subsequence of another; minimum 4 tokens",
+  "jaccard": "normalized whitespace-collapsed casefolded character 3-gram set, threshold >=0.6",
+  "block_matching": "containment or Jaccard >=0.6; >=2 matched ID pairs; strict (+1,+1) or gap (+1,+2)/(+2,+1), also reverse right ID direction; maximal paths",
+  "normalized_source_sha256": {
+    "train": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878",
+    "test": "c26657c78cd04d49b1300aa146bfb3360445fc1af507611b607e0feb36a0b0ec",
+    "ut": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0"
+  },
+  "v2_validation_manifest_sha256": "42b31354b8a2a6ad51fbc6d36531b89698400a5ecab15793d58cbcd448ceca58",
+  "comparisons_containment_or_jaccard_at_least_0.6": {
+    "test_vs_train": [
+      {
+        "left": "s110",
+        "right": "s438",
+        "left_tokens": 5,
+        "right_tokens": 5,
+        "containment": [],
+        "jaccard": 0.7027027027027027
+      },
+      {
+        "left": "s117",
+        "right": "s439",
+        "left_tokens": 6,
+        "right_tokens": 16,
+        "containment": [
+          {
+            "direction": "left_in_right",
+            "positions_1_based": [
+              1
+            ]
+          }
+        ],
+        "jaccard": 0.463768115942029
+      },
+      {
+        "left": "s129",
+        "right": "s441",
+        "left_tokens": 8,
+        "right_tokens": 14,
+        "containment": [
+          {
+            "direction": "left_in_right",
+            "positions_1_based": [
+              4
+            ]
+          }
+        ],
+        "jaccard": 0.6290322580645161
+      },
+      {
+        "left": "s130",
+        "right": "s442",
+        "left_tokens": 6,
+        "right_tokens": 5,
+        "containment": [
+          {
+            "direction": "right_in_left",
+            "positions_1_based": [
+              2
+            ]
+          }
+        ],
+        "jaccard": 0.8823529411764706
+      },
+      {
+        "left": "s132",
+        "right": "s443",
+        "left_tokens": 8,
+        "right_tokens": 8,
+        "containment": [
+          {
+            "direction": "left_in_right",
+            "positions_1_based": [
+              1
+            ]
+          },
+          {
+            "direction": "right_in_left",
+            "positions_1_based": [
+              1
+            ]
+          }
+        ],
+        "jaccard": 1.0
+      }
+    ],
+    "train_vs_train": [
+      {
+        "left": "s563",
+        "right": "s566",
+        "left_tokens": 9,
+        "right_tokens": 10,
+        "containment": [],
+        "jaccard": 0.65,
+        "left_fold": 4,
+        "right_fold": 5
+      }
+    ],
+    "test_vs_test": [
+      {
+        "left": "s27",
+        "right": "s31",
+        "left_tokens": 10,
+        "right_tokens": 10,
+        "containment": [],
+        "jaccard": 0.6031746031746031
+      }
+    ],
+    "ut_vs_train": [],
+    "ut_vs_test": [],
+    "ut_vs_ut": []
+  },
+  "blocks": {
+    "test_vs_train": {
+      "strict": [
+        {
+          "left_range": [
+            "s129",
+            "s130"
+          ],
+          "right_range": [
+            "s441",
+            "s442"
+          ],
+          "pair_count": 2,
+          "pairs": [
+            {
+              "left": "s129",
+              "right": "s441",
+              "left_tokens": 8,
+              "right_tokens": 14,
+              "containment": [
+                {
+                  "direction": "left_in_right",
+                  "positions_1_based": [
+                    4
+                  ]
+                }
+              ],
+              "jaccard": 0.6290322580645161,
+              "left_number": 129,
+              "right_number": 441
+            },
+            {
+              "left": "s130",
+              "right": "s442",
+              "left_tokens": 6,
+              "right_tokens": 5,
+              "containment": [
+                {
+                  "direction": "right_in_left",
+                  "positions_1_based": [
+                    2
+                  ]
+                }
+              ],
+              "jaccard": 0.8823529411764706,
+              "left_number": 130,
+              "right_number": 442
+            }
+          ]
+        }
+      ],
+      "one_missing_id_per_step": [
+        {
+          "left_range": [
+            "s129",
+            "s132"
+          ],
+          "right_range": [
+            "s441",
+            "s443"
+          ],
+          "pair_count": 3,
+          "pairs": [
+            {
+              "left": "s129",
+              "right": "s441",
+              "left_tokens": 8,
+              "right_tokens": 14,
+              "containment": [
+                {
+                  "direction": "left_in_right",
+                  "positions_1_based": [
+                    4
+                  ]
+                }
+              ],
+              "jaccard": 0.6290322580645161,
+              "left_number": 129,
+              "right_number": 441
+            },
+            {
+              "left": "s130",
+              "right": "s442",
+              "left_tokens": 6,
+              "right_tokens": 5,
+              "containment": [
+                {
+                  "direction": "right_in_left",
+                  "positions_1_based": [
+                    2
+                  ]
+                }
+              ],
+              "jaccard": 0.8823529411764706,
+              "left_number": 130,
+              "right_number": 442
+            },
+            {
+              "left": "s132",
+              "right": "s443",
+              "left_tokens": 8,
+              "right_tokens": 8,
+              "containment": [
+                {
+                  "direction": "left_in_right",
+                  "positions_1_based": [
+                    1
+                  ]
+                },
+                {
+                  "direction": "right_in_left",
+                  "positions_1_based": [
+                    1
+                  ]
+                }
+              ],
+              "jaccard": 1.0,
+              "left_number": 132,
+              "right_number": 443
+            }
+          ]
+        }
+      ],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    },
+    "train_vs_train": {
+      "strict": [],
+      "one_missing_id_per_step": [],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    },
+    "test_vs_test": {
+      "strict": [],
+      "one_missing_id_per_step": [],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    },
+    "ut_vs_train": {
+      "strict": [],
+      "one_missing_id_per_step": [],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    },
+    "ut_vs_test": {
+      "strict": [],
+      "one_missing_id_per_step": [],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    },
+    "ut_vs_ut": {
+      "strict": [],
+      "one_missing_id_per_step": [],
+      "strict_reverse": [],
+      "one_missing_id_per_step_reverse": []
+    }
+  }
+}

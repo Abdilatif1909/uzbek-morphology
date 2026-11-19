@@ -37,9 +37,9 @@ SHA-256 values were checked before and after. Their existing working-tree
 bytes still contain CRLF. Consequently Git reports 7 UzUDT and 2 UT files
 as modified; each reported file was compared with its HEAD blob after
 CRLF-to-LF conversion, and the bytes matched. This is a working-tree
-newline difference, not a local annotation edit. Do not silently restore or
-rewrite these files. Existing r2.19 UT raw validation still reports the
-CRLF FORMAT error.
+newline difference, not a local annotation edit. The historical r2.19 UT
+raw validation reported a CRLF FORMAT error. The later authorized LF
+restoration is recorded below.
 
 For a future setup script, configure the clone **before checkout**, e.g.:
 
@@ -51,6 +51,29 @@ git clone -c core.autocrlf=false https://github.com/UniversalDependencies/UD_Uzb
 Use fresh destinations only; pin and verify the chosen release commits,
 file hashes and LF endings after checkout. The future setup script is
 not yet implemented.
+
+### LF tiklash va SHA-256, 2026-11-19
+
+Foydalanuvchi ruxsati bilan ikkala klondagi modified fayllar tiklandi.
+Oldin `git diff --ignore-space-at-eol --exit-code` va har bir modified
+fayl uchun `working bytes.replace(CRLF, LF) == HEAD bytes` tekshirildi:
+UzUDT 7, UT 2 faylda mazmun farqi yo'q edi. `git checkout -- .` dan
+keyin ikkala klon `git status --porcelain` natijasi bo'sh; quyidagi
+fayllarda CRLF soni 0.
+
+| Raw fayl | LF SHA-256 |
+|---|---|
+| UzUDT train | `c1fb9548cbba34e3dddd5ca2af7d5eb3e37f1e8a6e640e29061ff5b9e581aa12` |
+| UzUDT test | `6a191e59b6cbaade250463109581e95350702eb85fff765f407eca00ed1937dc` |
+| UT test | `0a11276eed9f2d9332e211a7f2b7cde1b6532be44acf547679f914814d758808` |
+
+V3 split alohida vaqtinchalik joyda qayta yaratildi: 13 ta CoNLL-U
+faylning baytlari va manifestdagi output SHA-256 qiymatlari avvalgi V3
+bilan bir xil. Manifestning boshqa maydonlari ham teng; faqat uchta raw
+`raw_sha256` qiymati CRLF'dan LF'ga o'tgani uchun o'zgardi va V3
+manifestida yangi qiymatlar yozildi. V2 manifest tarixiy snapshot bo'lib,
+uning eski raw hashlari ataylab saqlangan. UT validator bu tiklashdan
+keyin qayta ishga tushirilmagan; avvalgi CRLF FORMAT natijasi tarixiy.
 
 ### 1. UD_Uzbek-UzUDT
 

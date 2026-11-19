@@ -136,11 +136,11 @@ def run(output):
                         "treebank_revision": REVISIONS[treebank]}
     if [len(data[k]) for k in ("train", "test", "ut")] != [483, 201, 500]:
         raise ValueError("Unexpected release sentence counts")
-    excluded = {"s130", "s132"}
+    excluded = {"s129", "s130", "s132"}
     if {r["id"] for r in data["test"] if r["id"] in excluded} != excluded:
-        raise ValueError("Expected s130 and s132 not found")
-    if not {"s442", "s443"} <= {r["id"] for r in data["train"]}:
-        raise ValueError("Expected s442 and s443 not found")
+        raise ValueError("Expected s129, s130 and s132 not found")
+    if not {"s441", "s442", "s443"} <= {r["id"] for r in data["train"]}:
+        raise ValueError("Expected s441, s442 and s443 not found")
     data["test"] = [r for r in data["test"] if r["id"] not in excluded]
     folds, group_count = make_folds(data["train"])
     outputs = {"uzudt_train.conllu": data["train"],
@@ -160,6 +160,34 @@ def run(output):
     overlaps = {f"{a}_vs_{b}": pairs(data[a], data[b])
                 for a, b in (("train", "test"), ("train", "ut"), ("test", "ut"))}
     overlaps["train_internal"] = pairs(data["train"], data["train"], same=True)
+    audit_path = ROOT / "results" / "containment_block_audit_v3.json"
+    audit_text = audit_path.read_text(encoding="utf-8")
+    audit = json.loads(audit_text)
+    if (audit["release"] != "UD r2.19"
+            or audit["normalized_source_sha256"] != {key: value[2] for key, value in SOURCES.items()}
+            or audit["v3_test_excluded"] != sorted(excluded)):
+        raise ValueError("Containment audit does not match the selected release and split")
+    fold_by_id = {r["id"]: i for i, fold in enumerate(folds, 1) for r in fold}
+    test_by_id = {r["id"]: r for r in data["test"]}
+    train_by_id = {r["id"]: r for r in data["train"]}
+    comparisons = audit["comparisons_containment_or_jaccard_at_least_0.6"]
+    test_flags = [item for item in comparisons["test_vs_train"] if item["left"] in test_by_id]
+    cross_fold_flags = [item for item in comparisons["train_vs_train"]
+                        if fold_by_id[item["left"]] != fold_by_id[item["right"]]]
+    for item in test_flags:
+        score = similarity(test_by_id[item["left"]]["text"],
+                           train_by_id[item["right"]]["text"])
+        if score != item["jaccard"]:
+            raise ValueError("Stale test/train audit score")
+    for item in cross_fold_flags:
+        score = similarity(train_by_id[item["left"]]["text"],
+                           train_by_id[item["right"]]["text"])
+        if (item["left_fold"] != fold_by_id[item["left"]]
+                or item["right_fold"] != fold_by_id[item["right"]]
+                or score != item["jaccard"]):
+            raise ValueError("Stale cross-fold audit")
+    if not any(item["left"] == "s110" and item["right"] == "s438" for item in test_flags):
+        raise ValueError("Expected s110/s438 audit flag not found")
     output.mkdir(parents=True)
     entries = {}
     for name, records in outputs.items():
@@ -169,12 +197,20 @@ def run(output):
                          "sha256": hashlib.sha256(payload).hexdigest(),
                          "sent_ids": [r["id"] for r in records]}
     manifest = {
-        "version": "v2", "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
+        "version": "v3", "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
         "similarity": "R1/R2, whitespace collapse, casefold, character 3-gram set Jaccard",
         "threshold": THRESHOLD, "grouping": "connected components; seeded shuffle and greedy balancing",
         "train_group_count": group_count, "fold_summary": fold_info,
         "excluded_from_primary_test": sorted(excluded), "sources": sources, "files": entries,
         "overlaps": overlaps,
+        "review_flags": {
+            "audit_path": "results/containment_block_audit_v3.json",
+            "audit_sha256_lf": hashlib.sha256(audit_text.encode("utf-8")).hexdigest(),
+            "test_vs_train": test_flags,
+            "cross_fold_train": cross_fold_flags,
+            "s110_s438_note": "Near pair; word forms differ (aytganini/aytganlarini, xalqi/xalq).",
+            "policy": "Flag only; further exclusions or fold changes require user approval.",
+        },
         "overlap_policy": "flag only; do not remove additional source sentences",
         "license": "CC BY-SA 4.0; retain source attribution and license notices",
         "source_urls": ["https://github.com/UniversalDependencies/UD_Uzbek-UzUDT",
@@ -187,4 +223,4 @@ def run(output):
 
 
 if __name__ == "__main__":
-    run(ROOT / "data" / "splits" / "v2")
+    run(ROOT / "data" / "splits" / "v3")
