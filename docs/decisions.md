@@ -12,6 +12,8 @@ Raw treebank fayllari manba nusxasi bo'lib qoladi; hosila va tuzatishlar
 alohida, versiyalangan joyda saqlanadi. Dalil: [data_sources.md](data_sources.md),
 raw nusxalar tekshirilgan commitlar UzUDT `186b97a5fbc6d06ed22f8d941bd45c30c5528bc9`
 va UT `65cbf83058a121826ca30cd3bb33e6c48bec81a9`.
+2026-11-19 da foydalanuvchi UT klonini `r2.19` tagiga o'tkazishga
+ruxsat berdi; yangi pin [data_sources.md](data_sources.md) da.
 
 ### C2. Tashqi korpus reviziyasi
 
@@ -70,8 +72,10 @@ deb yozadi; UT README 2.15 initial release deydi. Bu tarihiy metadata
 lokal fayl snapshotini o'zi aniqlamaydi; tag/blob tekshiruvi esa v2.18
 snapshotiga mos kelishini ko'rsatadi. 2026-11-19 holatida UD v2.19
 rasmiy relizi e'lon qilingan, lekin loyiha klonlari v2.18 ma'lumot
-snapshotiga mos. Dalil: [treebank reliz auditi](treebank_release_audit.md),
-mahalliy pin commitlar va `r2.18` taglar.
+snapshotiga mos edi. Endi `r2.19` tanlangan: UzUDT ma'lumotlari
+o'zgarmagan, UT r2.19 ga o'tkazilgan. Dalil:
+[treebank reliz auditi](treebank_release_audit.md) va
+[data_sources.md](data_sources.md).
 
 ### C8. Relizlararo matn mosligi va UDPipe leakage qayta hisobi
 
@@ -93,12 +97,13 @@ va [treebank auditi](treebank_release_audit.md).
 ### C9. UT `obl` holati va gold annotation
 
 Gold treebank yozuvlari o'zgartirilmaydi. Asosiy UT natijasi tanlangan
-relizdagi **as released** annotation bo'yicha beriladi; 47 `obl` holati
-uchun o'zgarish faqat alohida sensitivity analysis sifatida ko'rilishi
-mumkin. Raw UT fayliga yoki gold annotationga tuzatish kiritilmaydi.
+r2.19 relizidagi **as released** annotation bo'yicha beriladi; r2.18
+bilan sensitivity analysis alohida ko'rilishi mumkin. Raw UT fayliga
+mahalliy gold tuzatish kiritilmaydi.
 Dalil: [validator auditi](sampling_v3_audit.md) va r2.18/r2.19
-[reliz taqqoslash](treebank_release_audit.md); r2.19 upstream'da 47
-`DEPREL` qiymati `obl` dan `nmod` ga o'zgargan.
+[reliz taqqoslash](treebank_release_audit.md); r2.19 upstream'da 45 ta
+`obl` → `nmod`, 2 ta `obl` → `advcl` o'zgarishi bor. Avvalgi
+47 ta `obl` → `nmod` degan xulosa tuzatildi.
 
 ### C10. Parser baseline va tayyor modeldan foydalanish
 
@@ -124,11 +129,14 @@ keyingi, alohida tajriba sifatida ko'rilishi mumkin. Dalil:
 [pilot protokoli](pilot_protocol.md), [annotation rejasi](annotation_plan.md)
 va foydalanuvchi tasdig'i.
 
+### C13. Reliz va cross-validation parametrlari
+
+Foydalanuvchi UD `r2.19`, `K=5` va `seed=42` ni tasdiqladi.
+Dalil: 2026-11-19 dagi foydalanuvchi ko'rsatmasi;
+[reliz auditi](treebank_release_audit.md).
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
-- Treebank data relizi: r2.18 yoki r2.19. r2.19 UzUDT r2.18 bilan bir xil,
-  UT'da esa 47 `DEPREL` o'zgarishi bor; tanlov hali ochiq.
-- Splitdagi cross-validation fold soni va seed; split hali yaratilmagan.

@@ -65,3 +65,36 @@ natijalari aynan bir xil emas, satr yakuni formati farq qiladi.
 To'liq loglar lokal va gitga kirmaydi; tashqi validator va dependency
 papkalari sessiya saqlash muddatiga bog'liq. Keyingi takrorlashda commit
 va yuqoridagi versiyalarni qayta olish kerak.
+
+## r2.18 va r2.19 qayta validatsiyasi
+
+2026-11-19: rasmiy `tools` [r2.19 tagi](https://github.com/UniversalDependencies/tools/tree/r2.19),
+commit `c616a8ce0e2a54af6864157bd747db640cbb281e`; `--lang uz --level 5
+--max-err 0`. Oldingi va yangi nusxalar bir xil validator bilan tekshirildi.
+UT r2.18 raw Git blobidan LF bilan olindi; lokal r2.19 raw Windows CRLF.
+Normalizatsiyalangan nusxalar LF. Loglar `data/external/ud-validation-r219/`
+da, Git'dan tashqarida.
+
+| Treebank / split | Reliz va nusxa | FORMAT | SYNTAX | WARNING | Exit |
+|---|---|---:|---:|---:|---:|
+| UzUDT train | r2.18 / r2.19 raw | 1 | 0 | 0 | 1 |
+| UzUDT train | r2.18 / r2.19 normalized | 0 | 0 | 0 | 0 |
+| UzUDT test | r2.18 / r2.19 raw | 1 | 0 | 0 | 1 |
+| UzUDT test | r2.18 / r2.19 normalized | 0 | 0 | 0 | 0 |
+| UT test | r2.18 raw LF / normalized | 0 | 48 | 45 | 1 |
+| UT test | r2.19 raw CRLF | 1 | 1 | 45 | 1 |
+| UT test | r2.19 normalized | 0 | 1 | 45 | 1 |
+
+UT r2.18 da `obl-should-be-nmod` 47 va `too-many-objects` 1;
+r2.19 da birinchisi 0, ikkinchisi 1. Ikkala relizda
+`verbform-fin-without-mood` 22 va `pron-det-without-prontype` 23.
+UT DEPREL `obl` 602 → 555, `nmod` 350 → 395. Bevosita token
+solishtiruvida 45 ta `obl` → `nmod`, 2 ta `obl` → `advcl`.
+
+Yangi normalizatsiya hisoboti [JSON](../results/apostrophe_report_r219.json)
+va [CSV](../results/apostrophe_changes_r219.csv) da. Uchala fayl
+`conllu` bilan o'qildi, token/gap soni va annotation maydonlari saqlandi.
+Yangi [dataset auditi](../results/dataset_audit_r219.md) va schema
+comparison [1](../results/schema_comparison_r219.md),
+[2](../results/schema_comparison2_r219.md),
+[3](../results/schema_comparison_part3_r219.md) alohida nomlarda saqlandi.

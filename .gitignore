@@ -14,3 +14,6 @@ data/external/
 
 # Local manual-annotation pilot outputs; do not commit.
 data/pilot/
+
+# Split manifests are tracked; derived CoNLL-U data stays local.
+data/splits/*.conllu

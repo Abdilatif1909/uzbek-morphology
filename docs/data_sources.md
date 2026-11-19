@@ -5,8 +5,8 @@
 | Item | Value |
 |---|---|
 | OS | Windows |
-| Python (project venv) | 3.12.10 (`py -3.12 -m venv .venv`) |
-| Python (system default, not used) | 3.14.8 |
+| Python (project venv) | 3.12.10 (`venv\Scripts\python.exe`) |
+| Python (PATH default, 2026-11-19) | `C:\Python315\python.exe`; no `conllu` module |
 | git | 2.56.0.windows.4 (installed via winget) |
 | conllu | 6.0.0 |
 | pandas | 3.1.1 |
@@ -14,17 +14,27 @@
 | python-dateutil | 4.0.0 (pandas dependency) |
 | tzdata | 2026.6 (pandas dependency) |
 
-Package versions were taken from `pip freeze` in `.venv` and are recorded in `requirements.txt`. The audit script `src/audit_treebanks.py` uses only the standard library.
+The project environment is `venv`, not `.venv`. On 2026-11-19 the
+activated environment reported `conllu==6.0.0`; the unactivated PATH
+interpreter did not contain that module. The earlier missing-module
+finding therefore used the wrong interpreter. Recorded pinned versions
+are in `requirements.txt`. The audit script uses only the standard library.
 
 ## Data Repositories
 
 Both repositories were cloned with `git clone` (default branch, full history) on 2026-11-10 into `data/raw/`.
+
+2026-11-19: UD `r2.19` is selected. UT was checked out at its
+`r2.19` tag; UzUDT remains at its original local HEAD, whose CoNLL-U
+blobs match the identical `r2.18` and `r2.19` tag commits.
+The historical local pins below are retained for the `r2.18` snapshot.
 
 ### 1. UD_Uzbek-UzUDT
 
 - Repository URL: https://github.com/UniversalDependencies/UD_Uzbek-UzUDT
 - Branch: `master`
 - Commit hash: `186b97a5fbc6d06ed22f8d941bd45c30c5528bc9`
+- `r2.18` and `r2.19` tag commit: `170a1b303619b58273b4bc84fe45c241a039101f`
 - Commit date: 2026-05-06T13:53:31+02:00
 - Clone date: 2026-11-10
 - `.conllu` files:
@@ -36,11 +46,13 @@ Both repositories were cloned with `git clone` (default branch, full history) on
 ### 2. UD_Uzbek-UT
 
 - Repository URL: https://github.com/UniversalDependencies/UD_Uzbek-UT
-- Branch: `master`
-- Commit hash: `65cbf83058a121826ca30cd3bb33e6c48bec81a9`
-- Commit date: 2026-05-06T13:53:28+02:00
+- Current checkout: detached at `r2.19`
+- Historical local commit, `r2.18` data snapshot: `65cbf83058a121826ca30cd3bb33e6c48bec81a9`
+- Historical `r2.18` tag commit: `7e326ddd6e911273d0d477eb222a3a584bd8e7f2`
+- Current `r2.19` checkout: `95d31e8a28d999365c5f241d6a2731745ce70234`
+- Historical local commit date: 2026-05-06T13:53:28+02:00
 - Clone date: 2026-11-10
-- `.conllu` files:
+- Historical `.conllu` file:
   - `uz_ut-ud-test.conllu` (376298 bytes)
 - LICENSE: `LICENSE.txt`, CC BY-SA 4.0 (text read from the file)
 - README version line: not verified (README states `License: CC BY-SA 4.0`; no version string found)

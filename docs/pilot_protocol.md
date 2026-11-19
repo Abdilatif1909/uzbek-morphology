@@ -1,7 +1,8 @@
 # Manual-first pilot protokoli
 
 Holat: pilot material tayyor; qo'lda annotatsiya hali boshlanmagan.
-Annotation vositasi o'rnatilmagan va split yaratilmagan.
+Annotation vositasi o'rnatilmagan. r2.19 split alohida yaratilgan;
+pilot unga kiritilmagan.
 
 ## Namuna va fayllar
 
@@ -30,6 +31,24 @@ Bu HF pilot namunasida Wikipedia sahifa nomi, page revision ID yoki
 permalink attributioni yo'q; saqlangan dataset revisioni Wikipedia
 revisioni emas. Shuning uchun fayllar pipeline va ichki annotatsiya
 jarayoni uchun; ochiq tarqatiladigan gold dataset emas.
+
+[Annotatsiya qo'llanmasi v0](annotation_guideline_v0.md) UzUDT r2.19
+train misollariga asoslanadi; noaniq holatlarni jurnalga yozing.
+
+## ConlluEditor tayyorligi
+
+2026-11-19: `java` PATH'da topilmadi, `JAVA_HOME` bo'sh va tekshirilgan
+standart Java kataloglari hamda JavaSoft registry kalitlarida runtime
+topilmadi. Boshqa joyda runtime yo'qligi to'liq isbotlanmagan.
+ConlluEditor o'rnatilmadi; round-trip va arxiv SHA-256 tekshirilmadi.
+
+Keyingi qadamlar: JRE 17+ mavjudligini `java -version` bilan tekshirish;
+kerak bo'lsa foydalanuvchi tanlagan ishonchli manbadan JRE o'rnatish;
+[rasmiy 3.1.1 relizini](https://github.com/Orange-OpenSource/conllueditor/releases/tag/V3.1.1)
+loyiha tashqarisiga olish va SHA-256 hisoblash; UzUDT train nusxasida
+bitta gapni saqlab, asl nusxa bilan bayt va annotation diff qilish.
+Pilot skeletini bu sinovda ochmaslik kerak. Litsenziya: BSD 3-Clause
+([rasmiy repo](https://github.com/Orange-OpenSource/conllueditor)).
 
 ## Ish tartibi
 

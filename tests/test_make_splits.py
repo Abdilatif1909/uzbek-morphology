@@ -1,0 +1,94 @@
+import contextlib
+import hashlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from conllu import parse_incr
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import make_splits
+
+
+def record(sid, text):
+    return {"id": sid, "text": text, "raw_text": text, "tokens": 1, "block": ""}
+
+
+class SplitTests(unittest.TestCase):
+    def test_connected_duplicates_stay_together(self):
+        records = [record(str(i), str(i)) for i in range(7)]
+        matches = [
+            {"left": "0", "right": "1"},
+            {"left": "1", "right": "2"},
+        ]
+        with patch.object(make_splits, "pairs", return_value=matches):
+            folds, groups = make_splits.make_folds(records, seed=42, count=3)
+            again, _ = make_splits.make_folds(records, seed=42, count=3)
+        self.assertEqual(groups, 5)
+        self.assertEqual(folds, again)
+        self.assertTrue(any({"0", "1", "2"} <= {r["id"] for r in f} for f in folds))
+        self.assertEqual(sorted(r["id"] for f in folds for r in f), [str(i) for i in range(7)])
+
+    def test_normalization_and_near_overlap_are_reported(self):
+        left = [record("a", "O'zbekistondagi uzoq jumla.")]
+        right = [record("b", "Oʻzbekistondagi uzoq jumla.")]
+        matches = make_splits.pairs(left, right)
+        self.assertEqual(len(matches), 1)
+        self.assertFalse(matches[0]["raw_exact"])
+        self.assertEqual(matches[0]["jaccard"], 1.0)
+
+    def test_invalid_folds_and_duplicate_ids_rejected(self):
+        with self.assertRaises(ValueError):
+            make_splits.make_folds([record("a", "a")], count=2)
+        with self.assertRaises(ValueError):
+            make_splits.make_folds([record("a", "a"), record("a", "b")], count=2)
+
+    @unittest.skipUnless(
+        all((make_splits.ROOT / "data" / "normalized" / "r2.19" / tb / name).exists()
+            and (make_splits.ROOT / "data" / "raw" / tb / name).exists()
+            for tb, name, _ in make_splits.SOURCES.values()),
+        "Pinned local r2.19 treebanks are unavailable",
+    )
+    def test_release_outputs_and_determinism(self):
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first"
+            second = Path(directory) / "second"
+            with contextlib.redirect_stdout(io.StringIO()):
+                make_splits.run(first)
+                make_splits.run(second)
+            self.assertEqual(sorted(p.name for p in first.iterdir()),
+                             sorted(p.name for p in second.iterdir()))
+            for path in first.iterdir():
+                self.assertEqual(path.read_bytes(), (second / path.name).read_bytes())
+            manifest = json.loads((first / "manifest.json").read_text(encoding="utf-8"))
+            files = manifest["files"]
+            for name, metadata in files.items():
+                path = first / name
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), metadata["sha256"])
+                with path.open(encoding="utf-8") as handle:
+                    sentences = list(parse_incr(handle))
+                self.assertEqual(len(sentences), metadata["sentences"])
+                self.assertEqual(sum(sum(isinstance(token["id"], int) for token in sentence)
+                                     for sentence in sentences), metadata["tokens"])
+                self.assertEqual([s.metadata["sent_id"] for s in sentences], metadata["sent_ids"])
+            self.assertEqual([files[n]["sentences"] for n in
+                              ("uzudt_train.conllu", "uzudt_test.conllu", "ut_test.conllu")],
+                             [483, 200, 500])
+            self.assertIn("s443", files["uzudt_train.conllu"]["sent_ids"])
+            self.assertNotIn("s132", files["uzudt_test.conllu"]["sent_ids"])
+            validations = [files[f"fold{i}_valid.conllu"]["sent_ids"] for i in range(1, 6)]
+            self.assertEqual(sorted(sid for fold in validations for sid in fold),
+                             sorted(files["uzudt_train.conllu"]["sent_ids"]))
+            self.assertTrue(all(f["cross_fold_matches"] == 0 for f in manifest["fold_summary"]))
+            self.assertEqual(manifest["overlaps"]["train_vs_ut"], [])
+            self.assertEqual(manifest["overlaps"]["test_vs_ut"], [])
+            self.assertEqual([(x["left"], x["right"]) for x in manifest["overlaps"]["train_vs_test"]],
+                             [("s442", "s130")])
+
+
+if __name__ == "__main__":
+    unittest.main()

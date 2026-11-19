@@ -60,12 +60,9 @@ Bu cheklov [korpus rejasida](external_corpus_plan.md) qayd etilgan.
 
 Schema solishtirishdagi dalillar:
 
-Lokal treebank CoNLL-U fayllari `r2.18` tagining fayllari bilan bir xil;
-rasmiy UD reliz sahifasida v2.19 2026-11-15 relizi deb ko'rsatilgan.
-Shu sababli yangi gold uchun v2.19 guidelinesni yoki foydalanuvchi
-tanlagan boshqa aniq versiyani pin qilish variantlardan biri; v2.18
-data snapshot va v2.19 annotation guidelines ni aralashtirish qarori
-alohida qayd etilishi kerak. Reliz dalili:
+UD `r2.19` ma'lumot relizi tanlangan. UzUDT fayllari r2.18 bilan
+bir xil; UT r2.19 da 45 ta `obl` → `nmod` va 2 ta `obl` → `advcl`
+o'zgarishi mavjud. Reliz dalili:
 [treebank_release_audit.md](treebank_release_audit.md).
 
 * UzUDT README feature, lemma, UPOS va basic dependency UD asosida,
@@ -85,8 +82,9 @@ alohida qayd etilishi kerak. Reliz dalili:
   `yonayotgan` uchun `amod`/`acl`
   ([schema_comparison2](../results/schema_comparison2.md),
   [part 3](../results/schema_comparison_part3.md)).
-* UT raw validatorida 47 `obl-should-be-nmod`, 1 `too-many-objects`
-  bor ([validator hisoboti](validation_and_sample_v2.md)). Bu
+* UT r2.18 da validator 47 `obl-should-be-nmod` aniqlagan; r2.19 da
+  ushbu test hodisasi yo'q, 1 `too-many-objects` qolgan
+  ([validator hisoboti](validation_and_sample_v2.md)). Bu
   annotatsiya sxemasi haqida avtomatik hukm emas; har bir holatni
   annotatorlar UD qoidalari va o'zbek tili misollari bilan ko'rib
   chiqishi kerak.

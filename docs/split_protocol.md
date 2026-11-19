@@ -1,22 +1,21 @@
 # Data split va leakage nazorati protokoli
 
-Holat: data role qarorlari tasdiqlangan; split hali yaratilmagan,
-ma'lumot ko'chirilmagan va parser o'qitilmagan. Cross-validation
-parametrlari va treebank relizi ochiq qaror bo'lib qoladi.
+Holat: UD r2.19, `K=5`, `seed=42` tasdiqlangan va split yaratilgan.
+Parser o'qitilmagan.
 
 ## 1. Ma'lumot rollari
 
 | Manba | Roli | Dalil | Xavf va cheklov |
 |---|---|---|---|
-| UzUDT `r2.18` train (483 gap) | Asosiy gold train manbasi; hozircha o'zgarmaydi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
-| UzUDT `r2.18` test (201 gap) | Tasdiqlangan: `s132` final test hisobidan chiqariladi, 200 gap baholanadi | [V3 auditi](sampling_v3_audit.md), [qarorlar jurnali](decisions.md) | `s132` faylda qoladi, faqat test hisobidan chiqariladi; `s443` train'da qoladi |
-| UT test (500 gap; reliz tanlanmagan) | Faqat qo'shimcha test; hech qachon train/dev emas; main result `as released` | [Data source qaydlari](data_sources.md), [schema comparison](../results/schema_comparison.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi. 47 `obl` holati gold'da o'zgartirilmaydi; sensitivity analysis alohida bo'lishi mumkin |
+| UzUDT `r2.19` train (483 gap) | Asosiy gold train manbasi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison_r219.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
+| UzUDT `r2.19` test (201 gap) | `s132` final testdan chiqarilgan, 200 gap baholanadi | [V3 auditi](sampling_v3_audit.md), [qarorlar jurnali](decisions.md) | `s132` manba faylda qoladi; `s443` train'da qoladi |
+| UT `r2.19` test (500 gap) | Faqat qo'shimcha test; train/dev emas; `as released` | [Data source qaydlari](data_sources.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi |
 | Keyinchalik yaratiladigan Wikipedia gold | Alohida, provenance saqlangan gold to'plam; testga qo'shilmaydi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
 | Parser yoki avtomatik vosita chiqargan silver | Faqat alohida, tasdiqlangan train tajribasi | [Silver vositalar tahlili](silver_tools.md) | Dev/testga kiritilmaydi; gold natijasi deb berilmaydi |
 
 ### UzUDT test varianti
 
-Tasdiqlangan asosiy baholash to'plami — r2.18 UzUDT testidan `s132`ni
+Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s132`ni
 chiqarib tashlagan 200 gap. Train to'plamidagi `s443` o'zgarishsiz qoladi.
 `s132` raw yoki normallashtirilgan fayldan o'chirilmaydi; keyinchalik
 split manifestida `excluded_from_primary_test` kabi maqom bilan belgilanadi.
@@ -35,7 +34,7 @@ train to'plamida `K=5` cross-validation. Har bir fold taxminan 96–97
 gapni validatsiyaga, 386–387 gapni fold-train qismiga qoldiradi. Bu
 train to'plami kichik bo'lganda bitta doimiy dev qismiga ko'p ma'lumot
 ajratmasdan, bir nechta validation natijasini ko'rish imkonini beradi.
-`K=5` — asoslangan taklif, foydalanuvchi tasdig'i kerak.
+`K=5` va `seed=42` foydalanuvchi tomonidan tasdiqlangan.
 
 Tartib:
 
@@ -43,8 +42,7 @@ Tartib:
    normalizatsiyasidan keyin teng va yaqin dublikatlarni qidirish.
 2. Bir xil gap yoki tasdiqlangan dublikatlar topilsa, ularni alohida
    foldlarga bo'lmasdan bitta guruhda saqlash.
-3. Foldlarni seed bilan yaratish; seed qiymati splitdan oldin tanlanib,
-   versiyalangan manifest/config'da yoziladi. Hozir seed belgilanmagan.
+3. Foldlarni `seed=42` bilan yaratish; qiymat manifestda yoziladi.
 4. Har bir foldda hyperparameter/model tanlashni fold-train qismida
    bajarib, fold-validatsiya ko'rsatkichlarini qayd etish.
 5. Tanlovni besh fold natijalarining o'rtacha va tarqalishiga tayash.
@@ -68,23 +66,24 @@ natijasi deb nomlanmaydi.
 UT'ning 500 gapi qo'shimcha test sifatida alohida saqlanadi; train/dev
 va hyperparameter tanlashda ishlatilmaydi. Main result tanlangan
 relizdagi `as released` annotation bilan beriladi; gold o'zgartirilmaydi.
-47 `obl` holati uchun sensitivity analysis bo'lsa, alohida ko'rsatiladi.
+r2.18 dagi 47 ta validator hodisasi r2.19 da qolmagan; oldingi reliz
+bilan sensitivity analysis bo'lsa, alohida ko'rsatiladi.
 Natijalar UzUDT natijasiga qo'shilmaydi yoki bitta umumiy ko'rsatkichga
 birlashtirilmaydi.
 
 **Dalil:** UT klonida faqat test split bor, `XPOS` mavjud emas va
-[schema comparison](../results/schema_comparison.md) UzUDT bilan
-relation/FEATS farqlarini qayd etadi. Raw UT validator hisobotida
-47 `obl-should-be-nmod` tavsiyasi bor
-([sampling auditi](sampling_v3_audit.md)).
+[schema comparison](../results/schema_comparison_r219.md) UzUDT bilan
+relation/FEATS farqlarini qayd etadi. UT r2.18 validator hisobotidagi
+47 `obl-should-be-nmod` hodisasi r2.19 da qolmagan
+([validator qaydi](validation_and_sample_v2.md)).
 
 **Xavf:** UzUDT sxemasida o'qitilgan modelni UT'da tekshirish LAS'ga
 label-sxema farqlarini qo'shib yuboradi. UAS va LAS alohida beriladi.
 Canonical mapping faqat alohida evaluation view'da ishlatilishi mumkin;
 as-released gold va natija o'zgarmaydi. UT natijasiga qarab model
-tanlash ham test leakage hisoblanadi. r2.18/r2.19 relizlarining
-selection qarori ochiq; r2.19 UT'da 47 `DEPREL` `obl` → `nmod`
-o'zgarishi bor ([release audit](treebank_release_audit.md)).
+tanlash ham test leakage hisoblanadi. r2.19 UT'da 45 ta `obl` → `nmod`
+va 2 ta `obl` → `advcl` o'zgarishi bor
+([release audit](treebank_release_audit.md)).
 
 ## 4. Yangi Wikipedia gold gaplar
 
@@ -126,8 +125,7 @@ Har bir split yaratilishidan avval va keyin quyidagilar tekshiriladi:
 2. R1/R2 apostrof normalizatsiyasidan keyin teng gaplar
    ([normalizatsiya moduli](../src/normalize_apostrophes.py)).
 3. Bo'shliq va Unicode belgilariga chidamli yaqin dublikatlar; masalan,
-   belgi n-gram Jaccard. Threshold oldindan tanlanadi va qayd etiladi;
-   hozir threshold belgilanmagan.
+   belgi 3-gram Jaccard. Threshold `>= 0.85`.
 4. Wikipedia gold uchun page/revision darajasidagi train-evaluation
    kesishuvlari.
 5. Yakuniy manifestdagi train/dev/test ID'lari, manba, sxema, seed,
@@ -176,8 +174,24 @@ subseti uchun modelning dev ID ro'yxati topilmagan.
 | Ochiq parserlarni tasdiqlangan splitda qayta o'qitish | [Silver vositalar tahlili](silver_tools.md) va yuqoridagi split rollari | Litsenziya, treebank sxemasi, seed, versiya va hyperparameter oldindan qayd etiladi; testga moslash taqiqlanadi |
 | UT'ni qo'shimcha test sifatida alohida ko'rsatish | UT faqat test, sxema farqlari mavjud | LAS schema mapping'ga sezgir; mapping variantlari alohida va oldindan belgilangan bo'lishi kerak |
 
-Hech bir split yoki parser treningi bajarilmagan. Cross-validation `K`
-va seed, treebank data relizi, Wikipedia gold'ni train'ga qo'shish va
-Jaccard threshold hali tasdiqlanmagan. `s132`ni chiqarish, UT `as released`
-qarori va baseline parserlarni tasdiqlangan splitda qayta o'qitish
-qarorlari qabul qilingan.
+## 7. Yaratilgan split va aniqlangan cheklov
+
+[Manifest](../data/splits/manifest.json) va
+[skript](../src/make_splits.py): train 483, test 200, UT test 500.
+Train ichida 483 ta connected-component guruh; validation foldlar
+97, 97, 97, 96, 96 gap. Har bir fold train/validation kesishuvi
+exact va threshold bo'yicha 0.
+
+UzUDT train `s442` va test `s130` orasida bitta yaqin juft bor:
+casefold, R1/R2 va whitespace collapse'dan keyingi character 3-gram
+Jaccard `0.88235294`. Gaplardan biri boshlang'ich tire bilan farqlanadi.
+Raw yoki normalized exact match emas. Bu potentsial leakage; tasdiqlangan
+483/200 tarkibni saqlash uchun avtomatik chiqarilmadi. UzUDT train–UT
+va UzUDT test–UT bo'yicha bunday juft yo'q. Hisoblar juftliklar soni,
+yaqinlik mazmuniy aynanlik isboti emas.
+
+CoNLL-U splitlar Git'dan tashqarida; kichik bo'lsa ham manba matni va
+CC BY-SA 4.0 attribution talablarini qayta tarqatishda saqlash kerak.
+Manifest manba URL, reviziya, hash va litsenziya qaydini beradi.
+Splitlar normallashtirilgan fayllardan yaratiladi; raw manbalar saqlanadi.
+Wikipedia gold'ni train'ga qo'shish alohida tasdiqlanishi kerak.

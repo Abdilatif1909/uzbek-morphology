@@ -1,7 +1,9 @@
 # Raw treebank releasini taqqoslash
 
-Tekshiruv sanasi: 2026-11-19. Raw fayllar va treebank Git klonlari
-o'zgartirilmagan.
+Tekshiruv sanasi: 2026-11-19. Ushbu dastlabki taqqoslashda raw fayllar
+va treebank Git klonlari o'zgartirilmagan. Keyinchalik foydalanuvchi
+ruxsati bilan UT kloni r2.19 ga o'tkazildi; yangi pin
+[data_sources.md](data_sources.md) da.
 
 ## Klonlar va UD relizi
 
@@ -104,7 +106,10 @@ bo'yicha taqqoslandi.
 
 UzUDT uchun r2.19 tagi r2.18 bilan ayni commitga ishora qiladi; ikkala
 splitda gap yoki token annotation farqi topilmadi. UT'da 44 gapning 47
-tokenida `DEPREL` `obl` dan `nmod` ga o'zgargan. `FORM`, `LEMMA`,
+tokenida `DEPREL` o'zgargan: 45 ta `obl` → `nmod` va 2 ta
+`obl` → `advcl` (sent_id `10`, token `11`; sent_id `39`, token `5`).
+Oldingi hisobotdagi 47 ta `obl` → `nmod` xulosasi noto'g'ri edi.
+`FORM`, `LEMMA`,
 `UPOS`, `FEATS` va `HEAD` farqi topilmadi. Bu upstream r2.19 farqi;
 lokal raw fayllarga tuzatish kiritilmagan.
 

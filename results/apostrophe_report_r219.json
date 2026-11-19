@@ -1,0 +1,65 @@
+{
+  "counts_per_field": {
+    "UD_Uzbek-UT": {
+      "FORM": {
+        "unchanged": 5929,
+        "flagged": 0,
+        "changed": 1
+      },
+      "LEMMA": {
+        "unchanged": 5929,
+        "flagged": 0,
+        "changed": 1
+      },
+      "# text": {
+        "unchanged": 499,
+        "flagged": 0,
+        "changed": 1
+      }
+    },
+    "UD_Uzbek-UzUDT": {
+      "FORM": {
+        "unchanged": 7269,
+        "flagged": 2,
+        "changed": 313
+      },
+      "LEMMA": {
+        "unchanged": 7268,
+        "flagged": 1,
+        "changed": 314
+      },
+      "# text": {
+        "unchanged": 452,
+        "flagged": 2,
+        "changed": 232
+      }
+    }
+  },
+  "checks": {
+    "data\\raw\\UD_Uzbek-UT\\uz_ut-ud-test.conllu": {
+      "sentences": 500,
+      "regular_tokens": 5930,
+      "unchanged_annotations": true,
+      "text_form_ordered_match": true,
+      "conllu_parse": true,
+      "idempotent": true
+    },
+    "data\\raw\\UD_Uzbek-UzUDT\\uz_uzudt-ud-test.conllu": {
+      "sentences": 201,
+      "regular_tokens": 2140,
+      "unchanged_annotations": true,
+      "text_form_ordered_match": true,
+      "conllu_parse": true,
+      "idempotent": true
+    },
+    "data\\raw\\UD_Uzbek-UzUDT\\uz_uzudt-ud-train.conllu": {
+      "sentences": 483,
+      "regular_tokens": 5442,
+      "unchanged_annotations": true,
+      "text_form_ordered_match": true,
+      "conllu_parse": true,
+      "idempotent": true
+    }
+  },
+  "validator": "Normalizer does not invoke UD validation; separate r2.19 validator results: docs/validation_and_sample_v2.md"
+}
