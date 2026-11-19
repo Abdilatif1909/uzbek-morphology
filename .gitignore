@@ -7,3 +7,7 @@ __pycache__/
 data/raw/UD_Uzbek-UT/
 data/raw/UD_Uzbek-UzUDT/
 docs/ext_list_May_2026.xlsx
+
+# Local derived corpora: rebuild from pinned sources rather than commit text.
+data/normalized/
+data/external/

@@ -1,0 +1,985 @@
+treebank,file,sent_id,token_id,column,old,new,rule,char_index,old_char,new_char
+UD_Uzbek-UT,uz_ut-ud-test.conllu,175,,# text,Ularning axborot texnologiyalari va kommunikatsiyalarini oʼrganishga qiziqishi ham buning yaqqol dalilidir.,Ularning axborot texnologiyalari va kommunikatsiyalarini oʻrganishga qiziqishi ham buning yaqqol dalilidir.,R1,58,ʼ,ʻ
+UD_Uzbek-UT,uz_ut-ud-test.conllu,175,6,FORM,oʼrganishga,oʻrganishga,R1,1,ʼ,ʻ
+UD_Uzbek-UT,uz_ut-ud-test.conllu,175,6,LEMMA,oʼrgan,oʻrgan,R1,1,ʼ,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s13,,# text,dehqonga ma'qul boʻlibdi .,dehqonga maʼqul boʻlibdi .,R1,11,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s13,2,FORM,ma'qul,maʼqul,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s13,2,LEMMA,ma'qul,maʼqul,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,,# text,"- aytganingizdek bo'lsin , - debdi bola miyig'ida kulib .","- aytganingizdek boʻlsin , - debdi bola miyigʻida kulib .",R1,19,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,,# text,"- aytganingizdek bo'lsin , - debdi bola miyig'ida kulib .","- aytganingizdek boʻlsin , - debdi bola miyigʻida kulib .",R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,3,FORM,bo'lsin,boʻlsin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,3,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,8,FORM,miyig'ida,miyigʻida,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s27,8,LEMMA,miyig',miyigʻ,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s36,,# text,"bola rozilik bildiribdi : - aytganingizdek bo'lsin , - debdi .","bola rozilik bildiribdi : - aytganingizdek boʻlsin , - debdi .",R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s36,7,FORM,bo'lsin,boʻlsin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s36,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s39,,# text,"u yetishtirilgan hamma piyozni yigʻib olmoqchi bo'lgan ekan , bola shartnomani koʻrsitib turib debdi .","u yetishtirilgan hamma piyozni yigʻib olmoqchi boʻlgan ekan , bola shartnomani koʻrsitib turib debdi .",R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s39,7,FORM,bo'lgan,boʻlgan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s39,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,,# text,yana yutqizib qo'ygan boy dardga chiday olmay uyiga ketibdi betob  bo'lib qolibdi va uzoq oʻtmay vafot etibdi .,yana yutqizib qoʻygan boy dardga chiday olmay uyiga ketibdi betob  boʻlib qolibdi va uzoq oʻtmay vafot etibdi .,R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,,# text,yana yutqizib qo'ygan boy dardga chiday olmay uyiga ketibdi betob  bo'lib qolibdi va uzoq oʻtmay vafot etibdi .,yana yutqizib qoʻygan boy dardga chiday olmay uyiga ketibdi betob  boʻlib qolibdi va uzoq oʻtmay vafot etibdi .,R1,69,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,3,FORM,qo'ygan,qoʻygan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,3,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,11,FORM,bo'lib,boʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s43,11,LEMMA,bo‘l,boʻl,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s46,,# text,"muammolarga boʻlgan qarashimiz va hal qilish usulimiz oʻxshash bo'lmaganligidan , koʻp hallarda natijasi oʻxshash boʻlmaydi .","muammolarga boʻlgan qarashimiz va hal qilish usulimiz oʻxshash boʻlmaganligidan , koʻp hallarda natijasi oʻxshash boʻlmaydi .",R1,65,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s46,9,FORM,bo'lmaganligidan,boʻlmaganligidan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s46,9,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s48,,# text,"ular bizga muammolarga qanday qarash , qanday o'ylashni aytib beradi .","ular bizga muammolarga qanday qarash , qanday oʻylashni aytib beradi .",R1,47,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s48,8,FORM,o'ylashni,oʻylashni,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s48,8,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s49,,# text,"qani , biz koʻproq oʻqib , koʻproq o'ylab qaraylik .","qani , biz koʻproq oʻqib , koʻproq oʻylab qaraylik .",R1,36,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s49,8,FORM,o'ylab,oʻylab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s49,8,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s54,9,LEMMA,cho‘l,choʻl,R1,3,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s63,,# text,"u tojikistan , afg'oniston , pokistan , qirgʻizston , hindiston singari besh mamlakat bilan chegaralangan .","u tojikistan , afgʻoniston , pokistan , qirgʻizston , hindiston singari besh mamlakat bilan chegaralangan .",R1,18,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s63,4,FORM,afg'oniston,afgʻoniston,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s63,4,LEMMA,afg'oniston,afgʻoniston,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s65,,# text,"meva turining koʻpligi , ta'mining oʻzgachaligi bilan yana « meva makoni » degan nomi bor .","meva turining koʻpligi , taʼmining oʻzgachaligi bilan yana « meva makoni » degan nomi bor .",R1,27,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s65,5,FORM,ta'mining,taʼmining,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s65,5,LEMMA,ta'm,taʼm,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s66,,# text,"qashqarda yana yusuf xos hojib , mahmud qoshg'ariy singari jahonga mashhur allomalarning  maqbaralari , jome masjidlari , oppoq xoja mazori , toshshahar singari yodgorliklar bor .","qashqarda yana yusuf xos hojib , mahmud qoshgʻariy singari jahonga mashhur allomalarning  maqbaralari , jome masjidlari , oppoq xoja mazori , toshshahar singari yodgorliklar bor .",R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s66,8,FORM,qoshg'ariy,qoshgʻariy,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s66,8,LEMMA,qoshg'ariy,qoshgʻariy,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s68,,# text,"mamkap guli yumulib qolgan boʻlsa , oltin rangli barglarini o'rab olar ekan - da , yaylov yashil rangga qaytar ekan .","mamkap guli yumulib qolgan boʻlsa , oltin rangli barglarini oʻrab olar ekan - da , yaylov yashil rangga qaytar ekan .",R1,61,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s68,5,LEMMA,bo‘l,boʻl,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s68,10,FORM,o'rab,oʻrab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s68,10,LEMMA,o‘ra,oʻra,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s72,,# text,"u biz bilan birga uxlaydigan , birga o'rnidin turadigan boʻldi .","u biz bilan birga uxlaydigan , birga oʻrnidin turadigan boʻldi .",R1,38,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s72,8,FORM,o'rnidin,oʻrnidin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s72,8,LEMMA,o'rn,oʻrn,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s72,10,LEMMA,bo‘l,boʻl,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s75,,# text,ularning beg'ubor yuzlarida kulgu jilva qilyapti .,ularning begʻubor yuzlarida kulgu jilva qilyapti .,R1,12,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s75,2,FORM,beg'ubor,begʻubor,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s75,2,LEMMA,beg'ubor,begʻubor,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s76,,# text,"qiziq qarang , sho'x kulgilar mahallani jonlantirib yuboryapti .","qiziq qarang , shoʻx kulgilar mahallani jonlantirib yuboryapti .",R1,18,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s76,4,FORM,sho'x,shoʻx,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s76,4,LEMMA,sho'x,shoʻx,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s77,,# text,bizning maktabda turli millat bolalari birlikda o'qiydi .,bizning maktabda turli millat bolalari birlikda oʻqiydi .,R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s77,7,FORM,o'qiydi,oʻqiydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s77,7,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,,# text,"ularning tili shaxsiyati - feʻli , orzu - havaslari o'xshamasa  ham , ahil - inoq o'qishadi .","ularning tili shaxsiyati - feʼli , orzu - havaslari oʻxshamasa  ham , ahil - inoq oʻqishadi .",R1,29,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,,# text,"ularning tili shaxsiyati - feʻli , orzu - havaslari o'xshamasa  ham , ahil - inoq o'qishadi .","ularning tili shaxsiyati - feʼli , orzu - havaslari oʻxshamasa  ham , ahil - inoq oʻqishadi .",R1,53,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,,# text,"ularning tili shaxsiyati - feʻli , orzu - havaslari o'xshamasa  ham , ahil - inoq o'qishadi .","ularning tili shaxsiyati - feʼli , orzu - havaslari oʻxshamasa  ham , ahil - inoq oʻqishadi .",R1,83,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,5,FORM,feʻli,feʼli,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,5,LEMMA,feʻl,feʼl,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,10,FORM,o'xshamasa,oʻxshamasa,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,10,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,16,FORM,o'qishadi,oʻqishadi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s78,16,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s80,,# text,"maktab hovlisi rang-barang , xilma-xil milliycha kiyimlarni kiygan baxtiyor bolalar bilan shunday go'zallashib ketadi .","maktab hovlisi rang-barang , xilma-xil milliycha kiyimlarni kiygan baxtiyor bolalar bilan shunday goʻzallashib ketadi .",R1,100,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s80,13,FORM,go'zallashib,goʻzallashib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s80,13,LEMMA,go'zallash,goʻzallash,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,,# text,bizga qadrdon o'qituvchilarimizga xuddi qushlardek chuvurlaship sovg'alarimizni beramiz .,bizga qadrdon oʻqituvchilarimizga xuddi qushlardek chuvurlaship sovgʻalarimizni beramiz .,R1,15,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,,# text,bizga qadrdon o'qituvchilarimizga xuddi qushlardek chuvurlaship sovg'alarimizni beramiz .,bizga qadrdon oʻqituvchilarimizga xuddi qushlardek chuvurlaship sovgʻalarimizni beramiz .,R1,68,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,3,FORM,o'qituvchilarimizga,oʻqituvchilarimizga,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,3,LEMMA,o'qituvchi,oʻqituvchi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,7,FORM,sovg'alarimizni,sovgʻalarimizni,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s81,7,LEMMA,sovg'a,sovgʻa,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s85,,# text,o'quvchilar sinflarga kirdi .,oʻquvchilar sinflarga kirdi .,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s85,1,FORM,o'quvchilar,oʻquvchilar,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s85,1,LEMMA,o'quvchi,oʻquvchi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,,# text,"go'yo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan to'xtab , jimjitlikka  hamroh bo'layotgandek tuyiladi .","goʻyo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan toʻxtab , jimjitlikka  hamroh boʻlayotgandek tuyiladi .",R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,,# text,"go'yo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan to'xtab , jimjitlikka  hamroh bo'layotgandek tuyiladi .","goʻyo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan toʻxtab , jimjitlikka  hamroh boʻlayotgandek tuyiladi .",R1,100,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,,# text,"go'yo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan to'xtab , jimjitlikka  hamroh bo'layotgandek tuyiladi .","goʻyo daraxt yaproqlari shildirashdan , qushlar sayrashdan , kapalak va asal arilarning uchishdan toʻxtab , jimjitlikka  hamroh boʻlayotgandek tuyiladi .",R1,130,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,1,FORM,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,1,LEMMA,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,14,FORM,to'xtab,toʻxtab,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,14,LEMMA,to'xta,toʻxta,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,18,FORM,bo'layotgandek,boʻlayotgandek,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s87,18,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,,# text,"ba'zilari arg'imchoq uchishsa , yana ba'zilari quvlashmachoq oʻynaydi .","baʼzilari argʻimchoq uchishsa , yana baʼzilari quvlashmachoq oʻynaydi .",R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,,# text,"ba'zilari arg'imchoq uchishsa , yana ba'zilari quvlashmachoq oʻynaydi .","baʼzilari argʻimchoq uchishsa , yana baʼzilari quvlashmachoq oʻynaydi .",R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,,# text,"ba'zilari arg'imchoq uchishsa , yana ba'zilari quvlashmachoq oʻynaydi .","baʼzilari argʻimchoq uchishsa , yana baʼzilari quvlashmachoq oʻynaydi .",R1,39,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,1,FORM,ba'zilari,baʼzilari,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,1,LEMMA,ba'zi,baʼzi,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,2,FORM,arg'imchoq,argʻimchoq,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,2,LEMMA,arg'imchoq,argʻimchoq,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,6,FORM,ba'zilari,baʼzilari,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s90,6,LEMMA,ba'zi,baʼzi,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s92,,# text,"yana yashil yaproqlar shildirlab , qushlar bas - basta sayrab , kapalaklar pildirab uchib , bu xoshhol kayfiyatga jo'r boʻldi . .","yana yashil yaproqlar shildirlab , qushlar bas - basta sayrab , kapalaklar pildirab uchib , bu xoshhol kayfiyatga joʻr boʻldi . .",R1,116,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s92,19,FORM,jo'r,joʻr,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s92,19,LEMMA,jo'r,joʻr,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s96,,# text,bizning turmushimiz xuddi rang-barang rasmlarga o'xshaydi .,bizning turmushimiz xuddi rang-barang rasmlarga oʻxshaydi .,R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s96,6,FORM,o'xshaydi,oʻxshaydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s96,6,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s97,,# text,"bizga sinfda kitob o'qiymiz ,","bizga sinfda kitob oʻqiymiz ,",R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s97,4,FORM,o'qiymiz,oʻqiymiz,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s97,4,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s98,,# text,maydonda oʻyin o'ynaymiz ;,maydonda oʻyin oʻynaymiz ;,R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s98,3,FORM,o'ynaymiz,oʻynaymiz,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s98,3,LEMMA,o'yna,oʻyna,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s100,,# text,oʻsmirlar saroyida oʻyin qo'yamiz ;,oʻsmirlar saroyida oʻyin qoʻyamiz ;,R1,27,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s100,4,FORM,qo'yamiz,qoʻyamiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s100,4,LEMMA,qo'ya,qoʻya,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,,# text,"ariq - anhorlarda suvga choʻmilsak , o'rmonga borib yong'oq yigʻamiz","ariq - anhorlarda suvga choʻmilsak , oʻrmonga borib yongʻoq yigʻamiz",R1,38,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,,# text,"ariq - anhorlarda suvga choʻmilsak , o'rmonga borib yong'oq yigʻamiz","ariq - anhorlarda suvga choʻmilsak , oʻrmonga borib yongʻoq yigʻamiz",R1,56,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,7,FORM,o'rmonga,oʻrmonga,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,7,LEMMA,o'rmon,oʻrmon,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,9,FORM,yong'oq,yongʻoq,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s101,9,LEMMA,yong'oq,yongʻoq,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s102,,# text,biz kundalik turmush ichida kunsayin katta bo'lmoqdamiz .,biz kundalik turmush ichida kunsayin katta boʻlmoqdamiz .,R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s102,7,FORM,bo'lmoqdamiz,boʻlmoqdamiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s102,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s103,,# text,"biz bu boʻlimdagi matnlarni oʻqish orqali , hayotning go'zal va rangdorligini shunday his qila olamiz .","biz bu boʻlimdagi matnlarni oʻqish orqali , hayotning goʻzal va rangdorligini shunday his qila olamiz .",R1,56,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s103,9,FORM,go'zal,goʻzal,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s103,9,LEMMA,go'zal,goʻzal,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s104,,# text,bir shoh oʻzi taxtga chiqishdan oldin yuz bergan bir urushning vaqtini aniqlamoqchi bo'pti .,bir shoh oʻzi taxtga chiqishdan oldin yuz bergan bir urushning vaqtini aniqlamoqchi boʻpti .,R1,86,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s104,13,FORM,bo'pti,boʻpti,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s104,13,LEMMA,bo'pti,boʻpti,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s105,,# text,"ammo , qayta - qayta hisoblagan bo'lsada , hali toʻgʻri vaqtini aniqlayolmabdi .","ammo , qayta - qayta hisoblagan boʻlsada , hali toʻgʻri vaqtini aniqlayolmabdi .",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s105,7,FORM,bo'lsada,boʻlsada,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s105,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s108,,# text,"shuning uchun , biz 12 oy va osmonning burjiga asoslanib , har bir yilga nom qo'yaylik ,","shuning uchun , biz 12 oy va osmonning burjiga asoslanib , har bir yilga nom qoʻyaylik ,",R1,79,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s108,16,FORM,qo'yaylik,qoʻyaylik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s109,,# text,bundan keyin yil hisobi shu yillarning aylinishi bilan hisoblanadigan bo'lsin » .,bundan keyin yil hisobi shu yillarning aylinishi bilan hisoblanadigan boʻlsin » .,R1,72,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s109,10,FORM,bo'lsin,boʻlsin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s109,10,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s110,,# text,uning aytganini xalqi qo'llabdi .,uning aytganini xalqi qoʻllabdi .,R1,24,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s110,4,FORM,qo'llabdi,qoʻllabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s110,4,LEMMA,qo'lla,qoʻlla,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s116,,# text,ana shu 12 xil hayvonning ismi 12 yilga ot qilib qo'yilibdi .,ana shu 12 xil hayvonning ismi 12 yilga ot qilib qoʻyilibdi .,R1,51,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s116,11,FORM,qo'yilibdi,qoʻyilibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s116,11,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,,# text,"to'ng'iz yiliga yetgandan keyin , hisab yana sichqon yilidan qayta boshlanar ekan .","toʻngʻiz yiliga yetgandan keyin , hisab yana sichqon yilidan qayta boshlanar ekan .",R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,,# text,"to'ng'iz yiliga yetgandan keyin , hisab yana sichqon yilidan qayta boshlanar ekan .","toʻngʻiz yiliga yetgandan keyin , hisab yana sichqon yilidan qayta boshlanar ekan .",R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,1,FORM,to'ng'iz,toʻngʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,1,FORM,to'ng'iz,toʻngʻiz,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,1,LEMMA,to'ng'iz,toʻngʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s120,1,LEMMA,to'ng'iz,toʻngʻiz,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,,# text,"keyin , odamalar yillarning ketma-ket tartibini unutib qolmaslik uchun , shunday qo'shiq to'qibdi :","keyin , odamalar yillarning ketma-ket tartibini unutib qolmaslik uchun , shunday qoʻshiq toʻqibdi :",R1,83,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,,# text,"keyin , odamalar yillarning ketma-ket tartibini unutib qolmaslik uchun , shunday qo'shiq to'qibdi :","keyin , odamalar yillarning ketma-ket tartibini unutib qolmaslik uchun , shunday qoʻshiq toʻqibdi :",R1,91,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,12,FORM,qo'shiq,qoʻshiq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,12,LEMMA,qo'shiq,qoʻshiq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,13,FORM,to'qibdi,toʻqibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s121,13,LEMMA,to'qi,toʻqi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s122,,# text,"o'tgan zamonlarda , fotima ismli bir qiz oʻtgan ekan .","oʻtgan zamonlarda , fotima ismli bir qiz oʻtgan ekan .",R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s122,1,FORM,o'tgan,oʻtgan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s122,1,LEMMA,o‘t,oʻt,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s123,,# text,"u chiroyli bo'lib  qolmay , yana juda aqlli ekan .","u chiroyli boʻlib  qolmay , yana juda aqlli ekan .",R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s123,3,FORM,bo'lib,boʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s123,3,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,,# text,"kunlarning birida , fotima besh do'sti bilan oʻrmonga o'tin tergani boribdi .","kunlarning birida , fotima besh doʻsti bilan oʻrmonga oʻtin tergani boribdi .",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,,# text,"kunlarning birida , fotima besh do'sti bilan oʻrmonga o'tin tergani boribdi .","kunlarning birida , fotima besh doʻsti bilan oʻrmonga oʻtin tergani boribdi .",R1,55,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,6,FORM,do'sti,doʻsti,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,6,LEMMA,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,9,FORM,o'tin,oʻtin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s124,9,LEMMA,o'tin,oʻtin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s125,,# text,ular o'tin tera - tera kechqurun kirganini sezmabdi .,ular oʻtin tera - tera kechqurun kirganini sezmabdi .,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s125,2,FORM,o'tin,oʻtin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s125,2,LEMMA,o'tin,oʻtin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s129,,# text,"- qo'rqmanglar , biz qoʻl tutushib yuramiz ,","- qoʻrqmanglar , biz qoʻl tutushib yuramiz ,",R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s129,2,FORM,qo'rqmanglar,qoʻrqmanglar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s129,2,LEMMA,qo'rq,qoʻrq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s134,,# text,u qizlarni koʻrib ogʻzini cho'chaytirgancha  kulib debdi .,u qizlarni koʻrib ogʻzini choʻchaytirgancha  kulib debdi .,R1,29,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s134,5,FORM,cho'chaytirgancha,choʻchaytirgancha,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s134,5,LEMMA,cho'chay,choʻchay,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s139,,# text,kampir ularga nihoyatda yaxshi pishirilgan goʻshtdan bo'lib beribdi .,kampir ularga nihoyatda yaxshi pishirilgan goʻshtdan boʻlib beribdi .,R1,55,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s139,7,FORM,bo'lib,boʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s139,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s140,,# text,fotima bu do'stlariga pichirlabdi :,fotima bu doʻstlariga pichirlabdi :,R1,12,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s140,3,FORM,do'stlariga,doʻstlariga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s140,3,LEMMA,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s143,,# text,jodugar kampir so'rabdi :,jodugar kampir soʻrabdi :,R1,17,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s143,3,FORM,so'rabdi,soʻrabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s143,3,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s145,,# text,"- biz ozroq suv ichib olsak , bu goʻshtni yeb bo'lardik , - debdi fotima ,","- biz ozroq suv ichib olsak , bu goʻshtni yeb boʻlardik , - debdi fotima ,",R1,48,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s145,11,FORM,bo'lardik,boʻlardik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s145,11,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,,# text,- daryo bo'yiga borib suv ichib kelsak bo'lar ekan .,- daryo boʻyiga borib suv ichib kelsak boʻlar ekan .,R1,10,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,,# text,- daryo bo'yiga borib suv ichib kelsak bo'lar ekan .,- daryo boʻyiga borib suv ichib kelsak boʻlar ekan .,R1,41,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,3,FORM,bo'yiga,boʻyiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,3,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,8,FORM,bo'lar,boʻlar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s146,8,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s150,,# text,"shu bilan jodugar kampir olti qizlarni olti arqon bilan bogʻlab , olti arqonning uchini tutganicha , daryo bo'yiga ketibdi .","shu bilan jodugar kampir olti qizlarni olti arqon bilan bogʻlab , olti arqonning uchini tutganicha , daryo boʻyiga ketibdi .",R1,109,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s150,18,FORM,bo'yiga,boʻyiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s150,18,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s151,,# text,"jodugar kampir yiroqlashgandan keyin , fotima argʻamchini olov bilan koʻydirib uzubdi - da , uchini daraxtga bogʻlab qo'yibdi .","jodugar kampir yiroqlashgandan keyin , fotima argʻamchini olov bilan koʻydirib uzubdi - da , uchini daraxtga bogʻlab qoʻyibdi .",R1,119,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s151,18,FORM,qo'yibdi,qoʻyibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s151,18,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,,# text,"keyin , do'stlari biriktirilgan arqonlarni yechib daraxtga bogʻlab qo'yibdi va ularni boshlab qochibdi .","keyin , doʻstlari biriktirilgan arqonlarni yechib daraxtga bogʻlab qoʻyibdi va ularni boshlab qochibdi .",R1,10,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,,# text,"keyin , do'stlari biriktirilgan arqonlarni yechib daraxtga bogʻlab qo'yibdi va ularni boshlab qochibdi .","keyin , doʻstlari biriktirilgan arqonlarni yechib daraxtga bogʻlab qoʻyibdi va ularni boshlab qochibdi .",R1,69,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,3,FORM,do'stlari,doʻstlari,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,3,LEMMA,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,9,FORM,qo'yibdi,qoʻyibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s152,9,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s155,,# text,"qizlar daryo bo'yiga kelib qoldi ,","qizlar daryo boʻyiga kelib qoldi ,",R1,15,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s155,3,FORM,bo'yiga,boʻyiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s155,3,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,,# text,fotimaning do'stlari qo'rqqanidan yigʻlashga  tushibdi .,fotimaning doʻstlari qoʻrqqanidan yigʻlashga  tushibdi .,R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,,# text,fotimaning do'stlari qo'rqqanidan yigʻlashga  tushibdi .,fotimaning doʻstlari qoʻrqqanidan yigʻlashga  tushibdi .,R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,2,FORM,do'stlari,doʻstlari,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,2,LEMMA,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,3,FORM,qo'rqqanidan,qoʻrqqanidan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s157,3,LEMMA,qo'rqqanidan,qoʻrqqanidan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s161,,# text,timsoh rozi bo'libdi .,timsoh rozi boʻlibdi .,R1,14,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s161,3,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s161,3,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s164,,# text,darhol timsohning dumiga minib daryodan oʻtib qizlarni quvlamoqchi bo'libdi .,darhol timsohning dumiga minib daryodan oʻtib qizlarni quvlamoqchi boʻlibdi .,R1,69,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s164,9,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s164,9,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s169,,# text,"bu eshiklarni ochib yangi olam bilan uchrashish , bilimning yangi dunyosiga qadam qo'yish odamning yurak torini chertmay qolmaydi ,","bu eshiklarni ochib yangi olam bilan uchrashish , bilimning yangi dunyosiga qadam qoʻyish odamning yurak torini chertmay qolmaydi ,",R1,84,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s169,13,FORM,qo'yish,qoʻyish,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s169,13,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s170,,# text,"shuningdek , chaksiz shodlikka to'ldiradi .","shuningdek , chaksiz shodlikka toʻldiradi .",R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s170,5,FORM,to'ldiradi,toʻldiradi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s170,5,LEMMA,to'ldir,toʻldir,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s172,,# text,"tabiiat bilan hayot o'rtasidagi ajoyib manzillar boshqalarni hayranlikdan sarxush qilganda , bunday kishilar gʻaflat uyqusida uxlab qolgan boʻladi .","tabiiat bilan hayot oʻrtasidagi ajoyib manzillar boshqalarni hayranlikdan sarxush qilganda , bunday kishilar gʻaflat uyqusida uxlab qolgan boʻladi .",R1,21,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s172,4,FORM,o'rtasidagi,oʻrtasidagi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s172,4,LEMMA,o'rtasidagi,oʻrtasidagi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s174,,# text,dunyoda ochib bo'lmaydigan eshik yoʻq .,dunyoda ochib boʻlmaydigan eshik yoʻq .,R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s174,3,FORM,bo'lmaydigan,boʻlmaydigan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s174,3,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s179,,# text,"adabiyot insoniyatning eng nozik hissiyotlarining eng taʻsirchan va ser mazmunli izhori , insoniyat tarixining eng majoziy qayta ifodalanish shakli .","adabiyot insoniyatning eng nozik hissiyotlarining eng taʼsirchan va ser mazmunli izhori , insoniyat tarixining eng majoziy qayta ifodalanish shakli .",R1,56,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s179,7,FORM,taʻsirchan,taʼsirchan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s179,7,LEMMA,taʻsirchan,taʼsirchan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s190,,# text,"adabiy asarlarni aslo o'qimaydigan odam ‹ ‹ magistr › › , ‹ ‹ doktor › › yoki undanda yuqori unvondagi odam boʻlsada , u faqat ‹ ‹ oliy aqlga ega yovvoyi odam › › dan iboratdir .","adabiy asarlarni aslo oʻqimaydigan odam ‹ ‹ magistr › › , ‹ ‹ doktor › › yoki undanda yuqori unvondagi odam boʻlsada , u faqat ‹ ‹ oliy aqlga ega yovvoyi odam › › dan iboratdir .",R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s190,4,FORM,o'qimaydigan,oʻqimaydigan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s190,4,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s191,,# text,"chunki , adabiyotga yaqinlashish , mukammal adabiy asarlarni oʻqish ma'lumotli odamlarning bilimini oshirish , aqliy saviyasini oʻstirish , hissiyotini boyitishning muhim vositasidir .","chunki , adabiyotga yaqinlashish , mukammal adabiy asarlarni oʻqish maʼlumotli odamlarning bilimini oshirish , aqliy saviyasini oʻstirish , hissiyotini boyitishning muhim vositasidir .",R1,70,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s191,10,FORM,ma'lumotli,maʼlumotli,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s191,10,LEMMA,ma'lumotli,maʼlumotli,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,,# text,men bu parchada dialog usulidan foydalanib adabiyot togʻrisidagi baʼzi qarashlarimni o'rtaga qo'ygandim .,men bu parchada dialog usulidan foydalanib adabiyot togʻrisidagi baʼzi qarashlarimni oʻrtaga qoʻygandim .,R1,86,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,,# text,men bu parchada dialog usulidan foydalanib adabiyot togʻrisidagi baʼzi qarashlarimni o'rtaga qo'ygandim .,men bu parchada dialog usulidan foydalanib adabiyot togʻrisidagi baʼzi qarashlarimni oʻrtaga qoʻygandim .,R1,95,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,11,FORM,o'rtaga,oʻrtaga,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,11,LEMMA,o'rta,oʻrta,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,12,FORM,qo'ygandim,qoʻygandim,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s194,12,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,,# text,"sen — koʻkka bog'langan  togʻ , to'lqinli  dengizsan .","sen — koʻkka bogʻlangan  togʻ , toʻlqinli  dengizsan .",R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,,# text,"sen — koʻkka bog'langan  togʻ , to'lqinli  dengizsan .","sen — koʻkka bogʻlangan  togʻ , toʻlqinli  dengizsan .",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,4,FORM,bog'langan,bogʻlangan,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,4,LEMMA,bog'la,bogʻla,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,7,FORM,to'lqinli,toʻlqinli,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s198,7,LEMMA,to'lqinli,toʻlqinli,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s201,,# text,qizgʻin suhbatlardan ulug'vor sukunatlargacha senda eng mukammal  holda oʻz ifodasini topdi .,qizgʻin suhbatlardan ulugʻvor sukunatlargacha senda eng mukammal  holda oʻz ifodasini topdi .,R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s201,3,FORM,ulug'vor,ulugʻvor,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-test.conllu,s201,3,LEMMA,ulug'vor,ulugʻvor,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,,# text,sen kishilarga kishilik hayotining naqadar rango-rang va egri - to'g'riligini aytib berasan .,sen kishilarga kishilik hayotining naqadar rango-rang va egri - toʻgʻriligini aytib berasan .,R1,66,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,,# text,sen kishilarga kishilik hayotining naqadar rango-rang va egri - to'g'riligini aytib berasan .,sen kishilarga kishilik hayotining naqadar rango-rang va egri - toʻgʻriligini aytib berasan .,R1,68,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,10,FORM,to'g'riligini,toʻgʻriligini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,10,FORM,to'g'riligini,toʻgʻriligini,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,10,LEMMA,to'g'rilik,toʻgʻrilik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s202,10,LEMMA,to'g'rilik,toʻgʻrilik,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,,# text,"sen oʻz sahnangda har xil odamlarni rol o'ynatib , ularga yurakni larzaga soladigan komediya va tragediyilarni o'ynatasan .","sen oʻz sahnangda har xil odamlarni rol oʻynatib , ularga yurakni larzaga soladigan komediya va tragediyilarni oʻynatasan .",R1,41,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,,# text,"sen oʻz sahnangda har xil odamlarni rol o'ynatib , ularga yurakni larzaga soladigan komediya va tragediyilarni o'ynatasan .","sen oʻz sahnangda har xil odamlarni rol oʻynatib , ularga yurakni larzaga soladigan komediya va tragediyilarni oʻynatasan .",R1,112,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,8,FORM,o'ynatib,oʻynatib,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,8,LEMMA,o'yna,oʻyna,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,17,FORM,o'ynatasan,oʻynatasan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s203,17,LEMMA,o'yna,oʻyna,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,,# text,"odamlar senda aks etgan quvonch va qaygʻu , baxt va qayg'ularning tasirida ba'zan shodlanib kulsa , baʻzan azoblanib achchiq yosh toʻkadi .","odamlar senda aks etgan quvonch va qaygʻu , baxt va qaygʻularning tasirida baʼzan shodlanib kulsa , baʼzan azoblanib achchiq yosh toʻkadi .",R1,56,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,,# text,"odamlar senda aks etgan quvonch va qaygʻu , baxt va qayg'ularning tasirida ba'zan shodlanib kulsa , baʻzan azoblanib achchiq yosh toʻkadi .","odamlar senda aks etgan quvonch va qaygʻu , baxt va qaygʻularning tasirida baʼzan shodlanib kulsa , baʼzan azoblanib achchiq yosh toʻkadi .",R1,77,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,,# text,"odamlar senda aks etgan quvonch va qaygʻu , baxt va qayg'ularning tasirida ba'zan shodlanib kulsa , baʻzan azoblanib achchiq yosh toʻkadi .","odamlar senda aks etgan quvonch va qaygʻu , baxt va qaygʻularning tasirida baʼzan shodlanib kulsa , baʼzan azoblanib achchiq yosh toʻkadi .",R1,102,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,11,FORM,qayg'ularning,qaygʻularning,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,11,LEMMA,qayg'u,qaygʻu,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,13,FORM,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,13,LEMMA,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,17,FORM,baʻzan,baʼzan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s206,17,LEMMA,baʻzan,baʼzan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s209,,# text,"nafis varaqlardan bitilgan kitob agar bir yelkanli kemaga yelkan qilinsa , sen o'qurmanlaringni shu kemaga solib , cheksiz vaqt oqimlarida erta-yu - kech sayr qildirasan .","nafis varaqlardan bitilgan kitob agar bir yelkanli kemaga yelkan qilinsa , sen oʻqurmanlaringni shu kemaga solib , cheksiz vaqt oqimlarida erta-yu - kech sayr qildirasan .",R1,80,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s209,13,FORM,o'qurmanlaringni,oʻqurmanlaringni,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s209,13,LEMMA,o'qurman,oʻqurman,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s213,,# text,biz koʻrib turgan odatdagi turmush bilan yuksak gʻoyaviy dunyo sening quchog'ingda birlashadi .,biz koʻrib turgan odatdagi turmush bilan yuksak gʻoyaviy dunyo sening quchogʻingda birlashadi .,R1,76,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s213,11,FORM,quchog'ingda,quchogʻingda,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,,# text,"sen ba'zan uzoq bir tarixni aks ettirsang , ba'zan unutilmas kichik bir daqiqani tasvirlab berasan .","sen baʼzan uzoq bir tarixni aks ettirsang , baʼzan unutilmas kichik bir daqiqani tasvirlab berasan .",R1,6,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,,# text,"sen ba'zan uzoq bir tarixni aks ettirsang , ba'zan unutilmas kichik bir daqiqani tasvirlab berasan .","sen baʼzan uzoq bir tarixni aks ettirsang , baʼzan unutilmas kichik bir daqiqani tasvirlab berasan .",R1,46,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,2,FORM,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,2,LEMMA,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,9,FORM,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s214,9,LEMMA,ba'zan,baʼzan,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,,# text,"navobaxsh sen rostgo'y , samimiy boʻlib , turmushni haqiqiyligi bilan aks ettirsang , o'zgaruvchan  taqdirning suratini chizib berasan , kishilar qudratingdan hayajonga choʻmib , ixtiyorsiz oh urishadi .","navobaxsh sen rostgoʻy , samimiy boʻlib , turmushni haqiqiyligi bilan aks ettirsang , oʻzgaruvchan  taqdirning suratini chizib berasan , kishilar qudratingdan hayajonga choʻmib , ixtiyorsiz oh urishadi .",R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,,# text,"navobaxsh sen rostgo'y , samimiy boʻlib , turmushni haqiqiyligi bilan aks ettirsang , o'zgaruvchan  taqdirning suratini chizib berasan , kishilar qudratingdan hayajonga choʻmib , ixtiyorsiz oh urishadi .","navobaxsh sen rostgoʻy , samimiy boʻlib , turmushni haqiqiyligi bilan aks ettirsang , oʻzgaruvchan  taqdirning suratini chizib berasan , kishilar qudratingdan hayajonga choʻmib , ixtiyorsiz oh urishadi .",R1,87,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,3,FORM,rostgo'y,rostgoʻy,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,3,LEMMA,rostgo'y,rostgoʻy,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,14,FORM,o'zgaruvchan,oʻzgaruvchan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s215,14,LEMMA,o'zgaruvchan,oʻzgaruvchan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s218,,# text,bu dunyodagi eng taʻsirchan ovoz .,bu dunyodagi eng taʼsirchan ovoz .,R1,19,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s218,4,FORM,taʻsirchan,taʼsirchan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s218,4,LEMMA,taʻsirchan,taʼsirchan,R1,2,ʻ,ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s219,,# text,"inson qalbi go'yo bir dengiz ,","inson qalbi goʻyo bir dengiz ,",R1,14,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s219,3,FORM,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s219,3,LEMMA,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s220,,# text,"bu dengizning ovozi shu qadar kuchli va ulugʻvorki , hech kim to'solmaydi ,","bu dengizning ovozi shu qadar kuchli va ulugʻvorki , hech kim toʻsolmaydi ,",R1,64,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s220,12,FORM,to'solmaydi,toʻsolmaydi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s220,12,LEMMA,to's,toʻs,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s224,,# text,"ularni bepoyon go'zal dunyoga boshlab kirib , dunyoning eng jozibali manzillarini koʻrsatasan ,","ularni bepoyon goʻzal dunyoga boshlab kirib , dunyoning eng jozibali manzillarini koʻrsatasan ,",R1,17,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s224,3,FORM,go'zal,goʻzal,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s224,3,LEMMA,go'zal,goʻzal,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s226,,# text,"kimki sen bilan do'st boʻlishni orzu qilsa , qalbingning darvozasini unga keng ochib berasan .","kimki sen bilan doʻst boʻlishni orzu qilsa , qalbingning darvozasini unga keng ochib berasan .",R1,18,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s226,4,FORM,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s226,4,LEMMA,do'st,doʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s233,,# text,qadimgi karvonlarning naylarida kuylangan ana shu oliy cho'qqilar oʻz bagʻrini yorib mokidek oʻtishib yurgan zamonaviy mashina - avtobuslarga sukut ichida tikilib turishadi .,qadimgi karvonlarning naylarida kuylangan ana shu oliy choʻqqilar oʻz bagʻrini yorib mokidek oʻtishib yurgan zamonaviy mashina - avtobuslarga sukut ichida tikilib turishadi .,R1,58,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s233,8,FORM,cho'qqilar,choʻqqilar,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s233,8,LEMMA,cho'qqi,choʻqqi,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s233,9,LEMMA,o‘z,oʻz,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s234,,# text,"boshingiz ustida haybatlanib turgan bu togʻlar go'yo jahonning barcha oʻy - hayosini , ajoyib - gʻaroyib rang va koʻrinishlarini oʻzida mujassamlashtirgandek .","boshingiz ustida haybatlanib turgan bu togʻlar goʻyo jahonning barcha oʻy - hayosini , ajoyib - gʻaroyib rang va koʻrinishlarini oʻzida mujassamlashtirgandek .",R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s234,7,FORM,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s234,7,LEMMA,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s234,10,LEMMA,o‘y,oʻy,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s235,,# text,"razm solib qaraydigan boʻlsangiz , har bir cho'qqida bir tanish obrazni koʻrasiz .","razm solib qaraydigan boʻlsangiz , har bir choʻqqida bir tanish obrazni koʻrasiz .",R1,46,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s235,8,FORM,cho'qqida,choʻqqida,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s235,8,LEMMA,cho'qqi,choʻqqi,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,,# text,"birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga o'xshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yo'g'on chopon kiyib olgan zabardast polvonlarga o'xshaydi .","birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga oʻxshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yoʻgʻon chopon kiyib olgan zabardast polvonlarga oʻxshaydi .",R1,89,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,,# text,"birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga o'xshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yo'g'on chopon kiyib olgan zabardast polvonlarga o'xshaydi .","birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga oʻxshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yoʻgʻon chopon kiyib olgan zabardast polvonlarga oʻxshaydi .",R1,197,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,,# text,"birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga o'xshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yo'g'on chopon kiyib olgan zabardast polvonlarga o'xshaydi .","birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga oʻxshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yoʻgʻon chopon kiyib olgan zabardast polvonlarga oʻxshaydi .",R1,199,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,,# text,"birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga o'xshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yo'g'on chopon kiyib olgan zabardast polvonlarga o'xshaydi .","birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga oʻxshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yoʻgʻon chopon kiyib olgan zabardast polvonlarga oʻxshaydi .",R1,245,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,15,FORM,o'xshasa,oʻxshasa,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,15,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,33,FORM,yo'g'on,yoʻgʻon,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,33,FORM,yo'g'on,yoʻgʻon,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,33,LEMMA,yo'g'on,yoʻgʻon,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,33,LEMMA,yo'g'on,yoʻgʻon,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,39,FORM,o'xshaydi,oʻxshaydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s236,39,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s237,,# text,"yaxshilab uzoqqa nazar soladigan boʻlsangiz , koʻkka talpinuvchi burgut , bolasini bagʻrigʻa bosib yotgan ona , qatorlashib bir - biriga o'ralashib yotgan ilon - ilon ajdaho , sher , yoʻlbarslar koʻz oldingizga keladi . …","yaxshilab uzoqqa nazar soladigan boʻlsangiz , koʻkka talpinuvchi burgut , bolasini bagʻrigʻa bosib yotgan ona , qatorlashib bir - biriga oʻralashib yotgan ilon - ilon ajdaho , sher , yoʻlbarslar koʻz oldingizga keladi . …",R1,138,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s237,21,FORM,o'ralashib,oʻralashib,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s237,21,LEMMA,o'ralash,oʻralash,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,,# text,"go'yo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda o'rinlaridan turib yoʻllariga ravona bo'ladigandek ,","goʻyo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda oʻrinlaridan turib yoʻllariga ravona boʻladigandek ,",R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,,# text,"go'yo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda o'rinlaridan turib yoʻllariga ravona bo'ladigandek ,","goʻyo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda oʻrinlaridan turib yoʻllariga ravona boʻladigandek ,",R1,171,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,,# text,"go'yo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda o'rinlaridan turib yoʻllariga ravona bo'ladigandek ,","goʻyo ularning hammasi qandaydir bir tilsimotning karamidan bir daqiqa ichida turgan yerida toshga aylanib ketgandek , oxiri bir kuni tilsimot yechilib , asliga kelganda oʻrinlaridan turib yoʻllariga ravona boʻladigandek ,",R1,209,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,1,FORM,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,1,LEMMA,go'yo,goʻyo,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,25,FORM,o'rinlaridan,oʻrinlaridan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,25,LEMMA,o'rin,oʻrin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,29,FORM,bo'ladigandek,boʻladigandek,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s238,29,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s240,,# text,kapitan xarver har doimgidak janubiy dengizdan gʻarbiy sohillar oralig'iga qarab yoʻlga chiqqan edi .,kapitan xarver har doimgidak janubiy dengizdan gʻarbiy sohillar oraligʻiga qarab yoʻlga chiqqan edi .,R1,70,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s240,9,FORM,oralig'iga,oraligʻiga,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s241,,# text,zulmat qo'yniga choʻkkan dengizni nafis bir qavat tuman qoplagandi .,zulmat qoʻyniga choʻkkan dengizni nafis bir qavat tuman qoplagandi .,R1,9,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s241,2,FORM,qo'yniga,qoʻyniga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s241,2,LEMMA,qo'yni,qoʻyni,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s244,,# text,"‹ ‹ normandi › › namliq bu kema eg'iz dengizi bogʻozidagi eng katta hamda eng chiroyli pochta paraxotlarining biri boʻlib , olti yuz tonna yuk koʻtaroladi .","‹ ‹ normandi › › namliq bu kema egʻiz dengizi bogʻozidagi eng katta hamda eng chiroyli pochta paraxotlarining biri boʻlib , olti yuz tonna yuk koʻtaroladi .",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s244,9,FORM,eg'iz,egʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s244,9,LEMMA,eg'iz,egʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,,# text,"shu payt tun zulmati hali tarqamagan boʻlib , kema machtasining uchini tarang tortib bog'lab qo'yishdi .","shu payt tun zulmati hali tarqamagan boʻlib , kema machtasining uchini tarang tortib bogʻlab qoʻyishdi .",R1,88,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,,# text,"shu payt tun zulmati hali tarqamagan boʻlib , kema machtasining uchini tarang tortib bog'lab qo'yishdi .","shu payt tun zulmati hali tarqamagan boʻlib , kema machtasining uchini tarang tortib bogʻlab qoʻyishdi .",R1,95,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,14,FORM,bog'lab,bogʻlab,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,14,LEMMA,bog'la,bogʻla,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,15,FORM,qo'yishdi,qoʻyishdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s252,15,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,,# text,"to'satdan , quyuq tuman orasida togʻ cho'qqisiga o'xshab ketadigan bir qora koʻlangga paydo boʻldi .","toʻsatdan , quyuq tuman orasida togʻ choʻqqisiga oʻxshab ketadigan bir qora koʻlangga paydo boʻldi .",R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,,# text,"to'satdan , quyuq tuman orasida togʻ cho'qqisiga o'xshab ketadigan bir qora koʻlangga paydo boʻldi .","toʻsatdan , quyuq tuman orasida togʻ choʻqqisiga oʻxshab ketadigan bir qora koʻlangga paydo boʻldi .",R1,40,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,,# text,"to'satdan , quyuq tuman orasida togʻ cho'qqisiga o'xshab ketadigan bir qora koʻlangga paydo boʻldi .","toʻsatdan , quyuq tuman orasida togʻ choʻqqisiga oʻxshab ketadigan bir qora koʻlangga paydo boʻldi .",R1,50,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,1,FORM,to'satdan,toʻsatdan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,1,LEMMA,to'satdan,toʻsatdan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,7,FORM,cho'qqisiga,choʻqqisiga,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,7,LEMMA,cho'qqi,choʻqqi,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,8,FORM,o'xshab,oʻxshab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s254,8,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s257,,# text,u ustiga bosilgan ogʻir yukni olib shiddat bilan ulug' ‹ ‹ normandi › › namli paraxotga qarab kelayotgandi .,u ustiga bosilgan ogʻir yukni olib shiddat bilan ulugʻ ‹ ‹ normandi › › namli paraxotga qarab kelayotgandi .,R1,53,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s257,9,FORM,ulug',ulugʻ,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s257,9,LEMMA,ulug',ulugʻ,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s261,,# text,keshilar nima ish bo'lganligini anglab bolguncha dengizga tushib baliqlarga yem boʻlib ketadi .,keshilar nima ish boʻlganligini anglab bolguncha dengizga tushib baliqlarga yem boʻlib ketadi .,R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s261,4,FORM,bo'lganligini,boʻlganligini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s261,4,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,,# text,qattiq to'qnashuvdan zaxmat yegan ‹ ‹ mari › › namli paraxot to'xtab qoldi .,qattiq toʻqnashuvdan zaxmat yegan ‹ ‹ mari › › namli paraxot toʻxtab qoldi .,R1,9,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,,# text,qattiq to'qnashuvdan zaxmat yegan ‹ ‹ mari › › namli paraxot to'xtab qoldi .,qattiq toʻqnashuvdan zaxmat yegan ‹ ‹ mari › › namli paraxot toʻxtab qoldi .,R1,63,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,2,FORM,to'qnashuvdan,toʻqnashuvdan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,2,LEMMA,to'qnashuv,toʻqnashuv,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,12,FORM,to'xtab,toʻxtab,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s263,12,LEMMA,to'xta,toʻxta,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s275,,# text,kapitan xarver qo‘mondanlik supasida turib qattiq baqirdi :,kapitan xarver qoʻmondanlik supasida turib qattiq baqirdi :,R1,17,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s275,3,FORM,qo‘mondanlik,qoʻmondanlik,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s275,3,LEMMA,qo‘mondanlik,qoʻmondanlik,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s289,,# text,"evoh , hali necha daqiqa oldin kishilar shirin uyqu qo'ynida edi ,","evoh , hali necha daqiqa oldin kishilar shirin uyqu qoʻynida edi ,",R1,54,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s289,10,FORM,qo'ynida,qoʻynida,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s289,10,LEMMA,qo'yin,qoʻyin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s290,,# text,"mana endi hayot – shami qilning ustida tursa , ular aql - hushini yo'qatmay mumkinmi !","mana endi hayot – shami qilning ustida tursa , ular aql - hushini yoʻqatmay mumkinmi !",R1,68,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s290,14,FORM,yo'qatmay,yoʻqatmay,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s290,14,LEMMA,yo'qat,yoʻqat,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s297,,# text,- to'xtab qoldi .,- toʻxtab qoldi .,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s297,2,FORM,to'xtab,toʻxtab,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s297,2,LEMMA,to'xta,toʻxta,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s303,,# text,- bitta ham odam qolmay hamma qutqarish qayig'iga chiqsin .,- bitta ham odam qolmay hamma qutqarish qayigʻiga chiqsin .,R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s303,8,FORM,qayig'iga,qayigʻiga,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s305,,# text,"- qaysi erkak nomus qilmay ayollardan oldinga oʻtib olsa , o‘q oting !","- qaysi erkak nomus qilmay ayollardan oldinga oʻtib olsa , oʻq oting !",R1,60,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s305,11,FORM,o‘q,oʻq,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s305,11,LEMMA,o‘q,oʻq,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,,# text,"qayerda razil insonlar bor boʻlsa , oʻzini qurbon qilib boshqalarni qutqaradigan mard – maydonlar ko'krak kerib o'rtaga chiqadi .","qayerda razil insonlar bor boʻlsa , oʻzini qurbon qilib boshqalarni qutqaradigan mard – maydonlar koʻkrak kerib oʻrtaga chiqadi .",R1,100,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,,# text,"qayerda razil insonlar bor boʻlsa , oʻzini qurbon qilib boshqalarni qutqaradigan mard – maydonlar ko'krak kerib o'rtaga chiqadi .","qayerda razil insonlar bor boʻlsa , oʻzini qurbon qilib boshqalarni qutqaradigan mard – maydonlar koʻkrak kerib oʻrtaga chiqadi .",R1,113,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,15,FORM,ko'krak,koʻkrak,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,15,LEMMA,ko'krak,koʻkrak,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,17,FORM,o'rtaga,oʻrtaga,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s313,17,LEMMA,o'rta,oʻrta,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s314,,# text,"xarver hali oʻzining kapitanlik o'rnida qatiy turib , hammaga qomondonlik qilibyotgandi .","xarver hali oʻzining kapitanlik oʻrnida qatiy turib , hammaga qomondonlik qilibyotgandi .",R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s314,5,FORM,o'rnida,oʻrnida,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s314,5,LEMMA,o'rn,oʻrn,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s316,,# text,u zarracha suiste'mollik qilmaytdi .,u zarracha suisteʼmollik qilmaytdi .,R1,17,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s316,3,FORM,suiste'mollik,suisteʼmollik,R1,6,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s316,3,LEMMA,suiste'mollik,suisteʼmollik,R1,6,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,,# text,"es – hushini yo'qutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning ko'rsatmalariga boʻysunayotgandek bo'lardi .","es – hushini yoʻqutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning koʻrsatmalariga boʻysunayotgandek boʻlardi .",R1,15,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,,# text,"es – hushini yo'qutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning ko'rsatmalariga boʻysunayotgandek bo'lardi .","es – hushini yoʻqutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning koʻrsatmalariga boʻysunayotgandek boʻlardi .",R1,232,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,,# text,"es – hushini yo'qutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning ko'rsatmalariga boʻysunayotgandek bo'lardi .","es – hushini yoʻqutib nima qilarini bilmayotgan odamlar oldida u oʻzini shunchilik savlatli tutardiki , xuddi balo – qazoga uchragan odamlariga  emas , balki balo – qazoga buyruq berayotgandek , hatto halokatga uchrgan kema uning koʻrsatmalariga boʻysunayotgandek boʻlardi .",R1,266,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,4,FORM,yo'qutib,yoʻqutib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,4,LEMMA,yo'qut,yoʻqut,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,36,FORM,ko'rsatmalariga,koʻrsatmalariga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,36,LEMMA,ko'rsatma,koʻrsatma,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,37,LEMMA,bo'ysun,boʻysun,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,38,FORM,bo'lardi,boʻlardi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s317,38,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s323,,# text,- tez bo'linglar !,- tez boʻlinglar !,R1,8,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s323,3,FORM,bo'linglar,boʻlinglar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s323,3,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s325,,# text,"yigirma daqiqa o'tdi ,","yigirma daqiqa oʻtdi ,",R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s325,3,FORM,o'tdi,oʻtdi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s325,3,LEMMA,o't,oʻt,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,,# text,"boshida paraxotning boshi , hash - pash deguncha gavdasi qo'shilib kema quyrug'i choʻkdi .","boshida paraxotning boshi , hash - pash deguncha gavdasi qoʻshilib kema quyrugʻi choʻkdi .",R1,59,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,,# text,"boshida paraxotning boshi , hash - pash deguncha gavdasi qo'shilib kema quyrug'i choʻkdi .","boshida paraxotning boshi , hash - pash deguncha gavdasi qoʻshilib kema quyrugʻi choʻkdi .",R1,78,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,10,FORM,qo'shilib,qoʻshilib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,10,LEMMA,qo'sh,qoʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,12,FORM,quyrug'i,quyrugʻi,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s327,12,LEMMA,quyrug',quyrugʻ,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s328,,# text,kapitan xarver hali oʻz o'rnida mazmut turardi .,kapitan xarver hali oʻz oʻrnida mazmut turardi .,R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s328,4,LEMMA,o'z,oʻz,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s328,5,FORM,o'rnida,oʻrnida,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s328,5,LEMMA,o'rn,oʻrn,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s331,,# text,kishilar shumlik purkab turadigan nafis bir qatlam tuman ichida bu qora rangli haykalning dengiz qo'yniga kirib katganiga qarab turdi .,kishilar shumlik purkab turadigan nafis bir qatlam tuman ichida bu qora rangli haykalning dengiz qoʻyniga kirib katganiga qarab turdi .,R1,99,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s331,15,FORM,qo'yniga,qoʻyniga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s331,15,LEMMA,qo'yn,qoʻyn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s334,,# text,"u umr bo'yi oʻz vazifasiga sodiq boʻlib , odamiylik burchini ado qilib qolgandi .","u umr boʻyi oʻz vazifasiga sodiq boʻlib , odamiylik burchini ado qilib qolgandi .",R1,8,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s334,3,FORM,bo'yi,boʻyi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s334,3,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s334,4,LEMMA,o'z,oʻz,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s339,,# text,"xudbin qurbaqa tumshug'ini tekkizsa , tikoni uning burniga sanchilar , hatto burnini qonatar .","xudbin qurbaqa tumshugʻini tekkizsa , tikoni uning burniga sanchilar , hatto burnini qonatar .",R1,22,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s339,3,FORM,tumshug'ini,tumshugʻini,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s339,3,LEMMA,tumshug',tumshugʻ,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,,# text,bir kuni tunda dengiz bo'yiga otliq sayohatga qolgan bir odam yoʻl bo'yidagi bir mehmonxonaga tushdi .,bir kuni tunda dengiz boʻyiga otliq sayohatga qolgan bir odam yoʻl boʻyidagi bir mehmonxonaga tushdi .,R1,24,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,,# text,bir kuni tunda dengiz bo'yiga otliq sayohatga qolgan bir odam yoʻl bo'yidagi bir mehmonxonaga tushdi .,bir kuni tunda dengiz boʻyiga otliq sayohatga qolgan bir odam yoʻl boʻyidagi bir mehmonxonaga tushdi .,R1,69,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,5,FORM,bo'yiga,boʻyiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,5,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,12,FORM,bo'yidagi,boʻyidagi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s340,12,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s343,,# text,ertasi ertalab otining yo'qalganligini bilgan sayohatchi hasrat chekib qaqshap ketdi .,ertasi ertalab otining yoʻqalganligini bilgan sayohatchi hasrat chekib qaqshap ketdi .,R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s343,4,FORM,yo'qalganligini,yoʻqalganligini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s343,4,LEMMA,yo'qalganlig,yoʻqalganlig,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s345,,# text,shu payt bir toʻp sayohatchilar uni o'rab olib gapirib boshladi :,shu payt bir toʻp sayohatchilar uni oʻrab olib gapirib boshladi :,R1,37,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s345,7,FORM,o'rab,oʻrab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s345,7,LEMMA,o'ra,oʻra,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s347,,# text,otni otxonaning tashqarisiga bogʻlab qo'ygan bormi ? - dedi biri .,otni otxonaning tashqarisiga bogʻlab qoʻygan bormi ? - dedi biri .,R1,39,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s347,5,FORM,qo'ygan,qoʻygan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s347,5,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,,# text,"_ _ shunday mustahkam qilib otingizni bog'lab qo'ymabsiz , - dedi yana biri .","_ _ shunday mustahkam qilib otingizni bogʻlab qoʻymabsiz , - dedi yana biri .",R1,41,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,,# text,"_ _ shunday mustahkam qilib otingizni bog'lab qo'ymabsiz , - dedi yana biri .","_ _ shunday mustahkam qilib otingizni bogʻlab qoʻymabsiz , - dedi yana biri .",R1,48,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,7,FORM,bog'lab,bogʻlab,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,7,LEMMA,bog'la,bogʻla,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,8,FORM,qo'ymabsiz,qoʻymabsiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s348,8,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,,# text,"_ _ dengiz bo'yiga otli sayohatga kelishdan ortiq bema'nilik yoʻq , - dedi uchinchisi .","_ _ dengiz boʻyiga otli sayohatga kelishdan ortiq bemaʼnilik yoʻq , - dedi uchinchisi .",R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,,# text,"_ _ dengiz bo'yiga otli sayohatga kelishdan ortiq bema'nilik yoʻq , - dedi uchinchisi .","_ _ dengiz boʻyiga otli sayohatga kelishdan ortiq bemaʼnilik yoʻq , - dedi uchinchisi .",R1,54,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,4,FORM,bo'yiga,boʻyiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,4,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,9,FORM,bema'nilik,bemaʼnilik,R1,4,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s349,9,LEMMA,bema'nilik,bemaʼnilik,R1,4,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s355,,# text,dehqon qaytib ketayotib pulga qarab o'ylangancha oʻziga - oʻzi pichirladi :,dehqon qaytib ketayotib pulga qarab oʻylangancha oʻziga - oʻzi pichirladi :,R1,37,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s355,6,FORM,o'ylangancha,oʻylangancha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s355,6,LEMMA,o'ylan,oʻylan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,,# text,"ular oxiri to'lqinlarga qo'shildi , hatto uzoq dengizlargacha oqib boradi .","ular oxiri toʻlqinlarga qoʻshildi , hatto uzoq dengizlargacha oqib boradi .",R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,,# text,"ular oxiri to'lqinlarga qo'shildi , hatto uzoq dengizlargacha oqib boradi .","ular oxiri toʻlqinlarga qoʻshildi , hatto uzoq dengizlargacha oqib boradi .",R1,26,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,3,FORM,to'lqinlarga,toʻlqinlarga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,3,LEMMA,to'lqin,toʻlqin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,4,FORM,qo'shildi,qoʻshildi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s362,4,LEMMA,qo'sh,qoʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,,# text,"u jo'shib oqayotgan suvga o'xshaydi ,","u joʻshib oqayotgan suvga oʻxshaydi ,",R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,,# text,"u jo'shib oqayotgan suvga o'xshaydi ,","u joʻshib oqayotgan suvga oʻxshaydi ,",R1,27,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,2,FORM,jo'shib,joʻshib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,2,LEMMA,jo'sh,joʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,5,FORM,o'xshaydi,oʻxshaydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s367,5,LEMMA,o'xsh,oʻxsh,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s373,,# text,yomgʻir sharbatiga to'yingan qayinlar quvonchdan taram - taram yosh toʻkdi .,yomgʻir sharbatiga toʻyingan qayinlar quvonchdan taram - taram yosh toʻkdi .,R1,21,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s373,3,FORM,to'yingan,toʻyingan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s373,3,LEMMA,to'y,toʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s374,,# text,"tomchilari qor ustiga tomaverib , uni asalari iniga o'xshatib qoʻydi .","tomchilari qor ustiga tomaverib , uni asalari iniga oʻxshatib qoʻydi .",R1,53,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s374,9,FORM,o'xshatib,oʻxshatib,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s374,9,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s375,,# text,yoʻl ustidagi muzlar pora - pora bo'lib ketgan shisha parchalaridek sochilib yotadi .,yoʻl ustidagi muzlar pora - pora boʻlib ketgan shisha parchalaridek sochilib yotadi .,R1,35,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s375,7,FORM,bo'lib,boʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s375,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s376,,# text,"odamlar oqayotgan daryo qirgʻoqlari boshida , o'tirishni boshladi . . .","odamlar oqayotgan daryo qirgʻoqlari boshida , oʻtirishni boshladi . . .",R1,47,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s376,7,FORM,o'tirishni,oʻtirishni,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s376,7,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,,# text,"ancha yoshlarga kirib qolgan bo'lsamda hech qancha ishni vujudga chiqarolmadim , deb o'yladim .","ancha yoshlarga kirib qolgan boʻlsamda hech qancha ishni vujudga chiqarolmadim , deb oʻyladim .",R1,31,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,,# text,"ancha yoshlarga kirib qolgan bo'lsamda hech qancha ishni vujudga chiqarolmadim , deb o'yladim .","ancha yoshlarga kirib qolgan boʻlsamda hech qancha ishni vujudga chiqarolmadim , deb oʻyladim .",R1,86,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,5,FORM,bo'lsamda,boʻlsamda,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,5,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,13,FORM,o'yladim,oʻyladim,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s380,13,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s382,,# text,"lekin, oʻn yetti yoshda yetganda kishilar meni barakalla; ofarin; pahlavon, botir yurakli san! olg'a; pahlavon; deb maqtashadigan boʻldi.","lekin, oʻn yetti yoshda yetganda kishilar meni barakalla; ofarin; pahlavon, botir yurakli san! olgʻa; pahlavon; deb maqtashadigan boʻldi.",R1,98,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s382,19,FORM,olg'a,olgʻa,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s382,19,LEMMA,olg'a,olgʻa,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,,# text,"oqar suvdek oʻtayotgan umrimga pushaymon qilmaydigan , hatto qancha yugursam kishilar meni shuncha maqtaydiganga o'xshaydi , deb o'ylab qoldim .","oqar suvdek oʻtayotgan umrimga pushaymon qilmaydigan , hatto qancha yugursam kishilar meni shuncha maqtaydiganga oʻxshaydi , deb oʻylab qoldim .",R1,114,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,,# text,"oqar suvdek oʻtayotgan umrimga pushaymon qilmaydigan , hatto qancha yugursam kishilar meni shuncha maqtaydiganga o'xshaydi , deb o'ylab qoldim .","oqar suvdek oʻtayotgan umrimga pushaymon qilmaydigan , hatto qancha yugursam kishilar meni shuncha maqtaydiganga oʻxshaydi , deb oʻylab qoldim .",R1,130,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,15,FORM,o'xshaydi,oʻxshaydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,15,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,18,FORM,o'ylab,oʻylab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s383,18,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s391,,# text,men shunda qalbimdaki lirik kuylar va shoirona tuyg'ularning meni qutqarib qololmasligini his qilib boqdim .,men shunda qalbimdaki lirik kuylar va shoirona tuygʻularning meni qutqarib qololmasligini his qilib boqdim .,R1,51,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s391,8,FORM,tuyg'ularning,tuygʻularning,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s391,8,LEMMA,tuyg'u,tuygʻu,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s404,,# text,u o'ylangan holda oʻziga - oʻzi : qayta qayta; odam degan uzoqroq yashasam deydi - da uzoq; uzoq; deb qoʻydi .,u oʻylangan holda oʻziga - oʻzi : qayta qayta; odam degan uzoqroq yashasam deydi - da uzoq; uzoq; deb qoʻydi .,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s404,2,FORM,o'ylangan,oʻylangan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s404,2,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,,# text,kechki shafaq cho'g'dek jilovlanib boshladi .,kechki shafaq choʻgʻdek jilovlanib boshladi .,R1,17,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,,# text,kechki shafaq cho'g'dek jilovlanib boshladi .,kechki shafaq choʻgʻdek jilovlanib boshladi .,R1,19,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,3,FORM,cho'g'dek,choʻgʻdek,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,3,FORM,cho'g'dek,choʻgʻdek,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,3,LEMMA,cho'g',choʻgʻ,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s405,3,LEMMA,cho'g',choʻgʻ,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,,# text,kulchaday to'linoy quyosh o'rnida chiqishga tayyorlanadi .,kulchaday toʻlinoy quyosh oʻrnida chiqishga tayyorlanadi .,R1,12,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,,# text,kulchaday to'linoy quyosh o'rnida chiqishga tayyorlanadi .,kulchaday toʻlinoy quyosh oʻrnida chiqishga tayyorlanadi .,R1,27,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,2,FORM,to'linoy,toʻlinoy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,2,LEMMA,to'linoy,toʻlinoy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,4,FORM,o'rnida,oʻrnida,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s407,4,LEMMA,o'rin,oʻrin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s410,,# text,"< < chizib bo'lay degandim , > > dedi u .","< < chizib boʻlay degandim , > > dedi u .",R1,13,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s410,4,FORM,bo'lay,boʻlay,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s410,4,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s411,,# text,< < endi nima qilasiz ? > > deb so'radik biz .,< < endi nima qilasiz ? > > deb soʻradik biz .,R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s411,10,FORM,so'radik,soʻradik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s411,10,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s414,,# text,"< < lekin , bu payt tabiat dunyosi bilan abadiy xo'shlashgan edi , u yana qaytib kelolmaydi .","< < lekin , bu payt tabiat dunyosi bilan abadiy xoʻshlashgan edi , u yana qaytib kelolmaydi .",R1,50,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s414,11,FORM,xo'shlashgan,xoʻshlashgan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s414,11,LEMMA,xo'shlash,xoʻshlash,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s416,,# text,"lekin , shunga o'xshab ketadigan paytlar yana keladi .","lekin , shunga oʻxshab ketadigan paytlar yana keladi .",R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s416,4,FORM,o'xshab,oʻxshab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s416,4,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,,# text,ular odam bo'yi o'sganda inson tilida gaplashdi :,ular odam boʻyi oʻsganda inson tilida gaplashdi :,R1,12,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,,# text,ular odam bo'yi o'sganda inson tilida gaplashdi :,ular odam boʻyi oʻsganda inson tilida gaplashdi :,R1,17,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,3,FORM,bo'yi,boʻyi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,3,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,4,FORM,o'sganda,oʻsganda,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s421,4,LEMMA,o's,oʻs,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s427,,# text,boʻronlar qum va to‘zonlarni uchirib kelib ularning orasiga tindirdi .,boʻronlar qum va toʻzonlarni uchirib kelib ularning orasiga tindirdi .,R1,19,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s427,4,FORM,to‘zonlarni,toʻzonlarni,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s427,4,LEMMA,to‘zon,toʻzon,R1,2,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,,# text,"qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qo'nib yurgan qushlarning sho'x sayrashlari bilan jonlanib ketadigan bo'ldi .","qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qoʻnib yurgan qushlarning shoʻx sayrashlari bilan jonlanib ketadigan boʻldi .",R1,87,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,,# text,"qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qo'nib yurgan qushlarning sho'x sayrashlari bilan jonlanib ketadigan bo'ldi .","qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qoʻnib yurgan qushlarning shoʻx sayrashlari bilan jonlanib ketadigan boʻldi .",R1,114,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,,# text,"qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qo'nib yurgan qushlarning sho'x sayrashlari bilan jonlanib ketadigan bo'ldi .","qayinzor har kuni tongdan uchib ufq shafaq qiziliga choʻmgangacha , shoxdan – shoxga qoʻnib yurgan qushlarning shoʻx sayrashlari bilan jonlanib ketadigan boʻldi .",R1,156,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,14,FORM,qo'nib,qoʻnib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,14,LEMMA,qo'n,qoʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,17,FORM,sho'x,shoʻx,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,17,LEMMA,sho'x,shoʻx,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,22,FORM,bo'ldi,boʻldi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s430,22,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s435,,# text,ularning qo'ynida qush uyalari bor .,ularning qoʻynida qush uyalari bor .,R1,11,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s435,2,FORM,qo'ynida,qoʻynida,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s435,2,LEMMA,qo'yin,qoʻyin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,,# text,"shuning bilan , u xalq bilan kengash oʻtkazib : « bizga bu tarixni aniqlashda qanday yanglishgan boʻlsak , kelajak avlodlarimizda shunday yanglishadi . shunga , bizga 12 oyga osmonning burjiga asoslanib , har bir yilga nom qo'yaylik , bundan keyin yil hisobi shu yillarning aylanishi bilan hisoblanadigan bo'lsin » debdi .","shuning bilan , u xalq bilan kengash oʻtkazib : « bizga bu tarixni aniqlashda qanday yanglishgan boʻlsak , kelajak avlodlarimizda shunday yanglishadi . shunga , bizga 12 oyga osmonning burjiga asoslanib , har bir yilga nom qoʻyaylik , bundan keyin yil hisobi shu yillarning aylanishi bilan hisoblanadigan boʻlsin » debdi .",R1,225,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,,# text,"shuning bilan , u xalq bilan kengash oʻtkazib : « bizga bu tarixni aniqlashda qanday yanglishgan boʻlsak , kelajak avlodlarimizda shunday yanglishadi . shunga , bizga 12 oyga osmonning burjiga asoslanib , har bir yilga nom qo'yaylik , bundan keyin yil hisobi shu yillarning aylanishi bilan hisoblanadigan bo'lsin » debdi .","shuning bilan , u xalq bilan kengash oʻtkazib : « bizga bu tarixni aniqlashda qanday yanglishgan boʻlsak , kelajak avlodlarimizda shunday yanglishadi . shunga , bizga 12 oyga osmonning burjiga asoslanib , har bir yilga nom qoʻyaylik , bundan keyin yil hisobi shu yillarning aylanishi bilan hisoblanadigan boʻlsin » debdi .",R1,307,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,37,FORM,qo'yaylik,qoʻyaylik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,37,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,48,FORM,bo'lsin,boʻlsin,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s437,48,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s438,,# text,uning aytganlarini xalq qo'llabdi .,uning aytganlarini xalq qoʻllabdi .,R1,26,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s438,4,FORM,qo'llabdi,qoʻllabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s438,4,LEMMA,qo'lla,qoʻlla,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,,# text,"undan keyin oʻtganlar quyidagi tartib bo'yicha nomi bo'lib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , to'ng'iz yili .","undan keyin oʻtganlar quyidagi tartib boʻyicha nomi boʻlib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , toʻngʻiz yili .",R1,40,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,,# text,"undan keyin oʻtganlar quyidagi tartib bo'yicha nomi bo'lib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , to'ng'iz yili .","undan keyin oʻtganlar quyidagi tartib boʻyicha nomi boʻlib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , toʻngʻiz yili .",R1,54,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,,# text,"undan keyin oʻtganlar quyidagi tartib bo'yicha nomi bo'lib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , to'ng'iz yili .","undan keyin oʻtganlar quyidagi tartib boʻyicha nomi boʻlib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , toʻngʻiz yili .",R1,235,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,,# text,"undan keyin oʻtganlar quyidagi tartib bo'yicha nomi bo'lib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , to'ng'iz yili .","undan keyin oʻtganlar quyidagi tartib boʻyicha nomi boʻlib qoldi : uy ( sichqon ) yili , sigir yili ( yoʻlbars yili ) , quyon yili , baliq yili ( timsoh yili ) , ilon yili , ot yili , qoʻy yili , maymun yili , tovuq yili , it yili , toʻngʻiz yili .",R1,238,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,6,FORM,bo'yicha,boʻyicha,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,6,LEMMA,bo'yicha,boʻyicha,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,8,FORM,bo'lib,boʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,8,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,52,FORM,to'ng'iz,toʻngʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,52,FORM,to'ng'iz,toʻngʻiz,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,52,LEMMA,to'ng'iz,toʻngʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s440,52,LEMMA,to'ng'iz,toʻngʻiz,R1,5,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s441,,# text,"biroq fotima : - qo'rqmanglar , biz qoʻl tutushib yuramiz , - debdi .","biroq fotima : - qoʻrqmanglar , biz qoʻl tutushib yuramiz , - debdi .",R1,19,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s441,5,FORM,qo'rqmanglar,qoʻrqmanglar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s441,5,LEMMA,qo'rqma,qoʻrqma,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s444,,# text,"u tushdan burun soat oʻnda , 21 - asrdagi eng yangi dunyo kemasiga o'tirib yoʻlga chiqmoqchi edi .","u tushdan burun soat oʻnda , 21 - asrdagi eng yangi dunyo kemasiga oʻtirib yoʻlga chiqmoqchi edi .",R1,68,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s444,14,FORM,o'tirib,oʻtirib,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s444,14,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,,# text,u oy shariga chiqib o'tirishgan yaqinlarini yo'qlab oʻtishni koʻngliga tuggandi .,u oy shariga chiqib oʻtirishgan yaqinlarini yoʻqlab oʻtishni koʻngliga tuggandi .,R1,21,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,,# text,u oy shariga chiqib o'tirishgan yaqinlarini yo'qlab oʻtishni koʻngliga tuggandi .,u oy shariga chiqib oʻtirishgan yaqinlarini yoʻqlab oʻtishni koʻngliga tuggandi .,R1,46,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,5,FORM,o'tirishgan,oʻtirishgan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,5,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,7,FORM,yo'qlab,yoʻqlab,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s445,7,LEMMA,yo'qla,yoʻqla,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s446,,# text,"olam kemasinng uchishiga yana yarim soat bor ekan , nima qilsam bo'ladi ?","olam kemasinng uchishiga yana yarim soat bor ekan , nima qilsam boʻladi ?",R1,66,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s446,12,FORM,bo'ladi,boʻladi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s446,12,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s447,,# text,"odiljon biroz o'ylanib qoldi ,","odiljon biroz oʻylanib qoldi ,",R1,15,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s447,3,FORM,o'ylanib,oʻylanib,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s447,3,LEMMA,o‘yla,oʻyla,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s453,,# text,"albatta , _ dedi odiljon , _ mening o'tirganim yangi tipdagi olam kemasi !","albatta , _ dedi odiljon , _ mening oʻtirganim yangi tipdagi olam kemasi !",R1,37,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s453,9,FORM,o'tirganim,oʻtirganim,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s453,9,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s457,,# text,"xo'sh , buvi , sal turib koʻrishaylik ! - dedi odiljon ,","xoʻsh , buvi , sal turib koʻrishaylik ! - dedi odiljon ,",R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s457,1,FORM,xo'sh,xoʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s457,1,LEMMA,xo'sh,xoʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,,# text,"bu payt odiljon xavfsizlik kamarini hali bogʻlab bo'lmagandi , shunga o'rnidan tushib ketdi .","bu payt odiljon xavfsizlik kamarini hali bogʻlab boʻlmagandi , shunga oʻrnidan tushib ketdi .",R1,51,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,,# text,"bu payt odiljon xavfsizlik kamarini hali bogʻlab bo'lmagandi , shunga o'rnidan tushib ketdi .","bu payt odiljon xavfsizlik kamarini hali bogʻlab boʻlmagandi , shunga oʻrnidan tushib ketdi .",R1,71,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,8,FORM,bo'lmagandi,boʻlmagandi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,8,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,11,FORM,o'rnidan,oʻrnidan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s464,11,LEMMA,o'rin,oʻrin,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s474,,# text,"masalalar ustida kuzatishni , o'ylashni , izlanishni odatga aylantirsangiz , siz tush va xayollaringizni haqiqatga aylantirolasiz .","masalalar ustida kuzatishni , oʻylashni , izlanishni odatga aylantirsangiz , siz tush va xayollaringizni haqiqatga aylantirolasiz .",R1,31,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s474,5,FORM,o'ylashni,oʻylashni,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s474,5,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s475,,# text,"maymun bir tup nok koʻchati ekibdi va har kuni suv quyib o‘gʻitlab , tezroq nok yeyishni kutibdi .","maymun bir tup nok koʻchati ekibdi va har kuni suv quyib oʻgʻitlab , tezroq nok yeyishni kutibdi .",R1,58,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s475,12,FORM,o‘gʻitlab,oʻgʻitlab,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s475,12,LEMMA,o‘gʻitla,oʻgʻitla,R1,1,‘,ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,,# text,"nok koʻchati endi koʻkariyotganda , qayrag'ochga_ qo'ngan_ bir qargʻa debdi :","nok koʻchati endi koʻkariyotganda , qayragʻochga_ qoʻngan_ bir qargʻa debdi :",R1,42,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,,# text,"nok koʻchati endi koʻkariyotganda , qayrag'ochga_ qo'ngan_ bir qargʻa debdi :","nok koʻchati endi koʻkariyotganda , qayragʻochga_ qoʻngan_ bir qargʻa debdi :",R1,52,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,6,FORM,qayrag'ochga_,qayragʻochga_,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,6,LEMMA,qayrag'och,qayragʻoch,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,7,FORM,qo'ngan_,qoʻngan_,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s476,7,LEMMA,qo'n,qoʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s479,,# text,"bu boʻlimdagi matnlarni oʻqish orqali , kishilarning hayvonlar va oʻsimliklarga qanday muomala qilganligi , oqibatining qanday bo'lganligini koʻrib boqaylik ,","bu boʻlimdagi matnlarni oʻqish orqali , kishilarning hayvonlar va oʻsimliklarga qanday muomala qilganligi , oqibatining qanday boʻlganligini koʻrib boqaylik ,",R1,129,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s479,17,FORM,bo'lganligini,boʻlganligini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s479,17,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s480,,# text,"yana atrofimizdagi muhitni yaxshi asrab , muhitni himoya qilish uchun nimalarni qilolishimizni yaxshilab o'ylab qaraylik .","yana atrofimizdagi muhitni yaxshi asrab , muhitni himoya qilish uchun nimalarni qilolishimizni yaxshilab oʻylab qaraylik .",R1,106,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s480,14,FORM,o'ylab,oʻylab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s480,14,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s482,,# text,vokzal supasi kuzatuvchilar bilan to'lib ketgandi .,vokzal supasi kuzatuvchilar bilan toʻlib ketgandi .,R1,36,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s482,5,FORM,to'lib,toʻlib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s482,5,LEMMA,to'l,toʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,,# text,ularning kuzatmoqchi boʻlishgani e'tiborli mehmon - qaldirg'ochlar edi .,ularning kuzatmoqchi boʻlishgani eʼtiborli mehmon - qaldirgʻochlar edi .,R1,34,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,,# text,ularning kuzatmoqchi boʻlishgani e'tiborli mehmon - qaldirg'ochlar edi .,ularning kuzatmoqchi boʻlishgani eʼtiborli mehmon - qaldirgʻochlar edi .,R1,59,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,4,FORM,e'tiborli,eʼtiborli,R1,1,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,4,LEMMA,e'tiborli,eʼtiborli,R1,1,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,7,FORM,qaldirg'ochlar,qaldirgʻochlar,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s483,7,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,,# text,"qaldirg'och degan mavsum qushi , u uzoqlarga uchib boroladigan bo'lsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qo'ymoqchi bo'lishgandi ?","qaldirgʻoch degan mavsum qushi , u uzoqlarga uchib boroladigan boʻlsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qoʻymoqchi boʻlishgandi ?",R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,,# text,"qaldirg'och degan mavsum qushi , u uzoqlarga uchib boroladigan bo'lsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qo'ymoqchi bo'lishgandi ?","qaldirgʻoch degan mavsum qushi , u uzoqlarga uchib boroladigan boʻlsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qoʻymoqchi boʻlishgandi ?",R1,65,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,,# text,"qaldirg'och degan mavsum qushi , u uzoqlarga uchib boroladigan bo'lsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qo'ymoqchi bo'lishgandi ?","qaldirgʻoch degan mavsum qushi , u uzoqlarga uchib boroladigan boʻlsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qoʻymoqchi boʻlishgandi ?",R1,121,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,,# text,"qaldirg'och degan mavsum qushi , u uzoqlarga uchib boroladigan bo'lsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qo'ymoqchi bo'lishgandi ?","qaldirgʻoch degan mavsum qushi , u uzoqlarga uchib boroladigan boʻlsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qoʻymoqchi boʻlishgandi ?",R1,132,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,1,FORM,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,1,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,10,FORM,bo'lsa,boʻlsa,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,10,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,18,FORM,qo'ymoqchi,qoʻymoqchi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,18,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,19,FORM,bo'lishgandi,boʻlishgandi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s485,19,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,,# text,"shu yili bahorda minglab - millionlab qaldirg'ochlar janubdan shimolga qaytib kelayotganda , shvetsariya chegarasi ichida halokatga yo'liqdi .","shu yili bahorda minglab - millionlab qaldirgʻochlar janubdan shimolga qaytib kelayotganda , shvetsariya chegarasi ichida halokatga yoʻliqdi .",R1,45,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,,# text,"shu yili bahorda minglab - millionlab qaldirg'ochlar janubdan shimolga qaytib kelayotganda , shvetsariya chegarasi ichida halokatga yo'liqdi .","shu yili bahorda minglab - millionlab qaldirgʻochlar janubdan shimolga qaytib kelayotganda , shvetsariya chegarasi ichida halokatga yoʻliqdi .",R1,134,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,7,FORM,qaldirg'ochlar,qaldirgʻochlar,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,7,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,17,FORM,yo'liqdi,yoʻliqdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s487,17,LEMMA,yo'liq,yoʻliq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s490,,# text,uzoq yoʻl bosish jarayonida horib holidan ketgan qaldirg'ochlar bu yerda ozuqa topolmadi .,uzoq yoʻl bosish jarayonida horib holidan ketgan qaldirgʻochlar bu yerda ozuqa topolmadi .,R1,56,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s490,8,FORM,qaldirg'ochlar,qaldirgʻochlar,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s490,8,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s492,,# text,bu vaziyatdan xabar topgan shvetsariya hukumati qaldirgʻochlarni maxsus poyezd bilan issiq maydonlarga olib borib qo'yishni qaror qilgan .,bu vaziyatdan xabar topgan shvetsariya hukumati qaldirgʻochlarni maxsus poyezd bilan issiq maydonlarga olib borib qoʻyishni qaror qilgan .,R1,116,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s492,15,FORM,qo'yishni,qoʻyishni,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s492,15,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,,# text,"buni anglagandan keyin , aholi lo'ppilab yog'ayotgan qor va achchiq sovuqqa qaramay , muzlab qotib qolay degan qaldirgʻochlarni turli - tarafdan izlashni boshladi .","buni anglagandan keyin , aholi loʻppilab yogʻayotgan qor va achchiq sovuqqa qaramay , muzlab qotib qolay degan qaldirgʻochlarni turli - tarafdan izlashni boshladi .",R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,,# text,"buni anglagandan keyin , aholi lo'ppilab yog'ayotgan qor va achchiq sovuqqa qaramay , muzlab qotib qolay degan qaldirgʻochlarni turli - tarafdan izlashni boshladi .","buni anglagandan keyin , aholi loʻppilab yogʻayotgan qor va achchiq sovuqqa qaramay , muzlab qotib qolay degan qaldirgʻochlarni turli - tarafdan izlashni boshladi .",R1,44,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,6,FORM,lo'ppilab,loʻppilab,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,6,LEMMA,lo'ppila,loʻppila,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,7,FORM,yog'ayotgan,yogʻayotgan,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s494,7,LEMMA,yog',yogʻ,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s495,,# text,betti ismli qizcha ota – onasi bilan birga qaldirg'och izlashga chiqdi .,betti ismli qizcha ota – onasi bilan birga qaldirgʻoch izlashga chiqdi .,R1,50,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s495,9,FORM,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s495,9,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s497,,# text,faqat bir kun ichida oʻn necha qaldirg'ochni qutqarib qoldi .,faqat bir kun ichida oʻn necha qaldirgʻochni qutqarib qoldi .,R1,38,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s497,7,FORM,qaldirg'ochni,qaldirgʻochni,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s497,7,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s500,,# text,poyezd qo'zgʻaldi .,poyezd qoʻzgʻaldi .,R1,9,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s500,2,FORM,qo'zgʻaldi,qoʻzgʻaldi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s500,2,LEMMA,qo'zgʻa,qoʻzgʻa,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s501,,# text,qaldirg'ochlar chiqarilgan poyezd insonlarning doʻstligini olib uzoqlarga yurib ketdi .,qaldirgʻochlar chiqarilgan poyezd insonlarning doʻstligini olib uzoqlarga yurib ketdi .,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s501,1,FORM,qaldirg'ochlar,qaldirgʻochlar,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s501,1,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s502,,# text,vagonlardagi qaldirg'ochlar insonlarga rahmat aytayotgandek tinmay vichirlashardi .,vagonlardagi qaldirgʻochlar insonlarga rahmat aytayotgandek tinmay vichirlashardi .,R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s502,2,FORM,qaldirg'ochlar,qaldirgʻochlar,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s502,2,LEMMA,qaldirg'och,qaldirgʻoch,R1,7,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s503,,# text,oldin bir togʻ jilgʻasida toleyi chiroyli bir shahar bo'lgan ekan .,oldin bir togʻ jilgʻasida toleyi chiroyli bir shahar boʻlgan ekan .,R1,55,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s503,9,FORM,bo'lgan,boʻlgan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s503,9,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s505,,# text,shahar yonida suvining tiniqligidan tagi koʻrinib turadigan bir ko'l bor ekan .,shahar yonida suvining tiniqligidan tagi koʻrinib turadigan bir koʻl bor ekan .,R1,66,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s505,9,FORM,ko'l,koʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s505,9,LEMMA,ko'l,koʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s509,,# text,"qaysi oila uy qurmoqchi , qaysi oila supa yasamoqchi boʻlsa , shu oilalar bolta koʻtarib tog'ga chiqib daraxtlarni kesar ekan .","qaysi oila uy qurmoqchi , qaysi oila supa yasamoqchi boʻlsa , shu oilalar bolta koʻtarib togʻga chiqib daraxtlarni kesar ekan .",R1,92,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s509,16,FORM,tog'ga,togʻga,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s509,16,LEMMA,tog',togʻ,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,,# text,koʻp dov - daraxtlar mo'rilardan koʻtarilgan is tutunlar bilan qayergadir gʻoyib bo'libdi .,koʻp dov - daraxtlar moʻrilardan koʻtarilgan is tutunlar bilan qayergadir gʻoyib boʻlibdi .,R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,,# text,koʻp dov - daraxtlar mo'rilardan koʻtarilgan is tutunlar bilan qayergadir gʻoyib bo'libdi .,koʻp dov - daraxtlar moʻrilardan koʻtarilgan is tutunlar bilan qayergadir gʻoyib boʻlibdi .,R1,83,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,5,FORM,mo'rilardan,moʻrilardan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,5,LEMMA,mo'ri,moʻri,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,12,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s515,12,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s517,,# text,"lekin qancha yil , qancha avlod oʻtganligi noma'lum .","lekin qancha yil , qancha avlod oʻtganligi nomaʼlum .",R1,47,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s517,8,FORM,noma'lum,nomaʼlum,R1,4,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s517,8,LEMMA,noma'lum,nomaʼlum,R1,4,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s518,,# text,"yomgʻirli bir avgust oyida qattiq yomgʻir besh - kecha kunduz yogʻib doimo , oltinchi kuni saharda to'xtabdi .","yomgʻirli bir avgust oyida qattiq yomgʻir besh - kecha kunduz yogʻib doimo , oltinchi kuni saharda toʻxtabdi .",R1,101,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s518,17,FORM,to'xtabdi,toʻxtabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s518,17,LEMMA,to'xta,toʻxta,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s521,,# text,"bolta bilan barpo qilingan narsalar , hatto ana shu oʻtkir boltalarda gʻoyib bo'libdi .","bolta bilan barpo qilingan narsalar , hatto ana shu oʻtkir boltalarda gʻoyib boʻlibdi .",R1,79,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s521,13,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,,# text,boyo'g'lining uyi daraxt kavagida ekan .,boyoʻgʻlining uyi daraxt kavagida ekan .,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,,# text,boyo'g'lining uyi daraxt kavagida ekan .,boyoʻgʻlining uyi daraxt kavagida ekan .,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s522,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s524,,# text,oʻzi uy yonidaki shoxda o'tirarkan .,oʻzi uy yonidaki shoxda oʻtirarkan .,R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s524,5,FORM,o'tirarkan,oʻtirarkan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s524,5,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,,# text,"boyo'g'li  uchib borgancha , olma yaproqlari orasidan yam yashil bir kichik qurtni tutib qaytib keldi .","boyoʻgʻli  uchib borgancha , olma yaproqlari orasidan yam yashil bir kichik qurtni tutib qaytib keldi .",R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,,# text,"boyo'g'li  uchib borgancha , olma yaproqlari orasidan yam yashil bir kichik qurtni tutib qaytib keldi .","boyoʻgʻli  uchib borgancha , olma yaproqlari orasidan yam yashil bir kichik qurtni tutib qaytib keldi .",R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,1,FORM,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,1,FORM,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s526,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,,# text,boyo'g'lining bolalari kichkina sap-sariq og'zilarini ochgan holda churqirashibdi .,boyoʻgʻlining bolalari kichkina sap-sariq ogʻzilarini ochgan holda churqirashibdi .,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,,# text,boyo'g'lining bolalari kichkina sap-sariq og'zilarini ochgan holda churqirashibdi .,boyoʻgʻlining bolalari kichkina sap-sariq ogʻzilarini ochgan holda churqirashibdi .,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,,# text,boyo'g'lining bolalari kichkina sap-sariq og'zilarini ochgan holda churqirashibdi .,boyoʻgʻlining bolalari kichkina sap-sariq ogʻzilarini ochgan holda churqirashibdi .,R1,44,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,5,FORM,og'zilarini,ogʻzilarini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s527,5,LEMMA,og'iz,ogʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,,# text,boyo'g'li qurtni bir bolasining og'ziga solib qo'yibdi .,boyoʻgʻli qurtni bir bolasining ogʻziga solib qoʻyibdi .,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,,# text,boyo'g'li qurtni bir bolasining og'ziga solib qo'yibdi .,boyoʻgʻli qurtni bir bolasining ogʻziga solib qoʻyibdi .,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,,# text,boyo'g'li qurtni bir bolasining og'ziga solib qo'yibdi .,boyoʻgʻli qurtni bir bolasining ogʻziga solib qoʻyibdi .,R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,,# text,boyo'g'li qurtni bir bolasining og'ziga solib qo'yibdi .,boyoʻgʻli qurtni bir bolasining ogʻziga solib qoʻyibdi .,R1,48,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,1,FORM,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,1,FORM,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,5,FORM,og'ziga,ogʻziga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,5,LEMMA,og'iz,ogʻiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,7,FORM,qo'yibdi,qoʻyibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s529,7,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s530,,# text,bu bolasi qurtni mazza qilib yebdi va so'rabdi' :,bu bolasi qurtni mazza qilib yebdi va soʻrabdi' :,R1,40,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s530,,# text,bu bolasi qurtni mazza qilib yebdi va so'rabdi' :,bu bolasi qurtni mazza qilib yebdi va soʻrabdi' :,R2,46,','
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s530,8,FORM,so'rabdi',soʻrabdi',R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s530,8,FORM,so'rabdi',soʻrabdi',R2,8,','
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s530,8,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,,# text,"u yeb qusib chiqargan yaproqlarni o'raydi - da , oʻzi ichiga yashirinib olib , barg o'tlarini yeydi , - debdi .","u yeb qusib chiqargan yaproqlarni oʻraydi - da , oʻzi ichiga yashirinib olib , barg oʻtlarini yeydi , - debdi .",R1,35,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,,# text,"u yeb qusib chiqargan yaproqlarni o'raydi - da , oʻzi ichiga yashirinib olib , barg o'tlarini yeydi , - debdi .","u yeb qusib chiqargan yaproqlarni oʻraydi - da , oʻzi ichiga yashirinib olib , barg oʻtlarini yeydi , - debdi .",R1,85,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,6,FORM,o'raydi,oʻraydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,6,LEMMA,o'ra,oʻra,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,16,FORM,o'tlarini,oʻtlarini,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s535,16,LEMMA,o't,oʻt,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s536,,# text,"bir togʻ qushi uchib kelib , uning yonidagi nok daraxtiga qo'nibdi ,","bir togʻ qushi uchib kelib , uning yonidagi nok daraxtiga qoʻnibdi ,",R1,60,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s536,11,FORM,qo'nibdi,qoʻnibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s536,11,LEMMA,qo'n,qoʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,,# text,keyin daraxt po'stiga o'xshab_ ketadigan bir narsani tutib yebdi .,keyin daraxt poʻstiga oʻxshab_ ketadigan bir narsani tutib yebdi .,R1,15,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,,# text,keyin daraxt po'stiga o'xshab_ ketadigan bir narsani tutib yebdi .,keyin daraxt poʻstiga oʻxshab_ ketadigan bir narsani tutib yebdi .,R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,3,FORM,po'stiga,poʻstiga,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,3,LEMMA,po'st,poʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,4,FORM,o'xshab_,oʻxshab_,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s537,4,LEMMA,o'xsha,oʻxsha,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,,# text,boyo'g'lining bolalari hayron bo'lishib chirqirishibdi :,boyoʻgʻlining bolalari hayron boʻlishib chirqirishibdi :,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,,# text,boyo'g'lining bolalari hayron bo'lishib chirqirishibdi :,boyoʻgʻlining bolalari hayron boʻlishib chirqirishibdi :,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,,# text,boyo'g'lining bolalari hayron bo'lishib chirqirishibdi :,boyoʻgʻlining bolalari hayron boʻlishib chirqirishibdi :,R1,32,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,1,FORM,boyo'g'lining,boyoʻgʻlining,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,4,FORM,bo'lishib,boʻlishib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s538,4,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s539,,# text,"- togʻ qushi amaki , siz daraxt po'stini yeyapsizmi ?","- togʻ qushi amaki , siz daraxt poʻstini yeyapsizmi ?",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s539,8,FORM,po'stini,poʻstini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s539,8,LEMMA,po'st,poʻst,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,,# text,boyo'g'li va togʻ qushqichining bolalari katta bo'libdi .,boyoʻgʻli va togʻ qushqichining bolalari katta boʻlibdi .,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,,# text,boyo'g'li va togʻ qushqichining bolalari katta bo'libdi .,boyoʻgʻli va togʻ qushqichining bolalari katta boʻlibdi .,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,,# text,boyo'g'li va togʻ qushqichining bolalari katta bo'libdi .,boyoʻgʻli va togʻ qushqichining bolalari katta boʻlibdi .,R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,1,FORM,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,1,FORM,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,1,LEMMA,boyo'g'li,boyoʻgʻli,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,7,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s546,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s547,,# text,"ular yam - yashil mevazorlikda uyoq - buyoqqa uchib , onasiga ergashib zararli qurtlarni tutib yeydigan bo'libdi .","ular yam - yashil mevazorlikda uyoq - buyoqqa uchib , onasiga ergashib zararli qurtlarni tutib yeydigan boʻlibdi .",R1,106,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s547,17,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s547,17,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s550,,# text,"mayin shamolda qip-qizil tosholmalar , sap-sariq noklar boshlarini sekin pasaytirib , boyo'gʻli  va togʻ qushlariga qushqach tashakkur bildiribdi .","mayin shamolda qip-qizil tosholmalar , sap-sariq noklar boshlarini sekin pasaytirib , boyoʻgʻli  va togʻ qushlariga qushqach tashakkur bildiribdi .",R1,90,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s550,12,FORM,boyo'gʻli,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s550,12,LEMMA,boyo'gʻli,boyoʻgʻli,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s551,,# text,"siz « yetti oʻlchab bir kes » , « yaxshi chora ishning yarmi » , « savob qilsang savatda suv to'xtaydi » degan maqollarni tushunib olganmisiz ?","siz « yetti oʻlchab bir kes » , « yaxshi chora ishning yarmi » , « savob qilsang savatda suv toʻxtaydi » degan maqollarni tushunib olganmisiz ?",R1,95,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s551,21,FORM,to'xtaydi,toʻxtaydi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s551,21,LEMMA,to'xta,toʻxta,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s552,,# text,ularning qanday foyda bo'lganligini bilasizmi ?,ularning qanday foyda boʻlganligini bilasizmi ?,R1,24,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s552,4,FORM,bo'lganligini,boʻlganligini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s552,4,LEMMA,bo'lganlik,boʻlganlik,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s554,,# text,"muammollarga qanday qarash , masalalarni qanday o'ylash kerakligini aytib beradi .","muammollarga qanday qarash , masalalarni qanday oʻylash kerakligini aytib beradi .",R1,49,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s554,7,FORM,o'ylash,oʻylash,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s554,7,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,,# text,"ularni o'qiganingizda , kerakli ma'lum taassurotga ega bo'lasiz .","ularni oʻqiganingizda , kerakli maʼlum taassurotga ega boʻlasiz .",R1,8,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,,# text,"ularni o'qiganingizda , kerakli ma'lum taassurotga ega bo'lasiz .","ularni oʻqiganingizda , kerakli maʼlum taassurotga ega boʻlasiz .",R1,34,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,,# text,"ularni o'qiganingizda , kerakli ma'lum taassurotga ega bo'lasiz .","ularni oʻqiganingizda , kerakli maʼlum taassurotga ega boʻlasiz .",R1,57,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,2,FORM,o'qiganingizda,oʻqiganingizda,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,2,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,5,FORM,ma'lum,maʼlum,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,5,LEMMA,ma'lum,maʼlum,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,8,FORM,bo'lasiz,boʻlasiz,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s555,8,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s556,,# text,bir duradgor bola bo'lgan ekan .,bir duradgor bola boʻlgan ekan .,R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s556,4,FORM,bo'lgan,boʻlgan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s556,4,LEMMA,bo'lmoq,boʻlmoq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s559,,# text,"bir kuni u oʻrmonga borib , bir tup daraxtni kesib keldi va uni yangidan qurmoqchi boʻlgan uyiga ustun qilmoqchi bo'libdi .","bir kuni u oʻrmonga borib , bir tup daraxtni kesib keldi va uni yangidan qurmoqchi boʻlgan uyiga ustun qilmoqchi boʻlibdi .",R1,115,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s559,20,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s559,20,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,,# text,"shuning bilan u eshik qilmoqchi bo'libdi - da , darhol chot bilan yo'nishni boshlabdi .","shuning bilan u eshik qilmoqchi boʻlibdi - da , darhol chot bilan yoʻnishni boshlabdi .",R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,,# text,"shuning bilan u eshik qilmoqchi bo'libdi - da , darhol chot bilan yo'nishni boshlabdi .","shuning bilan u eshik qilmoqchi boʻlibdi - da , darhol chot bilan yoʻnishni boshlabdi .",R1,68,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,6,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,6,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,13,FORM,yo'nishni,yoʻnishni,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s562,13,LEMMA,yo'n,yoʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s564,,# text,bola endi uni ketmonga dasta qilmoqchi bo'libdi .,bola endi uni ketmonga dasta qilmoqchi boʻlibdi .,R1,41,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s564,7,FORM,bo'libdi,boʻlibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s564,7,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s573,,# text,"kunlarning birida chol ogʻir kasal boʻlib , to'shakka mixlanib yotib qolibdi .","kunlarning birida chol ogʻir kasal boʻlib , toʻshakka mixlanib yotib qolibdi .",R1,46,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s573,8,FORM,to'shakka,toʻshakka,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s573,8,LEMMA,to'shak,toʻshak,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,,# text,"yigit osmonni yelpig'ich , yerni arg'imchoq qilib , kechani kecha , kunduzni kunduz demay yoʻl yurib , oxiri anhorga yetib boribdi .","yigit osmonni yelpigʻich , yerni argʻimchoq qilib , kechani kecha , kunduzni kunduz demay yoʻl yurib , oxiri anhorga yetib boribdi .",R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,,# text,"yigit osmonni yelpig'ich , yerni arg'imchoq qilib , kechani kecha , kunduzni kunduz demay yoʻl yurib , oxiri anhorga yetib boribdi .","yigit osmonni yelpigʻich , yerni argʻimchoq qilib , kechani kecha , kunduzni kunduz demay yoʻl yurib , oxiri anhorga yetib boribdi .",R1,36,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,3,FORM,yelpig'ich,yelpigʻich,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,3,LEMMA,yelpig'ich,yelpigʻich,R1,6,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,6,FORM,arg'imchoq,argʻimchoq,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s579,6,LEMMA,arg'imchoq,argʻimchoq,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s581,,# text,"hovlining yonida 70 yoshdan oshgan , ustiga uzun palto kiygan , soch - soqollari uchidan oqargan , koʻrinishidan bilimdon ekanligi bilinib turadigan bir mo'ysafid turardi .","hovlining yonida 70 yoshdan oshgan , ustiga uzun palto kiygan , soch - soqollari uchidan oqargan , koʻrinishidan bilimdon ekanligi bilinib turadigan bir moʻysafid turardi .",R1,155,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s581,24,FORM,mo'ysafid,moʻysafid,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s581,24,LEMMA,mo'ysafid,moʻysafid,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,,# text,"yigit : « mening ustoz tutmoqchi boʻlganim aynan shu kishi bo'ladi ! » deb o'ylaydi - da ,","yigit : « mening ustoz tutmoqchi boʻlganim aynan shu kishi boʻladi ! » deb oʻylaydi - da ,",R1,61,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,,# text,"yigit : « mening ustoz tutmoqchi boʻlganim aynan shu kishi bo'ladi ! » deb o'ylaydi - da ,","yigit : « mening ustoz tutmoqchi boʻlganim aynan shu kishi boʻladi ! » deb oʻylaydi - da ,",R1,76,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,11,FORM,bo'ladi,boʻladi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,11,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,15,FORM,o'ylaydi,oʻylaydi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s582,15,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s583,,# text,"darrov ta`zim qilib : oqsoqol , siz lavzli hazratsiz deyman , - deb soʻradi .","darrov ta`zim qilib : oqsoqol , siz lavzli hazratsiz deyman , - deb soʻradi .",R2,9,`,`
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s583,2,FORM,ta`zim,ta`zim,R2,2,`,`
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s583,2,LEMMA,ta`zim,ta`zim,R2,2,`,`
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s584,,# text,siz . . . ? - mo'ysafid yoʻl azobi yetarlicha tarqaganligi bilinib turgan bu yigitning bir qarashda oʻzini taniganligiga biroz ajablanibdi .,siz . . . ? - moʻysafid yoʻl azobi yetarlicha tarqaganligi bilinib turgan bu yigitning bir qarashda oʻzini taniganligiga biroz ajablanibdi .,R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s584,7,FORM,mo'ysafid,moʻysafid,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s584,7,LEMMA,mo'ysafid,moʻysafid,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,,# text,"- shogirdlari mo'tabar ustozni yo'qlagani keldi , - dedi yigit darhol ,","- shogirdlari moʻtabar ustozni yoʻqlagani keldi , - dedi yigit darhol ,",R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,,# text,"- shogirdlari mo'tabar ustozni yo'qlagani keldi , - dedi yigit darhol ,","- shogirdlari moʻtabar ustozni yoʻqlagani keldi , - dedi yigit darhol ,",R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,3,FORM,mo'tabar,moʻtabar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,3,LEMMA,mo'tabar,moʻtabar,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,5,FORM,yo'qlagani,yoʻqlagani,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s585,5,LEMMA,yo'qla,yoʻqla,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s588,,# text,"- sizni keladi deb o'ylab , shu yerda kutib turgan edim .","- sizni keladi deb oʻylab , shu yerda kutib turgan edim .",R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s588,5,FORM,o'ylab,oʻylab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s588,5,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s591,,# text,bu soʻzni eshitgan yigit yana bir marotaba ta'zim qiladi .,bu soʻzni eshitgan yigit yana bir marotaba taʼzim qiladi .,R1,45,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s591,8,FORM,ta'zim,taʼzim,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s591,8,LEMMA,ta'zim,taʼzim,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s593,,# text,"- oʻrganishning cheki bo'lmas ,","- oʻrganishning cheki boʻlmas ,",R1,24,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s593,4,FORM,bo'lmas,boʻlmas,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s593,4,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,,# text,"shudan  boshlab , yigit kun bo'yi ustozining qoshidan nari ketmay har vaqt ta'lim oladi .","shudan  boshlab , yigit kun boʻyi ustozining qoshidan nari ketmay har vaqt taʼlim oladi .",R1,30,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,,# text,"shudan  boshlab , yigit kun bo'yi ustozining qoshidan nari ketmay har vaqt ta'lim oladi .","shudan  boshlab , yigit kun boʻyi ustozining qoshidan nari ketmay har vaqt taʼlim oladi .",R1,77,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,6,FORM,bo'yi,boʻyi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,6,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,13,FORM,ta'lim,taʼlim,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s596,13,LEMMA,ta'lim,taʼlim,R1,2,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s601,,# text,u toʻrt yoshida savodini chiqarib bo'lgandi .,u toʻrt yoshida savodini chiqarib boʻlgandi .,R1,36,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s601,6,FORM,bo'lgandi,boʻlgandi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s601,6,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s603,,# text,omonniso dadasiga she'rlarni tarjima qildirib tushunishdan va soz chaldirib anglashdan doimo xushnud edi .,omonniso dadasiga sheʼrlarni tarjima qildirib tushunishdan va soz chaldirib anglashdan doimo xushnud edi .,R1,21,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s603,3,FORM,she'rlarni,sheʼrlarni,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s603,3,LEMMA,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,,# text,"gohi chogʻlarda , bo'yidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib bo'sh torlarni taranglashtirardi .","gohi chogʻlarda , boʻyidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib boʻsh torlarni taranglashtirardi .",R1,20,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,,# text,"gohi chogʻlarda , bo'yidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib bo'sh torlarni taranglashtirardi .","gohi chogʻlarda , boʻyidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib boʻsh torlarni taranglashtirardi .",R1,96,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,4,FORM,bo'yidan,boʻyidan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,4,LEMMA,bo'y,boʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,16,FORM,bo'sh,boʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s605,16,LEMMA,bo'sh,boʻsh,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,,# text,"she'r yozishni o'rgataymi , qizim ?","sheʼr yozishni oʻrgataymi , qizim ?",R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,,# text,"she'r yozishni o'rgataymi , qizim ?","sheʼr yozishni oʻrgataymi , qizim ?",R1,16,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,1,FORM,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,1,LEMMA,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,3,FORM,o'rgataymi,oʻrgataymi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s608,3,LEMMA,o'rgat,oʻrgat,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s610,,# text,men she'r oʻrganadigan boʻldim !,men sheʼr oʻrganadigan boʻldim !,R1,7,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s610,2,FORM,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s610,2,LEMMA,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s611,,# text,omonniso xursandlikdan dadasining mo'ylovini soʻyib ketadi .,omonniso xursandlikdan dadasining moʻylovini soʻyib ketadi .,R1,36,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s611,4,FORM,mo'ylovini,moʻylovini,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s611,4,LEMMA,mo'ylov,moʻylov,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s614,,# text,"mirza mahmud bir oz o'ylangandan keyin , toʻrt misralik bir kuflet sheʼrni dona - dona qilib oʻqishni boshladi .","mirza mahmud bir oz oʻylangandan keyin , toʻrt misralik bir kuflet sheʼrni dona - dona qilib oʻqishni boshladi .",R1,21,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s614,5,FORM,o'ylangandan,oʻylangandan,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s614,5,LEMMA,o'yla,oʻyla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s621,,# text,"dada bir misrani o'qisa , qizi bir misrani oʻqishni boshladi .","dada bir misrani oʻqisa , qizi bir misrani oʻqishni boshladi .",R1,18,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s621,4,FORM,o'qisa,oʻqisa,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s621,4,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s622,,# text,dada qoniqish boʻlmagan misralarni qiziga qayta - qayta o'qitdi .,dada qoniqish boʻlmagan misralarni qiziga qayta - qayta oʻqitdi .,R1,57,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s622,9,FORM,o'qitdi,oʻqitdi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s622,9,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s623,,# text,"oxiri u bir oz qanoat hosil qilgandan keyin , she'r yozilgan qogʻozni qiziga qaytarib berdi .","oxiri u bir oz qanoat hosil qilgandan keyin , sheʼr yozilgan qogʻozni qiziga qaytarib berdi .",R1,49,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s623,10,FORM,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s623,10,LEMMA,she'r,sheʼr,R1,3,',ʼ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s626,,# text,"lekin , oradan bir qumg'on choy qaynami vaqt oʻtar - oʻtmasdan , omonniso chuldirab gapirgancha kirib keldi :","lekin , oradan bir qumgʻon choy qaynami vaqt oʻtar - oʻtmasdan , omonniso chuldirab gapirgancha kirib keldi :",R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s626,5,FORM,qumg'on,qumgʻon,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s626,5,LEMMA,qumg'on,qumgʻon,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,,# text,- qani bir o'qing bir tinglab ko'ray .,- qani bir oʻqing bir tinglab koʻray .,R1,12,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,,# text,- qani bir o'qing bir tinglab ko'ray .,- qani bir oʻqing bir tinglab koʻray .,R1,32,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,4,FORM,o'qing,oʻqing,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,4,LEMMA,o'qi,oʻqi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,7,FORM,ko'ray,koʻray,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s629,7,LEMMA,ko'r,koʻr,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s631,,# text,"ajoyib , shunday aqlli bo'ling , qizim , - dedi mirza mahmud ich kuyarlik bilan qizining peshonasidan oʻpib qoʻyib ,","ajoyib , shunday aqlli boʻling , qizim , - dedi mirza mahmud ich kuyarlik bilan qizining peshonasidan oʻpib qoʻyib ,",R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s631,5,FORM,bo'ling,boʻling,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s631,5,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,,# text,"dadasining maqtashidan qattiq xushxol boʻlgan omonniso : - xo'p , dada , - deganicha o'ynoqlab yugurib chiqib ketdi .","dadasining maqtashidan qattiq xushxol boʻlgan omonniso : - xoʻp , dada , - deganicha oʻynoqlab yugurib chiqib ketdi .",R1,61,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,,# text,"dadasining maqtashidan qattiq xushxol boʻlgan omonniso : - xo'p , dada , - deganicha o'ynoqlab yugurib chiqib ketdi .","dadasining maqtashidan qattiq xushxol boʻlgan omonniso : - xoʻp , dada , - deganicha oʻynoqlab yugurib chiqib ketdi .",R1,86,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,9,FORM,xo'p,xoʻp,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,9,LEMMA,xo'p,xoʻp,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,15,FORM,o'ynoqlab,oʻynoqlab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s634,15,LEMMA,o'ynoqla,oʻynoqla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s636,,# text,"butun tabiat qishlik choponlarini yechib , yam-yashil to'n kiydi .","butun tabiat qishlik choponlarini yechib , yam-yashil toʻn kiydi .",R1,56,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s636,8,FORM,to'n,toʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s636,8,LEMMA,to'n,toʻn,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s639,,# text,"oʻz davridagi qoraxoniylarning madaniyat markazlaridan biri boʻlgan bolasagʻun shahrining atrofidagi bir daryo sohilida , olti - yetti yoshlar chamasidagi bir toʻp bola merganlik oʻyinini o'ynayapti .","oʻz davridagi qoraxoniylarning madaniyat markazlaridan biri boʻlgan bolasagʻun shahrining atrofidagi bir daryo sohilida , olti - yetti yoshlar chamasidagi bir toʻp bola merganlik oʻyinini oʻynayapti .",R1,189,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s639,25,FORM,o'ynayapti,oʻynayapti,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s639,25,LEMMA,o'yna,oʻyna,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,,# text,"bolalar merganlik oʻyinidan zerikkan bo'ldi , barchasi oyoqlarini qumga koʻmib , gʻujanak boʻlib o'tirishdi .","bolalar merganlik oʻyinidan zerikkan boʻldi , barchasi oyoqlarini qumga koʻmib , gʻujanak boʻlib oʻtirishdi .",R1,39,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,,# text,"bolalar merganlik oʻyinidan zerikkan bo'ldi , barchasi oyoqlarini qumga koʻmib , gʻujanak boʻlib o'tirishdi .","bolalar merganlik oʻyinidan zerikkan boʻldi , barchasi oyoqlarini qumga koʻmib , gʻujanak boʻlib oʻtirishdi .",R1,98,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,5,FORM,bo'ldi,boʻldi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,5,LEMMA,bo'l,boʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,14,FORM,o'tirishdi,oʻtirishdi,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s640,14,LEMMA,o'tir,oʻtir,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s645,,# text,aslida boburni ikki qoʻli va ikki oyog'idan tutib daryoga tashlashga toʻgʻri keladi .,aslida boburni ikki qoʻli va ikki oyogʻidan tutib daryoga tashlashga toʻgʻri keladi .,R1,38,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s645,7,FORM,oyog'idan,oyogʻidan,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s646,,# text,- bugun suv ko'p va loyqa turibdi .,- bugun suv koʻp va loyqa turibdi .,R1,14,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s646,4,FORM,ko'p,koʻp,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s646,4,LEMMA,ko'p,koʻp,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s648,,# text,va daraxtdan bir dona chechakni qo'li bilan sindirib olib qumga botirib qoʻydi .,va daraxtdan bir dona chechakni qoʻli bilan sindirib olib qumga botirib qoʻydi .,R1,34,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s648,6,FORM,qo'li,qoʻli,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s648,6,LEMMA,qo'l,qoʻl,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,,# text,"avvalida , bir savdogar sayohat vaqtida bir tuyasini yo'qotib qo'yibdi .","avvalida , bir savdogar sayohat vaqtida bir tuyasini yoʻqotib qoʻyibdi .",R1,55,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,,# text,"avvalida , bir savdogar sayohat vaqtida bir tuyasini yo'qotib qo'yibdi .","avvalida , bir savdogar sayohat vaqtida bir tuyasini yoʻqotib qoʻyibdi .",R1,64,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,9,FORM,yo'qotib,yoʻqotib,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,9,LEMMA,yo'qot,yoʻqot,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,10,FORM,qo'yibdi,qoʻyibdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s663,10,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s666,,# text,"bir payt , u old qatorda ketayotgan bir cholni koʻrib qoldi - da , unga yetishib so'rabdi .","bir payt , u old qatorda ketayotgan bir cholni koʻrib qoldi - da , unga yetishib soʻrabdi .",R1,83,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s666,17,FORM,so'rabdi,soʻrabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s666,17,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,,# text,- siz so'ragan tuyaning chap oyog'i sal oqsoq edi ? - deb so'rabdi chol .,- siz soʻragan tuyaning chap oyogʻi sal oqsoq edi ? - deb soʻrabdi chol .,R1,8,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,,# text,- siz so'ragan tuyaning chap oyog'i sal oqsoq edi ? - deb so'rabdi chol .,- siz soʻragan tuyaning chap oyogʻi sal oqsoq edi ? - deb soʻrabdi chol .,R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,,# text,- siz so'ragan tuyaning chap oyog'i sal oqsoq edi ? - deb so'rabdi chol .,- siz soʻragan tuyaning chap oyogʻi sal oqsoq edi ? - deb soʻrabdi chol .,R1,60,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,3,FORM,so'ragan,soʻragan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,3,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,6,FORM,oyog'i,oyogʻi,R1,4,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,13,FORM,so'rabdi,soʻrabdi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s668,13,LEMMA,so'ra,soʻra,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s670,,# text,- bir tishi yo'qmidi ?,- bir tishi yoʻqmidi ?,R1,14,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s670,4,FORM,yo'qmidi,yoʻqmidi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s670,4,LEMMA,yo'q,yoʻq,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,,# text,"tuyamni o'g'irlab sen yashirib qo'yibsan ,","tuyamni oʻgʻirlab sen yashirib qoʻyibsan ,",R1,9,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,,# text,"tuyamni o'g'irlab sen yashirib qo'yibsan ,","tuyamni oʻgʻirlab sen yashirib qoʻyibsan ,",R1,11,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,,# text,"tuyamni o'g'irlab sen yashirib qo'yibsan ,","tuyamni oʻgʻirlab sen yashirib qoʻyibsan ,",R1,33,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,2,FORM,o'g'irlab,oʻgʻirlab,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,2,FORM,o'g'irlab,oʻgʻirlab,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,2,LEMMA,o'g'irla,oʻgʻirla,R1,1,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,2,LEMMA,o'g'irla,oʻgʻirla,R1,3,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,5,FORM,qo'yibsan,qoʻyibsan,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s675,5,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s676,,# text,uni kim u yerga qoʻyib qo'ygandi ?,uni kim u yerga qoʻyib qoʻygandi ?,R1,25,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s676,6,FORM,qo'ygandi,qoʻygandi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s676,6,LEMMA,qo'y,qoʻy,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s679,,# text,"buncha ogʻir tosh osmondan tushadigan boʻlsa , yerga shunday og'ir kuch bilan tushadi .","buncha ogʻir tosh osmondan tushadigan boʻlsa , yerga shunday ogʻir kuch bilan tushadi .",R1,63,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s679,10,FORM,og'ir,ogʻir,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s679,10,LEMMA,og'ir,ogʻir,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s683,,# text,"li siguang dadasidan so'radi , u ham aniq bir nima deb aytolmadi .","li siguang dadasidan soʻradi , u ham aniq bir nima deb aytolmadi .",R1,23,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s683,4,FORM,so'radi,soʻradi,R1,2,',ʻ
+UD_Uzbek-UzUDT,uz_uzudt-ud-train.conllu,s683,4,LEMMA,so'ra,soʻra,R1,2,',ʻ
