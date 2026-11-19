@@ -11,3 +11,6 @@ docs/ext_list_May_2026.xlsx
 # Local derived corpora: rebuild from pinned sources rather than commit text.
 data/normalized/
 data/external/
+
+# Local manual-annotation pilot outputs; do not commit.
+data/pilot/

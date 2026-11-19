@@ -1,8 +1,8 @@
 # Qarorlar jurnali
 
-Holat: qarorlar tasdiqlangan topilmalar va foydalanuvchi tanlashi kerak
-bo'lgan takliflarga ajratilgan. Dalillar faqat ko'rsatilgan fayl, commit
-yoki manbalardagi tekshirilgan holatdir.
+Holat: tasdiqlangan qarorlar va ochiq qolgan tanlovlar alohida berilgan.
+Dalillar faqat ko'rsatilgan fayl, commit yoki manbalardagi tekshirilgan
+holatga asoslanadi.
 
 ## Tasdiqlangan
 
@@ -46,10 +46,13 @@ ogohlantirish 0. Dalil:
 ### C5. UzUDT train-test dublikat
 
 `# text` bo'yicha aynan teng va tasdiqlangan apostrof normalizatsiyasidan
-keyin teng bo'lgan yagona juftlik train `s443` → test `s132`. Dalil:
+keyin teng bo'lgan yagona juftlik train `s443` → test `s132`. Tasdiqlangan
+qaror: `s132` final test hisobidan chiqariladi, `s443` esa trainda qoladi.
+Raw fayldan hech narsa o'chirilmaydi. Dalil:
 [schema_comparison.md](../results/schema_comparison.md),
 [schema_comparison_part3.md](../results/schema_comparison_part3.md),
-[V3 auditi](sampling_v3_audit.md), commit `8c74f1e`.
+[V3 auditi](sampling_v3_audit.md), commit `8c74f1e` va foydalanuvchi
+tasdig'i.
 
 ### C6. Pre-annotation natijasi silver bo'lib qoladi
 
@@ -80,52 +83,52 @@ matritsa, 542 umumiy noyob matn, 138 faqat r2.17 da va 141 faqat r2.18
 da uchragan matn [treebank auditida](treebank_release_audit.md), ID
 mosliklari esa [CSV'da](../results/uzudt_r217_r218_idmap.csv).
 
-UDPipe 2.17 train/dev manba to'plami bilan r2.18 testning kesishuvi
-`s132` chiqarilgan variantda 0/200; `s132` kiritilsa, 1/201 (`s132` ↔
-`s440`). r2.18 train'dagi 356/483 gap r2.17 train/dev manba to'plamiga
-mos. Bu matn mosligining qayta hisobi; `s132`ni chiqarish qarori ham,
-modelning aniq optimizer ma'lumotlari ham shu bilan tasdiqlanmaydi. Dalil:
-[silver vositalar tahlili](silver_tools.md) va yuqoridagi ID map.
+UDPipe 2.17 train/dev manba to'plami bilan exact normalized-text overlap
+`s132` chiqarilgan final testda 0/200; `s132` kiritilsa 1/201 (`s132` ↔
+`s440`). Yaqin duplicate overlap va
+UT test bilan kesishuv noma'lum; 0/200 exact match boshqa leakage turi
+yo'qligini isbotlamaydi. Dalil: [silver vositalar tahlili](silver_tools.md)
+va [treebank auditi](treebank_release_audit.md).
 
-## Takliflar — foydalanuvchi tasdig'i kutiladi
+### C9. UT `obl` holati va gold annotation
 
-### P1. `s132` test nusxasini baholashdan chiqarish
+Gold treebank yozuvlari o'zgartirilmaydi. Asosiy UT natijasi tanlangan
+relizdagi **as released** annotation bo'yicha beriladi; 47 `obl` holati
+uchun o'zgarish faqat alohida sensitivity analysis sifatida ko'rilishi
+mumkin. Raw UT fayliga yoki gold annotationga tuzatish kiritilmaydi.
+Dalil: [validator auditi](sampling_v3_audit.md) va r2.18/r2.19
+[reliz taqqoslash](treebank_release_audit.md); r2.19 upstream'da 47
+`DEPREL` qiymati `obl` dan `nmod` ga o'zgargan.
 
-Taklif: yakuniy gold test metrikasidan `s132`ni olib tashlash, uni o'chirmasdan
-istisno sifatida qayd etish. Tasdiqlanmagan. Dalil: yagona dublikat `s443`
-→ `s132` ekani [V3 auditida](sampling_v3_audit.md) ko'rsatilgan.
+### C10. Parser baseline va tayyor modeldan foydalanish
 
-### P2. UT `obl` → `nmod` validator holati
+Ochiq baseline parserlar tasdiqlangan loyiha splitida qayta o'qitiladi.
+Tayyor parserlar faqat tashqi data point; ular asosiy gold test natijasi
+sifatida talqin qilinmaydi. UDPipe 2.17 r2.18 testdan `s132` chiqarilgan
+200 gap bilan exact normalized-text kesishuvida 0/200. Yaqin duplicate
+kesishuv va UT overlap noma'lum. Dalil: [silver vositalar tahlili](silver_tools.md)
+va [split protokoli](split_protocol.md).
 
-Asosiy tajribada UTni **as released** saqlash yoki `obl-should-be-nmod`
-hodisalari bo'yicha alohida, versiyalangan tuzatilgan nusxa yaratish
-variantlaridan biri tanlanishi kerak. Raw fayllar o'zgarmaydi; tuzatilgan
-variant tanlansa, natija alohida dataset sifatida belgilanadi, avtomatik
-ravishda gold deb hisoblanmaydi. Dalil: UT testda 47 `obl-should-be-nmod`
-va 1 `too-many-objects` hodisasi ([audit](sampling_v3_audit.md));
-oldin/keyin loglar ([validatsiya hisoboti](validation_and_sample_v2.md)).
+### C11. Yangi gold annotation sxemasi
 
-### P3. Parserni qayta o'qitish
+UzUDT konvensiyalari (Variant A) yozma qo'llanma bilan amal qilinadi.
+UT'ni taqqoslash uchun Variant C mapping faqat alohida evaluation view'da
+qo'llanadi; asl gold annotation o'zgarmaydi. Variant B tanlanmagan.
+Dalil: [annotation rejasi](annotation_plan.md) va foydalanuvchi tasdig'i.
 
-Taklif: gold train/dev bo'linishini tasdiqlagandan keyin ochiq parserlarni
-faqat loyiha uchun tasdiqlangan train qismida qayta o'qitish. UT testini
-alohida qarorsiz train ga qo'shmaslik. Tasdiqdan oldin train/dev/test
-orasida gap, hujjat va yaqin dublikatlarni tekshirish. Dalil:
-[model leakage tahlili va protokol](silver_tools.md).
+### C12. Pilot pre-annotation
 
-### P4. Wikipedia gold, sxema, pre-annotation va QA
-
-[annotation_plan.md](annotation_plan.md) da Wikipedia dump tanlovi,
-UzUDT/UT sxema variantlari, parserdan oldindan parse qilish, vositalar,
-pilot va ikki marta annotatsiya qilish rejasi yozilgan. Bular taklif:
-gold hajmi, yagona sxema, pre-annotation vositasi va QA qamrovi
-foydalanuvchi tomonidan hali tasdiqlanmagan.
+Pilot manual-first bo'ladi; UDPipe 2 (CC BY-NC-SA) pre-annotation
+ishlatilmaydi. O'zimiz qayta o'qitgan parser bilan pre-annotation faqat
+keyingi, alohida tajriba sifatida ko'rilishi mumkin. Dalil:
+[pilot protokoli](pilot_protocol.md), [annotation rejasi](annotation_plan.md)
+va foydalanuvchi tasdig'i.
 
 ## Ochiq qarorlar
 
-- `s132` dublikatini yakuniy test hisobiga kiritish yoki chiqarmaslik.
-- UT validatoridagi 47 ta relation tavsiyasini asosiy tajribada
-  `as released` saqlash yoki alohida tuzatilgan nusxa yaratish.
-- Gold kengaytirish sxemasi, parser pre-annotation va vositalar zanjiri.
-- Gold gaplar hajmi va ikki annotator yoki bitta annotator + takroriy
-  annotatsiya variantini tanlash.
+- Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
+- QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
+  double-annotation ulushi.
+- Treebank data relizi: r2.18 yoki r2.19. r2.19 UzUDT r2.18 bilan bir xil,
+  UT'da esa 47 `DEPREL` o'zgarishi bor; tanlov hali ochiq.
+- Splitdagi cross-validation fold soni va seed; split hali yaratilmagan.

@@ -87,11 +87,89 @@ r2.18 train bilan r2.17 train/dev manba to'plamining kesishuvi 356/483;
 bu oxirgi 10% ichki dev bo'linishini ham qamrab olgan manba to'plamidagi
 kesishuvdir.
 
+## r2.18 va r2.19: matn va annotation taqqoslash
+
+Rasmiy treebank repolari vaqtinchalik, loyiha tashqarisidagi klonlarda
+tekshirildi. Raw klonlar o'zgartirilmadi. `# text` uchun R1/R2
+normalizatsiyasi va ketma-ket bo'shliqlarni birlashtirish ishlatildi;
+harf registri saqlandi. Gaplar `sent_id` bilan emas, normallashtirilgan
+matn bilan juftlandi. Token maydonlari juftlangan gaplardagi integer ID
+bo'yicha taqqoslandi.
+
+| Treebank / split | r2.18 tag commit | r2.19 tag commit | r2.18 / r2.19 gap | Matn bo'yicha mos | Olib tashlangan / qo'shilgan | Annotation o'zgargan gap | FORM / LEMMA / UPOS / FEATS / HEAD / DEPREL o'zgargan token |
+|---|---|---|---:|---:|---:|---:|---|
+| UzUDT train | `170a1b303619b58273b4bc84fe45c241a039101f` | `170a1b303619b58273b4bc84fe45c241a039101f` | 483 / 483 | 483 | 0 / 0 | 0 | 0 / 0 / 0 / 0 / 0 / 0 |
+| UzUDT test | `170a1b303619b58273b4bc84fe45c241a039101f` | `170a1b303619b58273b4bc84fe45c241a039101f` | 201 / 201 | 201 | 0 / 0 | 0 | 0 / 0 / 0 / 0 / 0 / 0 |
+| UT test | `7e326ddd6e911273d0d477eb222a3a584bd8e7f2` | `95d31e8a28d999365c5f241d6a2731745ce70234` | 500 / 500 | 500 | 0 / 0 | 44 | 0 / 0 / 0 / 0 / 0 / 47 |
+
+UzUDT uchun r2.19 tagi r2.18 bilan ayni commitga ishora qiladi; ikkala
+splitda gap yoki token annotation farqi topilmadi. UT'da 44 gapning 47
+tokenida `DEPREL` `obl` dan `nmod` ga o'zgargan. `FORM`, `LEMMA`,
+`UPOS`, `FEATS` va `HEAD` farqi topilmadi. Bu upstream r2.19 farqi;
+lokal raw fayllarga tuzatish kiritilmagan.
+
+## r2.17/r2.18 mos kelmagan matnlarning yaqin juftlari
+
+R1/R2 normalizatsiyasi va whitespace collapse'dan so'ng matn bo'yicha
+aniq mos kelmagan noyob gaplar 138 ta r2.17 va 141 ta r2.18 matnidan
+iborat. Har bir reliz ichidagi takror matnlar bitta noyob matn sifatida
+qaraldi. Harf registrini saqlagan character 3-gram Jaccard similarity
+hisoblanib, global Hungarian maximum-weight one-to-one pairing
+qo'llandi. `Jaccard >= 0.85` bo'lgan 108 juft qabul qilindi; 30 ta
+r2.17 va 33 ta r2.18 matniga chegaradan yuqori juft topilmadi. Bu
+30/33 ta matn tasdiqlangan qo'shilish yoki olib tashlash emas; ular
+tanlangan matching chegarasida juftlanmay qoldi.
+
+Quyidagi tur tasnifi juft darajasidagi automatic pre-classification;
+`imlo tuzatishi` va `so'z almashtirish` farqi leksik jihatdan alohida
+adjudikatsiya qilinmagan.
+
+| Farq turi | Juftlar soni | Izoh |
+|---|---:|---|
+| Apostrof/belgi | 8 | Apostrofga o'xshash belgi qo'shilishi yoki o'rni almashishi |
+| Bo'shliq | 0 | Bo'shliqlar matchingdan oldin birlashtirilgani sababli sof whitespace farqi unmatched guruhga kirmaydi |
+| Bosh/kichik harf | 0 | Sof registr farqi topilmadi |
+| Tinish belgisi | 4 | Quote placeholder yoki punctuation o'zgarishi |
+| Imlo tuzatishi (heuristic) | 89 | O'xshash token shakllaridagi kichik belgi o'zgarishi |
+| So'z almashtirish | 4 | Bir yoki bir nechta tokenning boshqa shaklga almashishi |
+| Boshqa | 3 | Token ajratilishi yoki bir nechta farq turi qo'shilgan holat |
+| **Jami juft** | **108** |  |
+
+Misollar (oldin → keyin):
+
+| Tur | r2.17 → r2.18 `sent_id` | Farq parchasi |
+|---|---|---|
+| Apostrof/belgi | train `s344` → train `s347` | `qoygan` → `qoʻygan` |
+| Apostrof/belgi | train `s519` → train `s522` | `boyogʻlining` → `boyoʻgʻlining` |
+| Apostrof/belgi | train `s523` → train `s526` | `boyogʻli` → `boyoʻgʻli` |
+| Apostrof/belgi | train `s524` → train `s527` | `boyogʻlining` → `boyoʻgʻlining` |
+| Apostrof/belgi | train `s535` → train `s538` | `boyogʻlining` → `boyoʻgʻlining` |
+| Tinish belgisi | train `s385` → train `s388` | `_ _` → `< <`; closing marker `_ _` → `> >` |
+| Tinish belgisi | train `s395` → train `s398` | `_ _` → `< <` |
+| Tinish belgisi | train `s411` → train `s414` | `_ _` → `< <` |
+| Tinish belgisi | train `s468` → train `s471` | `shunday_` → `shunday` |
+| Imlo tuzatishi | train `s224` → train `s227` | `manggu` → `mangu` |
+| Imlo tuzatishi | train `s228` → train `s231` | `qiganlarga` → `qilganlarga` |
+| Imlo tuzatishi | train `s230` → train `s233` | `ona` → `ana` |
+| Imlo tuzatishi | train `s231` → train `s234` | `goʻya` → `goʻyo` |
+| Imlo tuzatishi | train `s233` → train `s236` | `zabardas palvonlarga` → `zabardast polvonlarga` |
+| So'z almashtirish | train `s306` → train `s309` | `namli` → `nomli`; `bola` → `balo` |
+| So'z almashtirish | train `s314` → train `s317` | `as` → `es` |
+| So'z almashtirish | train `s518` → train `s521` | `boʻpti` → `boʻlibdi` |
+| So'z almashtirish | train `s544` → train `s547` | `boʻpti` → `boʻlibdi` |
+| Boshqa | train `s350` → train `s353` | `oborib` → `olib borib` |
+| Boshqa | train `s356` → train `s359` | `yigʻip=b` → `yigʻib` |
+| Boshqa | train `s580` → train `s583` | `tazim` → `ta \` zim`; `oqsaqol` → `oqsoqol` |
+
 ## Dalil manbalari
 
 - Rasmiy UD reliz ro'yxati: https://universaldependencies.org/download.html
   (2026-11-19 tekshirildi).
 - Treebank README va Git `r2.17` / `r2.18` tags; yuqoridagi pinned
   local commitlar va blob qiymatlari.
+- R2.19 treebank tags:
+  https://github.com/UniversalDependencies/UD_Uzbek-UzUDT/tree/r2.19
+  and https://github.com/UniversalDependencies/UD_Uzbek-UT/tree/r2.19;
+  tag commits are listed above.
 - Matn taqqoslash natijasi: [ID mapping CSV](../results/uzudt_r217_r218_idmap.csv);
   raw fayllar o'qildi, lekin o'zgartirilmadi.

@@ -1,9 +1,9 @@
 # Gold kengaytirish va annotatsiya rejasi
 
-Holat: **taklif**, annotatsiya boshlanmagan. Ushbu hujjat 4-bosqich uchun
-reja; Wikipedia dump yuklanmadi, gaplar tanlanmadi, vosita o'rnatilmadi.
-Foydalanuvchi sxema, pre-annotation usuli, annotatorlar va yakuniy hajmni
-tasdiqlaydi. Tashqi manbalar 2026-11-19 kuni tekshirildi.
+Holat: annotation boshlanmagan. Sxema A+C va pilot uchun manual-first
+qarorlari tasdiqlangan; gold hajmi va to'liq QA tartibi ochiq. Wikipedia
+dump yuklanmadi va annotation vositasi o'rnatilmadi. Tashqi manbalar
+2026-11-19 kuni tekshirildi.
 
 ## 1. Manba, versiya va attribution
 
@@ -56,7 +56,7 @@ uchun; sahifa URL/sarlavhasi bilan attribution qilib bo'lmaydi, shu
 sababli u yerdan olingan gaplar ochiq gold sifatida tarqatilmaydi.
 Bu cheklov [korpus rejasida](external_corpus_plan.md) qayd etilgan.
 
-## 2. Annotatsiya sxemasi — tanlov kerak
+## 2. Annotatsiya sxemasi — Variant A + C tasdiqlangan
 
 Schema solishtirishdagi dalillar:
 
@@ -91,7 +91,7 @@ alohida qayd etilishi kerak. Reliz dalili:
   annotatorlar UD qoidalari va o'zbek tili misollari bilan ko'rib
   chiqishi kerak.
 
-Tanlash variantlari:
+Sxema variantlari:
 
 | Variant | Yondashuv | Afzallik | Xavf / ish |
 |---|---|---|---|
@@ -99,13 +99,19 @@ Tanlash variantlari:
 | B. Joriy UD qoidalariga tayangan bir xil sxema | UD 2.19 guidelines (2026-11-19 da ko'rilgan eng so'nggi reliz) yoki foydalanuvchi tasdiqlagan, aniq pinlangan versiya; Uzbek-specific qo'shimcha qoida; farqlarni adjudikatsiya bilan hal qilish | Yangi gold uchun yagona aniq siyosat; umumiy UD ko'rinishiga moslash oson | Mavjud treebanklarni qayta ko'rish kerak bo'lishi mumkin; qoidani foydalanuvchi va annotatorlar tasdiqlashi kerak |
 | C. Asl sxemani saqlab, baholashda canonical mapping | Manba gold fayllarini o'zgartirmasdan, aniq mappingni faqat alohida evaluation view'da qo'llash; yangi goldni tanlangan sxemada belgilash | Manba qarorlari yo'qolmaydi; transformatsiyalar qayta ishlab bo'ladi | Mapping natijasini asl annotation deb ko'rsatmaslik, har bir mappingni hujjatlashtirish va raw/canonical qiymatni saqlash kerak |
 
-Bu rejada variant tanlanmagan. `obl` ni `nmod` ga o'tkazish, `dep` ni
-olib tashlash, compound relationlarni ko'chirish yoki FEATSni avtomatik
-birlashtirishga ruxsat berilgan deb tushunilmasin.
+Tasdiqlangan tanlov A+C: yangi gold uchun UzUDT konvensiyalari yozma
+qo'llanma bilan amal qiladi; UT taqqoslash mappingi faqat alohida
+evaluation view'da ishlatiladi. Asl gold o'zgarmaydi. Variant B
+tanlanmadi. `obl` ni `nmod` ga o'tkazish, `dep` ni olib tashlash,
+compound relationlarni ko'chirish yoki FEATSni avtomatik birlashtirish
+gold annotationda qo'llanmaydi.
 
-## 3. Parser pre-annotation — tanlov va xavflar
+## 3. Parser pre-annotation — pilot manual-first
 
-Nomzod: UDPipe 2 UzUDT modeli. Rasmiy UD 2.17 test ko'rsatkichida
+Tasdiqlangan qaror: pilotda pre-annotation ishlatilmaydi; 30 gap
+manual-first annotatsiya qilinadi. UDPipe 2 UzUDT modeli pilot uchun
+ishlatilmaydi. U haqidagi sifat va litsenziya qaydlari faqat keyingi
+alohida tajribani baholash uchun keltirilgan. Rasmiy UD 2.17 test ko'rsatkichida
 LAS raw text rejimida 55.78, gold tokenizatsiyada 57.97; bu loyiha
 goldidagi yangi natija emas. Model CC BY-NC-SA 4.0 deb tarqatilgan.
 Model va uning annotatsiyadan chiqqan materialini saqlash/tarqatishdan
@@ -113,26 +119,22 @@ oldin litsenziya shartlari va korpusning o'z huquqlarini mutaxassis bilan
 tekshirish zarur; bu hujjat yuridik xulosa bermaydi. Ochiq tarqatishga
 mos deb avtomatik hisoblanmaydi.
 
-Model UD 2.17 UzUDTda o'qitilgan va uning train manba to'plamida
-r2.18 test `s132` bilan normallashtirilgan matn mosligi bor
-([silver_tools.md](silver_tools.md)). `s132` chiqarilgan taklifdagi
-200-gap r2.18 test to'plamining r2.17 train/dev manba to'plami bilan
-matn kesishuvi 0; `s132` kiritilsa, 1/201. `s132`ni yakuniy baholashdan
-chiqarish alohida tasdiq talab qiladi. UT testi bilan tekshirilgan,
-aynan normallashtirilgan kesishuv 0; bu yaqin matn yoki noma'lum qo'shimcha
-training data kesishuvini inkor etmaydi. Shuning uchun UDPipe natijasini
-gold test bahosi deb ko'rsatib bo'lmaydi.
+Model UD 2.17 UzUDTda o'qitilgan. r2.18 testdan `s132` chiqarilgan
+200 gapning r2.17 train/dev manba to'plami bilan exact normalized-text
+kesishuvi 0/200; `s132` kiritilsa, 1/201. UT kesishuvi va yaqin
+duplicate overlap noma'lum. Shuning uchun UDPipe natijasi gold test
+bahosi sifatida ishlatilmaydi. Model CC BY-NC-SA 4.0 litsenziyasida;
+bu pre-annotation uchun tanlanmagan.
 
-Pre-annotation tokenization, lemma, UPOS/FEATS, HEAD/DEPREL uchun dastlabki
-taklif beradi. 56–58 LAS atrofida bo'lgani sababli asosiy vazifasi
-annotatorni almashtirish emas, alohida tajribada ish jarayonini
-taqqoslashdir. Asosiy xavf — annotatorning oldindan parse qilingan
-natijaga ortiqcha tayanishi va xatoni sezmay qolishi (anchoring).
+Kelajakda o'zimiz qayta o'qitgan parser bilan pre-annotation qilish
+alohida tajriba bo'lishi mumkin; hozir bu ish boshlanmagan. Umumiy
+pre-annotation xavfi — annotatorning oldindan parse qilingan natijaga
+ortiqcha tayanishi va xatoni sezmay qolishi (anchoring).
 
-Xavfni kamaytirish taklifi:
+Kelajakdagi assisted tajribada xavfni kamaytirish:
 
-1. 30 gaplik pilotning manual-first guruhida parser outputni annotatsiya
-   yakunlanib qulflanmaguncha yashirish.
+1. 30 gaplik pilotda parser output umuman ko'rsatilmaydi; annotation
+   natijasi qulflangandan keyin ham pre-annotation bilan aralashtirilmaydi.
 2. Assisted guruhda parse takliflarini ko'rsatganda har birini qabul
    qilish yoki o'zgartirishni annotatordan talab etish; defaultni to'g'ri
    deb qabul qilmaslik.
@@ -162,23 +164,22 @@ bu bosqichda o'rnatilmagan yoki pilotdan o'tmagan.
 
 ## 5. Pilot va hajmni vaqtga bog'lash
 
-Pilot: 30 ta maqoladan, page va revision provenance'i to'liq gap.
-Qisqa/o'rta/uzun gaplar hamda oldindan belgilangan grammatik
-hodisalarga qarab qatlamlanadi. Pilotning bir varianti: 15 gapni
-parser yashirilgan manual-first sharoitda, 15 gapni parser taklifi
-bilan ishlash; ikki annotator bo'lsa, har ikkalasi ikkala sharoitda
-muvozanatli ishlaydi. Parserli guruhning bir qismini keyin model
-ko'rinmaydigan mutaxassis tekshiradi. Bu hajm jarayon va vaqtni
-o'lchash uchun; sifatni yoki umumlashtirishni statistik tasdiqlamaydi.
-Bu pilot dizayni tasdiqlanmagan taklif.
+V3 namunadan turli hujjatlarga tegishli 30 gap tanlangan. Har gap
+8–25 tokenli, lotin yozuvida, R2 flagisiz va 1 184 ta normalized
+treebank gapiga nisbatan exact yoki 3-gram Jaccard `>= 0.85` yaqin
+kesishuvsiz. Barcha 30 gap manual-first annotatsiya qilinadi; parser
+taklifi ko'rsatilmaydi. Pilot vaqt va qo'llanma bo'shliqlarini
+o'lchaydi, sifat yoki umumlashtirishni statistik tasdiqlamaydi.
+Tanlangan HF gaplarida sahifa URL/revision attributioni yo'q; ular
+ochiq gold yoki tarqatiladigan annotatsiya manbasi emas.
 
-Har gap uchun annotator ID, boshlash/tugatish faol vaqti, token soni,
-segmentatsiya/tokenization, lemma, UPOS, FEATS, HEAD, DEPREL
-o'zgarishlari va hal qilinmagan savollar qayd etiladi. Faqat faol
-annotatsiya/adjudication vaqti o'lchanadi; tanaffuslar ajratiladi.
-Gap va token boshiga o'rtacha/median vaqt, xato turlari, parser-assisted
-va manual-only sharoitlaridagi o'zgarishlar hisoblanadi. Pilotdan oldin
-annotatsiya tezligi yoki umumiy vaqt taxmin qilinmaydi.
+Har gap uchun annotator ID, boshlanish/tugash vaqti, elapsed seconds,
+token soni, qo'llanmadagi bo'shliqlar va noaniq UD qarorlari qayd etiladi.
+Tanaffus yoki uzilish bo'lsa, izoh maydonida belgilanadi va faol vaqt
+hisobidan ajratiladi. Gap va token boshiga o'rtacha/median faol vaqt,
+jami faol vaqt, qo'llanma bo'shliqlari va noaniq qarorlar soni/turlari
+hisoblanadi. Pilot natijalari chiqmaguncha annotatsiya tezligi yoki
+umumiy vaqt taxmin qilinmaydi.
 
 Belgilashlar:
 
@@ -209,15 +210,13 @@ bir qiymat taxmin qilinmagan. Hajm va vaqtni foydalanuvchi belgilaydi.
 
 Variantlar:
 
-* **A — ikki annotator mustaqil:** pilotdagi 30 gapning barchasi ikki
-  marta annotatsiya qilinadi. To'liq gold kengaytmasida ham hamma gapni
+* **A — ikki annotator mustaqil:** to'liq gold kengaytmasidagi gaplarni
   ikki marta ko'rish sifat jihatidan kuchli, ammo ish hajmi pilotdan keyin
   baholanadi.
 * **B — bitta annotator + ikki martalik qism:** barcha gaplarga birinchi
   annotation; ikkinchi annotator seed bilan tanlangan, manba/uzunlik/
   hodisalar bo'yicha qatlamlangan qismni blind qayta annotatsiya qiladi.
-  Dastlabki QA taklifi `p=20%`, lekin tasdiqlanmagan. Pilotda hamma gapni
-  ikki marta annotatsiya qilish kelishmovchilik ulushini o'lchaydi.
+  Dastlabki QA taklifi `p=20%`, lekin tasdiqlanmagan.
 * Ikkinchi annotator bo'lmasa, birinchi annotator vaqt o'tgach oldingi
   javoblarini ko'rmay qayta annotatsiya qilishi mumkin. Bu annotatorlar
   orasidagi emas, bitta annotatorning intra-annotator izchilligi sifatida
@@ -240,7 +239,8 @@ Ikki martalik annotatsiyada:
 * Adjudicationdan oldingi kelishuv asosiy ko'rsatkich. Adjudicate qilingan
   yakuniy natijani ikki annotator avvaldan kelishgandek qayta hisoblamaslik.
   Oddiy foiz kelishuvi ham kappa bilan birga beriladi.
-* Pilotning barcha gaplarini ikki annotator ko'rishi taklif qilinadi.
+* Joriy pilotni foydalanuvchi manual-first usulda bajaradi; takroriy
+  annotation va inter-annotator agreement bu pilot doirasiga kiritilmagan.
   To'liq korpus uchun `20%` ikki martalik QA — taklif, foydalanuvchi
   hali tasdiqlamagan.
 
