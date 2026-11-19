@@ -1,5 +1,8 @@
 # Copilot instructions: Uzbek morphology-aware dependency parsing
 
+Yangi sessiya boshlanishidan oldin [docs/PROJECT_STATE.md](../docs/PROJECT_STATE.md)
+hujjatini o'qing va undagi muzlatilgan qarorlarni saqlang.
+
 ## Scientific integrity (mandatory)
 - Never invent dataset sizes, experiment results, metrics, p-values, DOIs, paper titles, authors, journal quartiles, or APC values.
 - Take all numbers only from script output or log/result files. Do not copy a number from one source into another.

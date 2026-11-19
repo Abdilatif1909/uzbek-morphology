@@ -1,4 +1,5 @@
 """Create reproducible r2.19 splits without changing source treebanks."""
+import argparse
 import hashlib
 import io
 import json
@@ -258,4 +259,7 @@ def run(output):
 
 
 if __name__ == "__main__":
-    run(ROOT / "data" / "splits" / "v4")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT / "data" / "splits" / "v4")
+    args = parser.parse_args()
+    run(args.output)

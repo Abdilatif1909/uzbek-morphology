@@ -1,0 +1,323 @@
+{
+  "date": "2026-11-19",
+  "method": {
+    "uppercase": "Unicode str.isupper() on any character in a token",
+    "form_scope": "CoNLL-U tokens with integer IDs",
+    "text_tokenization": "Unicode alphanumeric runs plus each non-space punctuation character",
+    "sentence_start": "first token containing an alphabetic character"
+  },
+  "datasets": [
+    {
+      "dataset": "UzUDT train",
+      "source_path": "data/normalized/r2.19/UD_Uzbek-UzUDT/uz_uzudt-ud-train.conllu",
+      "sentences": 483,
+      "form_tokens_with_letters": 4304,
+      "metrics": {
+        "form_tokens_with_uppercase": {
+          "count": 4,
+          "total": 4304,
+          "percent": 0.092937
+        },
+        "text_tokens_with_uppercase": {
+          "count": 4,
+          "total": 4316,
+          "percent": 0.092678
+        },
+        "text_first_letter_token_has_upper": {
+          "count": 0,
+          "total": 483,
+          "percent": 0.0
+        },
+        "form_first_letter_token_has_upper": {
+          "count": 0,
+          "total": 483,
+          "percent": 0.0
+        },
+        "propn_forms_with_uppercase": {
+          "count": 2,
+          "total": 15,
+          "percent": 13.333333
+        },
+        "form_punct_tokens": {
+          "count": 1134,
+          "total": 5442,
+          "percent": 20.837927
+        },
+        "form_comma_tokens": {
+          "count": 366,
+          "total": 5442,
+          "percent": 6.725469
+        },
+        "form_hyphen_minus_tokens": {
+          "count": 129,
+          "total": 5442,
+          "percent": 2.370452
+        },
+        "first_form_upos_punct": {
+          "count": 69,
+          "total": 483,
+          "percent": 14.285714
+        },
+        "first_form_comma": {
+          "count": 0,
+          "total": 483,
+          "percent": 0.0
+        },
+        "first_form_hyphen_minus": {
+          "count": 44,
+          "total": 483,
+          "percent": 9.109731
+        },
+        "first_form_dash_any": {
+          "count": 44,
+          "total": 483,
+          "percent": 9.109731
+        },
+        "first_text_char_comma": {
+          "count": 0,
+          "total": 483,
+          "percent": 0.0
+        },
+        "first_text_char_hyphen_minus": {
+          "count": 44,
+          "total": 483,
+          "percent": 9.109731
+        },
+        "text_space_before_comma": {
+          "count": 239,
+          "total": 483,
+          "percent": 49.482402
+        }
+      }
+    },
+    {
+      "dataset": "UzUDT test",
+      "source_path": "data/splits/v4/uzudt_test.conllu",
+      "sentences": 197,
+      "form_tokens_with_letters": 1677,
+      "metrics": {
+        "form_tokens_with_uppercase": {
+          "count": 4,
+          "total": 1677,
+          "percent": 0.238521
+        },
+        "text_tokens_with_uppercase": {
+          "count": 4,
+          "total": 1689,
+          "percent": 0.236827
+        },
+        "text_first_letter_token_has_upper": {
+          "count": 4,
+          "total": 197,
+          "percent": 2.030457
+        },
+        "form_first_letter_token_has_upper": {
+          "count": 4,
+          "total": 197,
+          "percent": 2.030457
+        },
+        "propn_forms_with_uppercase": {
+          "count": 0,
+          "total": 11,
+          "percent": 0.0
+        },
+        "form_punct_tokens": {
+          "count": 428,
+          "total": 2112,
+          "percent": 20.265152
+        },
+        "form_comma_tokens": {
+          "count": 153,
+          "total": 2112,
+          "percent": 7.244318
+        },
+        "form_hyphen_minus_tokens": {
+          "count": 51,
+          "total": 2112,
+          "percent": 2.414773
+        },
+        "first_form_upos_punct": {
+          "count": 26,
+          "total": 197,
+          "percent": 13.19797
+        },
+        "first_form_comma": {
+          "count": 0,
+          "total": 197,
+          "percent": 0.0
+        },
+        "first_form_hyphen_minus": {
+          "count": 20,
+          "total": 197,
+          "percent": 10.152284
+        },
+        "first_form_dash_any": {
+          "count": 20,
+          "total": 197,
+          "percent": 10.152284
+        },
+        "first_text_char_comma": {
+          "count": 0,
+          "total": 197,
+          "percent": 0.0
+        },
+        "first_text_char_hyphen_minus": {
+          "count": 20,
+          "total": 197,
+          "percent": 10.152284
+        },
+        "text_space_before_comma": {
+          "count": 105,
+          "total": 197,
+          "percent": 53.299492
+        }
+      }
+    },
+    {
+      "dataset": "UT test",
+      "source_path": "data/normalized/r2.19/UD_Uzbek-UT/uz_ut-ud-test.conllu",
+      "sentences": 500,
+      "form_tokens_with_letters": 4981,
+      "metrics": {
+        "form_tokens_with_uppercase": {
+          "count": 775,
+          "total": 4981,
+          "percent": 15.559125
+        },
+        "text_tokens_with_uppercase": {
+          "count": 777,
+          "total": 4991,
+          "percent": 15.568022
+        },
+        "text_first_letter_token_has_upper": {
+          "count": 492,
+          "total": 500,
+          "percent": 98.4
+        },
+        "form_first_letter_token_has_upper": {
+          "count": 492,
+          "total": 500,
+          "percent": 98.4
+        },
+        "propn_forms_with_uppercase": {
+          "count": 308,
+          "total": 308,
+          "percent": 100.0
+        },
+        "form_punct_tokens": {
+          "count": 860,
+          "total": 5930,
+          "percent": 14.50253
+        },
+        "form_comma_tokens": {
+          "count": 232,
+          "total": 5930,
+          "percent": 3.91231
+        },
+        "form_hyphen_minus_tokens": {
+          "count": 75,
+          "total": 5930,
+          "percent": 1.264755
+        },
+        "first_form_upos_punct": {
+          "count": 9,
+          "total": 500,
+          "percent": 1.8
+        },
+        "first_form_comma": {
+          "count": 0,
+          "total": 500,
+          "percent": 0.0
+        },
+        "first_form_hyphen_minus": {
+          "count": 0,
+          "total": 500,
+          "percent": 0.0
+        },
+        "first_form_dash_any": {
+          "count": 2,
+          "total": 500,
+          "percent": 0.4
+        },
+        "first_text_char_comma": {
+          "count": 0,
+          "total": 500,
+          "percent": 0.0
+        },
+        "first_text_char_hyphen_minus": {
+          "count": 0,
+          "total": 500,
+          "percent": 0.0
+        },
+        "text_space_before_comma": {
+          "count": 0,
+          "total": 500,
+          "percent": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "V3 Wikipedia namunasi",
+      "source_path": "data/external/v3/sentences_sample.jsonl",
+      "sentences": 1000,
+      "source": {
+        "Wikipedia": 1000
+      },
+      "domains": {
+        "Science": 241,
+        "Technology": 12,
+        "Arts and Culture": 414,
+        "Geography": 147,
+        "Education": 12,
+        "Law": 20,
+        "Economy and Business": 23,
+        "Society": 14,
+        "History": 30,
+        "Sports": 17,
+        "Agriculture and Food": 35,
+        "Health and Medicine": 30,
+        "Defense and Public Safety": 5
+      },
+      "registers": {
+        "Academic": 475,
+        "Educational": 275,
+        "Journalistic": 103,
+        "Official": 142,
+        "Literary": 5
+      },
+      "metrics": {
+        "text_tokens_with_uppercase": {
+          "count": 2312,
+          "total": 11040,
+          "percent": 20.942029
+        },
+        "text_first_letter_token_has_upper": {
+          "count": 887,
+          "total": 1000,
+          "percent": 88.7
+        },
+        "first_text_char_comma": {
+          "count": 0,
+          "total": 1000,
+          "percent": 0.0
+        },
+        "first_text_char_hyphen_minus": {
+          "count": 0,
+          "total": 1000,
+          "percent": 0.0
+        },
+        "first_text_char_dash_any": {
+          "count": 2,
+          "total": 1000,
+          "percent": 0.2
+        },
+        "text_space_before_comma": {
+          "count": 0,
+          "total": 1000,
+          "percent": 0.0
+        }
+      },
+      "propn_note": "V3 JSONL UPOS/PROPN annotationga ega emas; PROPN o'lchovi mavjud emas."
+    }
+  ]
+}

@@ -29,6 +29,9 @@ Data sources are documented in `docs/data_sources.md`, including versioning info
 
 Run the `src/audit_treebanks.py` script to analyze .conllu files and generate statistics. Results will be saved in `results/dataset_audit.md`.
 
+Kuchli kompyuterga ko'chirish va V4 ma'lumotini qayta yaratish bo'yicha
+[README_RUN.md](README_RUN.md) ga qarang.
+
 ## Contributing
 
 Contributions are welcome! Please refer to the project's guidelines in the documentation.

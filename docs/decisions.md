@@ -174,10 +174,25 @@ hozircha chiqarilgan. Har vositada faqat train fold validation, yakuniy
 test esa faqat oxirida; sabab va manbalar [reja](baseline_plan.md) da.
 Dalil: 2026-11-19 foydalanuvchi qarori.
 
+### C18. V4 testning ikki baholash varianti
+
+Split V4 muzlatildi: UzUDT train 483, test 197, UT test 500. `s110` va
+`s131` asosiy testda qoladi; gap darajasida aynan dublikat topilmagan,
+`s110` esa `s438` bilan yaqin juft, `s131` esa qo'shimcha belgilangan flag
+sifatida qaraladi. Baholash ikkita oldindan belgilangan variantda
+hisoblanadi:
+
+1. barcha 197 test gapi bilan (asosiy);
+2. `s110` va `s131` chiqarilgan 195 test gapi bilan (sensitivity).
+
+Ikkala metrika bir xil muzlatilgan prediction'dan olinadi va ikkinchi
+variantda qayta training qilinmaydi. Registr ablation tanlovi hali
+ochiq. Dalil: 2026-11-19 foydalanuvchi qarori, [V4 manifest](../data/splits/v4/manifest.json),
+[registr/domen auditi](../results/case_domain_audit.md).
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
-- `s131` yakuniy testda qolishi foydalanuvchi matnlarni ko'rib chiqqandan
-  keyin qayta ko'rilishi mumkin; hozircha chiqarish tasdiqlanmagan.
+- Harf registri: kichik harf, asl registr yoki ablation tanlovi.

@@ -1,4 +1,5 @@
 """Normalize apostrophes in CoNLL-U copies; never modify the raw treebanks."""
+import argparse
 import csv
 import json
 import unicodedata
@@ -47,11 +48,11 @@ def read_conllu(path):
         return list(parse_incr(handle))
 
 
-def run():
+def run(output_root=None, csv_path=None, report_path=None):
     raw = ROOT / "data" / "raw"
-    out = ROOT / "data" / "normalized"
-    csv_path = ROOT / "results" / "apostrophe_changes.csv"
-    report_path = ROOT / "results" / "apostrophe_report.json"
+    out = Path(output_root) if output_root else ROOT / "data" / "normalized"
+    csv_path = Path(csv_path) if csv_path else ROOT / "results" / "apostrophe_changes.csv"
+    report_path = Path(report_path) if report_path else ROOT / "results" / "apostrophe_report.json"
     files = sorted(raw.glob("UD_Uzbek-*/*.conllu"))
     if len(files) != 3:
         raise RuntimeError(f"Expected 3 treebank files, found {len(files)}")
@@ -129,6 +130,7 @@ def run():
             "unchanged_annotations": True, "text_form_ordered_match": True,
             "conllu_parse": True, "idempotent": True,
         }
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
     with csv_path.open("x", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["treebank", "file", "sent_id", "token_id", "column", "old", "new",
@@ -136,10 +138,19 @@ def run():
         writer.writerows(rows)
     report = {"counts_per_field": stats, "checks": checks,
               "validator": "not found; before/after UD validation not performed"}
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     with report_path.open("x", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-root", type=Path,
+                        help="Root directory for normalized treebank copies")
+    parser.add_argument("--csv", dest="csv_path", type=Path,
+                        help="Normalization change CSV path")
+    parser.add_argument("--report", dest="report_path", type=Path,
+                        help="JSON report path")
+    args = parser.parse_args()
+    run(args.output_root, args.csv_path, args.report_path)

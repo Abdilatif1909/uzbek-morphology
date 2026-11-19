@@ -29,6 +29,15 @@ deb qayd etadi.
 **Xavf:** 197 gaplik test natijasi dublikatni chiqarish qaroriga
 bog'liq. Test natijasiga qarab model yoki sozlamalarni tanlash mumkin emas.
 
+Yakuniy UzUDT bahosi bir xil prediction faylidan ikki marta hisoblanadi:
+
+1. asosiy 197 gap: `s110` va `s131` kiritilgan;
+2. sensitivity 195 gap: faqat `s110` va `s131` metrikaga kiritilmagan.
+
+`s110` `s438` bilan yaqin juft sifatida manifestda flaglangan. `s131`
+gap darajasida duplicate emas, ammo belgilangan test flagi. Ikkinchi
+variantda qayta training, seed yoki sozlama o'zgartirilmaydi.
+
 ## 2. Hyperparameter tanlash: train ichida 5-fold cross-validation
 
 UzUDT uchun alohida dev split yo'qligi sababli, tavsiya — 483 gaplik

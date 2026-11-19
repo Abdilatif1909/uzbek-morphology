@@ -7,6 +7,21 @@ UzUDT train 483, test 197; UT 500 faqat alohida qo'shimcha test.
 `s117`, `s129`, `s130` va `s132` testdan chiqarilgan; `s110` va `s131`
 testda qoladi. `s563`/`s566` bir foldda.
 
+## 0. Harf registri va domen dalillari
+
+[Registr/domen auditi](../results/case_domain_audit.md) UzUDT train/test,
+UT test va V3 Wikipedia namunasi bo'yicha faqat tavsifiy hisob beradi.
+Hozir tanlov qabul qilinmagan. Quyidagi uch variant CV da ablation
+sifatida oldindan ro'yxatga olinadi, foydalanuvchi tanlovidan so'ng:
+
+1. barcha kirishlarni kichik harfga keltirish;
+2. asl registrni saqlash;
+3. bir xil split/model/seed bilan ikkalasini qat'iy solishtirish.
+
+FORM, `# text`, gap boshi, PROPN va punctuation/tire metriclari ta'rif va
+count/total bilan saqlanadi. Tanlov yakuniy test natijasiga qarab
+o'zgartirilmaydi.
+
 ## 1. Sodda baseline nomzodlari
 
 Quyidagilar **taklif**, hali kod yoki natija emas:
@@ -203,10 +218,17 @@ commit/hash qo'llanadi; ularning tengligi taxmin qilinmaydi.
    `42, 43, 44, 45, 46`; split seed `42` o'zgarmaydi. Har vositada
    seed haqiqatan boshqarilishini tekshirish kerak; UDPipe 1 cheklovi yuqorida.
 3. Yakuniy model(lar) tanlangan sozlamalar bilan to'liq 483 train gapida
-   qayta o'qitiladi. UzUDT 197 va UT 500 alohida testlarda bitta yakuniy
-   baholash bosqichi o'tkaziladi; seedlar oldindan belgilangan bo'ladi,
-   natijaga qarab qayta tanlanmaydi.
-4. Reja: gaplarni birlik qilib juftlangan bootstrap, 10 000 resample,
+   qayta o'qitiladi. UzUDT va UT bitta yakuniy baholash bosqichida alohida
+   testlarda tekshiriladi; seedlar oldindan belgilangan bo'ladi, natijaga
+   qarab qayta tanlanmaydi.
+4. Muzlatilgan UzUDT testning ikki hisob varianti:
+   (a) asosiy: barcha 197 gap, shu jumladan belgilangan `s110` va `s131`;
+   (b) sensitivity: faqat shu ikki belgilangan flagli gap chiqarilganda 195
+   gap. `s110` → `s438` yaqin juft, `s131` gap darajasida duplicate emas,
+   ammo belgilangan qo'lda ko'rib chiqiladigan test flagi sifatida saqlanadi.
+   Har ikkala variant aynan bir xil muzlatilgan prediction fayllaridan
+   hisoblanadi; ikkinchi variant uchun qayta training bo'lmaydi.
+5. Reja: gaplarni birlik qilib juftlangan bootstrap, 10 000 resample,
    bootstrap seed `42`, percentile 95% interval; tizimlar farqi uchun
    bir xil resample ID'lari ishlatiladi. Juftlangan permutation/randomization
    testi ham oldindan belgilangan asosiy model juftligiga qo'llanadi.
