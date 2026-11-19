@@ -1,28 +1,114 @@
-# Decisions log
-Har bir qaror "tasdiqlangan" yoki "taklif" holatida. Raqamlar results/ dagi skript chiqishidan.
+# Qarorlar jurnali
 
-## D1. Raw ma'lumotga tegilmaydi (tasdiqlangan)
-Barcha o'zgartirishlar data/processed/ da, skript va versiya bilan. Raw repolarning URL va commit hash lari docs/data_sources.md da.
+Holat: qarorlar tasdiqlangan topilmalar va foydalanuvchi tanlashi kerak
+bo'lgan takliflarga ajratilgan. Dalillar faqat ko'rsatilgan fayl, commit
+yoki manbalardagi tekshirilgan holatdir.
 
-## D2. Baholash tuzilmasi (taklif)
-Har treebank alohida baholanadi. Qo'shimcha: birlashtirilgan o'qitish (treebank belgisi bilan) va cross-treebank test (UzUDT->UT, UT->UzUDT).
+## Tasdiqlangan
 
-## D3. Cross-validation va leakage (taklif)
-Gaplar ketma-ket bloklarga bo'linadi; train va test bloklari orasida kamida 30 gaplik bo'sh oraliq. Asos: UzUDT da qo'shni gaplar leksik o'xshashligi tasodifiy darajaga (o'rtacha + 2*SE qoidasi) faqat k=25 da tushadi (schema_comparison_part3). Bu minimal baho; UT uchun lag natijasi hali ko'rilmagan.
+### C1. Raw treebanklar o'zgartirilmaydi
 
-## D4. Takroriy gap (tasdiqlangan topilma)
-"yaqinlashib qarasa , bir yonayotgan gulxan ekan ." UzUDT test (s132) va train (s443) da. HEAD lar bir xil, DEPREL 2 ta tokenda farq qiladi. Baholashda test dagi nusxa chiqariladi va holat hisobotda qayd etiladi.
+Raw treebank fayllari manba nusxasi bo'lib qoladi; hosila va tuzatishlar
+alohida, versiyalangan joyda saqlanadi. Dalil: [data_sources.md](data_sources.md),
+raw nusxalar tekshirilgan commitlar UzUDT `186b97a5fbc6d06ed22f8d941bd45c30c5528bc9`
+va UT `65cbf83058a121826ca30cd3bb33e6c48bec81a9`.
 
-## D5. Apostrof normalizatsiyasi (tasdiqlangan)
-U+0027, U+02BB, U+02BC, U+2018, U+2019: o/g/O/G dan keyin U+02BB, boshqa lotin harfidan keyin so'z ichida U+02BC. o/g/O/G dan boshqa harfdan keyingi so'z oxiri, oldida harf bo'lmagan holat, U+0060 va U+00B4 o'zgartirilmaydi va belgilanadi. Xom ma'lumot saqlanadi; kod va tekshiruv `src/normalize_apostrophes.py`, `results/apostrophe_report.json`da. Boshqa imlo, katta-kichik harf va ko'rinmas belgilarni o'zgartirish ushbu qarorga kirmaydi.
+### C2. Tashqi korpus reviziyasi
 
-## D6. FEATS moslashtirish (taklif)
-XPOS ishlatilmaydi (UT da hammasi "_"). Egalik: UzUDT dagi Person[psor]/Number[psor] va UT dagi Poss=Yes umumiy belgiga keltiriladi. Number=Sing UT da nominallarda doim yoziladi, UzUDT da faqat belgilanganda; yagona qoida tanlanadi. Vergulli qiymatlar (Number[psor]=Plur,Sing) ajratiladi.
+Wikipedia + Digital tajriba korpusi uchun tanlangan reviziya
+`ba08f75ce2680c5fe35921ff45905f8c709db534`. Faqat tekshirilgan
+`train-00025-of-00136.parquet` shardidan foydalanilgan. Dalil:
+[extraction_preflight.md](extraction_preflight.md),
+[V3 auditi](sampling_v3_audit.md), commit `d4e1f4d` va
+`8c74f1e7ad5b95bb5cf2fc0f72882fbaf0d6771b`.
 
-## D7. Gold annotatsiyaga tegilmaydi (tasdiqlangan)
-HEAD/DEPREL avtomatik o'zgartirilmaydi. Treebanklar farqlari (Conv/advcl/compound:svc, dep, iobj, compound:lvc) hisobotda alohida tahlil qilinadi.
+### C3. Apostrof normalizatsiyasi R1/R2
 
-## D8. Ochiq masalalar
-- Gold ma'lumotni kengaytirish hajmi: qo'lda tekshiruvchilar mavjudligiga bog'liq (javob kutilmoqda).
-- UT da 55/500 gapning ildizi VerbForm=Conv (UzUDT: 5/684): sababi aniqlanmagan.
-- TALLIP talablari, kvartil, APC: 0-bosqich bajarilmagan.
+Tasdiqlangan qoida [normalizatsiya modulida](../src/normalize_apostrophes.py)
+va [normalizatsiya testlarida](../tests/test_normalize.py) joriy qilingan:
+R1 belgilar `o/g/O/G` dan keyin U+02BB, boshqa lotin harfidan keyin
+(so'z ichida yoki oxirida) U+02BC ga o'tadi. R2 holatlar o'zgartirilmay,
+belgilanadi. Dalil: [apostrof hisoboti](../results/apostrophe_report.json),
+commit `376dfe4`.
+
+### C4. UD validatsiyasi qaydi
+
+Rasmiy UD validator `tools` commit
+`670066fcaca89cd5d4325fe81b4ee08d20130b12`, `--lang uz --level 5`
+bilan ishga tushirilgan. Raw UzUDT train/test va UT testda `non-unix-newline`
+FORMAT hodisasi; normalizatsiyalangan nusxalarda bu hodisa yo'q. UT testda
+48 SYNTAX hodisasi va 45 WARNING bor; UzUDT train/test normalized loglarida
+ogohlantirish 0. Dalil:
+[validatsiya hisoboti](validation_and_sample_v2.md) va
+[hodisalar tahlili](sampling_v3_audit.md), commit `63b187c` va
+`8c74f1e`.
+
+### C5. UzUDT train-test dublikat
+
+`# text` bo'yicha aynan teng va tasdiqlangan apostrof normalizatsiyasidan
+keyin teng bo'lgan yagona juftlik train `s443` → test `s132`. Dalil:
+[schema_comparison.md](../results/schema_comparison.md),
+[schema_comparison_part3.md](../results/schema_comparison_part3.md),
+[V3 auditi](sampling_v3_audit.md), commit `8c74f1e`.
+
+### C6. Pre-annotation natijasi silver bo'lib qoladi
+
+Parser yoki avtomatik vosita chiqargan annotatsiya `silver`; faqat
+to'liq qo'lda tekshirilgan va adjudikatsiya qilingan nusxa `gold` hisoblanadi.
+Silver dev/testga qo'shilmaydi. Dalil: tasdiqlangan loyiha qoidalari va
+[silver vositalar tahlili](silver_tools.md), commit `63b187c`.
+
+### C7. Lokal treebanklarning UD reliz snapshoti
+
+Lokal UzUDT va UT train/test CoNLL-U fayllari `r2.18` tagidagi
+ma'lumot fayllariga Git blob darajasida teng. UzUDT README changelogida
+2.16 initial release va machine-readable metadata'da UD 2.17 dan mavjud
+deb yozadi; UT README 2.15 initial release deydi. Bu tarihiy metadata
+lokal fayl snapshotini o'zi aniqlamaydi; tag/blob tekshiruvi esa v2.18
+snapshotiga mos kelishini ko'rsatadi. 2026-11-19 holatida UD v2.19
+rasmiy relizi e'lon qilingan, lekin loyiha klonlari v2.18 ma'lumot
+snapshotiga mos. Dalil: [treebank reliz auditi](treebank_release_audit.md),
+mahalliy pin commitlar va `r2.18` taglar.
+
+## Takliflar — foydalanuvchi tasdig'i kutiladi
+
+### P1. `s132` test nusxasini baholashdan chiqarish
+
+Taklif: yakuniy gold test metrikasidan `s132`ni olib tashlash, uni o'chirmasdan
+istisno sifatida qayd etish. Tasdiqlanmagan. Dalil: yagona dublikat `s443`
+→ `s132` ekani [V3 auditida](sampling_v3_audit.md) ko'rsatilgan.
+
+### P2. UT `obl` → `nmod` validator holati
+
+Asosiy tajribada UTni **as released** saqlash yoki `obl-should-be-nmod`
+hodisalari bo'yicha alohida, versiyalangan tuzatilgan nusxa yaratish
+variantlaridan biri tanlanishi kerak. Raw fayllar o'zgarmaydi; tuzatilgan
+variant tanlansa, natija alohida dataset sifatida belgilanadi, avtomatik
+ravishda gold deb hisoblanmaydi. Dalil: UT testda 47 `obl-should-be-nmod`
+va 1 `too-many-objects` hodisasi ([audit](sampling_v3_audit.md));
+oldin/keyin loglar ([validatsiya hisoboti](validation_and_sample_v2.md)).
+
+### P3. Parserni qayta o'qitish
+
+Taklif: gold train/dev bo'linishini tasdiqlagandan keyin ochiq parserlarni
+faqat loyiha uchun tasdiqlangan train qismida qayta o'qitish. UT testini
+alohida qarorsiz train ga qo'shmaslik. Tasdiqdan oldin train/dev/test
+orasida gap, hujjat va yaqin dublikatlarni tekshirish. Dalil:
+[model leakage tahlili va protokol](silver_tools.md).
+
+### P4. Wikipedia gold, sxema, pre-annotation va QA
+
+[annotation_plan.md](annotation_plan.md) da Wikipedia dump tanlovi,
+UzUDT/UT sxema variantlari, parserdan oldindan parse qilish, vositalar,
+pilot va ikki marta annotatsiya qilish rejasi yozilgan. Bular taklif:
+gold hajmi, yagona sxema, pre-annotation vositasi va QA qamrovi
+foydalanuvchi tomonidan hali tasdiqlanmagan.
+
+## Ochiq qarorlar
+
+- `s132` dublikatini yakuniy test hisobiga kiritish yoki chiqarmaslik.
+- UT validatoridagi 47 ta relation tavsiyasini asosiy tajribada
+  `as released` saqlash yoki alohida tuzatilgan nusxa yaratish.
+- Gold kengaytirish sxemasi, parser pre-annotation va vositalar zanjiri.
+- Gold gaplar hajmi va ikki annotator yoki bitta annotator + takroriy
+  annotatsiya variantini tanlash.
