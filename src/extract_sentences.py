@@ -116,10 +116,12 @@ def digest(path):
     return h.hexdigest()
 
 
-def extract(shard, config):
+def extract(shard, config, out):
+    limit = config["max_sentences_per_document"]
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("max_sentences_per_document must be a positive integer")
     if shard.name != config["shard_name"] or digest(shard) != config["shard_sha256"]:
         raise ValueError("Shard name or SHA-256 does not match the pinned revision")
-    out = ROOT / "data" / "external"
     paths = {name: out / name for name in (
         "sentences_sample.jsonl", "sentences_cyrillic.jsonl", "sentences_mixed.jsonl",
         "segmentation_examples.json", "extraction_report.json")}
@@ -131,7 +133,7 @@ def extract(shard, config):
     missing = set(columns) - set(pf.schema_arrow.names)
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
-    counts, lengths, leak_counts = Counter(), Counter(), Counter()
+    counts, lengths, leak_counts, accepted_per_doc = Counter(), Counter(), Counter(), Counter()
     examples, leakage_examples, seen = [], [], set()
     rng = random.Random(config["seed"])
     sample_count = example_seen = docs = 0
@@ -188,6 +190,9 @@ def extract(shard, config):
                         if key in seen:
                             counts["rejected_duplicate"] += 1
                             continue
+                        if accepted_per_doc[doc["id"]] >= limit:
+                            counts["rejected_document_limit"] += 1
+                            continue
                         seen.add(key)
                         record["leakage_flag"] = leakage(original, normalized, gold, index, config)
                         matches = record["leakage_flag"]
@@ -198,6 +203,7 @@ def extract(shard, config):
                             leakage_examples.append({"doc_id": doc["id"], "sentence_index": i, "matches": matches})
                         counts["apos_flagged"] += record["apos_flag"]
                         main.write(json.dumps(record, ensure_ascii=False) + "\n")
+                        accepted_per_doc[doc["id"]] += 1
                         sample_count += 1
                         lengths[len(tokens)] += 1
                         example_seen += 1
@@ -228,7 +234,11 @@ def extract(shard, config):
               "leakage_counts_overlapping": leak_counts, "leakage_examples": leakage_examples,
               "jaccard_threshold": config["jaccard_threshold"], "ngram_size": config["ngram_size"],
               "seed": config["seed"], "scope": "prefix of shard; stopped at sample limit",
-              "filter_order": ["script separation", "length", "placeholder", "noise", "duplicate"],
+              "max_sentences_per_document": limit,
+              "accepted_documents": len(accepted_per_doc),
+              "accepted_sentences_per_document_distribution": dict(sorted(Counter(accepted_per_doc.values()).items())),
+              "document_limit_scope": "accepted Latin sample only; separated Cyrillic and mixed records are retained",
+              "filter_order": ["script separation", "length", "placeholder", "noise", "duplicate", "document limit"],
               "labels_warning": "domain and register are automatically generated"}
     for key, value in (("segmentation_examples.json", examples), ("extraction_report.json", report)):
         with paths[key].open("x", encoding="utf-8") as f:
@@ -240,10 +250,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--shard", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("extract_config.json"))
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "external" / "v2")
     args = parser.parse_args()
     with args.config.open(encoding="utf-8") as f:
         config = json.load(f)
-    extract(args.shard, config)
+    extract(args.shard, config, args.output_dir)
 
 
 if __name__ == "__main__":

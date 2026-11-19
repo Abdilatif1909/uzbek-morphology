@@ -1,0 +1,67 @@
+# V2 namuna va UD validatsiyasi
+
+Sana: 2026-11-19. Bular korpusning faqat tekshirilgan shard boshidagi
+namunasi uchun natijalar; butun Wikipedia qismiga umumlashtirilmaydi.
+
+## Namuna
+
+`src/extract_config.json` dagi `max_sentences_per_document=5` asosiy lotin
+namunasiga qo'llanadi. Filtrdan o'tgan gaplar soni doc ID bo'yicha sanaladi;
+kirill va aralash yozuvli gaplar alohida saqlanadi va limitga kirmaydi.
+Oldingi chiqishlar saqlangan. Yangi chiqishlar e'tibordan chiqarilgan
+`data/external/v2/` papkasida. Qisqartmalar ro'yxati o'zgartirilmagan;
+20 ta segmentatsiya misolining qo'lda tekshiruvi hali kutilmoqda.
+K har bir hujjatning birinchi filtrdan o'tgan gaplarini oladi, tasodifiy
+tanlamaydi; bu tanlovning pozitsion og'ishini baholash kerak.
+
+Buyruq (PowerShell):
+
+```powershell
+.\venv\Scripts\python.exe -B .\src\extract_sentences.py --shard D:\data\train-00025-of-00136.parquet
+```
+
+Keyingi ishga tushirish uchun yangi papkani `--output-dir` bilan ko'rsatish
+kerak; mavjud fayllar ustiga yozilmaydi.
+
+`data/external/v2/extraction_report.json` va JSONL dan tekshirilgan:
+1 000 gap, 258 hujjat; bir hujjatdan 1 gap: 12 ta hujjat, 2: 19, 3: 83,
+4: 19, 5: 125. Filtrlar tartibiga ko'ra 3 502 nomzod limit sababli
+olib tashlangan; kalta 230, uzun 15, placeholder 13, dublikat 83, lotin
+harfi yo'q 1. Aralash yozuvli 3 gap alohida; kirill 0; shovqin 0.
+R2 bayrog'i 2; exact, normalized va trigram Jaccard >= 0.85 bo'yicha
+gold bilan mosliklarning har biri 0. K limitidan keyingi gaplar asosiy
+namuna uchun leakage hisobiga kiritilmagan.
+
+## UD validatori
+
+Rasmiy `UniversalDependencies/tools` commit
+`670066fcaca89cd5d4325fe81b4ee08d20130b12`; manba:
+https://github.com/UniversalDependencies/tools/tree/670066fcaca89cd5d4325fe81b4ee08d20130b12
+(2026-11-19 tekshirildi). Klon repozitoriydan tashqari sessiya papkasida.
+Python 3.12 muhitida alohida dependency kataloglari: `udapi==0.5.2`,
+`regex==2024.11.6`, `colorama==0.4.6`, `termcolor==3.3.0`. Avvalgi
+`regex==2026.11.19` DLL import xatosi bergani uchun ishlatilmadi.
+Har bir fayl uchun `validate.py --lang uz --level 5 --max-err 0 <fayl>`
+ishlatildi. To'liq loglar va exit code lar e'tibordan chiqarilgan
+`data/external/ud-validation-670066fc/` da.
+
+| Treebank / split | Nusxa | FORMAT | SYNTAX | WARNING | Exit |
+|---|---|---:|---:|---:|---:|
+| UzUDT train | raw | 1 | 0 | 0 | 1 |
+| UzUDT train | normalized | 0 | 0 | 0 | 0 |
+| UzUDT test | raw | 1 | 0 | 0 | 1 |
+| UzUDT test | normalized | 0 | 0 | 0 | 0 |
+| UT test | raw | 1 | 48 | 45 | 1 |
+| UT test | normalized | 0 | 48 | 45 | 1 |
+
+Har bir raw faylning bitta FORMAT hodisasi `non-unix-newline`:
+lokal raw nusxalar CRLF, normallashtirilgan nusxalar LF. Bu hodisa
+validator sanog'i bo'lib, CRLF satrlari soni emas. UT SYNTAX:
+`obl-should-be-nmod` 47, `too-many-objects` 1. UT WARNING:
+`verbform-fin-without-mood` 22, `pron-det-without-prontype` 23.
+Raw fayllar o'zgartirilmagan; normallashtirishdan oldin/keyin validator
+natijalari aynan bir xil emas, satr yakuni formati farq qiladi.
+
+To'liq loglar lokal va gitga kirmaydi; tashqi validator va dependency
+papkalari sessiya saqlash muddatiga bog'liq. Keyingi takrorlashda commit
+va yuqoridagi versiyalarni qayta olish kerak.
