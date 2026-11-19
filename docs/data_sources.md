@@ -72,8 +72,9 @@ faylning baytlari va manifestdagi output SHA-256 qiymatlari avvalgi V3
 bilan bir xil. Manifestning boshqa maydonlari ham teng; faqat uchta raw
 `raw_sha256` qiymati CRLF'dan LF'ga o'tgani uchun o'zgardi va V3
 manifestida yangi qiymatlar yozildi. V2 manifest tarixiy snapshot bo'lib,
-uning eski raw hashlari ataylab saqlangan. UT validator bu tiklashdan
-keyin qayta ishga tushirilmagan; avvalgi CRLF FORMAT natijasi tarixiy.
+uning eski raw hashlari ataylab saqlangan. LF tiklashdan keyin validator
+qayta ishga tushirildi; [natijalar](validation_and_sample_v2.md) da.
+Avvalgi CRLF FORMAT natijasi tarixiy.
 
 ### 1. UD_Uzbek-UzUDT
 

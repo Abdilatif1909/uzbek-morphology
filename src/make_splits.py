@@ -12,6 +12,8 @@ from normalize_apostrophes import ROOT, normalize
 SEED = 42
 FOLDS = 5
 THRESHOLD = 0.85
+FOLD_THRESHOLD = 0.6
+MIN_CONTAINMENT_TOKENS = 4
 SOURCES = {
     "train": ("UD_Uzbek-UzUDT", "uz_uzudt-ud-train.conllu",
               "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878"),
@@ -59,6 +61,39 @@ def pairs(left, right, same=False):
     return result
 
 
+def containment(left, right):
+    """Return all one-based positions of a whole sentence in the other."""
+    if min(len(left), len(right)) < MIN_CONTAINMENT_TOKENS:
+        return []
+    results = []
+    for contained, container, direction in (
+        (left, right, "left_in_right"),
+        (right, left, "right_in_left"),
+    ):
+        positions = [i + 1 for i in range(len(container) - len(contained) + 1)
+                     if container[i:i + len(contained)] == contained]
+        if positions:
+            results.append({"direction": direction, "positions_1_based": positions})
+    return results
+
+
+def grouping_pairs(left, right, same=False):
+    result = []
+    for i, a in enumerate(left):
+        for j, b in enumerate(right):
+            if same and j <= i:
+                continue
+            score = similarity(a["text"], b["text"])
+            locations = containment(a["forms"], b["forms"])
+            raw_exact = a["raw_text"] == b["raw_text"]
+            normalized_exact = a["text"] == b["text"]
+            if raw_exact or normalized_exact or locations or score >= FOLD_THRESHOLD:
+                result.append({"left": a["id"], "right": b["id"], "jaccard": score,
+                               "containment": locations, "raw_exact": raw_exact,
+                               "normalized_exact": normalized_exact})
+    return result
+
+
 def make_folds(records, seed=SEED, count=FOLDS):
     if count < 2 or len(records) < count:
         raise ValueError("Not enough records for the requested folds")
@@ -73,7 +108,7 @@ def make_folds(records, seed=SEED, count=FOLDS):
     id_to_index = {r["id"]: i for i, r in enumerate(records)}
     if len(id_to_index) != len(records):
         raise ValueError("Duplicate sentence ID")
-    for match in pairs(records, records, same=True):
+    for match in grouping_pairs(records, records, same=True):
         a, b = find(id_to_index[match["left"]]), find(id_to_index[match["right"]])
         parent[a] = b
     groups = {}
@@ -112,6 +147,8 @@ def read_records(raw_path, normalized_path):
             raise ValueError(f"Source mismatch: {normalized_path}, {sid}")
         records.append({"id": sid, "text": text, "raw_text": raw.metadata["text"],
                         "tokens": sum(isinstance(t["id"], int) for t in sentence),
+                        "forms": tuple(canonical(t["form"]) for t in sentence
+                                       if isinstance(t["id"], int)),
                         "block": after})
     if len({r["id"] for r in records}) != len(records):
         raise ValueError(f"Duplicate sentence ID: {normalized_path}")
@@ -136,11 +173,11 @@ def run(output):
                         "treebank_revision": REVISIONS[treebank]}
     if [len(data[k]) for k in ("train", "test", "ut")] != [483, 201, 500]:
         raise ValueError("Unexpected release sentence counts")
-    excluded = {"s129", "s130", "s132"}
+    excluded = {"s117", "s129", "s130", "s132"}
     if {r["id"] for r in data["test"] if r["id"] in excluded} != excluded:
-        raise ValueError("Expected s129, s130 and s132 not found")
-    if not {"s441", "s442", "s443"} <= {r["id"] for r in data["train"]}:
-        raise ValueError("Expected s441, s442 and s443 not found")
+        raise ValueError("Expected s117, s129, s130 and s132 not found")
+    if not {"s439", "s441", "s442", "s443"} <= {r["id"] for r in data["train"]}:
+        raise ValueError("Expected s439, s441, s442 and s443 not found")
     data["test"] = [r for r in data["test"] if r["id"] not in excluded]
     folds, group_count = make_folds(data["train"])
     outputs = {"uzudt_train.conllu": data["train"],
@@ -150,7 +187,7 @@ def run(output):
     for i, valid in enumerate(folds, 1):
         ids = {r["id"] for r in valid}
         train = [r for r in data["train"] if r["id"] not in ids]
-        cross = pairs(train, valid)
+        cross = grouping_pairs(train, valid)
         if cross:
             raise AssertionError(f"Fold {i} has duplicate leakage")
         outputs[f"fold{i}_train.conllu"] = train
@@ -164,28 +201,23 @@ def run(output):
     audit_text = audit_path.read_text(encoding="utf-8")
     audit = json.loads(audit_text)
     if (audit["release"] != "UD r2.19"
-            or audit["normalized_source_sha256"] != {key: value[2] for key, value in SOURCES.items()}
-            or audit["v3_test_excluded"] != sorted(excluded)):
-        raise ValueError("Containment audit does not match the selected release and split")
+            or audit["normalized_source_sha256"] != {key: value[2] for key, value in SOURCES.items()}):
+        raise ValueError("Containment audit does not match the selected release")
     fold_by_id = {r["id"]: i for i, fold in enumerate(folds, 1) for r in fold}
     test_by_id = {r["id"]: r for r in data["test"]}
     train_by_id = {r["id"]: r for r in data["train"]}
     comparisons = audit["comparisons_containment_or_jaccard_at_least_0.6"]
     test_flags = [item for item in comparisons["test_vs_train"] if item["left"] in test_by_id]
-    cross_fold_flags = [item for item in comparisons["train_vs_train"]
+    train_grouping_pairs = grouping_pairs(data["train"], data["train"], same=True)
+    cross_fold_flags = [item for item in train_grouping_pairs
                         if fold_by_id[item["left"]] != fold_by_id[item["right"]]]
     for item in test_flags:
         score = similarity(test_by_id[item["left"]]["text"],
                            train_by_id[item["right"]]["text"])
         if score != item["jaccard"]:
             raise ValueError("Stale test/train audit score")
-    for item in cross_fold_flags:
-        score = similarity(train_by_id[item["left"]]["text"],
-                           train_by_id[item["right"]]["text"])
-        if (item["left_fold"] != fold_by_id[item["left"]]
-                or item["right_fold"] != fold_by_id[item["right"]]
-                or score != item["jaccard"]):
-            raise ValueError("Stale cross-fold audit")
+    if cross_fold_flags:
+        raise AssertionError("Training grouping matches cross validation folds")
     if not any(item["left"] == "s110" and item["right"] == "s438" for item in test_flags):
         raise ValueError("Expected s110/s438 audit flag not found")
     output.mkdir(parents=True)
@@ -197,9 +229,12 @@ def run(output):
                          "sha256": hashlib.sha256(payload).hexdigest(),
                          "sent_ids": [r["id"] for r in records]}
     manifest = {
-        "version": "v3", "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
+        "version": "v4", "release": "UD r2.19", "seed": SEED, "folds": FOLDS,
         "similarity": "R1/R2, whitespace collapse, casefold, character 3-gram set Jaccard",
         "threshold": THRESHOLD, "grouping": "connected components; seeded shuffle and greedy balancing",
+        "fold_grouping_threshold": FOLD_THRESHOLD,
+        "fold_grouping_containment_min_tokens": MIN_CONTAINMENT_TOKENS,
+        "train_grouping_pairs": train_grouping_pairs,
         "train_group_count": group_count, "fold_summary": fold_info,
         "excluded_from_primary_test": sorted(excluded), "sources": sources, "files": entries,
         "overlaps": overlaps,
@@ -209,7 +244,7 @@ def run(output):
             "test_vs_train": test_flags,
             "cross_fold_train": cross_fold_flags,
             "s110_s438_note": "Near pair; word forms differ (aytganini/aytganlarini, xalqi/xalq).",
-            "policy": "Flag only; further exclusions or fold changes require user approval.",
+            "policy": "Flag only; further test exclusions require user approval.",
         },
         "overlap_policy": "flag only; do not remove additional source sentences",
         "license": "CC BY-SA 4.0; retain source attribution and license notices",
@@ -223,4 +258,4 @@ def run(output):
 
 
 if __name__ == "__main__":
-    run(ROOT / "data" / "splits" / "v3")
+    run(ROOT / "data" / "splits" / "v4")

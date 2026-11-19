@@ -149,15 +149,35 @@ Foydalanuvchi `s129`ni ham testdan chiqarishni tasdiqladi; `s441`
 train'da qoladi. V3 test 198 gap. `s110` testda qoladi va `s438` bilan
 yaqin juft sifatida manifestda belgilanadi. Yangi aniqlangan `s117` va
 foldlararo `s563`/`s566` uchun qo'shimcha chiqarish yoki foldni
-o'zgartirish tasdiqlanmagan.
+o'zgartirish o'sha paytda tasdiqlanmagan; keyingi qaror C16.
 Dalil: 2026-11-19 foydalanuvchi ko'rsatmasi,
 [containment auditi](../results/containment_block_audit_v3.json),
 [V3 manifest](../data/splits/v3/manifest.json).
+
+### C16. V4 split va fold guruhlari
+
+`s117` testdan chiqariladi, `s439` trainda qoladi; `s131` hozircha
+testda. `s110` testda qoladi va `s438` bilan yaqin juft sifatida
+belgilanadi. Train ichida Jaccard `>=0.6` yoki butun gap kamida
+4 FORM tokendan iborat ketma-ket containment bo'lsa, transitive
+connected-component guruhi bir foldda saqlanadi. `s563`/`s566`
+shu sabab bitta foldda. V4 test 197 gap.
+Dalil: 2026-11-19 foydalanuvchi qarori va
+[V4 manifest](../data/splits/v4/manifest.json).
+
+### C17. Baseline vositalari
+
+Tier 1: majority, FORM va statistical morphology-aware variantlari.
+Tier 2: UDPipe 1; MaltParser faqat Java va litsenziya tekshiruvidan keyin
+alohida. Tier 3: Stanza va SuPar. Legacy UDPipe 2, Trankit va MaChAmp
+hozircha chiqarilgan. Har vositada faqat train fold validation, yakuniy
+test esa faqat oxirida; sabab va manbalar [reja](baseline_plan.md) da.
+Dalil: 2026-11-19 foydalanuvchi qarori.
 
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
 - QA: ikki annotator yoki bitta annotator + takroriy annotation, hamda
   double-annotation ulushi.
-- `s117`–`s439` containment va `s563`–`s566` foldlararo yaqinlikka
-  munosabat; qo'shimcha chiqarish yoki fold o'zgartirish tasdiqlanmagan.
+- `s131` yakuniy testda qolishi foydalanuvchi matnlarni ko'rib chiqqandan
+  keyin qayta ko'rilishi mumkin; hozircha chiqarish tasdiqlanmagan.

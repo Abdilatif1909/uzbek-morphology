@@ -15,7 +15,8 @@ import make_splits
 
 
 def record(sid, text):
-    return {"id": sid, "text": text, "raw_text": text, "tokens": 1, "block": ""}
+    return {"id": sid, "text": text, "raw_text": text, "tokens": len(text.split()),
+            "forms": tuple(make_splits.canonical(t) for t in text.split()), "block": ""}
 
 
 class SplitTests(unittest.TestCase):
@@ -25,13 +26,32 @@ class SplitTests(unittest.TestCase):
             {"left": "0", "right": "1"},
             {"left": "1", "right": "2"},
         ]
-        with patch.object(make_splits, "pairs", return_value=matches):
+        with patch.object(make_splits, "grouping_pairs", return_value=matches):
             folds, groups = make_splits.make_folds(records, seed=42, count=3)
             again, _ = make_splits.make_folds(records, seed=42, count=3)
         self.assertEqual(groups, 5)
         self.assertEqual(folds, again)
         self.assertTrue(any({"0", "1", "2"} <= {r["id"] for r in f} for f in folds))
         self.assertEqual(sorted(r["id"] for f in folds for r in f), [str(i) for i in range(7)])
+
+    def test_grouping_uses_containment_or_lower_jaccard_threshold(self):
+        records = [
+            record("a", "bir ikki uch tort"),
+            record("b", "bir ikki uch tort besh olti yetti sakkiz toqqiz on"),
+            record("c", "alpha bravo charlie delta"),
+            record("d", "alpha bravo charlie echo"),
+        ]
+        matches = make_splits.grouping_pairs(records, records, same=True)
+        by_pair = {(x["left"], x["right"]): x for x in matches}
+        self.assertTrue(by_pair[("a", "b")]["containment"])
+        self.assertLess(by_pair[("a", "b")]["jaccard"], 0.6)
+        self.assertFalse(by_pair[("c", "d")]["containment"])
+        self.assertGreaterEqual(by_pair[("c", "d")]["jaccard"], 0.6)
+        self.assertLess(by_pair[("c", "d")]["jaccard"], 0.85)
+        folds, count = make_splits.make_folds(records, count=2)
+        self.assertEqual(count, 2)
+        self.assertTrue(any({"a", "b"} <= {r["id"] for r in fold} for fold in folds))
+        self.assertTrue(any({"c", "d"} <= {r["id"] for r in fold} for fold in folds))
 
     def test_normalization_and_near_overlap_are_reported(self):
         left = [record("a", "O'zbekistondagi uzoq jumla.")]
@@ -90,26 +110,31 @@ class SplitTests(unittest.TestCase):
                 self.assertEqual([s.metadata["sent_id"] for s in sentences], metadata["sent_ids"])
             self.assertEqual([files[n]["sentences"] for n in
                               ("uzudt_train.conllu", "uzudt_test.conllu", "ut_test.conllu")],
-                             [483, 198, 500])
-            self.assertEqual(manifest["version"], "v3")
-            self.assertEqual(manifest["excluded_from_primary_test"], ["s129", "s130", "s132"])
+                             [483, 197, 500])
+            self.assertEqual(manifest["version"], "v4")
+            self.assertEqual(manifest["excluded_from_primary_test"],
+                             ["s117", "s129", "s130", "s132"])
+            self.assertIn("s439", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s441", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s442", files["uzudt_train.conllu"]["sent_ids"])
             self.assertIn("s443", files["uzudt_train.conllu"]["sent_ids"])
             self.assertNotIn("s132", files["uzudt_test.conllu"]["sent_ids"])
             self.assertNotIn("s130", files["uzudt_test.conllu"]["sent_ids"])
             self.assertNotIn("s129", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertNotIn("s117", files["uzudt_test.conllu"]["sent_ids"])
             self.assertIn("s110", files["uzudt_test.conllu"]["sent_ids"])
-            self.assertIn("s117", files["uzudt_test.conllu"]["sent_ids"])
+            self.assertIn("s131", files["uzudt_test.conllu"]["sent_ids"])
             flags = manifest["review_flags"]
             self.assertEqual({(p["left"], p["right"]) for p in flags["test_vs_train"]},
-                             {("s110", "s438"), ("s117", "s439")})
-            self.assertEqual([(p["left"], p["right"]) for p in flags["cross_fold_train"]],
-                             [("s563", "s566")])
+                             {("s110", "s438")})
+            self.assertEqual(flags["cross_fold_train"], [])
             validations = [files[f"fold{i}_valid.conllu"]["sent_ids"] for i in range(1, 6)]
             self.assertEqual(sorted(sid for fold in validations for sid in fold),
                              sorted(files["uzudt_train.conllu"]["sent_ids"]))
             self.assertTrue(all(f["cross_fold_matches"] == 0 for f in manifest["fold_summary"]))
+            self.assertTrue(any({"s563", "s566"} <= set(fold) for fold in validations))
+            self.assertEqual(manifest["fold_grouping_threshold"], 0.6)
+            self.assertEqual(manifest["fold_grouping_containment_min_tokens"], 4)
             self.assertEqual(manifest["overlaps"]["train_vs_ut"], [])
             self.assertEqual(manifest["overlaps"]["test_vs_ut"], [])
             self.assertEqual(manifest["overlaps"]["train_vs_test"], [])

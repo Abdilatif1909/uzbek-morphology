@@ -8,16 +8,17 @@ Parser o'qitilmagan.
 | Manba | Roli | Dalil | Xavf va cheklov |
 |---|---|---|---|
 | UzUDT `r2.19` train (483 gap) | Asosiy gold train manbasi | [Treebank auditi](treebank_release_audit.md), [schema comparison](../results/schema_comparison_r219.md) | Train kichik; sxema va dublikatlar modelga ta'sir qiladi |
-| UzUDT `r2.19` test (201 gap) | `s129`, `s130`, `s132` chiqarilgan, 198 gap baholanadi | [Qarorlar jurnali](decisions.md), [containment auditi](../results/containment_block_audit_v3.json) | Uchala gap manbada; `s441`, `s442`, `s443` train'da qoladi |
+| UzUDT `r2.19` test (201 gap) | `s117`, `s129`, `s130`, `s132` chiqarilgan, 197 gap baholanadi | [Qarorlar jurnali](decisions.md), [containment auditi](../results/containment_block_audit_v3.json) | To'rtala gap manbada; `s439`, `s441`, `s442`, `s443` train'da qoladi |
 | UT `r2.19` test (500 gap) | Faqat qo'shimcha test; train/dev emas; `as released` | [Data source qaydlari](data_sources.md), [r2.19 auditi](treebank_release_audit.md) | UT sxemasi UzUDT'dan farq qiladi; natijalar alohida beriladi |
 | Keyinchalik yaratiladigan Wikipedia gold | Alohida, provenance saqlangan gold to'plam; testga qo'shilmaydi | [Annotatsiya rejasi](annotation_plan.md), [tashqi korpus rejasi](external_corpus_plan.md) | Bir xil maqola/revision yoki takror gaplar train va baholash qismlariga tarqalishi mumkin |
 | Parser yoki avtomatik vosita chiqargan silver | Faqat alohida, tasdiqlangan train tajribasi | [Silver vositalar tahlili](silver_tools.md) | Dev/testga kiritilmaydi; gold natijasi deb berilmaydi |
 
 ### UzUDT test varianti
 
-Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s129`,
-`s130` va `s132` chiqarilgan 198 gap. Train'dagi `s441`, `s442` va
-`s443` qoladi. Uchala gap raw yoki normallashtirilgan fayldan
+Tasdiqlangan asosiy baholash to'plami — r2.19 UzUDT testidan `s117`,
+`s129`, `s130` va `s132` chiqarilgan 197 gap. `s131` testda qoladi.
+Train'dagi `s439`, `s441`, `s442` va `s443` qoladi. To'rtala gap raw
+yoki normallashtirilgan fayldan
 o'chirilmaydi; manifestda
 `excluded_from_primary_test` sifatida qayd etilgan.
 
@@ -25,7 +26,7 @@ o'chirilmaydi; manifestda
 train-test orasidagi yagona aynan/normalizatsiyadan keyin teng gap jufti
 deb qayd etadi.
 
-**Xavf:** 198 gaplik test natijasi dublikatni chiqarish qaroriga
+**Xavf:** 197 gaplik test natijasi dublikatni chiqarish qaroriga
 bog'liq. Test natijasiga qarab model yoki sozlamalarni tanlash mumkin emas.
 
 ## 2. Hyperparameter tanlash: train ichida 5-fold cross-validation
@@ -40,7 +41,8 @@ ajratmasdan, bir nechta validation natijasini ko'rish imkonini beradi.
 Tartib:
 
 1. Splitdan avval butun train to'plamida aynan teng, apostrof
-   normalizatsiyasidan keyin teng va yaqin dublikatlarni qidirish.
+   normalizatsiyasidan keyin teng va Jaccard `>=0.6` yoki kamida 4 FORM
+   tokenli butun gap containment juftlarini qidirish.
 2. Bir xil gap yoki tasdiqlangan dublikatlar topilsa, ularni alohida
    foldlarga bo'lmasdan bitta guruhda saqlash.
 3. Foldlarni `seed=42` bilan yaratish; qiymat manifestda yoziladi.
@@ -250,8 +252,8 @@ test/train jadvali chiqarilgan gaplarni ham tarixiy aniqlik uchun ko'rsatadi.
 
 `s110`–`s438` containment emas, ammo Jaccard 0.702703 va so'z shakllari
 farq qiladi; testda qoladi. Train ichida containment 0; `>=0.6` juftlik
-`s563`–`s566`, Jaccard 0.65, validation fold 4 va 5. Ular uchun foldlarni
-o'zgartirish tasdiqlanmagan. Test ichida `s27`–`s31` Jaccard
+`s563`–`s566`, Jaccard 0.65, V3 validation fold 4 va 5. Keyinchalik
+ularni bitta foldga guruhlash tasdiqlandi. Test ichida `s27`–`s31` Jaccard
 0.603175; bu train/test leakage emas. UT bilan to'liq UzUDT train yoki
 test orasida containment 0, `>=0.6` Jaccard juftlik ham 0.
 
@@ -274,5 +276,25 @@ isbot emas.
 UT 500; 483 guruh va V2 bilan bir xil 97/97/97/96/96 fold. `>=0.85`
 bo'yicha fold va to'plamlararo kesishuv 0; bu `s117` containment yoki
 `s563`–`s566`ning pastroq threshold'dagi xavfini inkor etmaydi.
-Manifestdagi review flaglar qo'shimcha chiqarish yoki qayta guruhlash
-qarori emas.
+V3 manifestdagi review flaglar o'sha paytda qo'shimcha chiqarish yoki
+qayta guruhlash qarori emas edi; V4 qarori quyida.
+
+## 9. V4 split va fold nazorati
+
+[V4 manifest](../data/splits/v4/manifest.json), [V3 arxiv](../data/splits/v3/manifest.json).
+UzUDT train 483, test 197, UT test 500. `s117`, `s129`, `s130`, `s132`
+testdan chiqarilgan; `s131` va `s110` testda qoladi. Train'da barcha
+gaplar saqlangan.
+
+Train uchun R1/R2, whitespace collapse, casefold va character 3-gram
+set Jaccard `>=0.6` **yoki** R1/R2, casefold qilingan CoNLL-U FORM
+tokenlarida kamida 4 tokenli butun gap containment juftlari, shuningdek
+exact juftlar connected-component guruhlariga birlashtiriladi. 482 ta
+guruh; yagona juft `s563`–`s566` fold 1 validation qismida birga.
+Validation foldlar 97/97/97/96/96; har foldda shu mezonlar bo'yicha
+train–validation kesishuv 0. Transitive guruhlar bo'linmaydi.
+
+Train/test va UT o'rtasidagi avvalgi `>=0.85` overlap tekshiruvi alohida
+saqlanadi; u fold guruhlash chegarasi emas. Test `s110`–train `s438`
+Jaccard 0.702703 flag bilan qoladi. V3 auditidagi `s117` va eski fold
+raqamlari tarixiy holatdir.

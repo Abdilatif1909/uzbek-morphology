@@ -1,40 +1,14 @@
 """Audit token containment and adjacent sentence-ID matches in UD r2.19."""
 import hashlib
-import io
 import json
 import re
 from itertools import combinations
 
-from conllu import parse_incr
-
-from make_splits import ROOT, SOURCES, canonical, read_records, similarity
+from make_splits import ROOT, SOURCES, containment, read_records, similarity
 
 OUTPUT = ROOT / "results" / "containment_block_audit_v3.json"
 V2_MANIFEST = ROOT / "data" / "splits" / "v2" / "manifest.json"
-MIN_TOKENS = 4
 BLOCK_THRESHOLD = 0.6
-
-
-def forms(record):
-    sentence = next(parse_incr(io.StringIO(record["block"])))
-    return tuple(canonical(token["form"]) for token in sentence
-                 if isinstance(token["id"], int))
-
-
-def containment(left, right):
-    """Return all one-based positions of a whole sentence in the other."""
-    if min(len(left), len(right)) < MIN_TOKENS:
-        return []
-    results = []
-    for contained, container, direction in (
-        (left, right, "left_in_right"),
-        (right, left, "right_in_left"),
-    ):
-        positions = [i + 1 for i in range(len(container) - len(contained) + 1)
-                     if container[i:i + len(contained)] == contained]
-        if positions:
-            results.append({"direction": direction, "positions_1_based": positions})
-    return results
 
 
 def sentence_number(sent_id, scope):
@@ -106,7 +80,6 @@ def main():
             raise ValueError(f"Unexpected normalized source hash: {normalized}")
         data[key] = read_records(ROOT / "data" / "raw" / tb / filename, normalized)
         for record in data[key]:
-            record["forms"] = forms(record)
             record["number"] = sentence_number(record["id"], key)
     if [len(data[key]) for key in ("train", "test", "ut")] != [483, 201, 500]:
         raise ValueError("Unexpected release sentence counts")

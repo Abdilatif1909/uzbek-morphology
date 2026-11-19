@@ -1,0 +1,88 @@
+{
+  "tools_commit": "c616a8ce0e2a54af6864157bd747db640cbb281e",
+  "lang": "uz",
+  "level": 5,
+  "max_err": 0,
+  "runs": [
+    {
+      "treebank": "UD_Uzbek-UzUDT",
+      "file": "uz_uzudt-ud-train.conllu",
+      "kind": "raw",
+      "input_sha256": "c1fb9548cbba34e3dddd5ca2af7d5eb3e37f1e8a6e640e29061ff5b9e581aa12",
+      "exit": 0,
+      "classes": {},
+      "test_ids": {},
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UzUDT_uz_uzudt-ud-train.conllu_raw.log",
+      "log_sha256": "75a23c5894679460460fa7979b32e329701972de47a86bc79e5daa60bfc1d7da"
+    },
+    {
+      "treebank": "UD_Uzbek-UzUDT",
+      "file": "uz_uzudt-ud-train.conllu",
+      "kind": "normalized",
+      "input_sha256": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878",
+      "exit": 0,
+      "classes": {},
+      "test_ids": {},
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UzUDT_uz_uzudt-ud-train.conllu_normalized.log",
+      "log_sha256": "75a23c5894679460460fa7979b32e329701972de47a86bc79e5daa60bfc1d7da"
+    },
+    {
+      "treebank": "UD_Uzbek-UzUDT",
+      "file": "uz_uzudt-ud-test.conllu",
+      "kind": "raw",
+      "input_sha256": "6a191e59b6cbaade250463109581e95350702eb85fff765f407eca00ed1937dc",
+      "exit": 0,
+      "classes": {},
+      "test_ids": {},
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UzUDT_uz_uzudt-ud-test.conllu_raw.log",
+      "log_sha256": "75a23c5894679460460fa7979b32e329701972de47a86bc79e5daa60bfc1d7da"
+    },
+    {
+      "treebank": "UD_Uzbek-UzUDT",
+      "file": "uz_uzudt-ud-test.conllu",
+      "kind": "normalized",
+      "input_sha256": "c26657c78cd04d49b1300aa146bfb3360445fc1af507611b607e0feb36a0b0ec",
+      "exit": 0,
+      "classes": {},
+      "test_ids": {},
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UzUDT_uz_uzudt-ud-test.conllu_normalized.log",
+      "log_sha256": "75a23c5894679460460fa7979b32e329701972de47a86bc79e5daa60bfc1d7da"
+    },
+    {
+      "treebank": "UD_Uzbek-UT",
+      "file": "uz_ut-ud-test.conllu",
+      "kind": "raw",
+      "input_sha256": "0a11276eed9f2d9332e211a7f2b7cde1b6532be44acf547679f914814d758808",
+      "exit": 1,
+      "classes": {
+        "WARNING": 45,
+        "SYNTAX": 1
+      },
+      "test_ids": {
+        "verbform-fin-without-mood": 22,
+        "pron-det-without-prontype": 23,
+        "too-many-objects": 1
+      },
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UT_uz_ut-ud-test.conllu_raw.log",
+      "log_sha256": "73e2c766e2fdf248a90da33a020e310ffe84d9eaf58c8920b16ce3667f103dcf"
+    },
+    {
+      "treebank": "UD_Uzbek-UT",
+      "file": "uz_ut-ud-test.conllu",
+      "kind": "normalized",
+      "input_sha256": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0",
+      "exit": 1,
+      "classes": {
+        "WARNING": 45,
+        "SYNTAX": 1
+      },
+      "test_ids": {
+        "verbform-fin-without-mood": 22,
+        "pron-det-without-prontype": 23,
+        "too-many-objects": 1
+      },
+      "log": "data/external/ud-validation-r219-lf/UD_Uzbek-UT_uz_ut-ud-test.conllu_normalized.log",
+      "log_sha256": "73e2c766e2fdf248a90da33a020e310ffe84d9eaf58c8920b16ce3667f103dcf"
+    }
+  ]
+}

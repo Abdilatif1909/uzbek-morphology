@@ -98,3 +98,24 @@ Yangi [dataset auditi](../results/dataset_audit_r219.md) va schema
 comparison [1](../results/schema_comparison_r219.md),
 [2](../results/schema_comparison2_r219.md),
 [3](../results/schema_comparison_part3_r219.md) alohida nomlarda saqlandi.
+
+## LF tiklangandan keyingi r2.19 validatsiya
+
+2026-11-19: `tools` commit `c616a8ce0e2a54af6864157bd747db640cbb281e`,
+`--lang uz --level 5 --max-err 0`. Raw fayllar LF holatida,
+normalized nusxalar alohida. [JSON natija](../results/ud_validation_r219_lf.json)
+kirish va log hashlarini, test ID va exit kodlarini saqlaydi. To'liq
+loglar Git'dan tashqaridagi `data/external/ud-validation-r219-lf/` da.
+
+| Treebank / split | Nusxa | FORMAT | SYNTAX | WARNING | Exit |
+|---|---|---:|---:|---:|---:|
+| UzUDT train | raw LF | 0 | 0 | 0 | 0 |
+| UzUDT train | normalized | 0 | 0 | 0 | 0 |
+| UzUDT test | raw LF | 0 | 0 | 0 | 0 |
+| UzUDT test | normalized | 0 | 0 | 0 | 0 |
+| UT test | raw LF | 0 | 1 | 45 | 1 |
+| UT test | normalized | 0 | 1 | 45 | 1 |
+
+UT ikkala nusxasida `too-many-objects` 1, `verbform-fin-without-mood`
+22 va `pron-det-without-prontype` 23. Raw va normalized test ID sonlari
+bir xil; oldingi raw CRLF FORMAT xatosi LF tiklangach qaytalanmadi.

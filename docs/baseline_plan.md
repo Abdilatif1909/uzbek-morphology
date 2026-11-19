@@ -2,11 +2,10 @@
 
 Holat: faqat reja, 2026-11-19. Hech qanday parser o'rnatilmagan yoki
 o'qitilmagan, eksperiment natijasi yo'q. Manbalar shu sanada tekshirildi.
-Ma'lumot: UD r2.19, [V3 manifest](../data/splits/v3/manifest.json);
-UzUDT train 483, test 198; UT 500 faqat alohida qo'shimcha test.
-`s129`, `s130` va `s132` testdan chiqarilgan; `s110` testda qoladi.
-[Leakage auditi](split_protocol.md) dagi `s117` va foldlararo
-`s563`/`s566` uchun qo'shimcha qaror qabul qilinmagan.
+Ma'lumot: UD r2.19, [V4 manifest](../data/splits/v4/manifest.json);
+UzUDT train 483, test 197; UT 500 faqat alohida qo'shimcha test.
+`s117`, `s129`, `s130` va `s132` testdan chiqarilgan; `s110` va `s131`
+testda qoladi. `s563`/`s566` bir foldda.
 
 ## 1. Sodda baseline nomzodlari
 
@@ -39,8 +38,10 @@ sifatida rejalashtiriladi.
 
 ## 2. Qayta o'qitiladigan vositalar
 
-Pinlar nomzod: moslik va tashqi model/embedding litsenziyasi
-tekshirilmaguncha tajriba tasdiqlangan degani emas.
+Vositalar foydalanuvchi tomonidan tanlangan; pin va konfiguratsiyalar
+nomzod. Moslik va tashqi model/embedding litsenziyasi tekshirilmaguncha
+tajriba boshlangan degani emas. Quyidagi tarixiy jadvalda chiqarilgan
+vositalar ham sabablari bilan saqlanadi, lekin tajriba matritsasiga kirmaydi.
 
 | Vosita / pin nomzodi | Training kodi va o'zbek konfiguratsiyasi | Kod litsenziyasi | Qurilma va cheklov |
 |---|---|---|---|
@@ -67,8 +68,7 @@ pipeline avtomatik oldindan o'qitilgan tagger/vector yuklashi mumkin;
 fold uchun ruxsatsiz resurs ishlatilmasligi oldindan tekshiriladi.
 UDPipe 2 training'dagi `--test` parametriga yakuniy testni bermaslik kerak.
 SuPar [source](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/parser.py)
-`test` mavjud bo'lsa har epochda ham baholaydi; training konfiguratsiyasi
-bu parametrni bo'sh qilganini ishga tushirishdan oldin tekshirish shart.
+`test` mavjud bo'lsa har epochda ham baholaydi.
 Stanza dependency parser [`--seed`](https://github.com/stanfordnlp/stanza/blob/53d604d067c507837471354bbee16938585c164b/stanza/models/parser.py),
 MaChAmp [`--seed`](https://github.com/machamp-nlp/machamp/blob/33f9b970388199f02438acb583082f477201e7ea/train.py),
 SuPar [`--seed`](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/cmds/run.py)
@@ -105,15 +105,71 @@ natija berishi bu yerda tekshirilmagan.
   CPU bilan pipeline va embedding ishlashi ham, vaqt sarfi ham
   tekshirilmagan; sekinlik muhim xavf. Hech qanday muhit o'rnatilmadi.
 
-### Pog'onali taklif: qaror kutiladi
+### Tasdiqlangan pog'onalar va chiqarilgan vositalar
 
-| Tier | Nomzodlar | Asosiy xavf |
+| Tier | Tanlov | Asosiy xavf |
 |---|---|---|
 | 1: oddiy statistika | Majority, FORM frequency, morphology-aware arc score | Kuchsiz reference; gold morphology berilsa oracle rejimi |
-| 2: klassik | UDPipe 1, MaltParser | Kichik train; MaltParser format adapteri va Java zarur |
-| 3: neyron | Stanza, MaChAmp, SuPar, Trankit; UDPipe 2 alohida legacy variant | GPU/dependency va embedding provenance; seed, testga kirish, litsenziya va format xavflari |
+| 2: klassik | UDPipe 1 | Kichik train; mustaqil training seed boshqaruvi topilmadi |
+| 3: neyron | Stanza, SuPar | GPU/dependency va embedding provenance; seed, testga kirish va format xavflari |
 
-Pog'ona yoki vosita tanlovi foydalanuvchiga qoldiriladi.
+MaltParser qo'shimcha nomzod: Java va litsenziya/dependency shartlari
+tekshirilgandan keyingina alohida qaror bilan kiritiladi; hozir asosiy
+matritsada emas. Hozircha chiqarilgan: UDPipe 2 — TF1/RTX 5070 mosligi
+tasdiqlanmagan; Trankit — foydalanuvchi tanlovi, 1.1.2 da seed
+hardcode xavfi ham bor; MaChAmp — README badge va LICENSE o'rtasidagi
+litsenziya nomuvofiqligi. Bu sifati haqida eksperiment xulosasi emas.
+
+### Testni trainingdan ajratish
+
+* Tier 1: frequency va barcha tanlovlar faqat fold-train'dan; validation
+  faqat o'sha fold-valid. Test faqat barcha sozlamalar muzlatilgandan keyin.
+* UDPipe 1: [`--heldout`](https://ufal.mff.cuni.cz/udpipe/1/users-manual#model_training)
+  faqat fold-valid bo'lishi mumkin; rasmiy qo'llanmaga ko'ra u early
+  stopping uchun ishlatiladi. Final test `--heldout` yoki train input
+  sifatida berilmaydi.
+* Stanza: parserning [`--eval_file`](https://github.com/stanfordnlp/stanza/blob/53d604d067c507837471354bbee16938585c164b/stanza/models/parser.py)
+  faqat fold-valid; training wrapper avtomatik yo'llari va yuklanadigan
+  resurslar tekshiriladi. Yakuniy test training jarayoniga berilmaydi.
+* SuPar: [CLI kodi](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/cmds/dep/biaffine.py)
+  `--test` ga standart test yo'lini beradi. Uni shunchaki tashlab ketish
+  yetarli emas. Shu pin uchun trainingda `--test=` bo'sh qiymati yoki
+  Python API'da `parser.train(..., test="", ...)` ishlatish rejalashtiriladi.
+  [Config.update](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/config.py)
+  qiymatni saqlaydi; [parser kodi](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/parser.py)
+  `if not args.test` bo'lsa test datasetini yuklamaydi va test bahosini
+  hisoblamaydi. CLI argumenti va yakuniy config bo'shligi ishga tushirishdan
+  avval tekshiriladi. Bu koddan chiqarilgan usul; amalda sinovdan o'tmagan.
+  SuPar standart validation'da punctuation'ni chiqaradi; [CLI va parser
+  kodi](https://github.com/yzhangcs/parser/blob/bebdd350e034c517cd5b71185e056503290164fa/supar/models/dep/biaffine/parser.py)
+  asosida `--punct` bilan kiritish rejalashtiriladi. Yakuniy hisob baribir
+  rasmiy CoNLL skripti bilan, har vositada bir xil qoida asosida qilinadi.
+
+Faqat fold-valid model tanlash va early stopping uchun ishlatiladi. Yakuniy
+483-gap refit'da fold natijalaridan oldindan belgilangan training muddati
+ishlatiladi; final test early stopping yoki tanlovga berilmaydi. Barcha
+seedlar bilan belgilangan bitta yakuniy baholash bosqichidan keyin test
+natijasiga qarab sozlash mumkin emas.
+
+### Eksperiment matritsasi
+
+Split `K=5`, `seed=42`; training seed ro'yxati **reja**:
+`42, 43, 44, 45, 46`. Har bir model/config uchun barcha besh fold va
+qo'llab-quvvatlanadigan seedlar tekshiriladi; har fold natijalari
+alohida saqlanadi. Quyidagi runlar hali bajarilmagan.
+
+| Vosita | Fold | Training seed / boshqaruv | Resurs va vaqt |
+|---|---|---|---|
+| Majority, FORM | 1–5 | Deterministik variant uchun bitta run/fold; seedlar takroriy bir xil natija beradi | O'lchov va shu data uchun rasmiy vaqt manbasi topilmadi |
+| Statistical arc | 1–5 | Deterministik algoritm bo'lsa bitta run/fold; stoxastik variant uchun besh seed boshqaruvi implementatsiyada tekshiriladi | Topilmadi; hali kod yo'q |
+| UDPipe 1 | 1–5 | Besh training seedni mustaqil boshqarish usuli topilmadi. Rasmiy `run` random hyperparameter search ni ham o'zgartiradi, oddiy seed o'rnida ko'rsatilmaydi | CPU; maqsadli mashina va shu data uchun vaqt/RAM topilmadi |
+| Stanza | 1–5 | `--seed` bilan 42–46 nomzod; barcha GPU operatsiyalarining deterministikligi tekshirilmagan | PyTorch/CUDA nomzodi quyida; vaqt va VRAM topilmadi |
+| SuPar | 1–5 | `--seed` bilan 42–46 nomzod; to'liq deterministiklik tekshirilmagan | PyTorch/CUDA nomzodi quyida; vaqt va VRAM topilmadi |
+
+UDPipe 1 [`run` hujjati](https://ufal.mff.cuni.cz/udpipe/1/users-manual#model_training_random_search)
+hyperparameterlarni ham o'zgartirishini bildiradi. Seed imkoniyati
+aniqlanmaguncha UDPipe uchun besh mustaqil training seed natijasi
+va'da qilinmaydi.
 
 ## 3. Baholash va punctuation
 
@@ -145,9 +201,9 @@ commit/hash qo'llanadi; ularning tengligi taxmin qilinmaydi.
 2. Model, konfiguratsiya, seedlar, metrikalar va taqqoslashlar test
    ochilishidan oldin muzlatiladi. Bir nechta training seed taklifi:
    `42, 43, 44, 45, 46`; split seed `42` o'zgarmaydi. Har vositada
-   seed haqiqatan boshqarilishini tekshirish kerak; Trankit cheklovi yuqorida.
+   seed haqiqatan boshqarilishini tekshirish kerak; UDPipe 1 cheklovi yuqorida.
 3. Yakuniy model(lar) tanlangan sozlamalar bilan to'liq 483 train gapida
-   qayta o'qitiladi. UzUDT 198 va UT 500 alohida testlarda bitta yakuniy
+   qayta o'qitiladi. UzUDT 197 va UT 500 alohida testlarda bitta yakuniy
    baholash bosqichi o'tkaziladi; seedlar oldindan belgilangan bo'ladi,
    natijaga qarab qayta tanlanmaydi.
 4. Reja: gaplarni birlik qilib juftlangan bootstrap, 10 000 resample,
@@ -169,11 +225,10 @@ RTX 5070, taxminan 12 GB VRAM. Bu qurilma, driver, haqiqiy VRAM, OS va
 CUDA mosligi bu yerda tekshirilmagan; training vaqti yoki batch hajmi
 taxmin qilinmaydi.
 
-- Git commitlar, [V3 manifest](../data/splits/v3/manifest.json), CC BY-SA
+- Git commitlar, [V4 manifest](../data/splits/v4/manifest.json), CC BY-SA
   attribution va raw/normalized/split fayl hashlarini tekshirib ko'chirish.
 - OS, Python, driver, CUDA, framework, dependency va embedding versiyalarini
-  har vosita uchun alohida pinlash; UDPipe 2 eski TF 1 muhitini loyiha
-  Python muhitidan ajratish va mosligini avval tekshirish.
+  har tanlangan vosita uchun alohida pinlash va mosligini avval tekshirish.
 - Test fayllarini training/CV konfiguratsiyasidan va avtomatik yuklab
   olinadigan model resurslaridan ajratish; internetga yuborilmasin.
 - Har run uchun seed, fold, resurs, configuration, log, checkpoint va
