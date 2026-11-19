@@ -3,6 +3,7 @@
   "shard_name": "train-00025-of-00136.parquet",
   "shard_sha256": "c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b",
   "batch_size": 32,
+  "document_batch_size": 256,
   "sample_limit": 1000,
   "max_sentences_per_document": 5,
   "min_tokens": 4,
