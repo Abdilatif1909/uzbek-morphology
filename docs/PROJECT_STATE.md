@@ -89,15 +89,30 @@ yangilik+badiiy, Wikipedia ensiklopedik.
 - Registr/domen hisob auditi (`results/case_domain_audit.json`).
 - Baseline va evaluation protokoli tayyor.
 - Kuchli kompyuter setup, GPU diagnostics va smoke test qo'shildi.
+- Tier 1 baseline'lar 5-fold validation va final testda baholandi; run ID
+  `tier1-v4-b6490ec03be4-seed42-fix1`. CV'da 25 run, noto'g'ri daraxtlar 0;
+  final hisobotlarida ham barcha ko'rinishlarda noto'g'ri daraxtlar 0.
+  [CV hisoboti](../results/baselines/tier1_validation_tier1-v4-b6490ec03be4-seed42-fix1.md),
+  [final natijalar](../results/baselines/) va
+  [batafsil reja/natijalar](baseline_plan.md).
+- Tier 1 gold UPOS va gold UPOS+FEATS sharoitlari oracle-input nazorati;
+  predicted morphology natijasi emas. Testdan tuning qilinmagan.
+- Final hisobot yozilgandan keyin CLI summary xatosi tuzatildi; final
+  ma'lumotlar CLI tuzatishidan so'ng qayta ochilmadi. Birinchi to'liq
+  urinish fayl nomi to'qnashuvi bilan to'xtagan, yakuniy run esa foydalanuvchi
+  tasdig'idan keyin bajarilgan.
+- Windows venv GPU pinlari: PyTorch `2.15.0+cu134`, torchvision
+  `0.29.2+cu134`; RTX 5070 `sm_120` tekshiruvi o'tgan. Tier 1 hisoblari CPU'da.
 
 ## Qolgan/open masalalar
 
 - Yangi gold hajmi va train/dev/test nisbatlari.
-- PyTorch/CUDA versiyasi rasmiy selector va haqiqiy GPU bo'yicha pinlanadi.
-- Parser tanlash, pilot annotatsiya, parser o'rnatish va training hali
-  boshlanmagan; faqat keyingi tasdiqdan so'ng.
+- Tier 2/Tier 3 parser tanlash, o'rnatish va training; foydalanuvchi
+  tasdig'isiz boshlanmaydi.
 - Gold annotation hajmi va QA rejimi pilot natijasidan keyin.
 - Windows/Linux cross-platform test hali bajarilmagan.
+- Tier 1 uchun juftlangan bootstrap CI va randomization natijalari
+  hisoblanmagan; faqat funksiyalar va unit testlar mavjud.
 
 ## Hujjatlar xaritasi
 
