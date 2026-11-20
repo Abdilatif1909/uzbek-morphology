@@ -97,10 +97,22 @@ yangilik+badiiy, Wikipedia ensiklopedik.
   [batafsil reja/natijalar](baseline_plan.md).
 - Tier 1 gold UPOS va gold UPOS+FEATS sharoitlari oracle-input nazorati;
   predicted morphology natijasi emas. Testdan tuning qilinmagan.
+- Tier 1 post-hoc tahlili yakunlandi: saqlangan bashoratlardan 24 juftlangan
+  bootstrap/randomization taqqoslashlari, faqat CV validation'dagi RQ2
+  DEPREL LAS va FEATS ablation, hamda UT/UzUDT FEATS tavsifiy sanog'i.
+  [Post-hoc hisobot](../results/baselines/tier1_extended_analysis_tier1-v4-b6490ec03be4-seed42-fix1.md),
+  [UT FEATS diagnostikasi](../results/baselines/ut_feats_diagnostic_v4.md).
+  Juftlangan test taqqoslashlarida saqlangan prediction score'lari
+  ishlatildi va test CoNLL-U qayta ochilmadi. Alohida UT FEATS sanog'i
+  uchun UT test ataylab faqat o'qildi; baholash/tuning qilinmadi. RQ2 fold
+  natijalari saqlangan CV sentence score'lari bilan tengligi tekshirildi.
 - Final hisobot yozilgandan keyin CLI summary xatosi tuzatildi; final
   ma'lumotlar CLI tuzatishidan so'ng qayta ochilmadi. Birinchi to'liq
   urinish fayl nomi to'qnashuvi bilan to'xtagan, yakuniy run esa foydalanuvchi
   tasdig'idan keyin bajarilgan.
+- Tier 2/3 siyosat loyihasi tayyor, muzlatilmagan va
+  [tasdiqni kutmoqda](tier23_policy_draft.md); parser o'rnatish va training
+  bajarilmadi.
 - Windows venv GPU pinlari: PyTorch `2.15.0+cu134`, torchvision
   `0.29.2+cu134`; RTX 5070 `sm_120` tekshiruvi o'tgan. Tier 1 hisoblari CPU'da.
 
@@ -111,8 +123,9 @@ yangilik+badiiy, Wikipedia ensiklopedik.
   tasdig'isiz boshlanmaydi.
 - Gold annotation hajmi va QA rejimi pilot natijasidan keyin.
 - Windows/Linux cross-platform test hali bajarilmagan.
-- Tier 1 uchun juftlangan bootstrap CI va randomization natijalari
-  hisoblanmagan; faqat funksiyalar va unit testlar mavjud.
+- Tier 2/3 uchun input morphology sharoitlari, UDPipe seed boshqaruvi,
+  Windows compatibility va hyperparameter siyosati foydalanuvchi
+  tasdig'ini kutmoqda; draft'dagi ochiq nuqtalar hal qilinishi kerak.
 
 ## Hujjatlar xaritasi
 
