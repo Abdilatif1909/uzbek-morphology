@@ -43,11 +43,19 @@ function Initialize-PinnedRepository {
 }
 
 Assert-Command git
-Assert-Command py
+Assert-Command python
+$BootstrapPython = (& python -c "import sys; print(sys.executable)").Trim()
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $BootstrapPython)) {
+    throw "Python interpreteri aniqlanmadi"
+}
+$BootstrapVersion = (& $BootstrapPython --version).Trim()
+if ($LASTEXITCODE -ne 0 -or $BootstrapVersion -notmatch '^Python 3\.12(?:\.\d+)?$') {
+    throw "Python 3.12 talab qilinadi: $BootstrapVersion"
+}
 
 $Venv = Join-Path $Root "venv"
 if (-not (Test-Path (Join-Path $Venv "Scripts\python.exe"))) {
-    py -3.12 -m venv $Venv
+    & $BootstrapPython -m venv $Venv
     if ($LASTEXITCODE -ne 0) { throw "venv yaratilmadi" }
 }
 $Python = Join-Path $Venv "Scripts\python.exe"
