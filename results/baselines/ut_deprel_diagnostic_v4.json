@@ -1,0 +1,199 @@
+{
+  "scope": "Descriptive counts only; no model predictions, scoring, or tuning.",
+  "deprel_definition": "CoNLL 2018 base DEPREL: subtype removed at the first colon.",
+  "sentence_counts": {
+    "uzudt_train": 483,
+    "ut": 500
+  },
+  "token_counts": {
+    "uzudt_train": 5442,
+    "ut": 5930,
+    "ut_unseen_base_deprel": 1,
+    "ut_unseen_base_deprel_percent": 0.016863406408094434
+  },
+  "label_counts": {
+    "uzudt_train": 32,
+    "ut": 29,
+    "common": 28,
+    "uzudt_train_only": 4,
+    "ut_only": 1
+  },
+  "groups": {
+    "common": [
+      {
+        "deprel": "acl",
+        "uzudt_train_tokens": 102,
+        "ut_tokens": 133
+      },
+      {
+        "deprel": "advcl",
+        "uzudt_train_tokens": 317,
+        "ut_tokens": 108
+      },
+      {
+        "deprel": "advmod",
+        "uzudt_train_tokens": 168,
+        "ut_tokens": 238
+      },
+      {
+        "deprel": "amod",
+        "uzudt_train_tokens": 310,
+        "ut_tokens": 338
+      },
+      {
+        "deprel": "appos",
+        "uzudt_train_tokens": 27,
+        "ut_tokens": 10
+      },
+      {
+        "deprel": "aux",
+        "uzudt_train_tokens": 20,
+        "ut_tokens": 38
+      },
+      {
+        "deprel": "case",
+        "uzudt_train_tokens": 69,
+        "ut_tokens": 212
+      },
+      {
+        "deprel": "cc",
+        "uzudt_train_tokens": 80,
+        "ut_tokens": 109
+      },
+      {
+        "deprel": "ccomp",
+        "uzudt_train_tokens": 68,
+        "ut_tokens": 33
+      },
+      {
+        "deprel": "compound",
+        "uzudt_train_tokens": 287,
+        "ut_tokens": 659
+      },
+      {
+        "deprel": "conj",
+        "uzudt_train_tokens": 134,
+        "ut_tokens": 208
+      },
+      {
+        "deprel": "cop",
+        "uzudt_train_tokens": 39,
+        "ut_tokens": 40
+      },
+      {
+        "deprel": "csubj",
+        "uzudt_train_tokens": 11,
+        "ut_tokens": 21
+      },
+      {
+        "deprel": "det",
+        "uzudt_train_tokens": 124,
+        "ut_tokens": 90
+      },
+      {
+        "deprel": "discourse",
+        "uzudt_train_tokens": 42,
+        "ut_tokens": 7
+      },
+      {
+        "deprel": "flat",
+        "uzudt_train_tokens": 6,
+        "ut_tokens": 106
+      },
+      {
+        "deprel": "iobj",
+        "uzudt_train_tokens": 2,
+        "ut_tokens": 69
+      },
+      {
+        "deprel": "mark",
+        "uzudt_train_tokens": 27,
+        "ut_tokens": 8
+      },
+      {
+        "deprel": "nmod",
+        "uzudt_train_tokens": 372,
+        "ut_tokens": 537
+      },
+      {
+        "deprel": "nsubj",
+        "uzudt_train_tokens": 509,
+        "ut_tokens": 540
+      },
+      {
+        "deprel": "nummod",
+        "uzudt_train_tokens": 94,
+        "ut_tokens": 160
+      },
+      {
+        "deprel": "obj",
+        "uzudt_train_tokens": 296,
+        "ut_tokens": 251
+      },
+      {
+        "deprel": "obl",
+        "uzudt_train_tokens": 506,
+        "ut_tokens": 555
+      },
+      {
+        "deprel": "parataxis",
+        "uzudt_train_tokens": 47,
+        "ut_tokens": 36
+      },
+      {
+        "deprel": "punct",
+        "uzudt_train_tokens": 1134,
+        "ut_tokens": 860
+      },
+      {
+        "deprel": "root",
+        "uzudt_train_tokens": 483,
+        "ut_tokens": 500
+      },
+      {
+        "deprel": "vocative",
+        "uzudt_train_tokens": 20,
+        "ut_tokens": 5
+      },
+      {
+        "deprel": "xcomp",
+        "uzudt_train_tokens": 111,
+        "ut_tokens": 58
+      }
+    ],
+    "uzudt_train_only": [
+      {
+        "deprel": "dep",
+        "uzudt_train_tokens": 23,
+        "ut_tokens": 0
+      },
+      {
+        "deprel": "dislocated",
+        "uzudt_train_tokens": 1,
+        "ut_tokens": 0
+      },
+      {
+        "deprel": "fixed",
+        "uzudt_train_tokens": 8,
+        "ut_tokens": 0
+      },
+      {
+        "deprel": "orphan",
+        "uzudt_train_tokens": 5,
+        "ut_tokens": 0
+      }
+    ],
+    "ut_only": [
+      {
+        "deprel": "expl",
+        "uzudt_train_tokens": 0,
+        "ut_tokens": 1
+      }
+    ]
+  },
+  "input_sha256": {
+    "manifest": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+    "uzudt_train": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878",
+    "ut": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0"
+  }
+}
