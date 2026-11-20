@@ -106,6 +106,16 @@ yangilik+badiiy, Wikipedia ensiklopedik.
   ishlatildi va test CoNLL-U qayta ochilmadi. Alohida UT FEATS sanog'i
   uchun UT test ataylab faqat o'qildi; baholash/tuning qilinmadi. RQ2 fold
   natijalari saqlangan CV sentence score'lari bilan tengligi tekshirildi.
+- Qo'shimcha CV-only tadqiqiy tahlilda gold UPOS + Case LAS 31.42%,
+  gold UPOS + Case + VerbForm LAS 32.47%, to'liq FEATS LAS 32.51% bo'ldi;
+  bu sharoitlar oldindan muzlatilmagan va baseline emas. Muzlatilgan
+  `tier1_policy.json` SHA-256 o'zgarmagan.
+  [CV follow-up](../results/baselines/tier1_cv_followup_v1.md).
+- UT DEPREL tavsifiy sanog'ida UzUDT train bilan 28 ta base-DEPREL umumiy,
+  UzUDT train'dagina 4 ta, UT'dagina 1 ta yorliq bor; UT'dagi 5930 tokenning
+  1 tasi train'da uchramagan yorliqqa ega. UT faqat shu sanash uchun o'qildi,
+  model baholash yoki tuning bajarilmadi.
+  [UT DEPREL diagnostikasi](../results/baselines/ut_deprel_diagnostic_v4.md).
 - Final hisobot yozilgandan keyin CLI summary xatosi tuzatildi; final
   ma'lumotlar CLI tuzatishidan so'ng qayta ochilmadi. Birinchi to'liq
   urinish fayl nomi to'qnashuvi bilan to'xtagan, yakuniy run esa foydalanuvchi

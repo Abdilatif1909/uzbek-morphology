@@ -311,6 +311,19 @@ UT/UzUDT FEATS farqining faqat tavsifiy sanog'i
 UT gold to'plamiga ataylab kirildi, lekin model baholash yoki tuning
 qilinmadi.
 
+Qo'shimcha CV-only tadqiqiy tahlil oldindan muzlatilmagan, baseline
+hisoblanmaydi. To'liq FEATS sharoitida UAS/LAS 49.50%/32.51%; gold
+UPOS + Case sharoitida 49.83%/31.42%; gold UPOS + Case + VerbForm
+sharoitida 49.71%/32.47% bo'ldi. Muzlatilgan Tier 1 policy
+`docs/tier1_policy.json` o'zgarmagan.
+[Tafsilotlar](../results/baselines/tier1_cv_followup_v1.md).
+
+UT base-DEPREL tavsifiy sanog'ida UzUDT train bilan 28 ta yorliq umumiy,
+4 tasi faqat UzUDT train'da, 1 tasi faqat UT'da uchradi. UT tokenlarining
+1/5930 (0.0169%) train'da ko'rilmagan base-DEPREL yorlig'iga ega; UT faqat
+sanash uchun o'qildi, baholash yoki tuning qilmadi.
+[Tafsilotlar](../results/baselines/ut_deprel_diagnostic_v4.md).
+
 Final baholashning birinchi urinishida sensitivity gold fayl nomi to'qnashib,
 to'liq hisobot yaratilmagan; o'sha urinishdagi natijalar ko'rilmadi. Foydalanuvchi
 tasdiqlagach yangi run ID bilan to'liq baholash bajarildi. Yakuniy JSON
