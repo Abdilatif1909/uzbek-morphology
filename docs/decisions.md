@@ -301,6 +301,40 @@ daraxtlari bitta ildiz, to'liq head, siklsizlik va ildizga yetib borish
 bo'yicha tekshiriladi; kutilgan noto'g'ri daraxtlar soni 0. Dalil:
 foydalanuvchining 2026-11-20 dagi baseline siyosati tasdig'i.
 
+### C22. Tier 1 `fix1` run va final test urinishlari
+
+Run ID'dagi `fix1` final sensitivity hisobotini yozishda ishlatilgan
+vaqtinchalik gold fayl nomi baseline'lar orasida takrorlangan xato
+tuzatilganini bildiradi (`6a36b8b`). Birinchi final ishga tushirishda
+birinchi baseline natijalari vaqtinchalik hisoblangan, keyingi baseline
+uchun bir xil `gold_uzudt_test_without_flagged.conllu` nomi qayta
+ochilganda `FileExistsError` bilan to'xtagan. To'liq yakuniy hisobot
+yaratilmagan va muvaffaqiyatsiz urinishdagi natijalar ko'rilmagan yoki
+model tanlash/tuning uchun ishlatilmagan.
+
+`fix1` fayl nomi tuzatishi **birinchi 5-fold validation natijalari
+ko'rilgandan keyin qilingan: ha**. Sababi final hisobot yozishda
+vaqtinchalik fayl nomi to'qnashdi; bu natija sifati yoki baseline tanloviga
+bog'liq emas. Baseline deterministic va tuning qilinmagan. Xato tuzatilgach,
+final gate uchun kod hash'i CV bilan mos bo'lishi kerakligi sababli yangi
+`fix1` run ID bilan CV qayta bajarildi (`9dbd525`). Baseline siyosati va
+model qoidalari o'zgartirilmadi.
+
+Frozen policy fayli o'zgarmaganini SHA-256 bilan tekshirdim. Joriy fayl,
+`849370d`, dastlabki validation hisoboti `5d00515`, fayl tuzatishi
+`6a36b8b`, yangi validation `9dbd525` va final hisobot `d83f801` da bir xil:
+`b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`.
+
+Final test **ikki marta ishga tushirilgan**: birinchi urinish sensitivity
+gold fayl nomi to'qnashgani sababli to'liq tugamagan; foydalanuvchi
+ruxsatidan keyingi ikkinchi ishga tushirish besh baseline va uchta test
+view uchun hisobotlarni yozgan. Ikkinchi ishga tushirishdan keyin CLI
+summary chiqarish qismi `list` obyektida `get` chaqirib, nonzero exit
+qaytargan, ammo beshta hisobot avvaldan yozilgan edi.
+CLI `ad4820d` da tuzatildi; undan keyin final ma'lumot qayta ochilmadi.
+Baseline bashoratlari deterministic, test natijalari bilan tuning
+qilinmagan.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
