@@ -215,6 +215,50 @@ harf 0/483; UT'da mos ravishda 775/4981 (15,6%) va 492/500 (98,4%).
 UzUDT train/testdagi `" ,"` bilan belgilangan oldindan tokenizatsiya
 qilingan gaplar 49,482402% va 53,299492%, UTda 0%.
 
+### C20. HF korpusi snapshot mavjudligi
+
+2026-11-20 kuni tanlangan HF reviziyasi
+`ba08f75ce2680c5fe35921ff45905f8c709db534` dan
+`train-00025-of-00136.parquet` olishga urinish muvaffaqiyatsiz tugadi:
+revision tree API `404`, `resolve` so'rovi `302` bilan CDN'ga yo'naldi
+va CDN `403 AccessDenied` qaytardi. `huggingface_hub==2.4.0` bilan
+shu shardni tokensiz yuklash ham HTTP `403` berdi. Ikkinchi shard
+`train-00030-of-00136.parquet` yuklab ko'rilmadi, chunki jarayon
+birinchi xatodan keyin to'xtatildi.
+Bu kuzatuvlar snapshot fayllari o'chirilganini isbotlamaydi; bu faqat
+tekshirilmagan faraz. Tekshiruv URLlari:
+[revision tree API](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus/tree/ba08f75ce2680c5fe35921ff45905f8c709db534/data?recursive=false&expand=true),
+[shard resolve](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus/resolve/ba08f75ce2680c5fe35921ff45905f8c709db534/data/train-00025-of-00136.parquet)
+va [dataset API](https://huggingface.co/api/datasets/Digitaluz/uzbek-language-corpus);
+2026-11-20.
+
+Eski kompyuterda tasdiqlangani foydalanuvchi bildirgan pinlangan arxiv
+qiymatlari:
+
+| Shard | Hajm (bayt) | SHA-256 |
+|---|---:|---|
+| `train-00025-of-00136.parquet` | 130247333 | `c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b` |
+| `train-00030-of-00136.parquet` | 125604190 | `2dfe8ef4710c3446c0c5378c532bdfcc12836b0aa27aa4eb5f4a9b9625775d96` |
+
+Bu arxiv nusxalar ushbu kompyuterda hali SHA-256 bilan tasdiqlanmagan:
+`D:\maqolalar\data\ba08f75c` ichida Parquet shardlari yo'q; faqat
+yuklash urinishidan qolgan hidden fayllar bor. Joriy HF `main` reviziyasi
+`955412d35fca149ce5374daba0d01565c578a36d` alohida, tajribada
+ishlatilmaydigan snapshot sifatida qayd etildi:
+
+| Shard | Hajm (bayt) | SHA-256 |
+|---|---:|---|
+| `train-00025-of-00136.parquet` | 130224400 | `954279072978e3095f238ba70637ed57624cc5897d5342b5f111d857d07253c5` |
+| `train-00030-of-00136.parquet` | 125600640 | `4e2fd64560b29a488edac5abb089a2afa52639461f26de253eadcaa70c9293bb` |
+
+HF korpusi o'zgarishi mumkin. Data Availability ma'lumotida ishlatilgan
+revision, har bir shard nomi, SHA-256 va yuklab olingan sana birga
+ko'rsatilishi kerak. `main` dan olingan shardlarni pinlangan snapshot
+o'rniga ishlatish yoki ularni aralashtirish mumkin emas; pinlangan arxiv
+topilmaguncha tajriba ma'lumotlari qayta tiklangan deb hisoblanmaydi.
+Pinlangan reviziyaning dataset kartasi bilan joriy kartani taqqoslash ham
+API `404` sababli aniqlanmadi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

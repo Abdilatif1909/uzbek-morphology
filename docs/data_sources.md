@@ -29,6 +29,49 @@ Both repositories were cloned with `git clone` (default branch, full history) on
 blobs match the identical `r2.18` and `r2.19` tag commits.
 The historical local pins below are retained for the `r2.18` snapshot.
 
+## HF korpusi snapshotlari va Data Availability
+
+HF dataset: [Digitaluz/uzbek-language-corpus](https://huggingface.co/datasets/Digitaluz/uzbek-language-corpus).
+Yuklash yordamchisi [requirements-hf.txt](../requirements-hf.txt) da
+`huggingface_hub==2.4.0` sifatida pinlangan; asosiy `requirements.txt`
+o'zgarmagan.
+API tekshiruvi 2026-11-20 kuni bajarildi. Tanlangan pin
+`ba08f75ce2680c5fe35921ff45905f8c709db534` shardlarini olish urinishlari
+shu kuni muvaffaqiyatsiz bo'ldi: `train-00025-of-00136.parquet` uchun
+revision tree API `404`, pinlangan `resolve` `302` bilan CDN'ga o'tib
+`403 AccessDenied` qaytardi; anonim `huggingface_hub==2.4.0` so'rovi
+ham HTTP `403` berdi. `train-00030-of-00136.parquet` yuklab ko'rilmadi.
+Imzolangan URL saqlanmadi. Bu holat snapshot o'chirilganini
+isbotlamaydi; o'chirilgan bo'lishi mumkinligi tekshirilmagan farazdir.
+Pinlangan dataset kartasi
+metama'lumotini olish ham `404` bo'lgani uchun uning joriy kartadan
+farqi aniqlanmadi.
+
+Eski kompyuterdagi pinlangan arxiv qiymatlari foydalanuvchi tomonidan
+tasdiqlangan; bu kompyuterda arxiv shardlari hali qayta tekshirilmagan:
+
+| Revision | Shard | Hajm (bayt) | SHA-256 |
+|---|---|---:|---|
+| `ba08f75ce2680c5fe35921ff45905f8c709db534` | `train-00025-of-00136.parquet` | 130247333 | `c030d26a7aa04b85ed8a1be158ec97b3a354b73fc43d5fa9316e2ecf0eb1c16b` |
+| `ba08f75ce2680c5fe35921ff45905f8c709db534` | `train-00030-of-00136.parquet` | 125604190 | `2dfe8ef4710c3446c0c5378c532bdfcc12836b0aa27aa4eb5f4a9b9625775d96` |
+
+2026-11-20 dagi joriy `main` reviziyasi
+`955412d35fca149ce5374daba0d01565c578a36d` alohida snapshot bo'lib,
+tajribada ishlatilmaydi. HF API LFS metama'lumoti va lokal nusxa tekshiruvi:
+
+| Revision | Shard | Hajm (bayt) | SHA-256 |
+|---|---|---:|---|
+| `955412d35fca149ce5374daba0d01565c578a36d` | `train-00025-of-00136.parquet` | 130224400 | `954279072978e3095f238ba70637ed57624cc5897d5342b5f111d857d07253c5` |
+| `955412d35fca149ce5374daba0d01565c578a36d` | `train-00030-of-00136.parquet` | 125600640 | `4e2fd64560b29a488edac5abb089a2afa52639461f26de253eadcaa70c9293bb` |
+
+Joriy `main` shardlari mahalliy `D:\maqolalar\data\` papkasida shu
+o'lcham va hashlar bilan mos keldi, lekin pinlangan arxiv qiymatlariga
+mos emas. Ularni `ba08f75c` o'rniga ishlatmang. HF korpusi o'zgaruvchan
+bo'lgani sababli Data Availability qaydida ishlatilgan revision, har bir
+shardning SHA-256 qiymati va yuklab olish sanasi alohida ko'rsatilishi
+kerak. Pinlangan arxiv qayta topilmaguncha uning ma'lumotlari bilan
+tajribani qayta yaratish mumkinligi tasdiqlanmagan.
+
 ## Windows newline reproducibility
 
 2026-11-19: both existing clones now have local `core.autocrlf=false`.
