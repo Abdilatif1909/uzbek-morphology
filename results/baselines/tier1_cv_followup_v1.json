@@ -1,0 +1,708 @@
+{
+  "scope": "UzUDT five-fold validation only; punctuation included",
+  "status": "exploratory; not a baseline; not frozen in advance",
+  "policy_sha256": "b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654",
+  "policy_file_changed": false,
+  "comparison_reference": {
+    "condition": "gold_upos_feats",
+    "sentences": 483,
+    "tokens": 5442,
+    "uas": 0.49503858875413453,
+    "las": 0.32506431459022417,
+    "fold_counts": [
+      {
+        "fold": 1,
+        "sentences": 97,
+        "tokens": 1001,
+        "uas_correct": 524,
+        "las_correct": 340
+      },
+      {
+        "fold": 2,
+        "sentences": 97,
+        "tokens": 1087,
+        "uas_correct": 525,
+        "las_correct": 351
+      },
+      {
+        "fold": 3,
+        "sentences": 97,
+        "tokens": 1053,
+        "uas_correct": 514,
+        "las_correct": 344
+      },
+      {
+        "fold": 4,
+        "sentences": 96,
+        "tokens": 1096,
+        "uas_correct": 526,
+        "las_correct": 355
+      },
+      {
+        "fold": 5,
+        "sentences": 96,
+        "tokens": 1205,
+        "uas_correct": 605,
+        "las_correct": 379
+      }
+    ]
+  },
+  "exploratory_conditions": [
+    {
+      "condition": "gold_upos_case",
+      "input": "gold UPOS + Case",
+      "status": "exploratory; not a baseline; not frozen in advance",
+      "sentences": 483,
+      "tokens": 5442,
+      "uas": 0.49834619625137816,
+      "las": 0.31422271223814774,
+      "uas_difference_vs_full_feats_pp": 0.33076074972436253,
+      "las_difference_vs_full_feats_pp": -1.084160235207643,
+      "fold_counts": [
+        {
+          "fold": 1,
+          "sentences": 97,
+          "tokens": 1001,
+          "uas_correct": 527,
+          "las_correct": 333
+        },
+        {
+          "fold": 2,
+          "sentences": 97,
+          "tokens": 1087,
+          "uas_correct": 546,
+          "las_correct": 350
+        },
+        {
+          "fold": 3,
+          "sentences": 97,
+          "tokens": 1053,
+          "uas_correct": 512,
+          "las_correct": 326
+        },
+        {
+          "fold": 4,
+          "sentences": 96,
+          "tokens": 1096,
+          "uas_correct": 532,
+          "las_correct": 343
+        },
+        {
+          "fold": 5,
+          "sentences": 96,
+          "tokens": 1205,
+          "uas_correct": 595,
+          "las_correct": 358
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_case_verbform",
+      "input": "gold UPOS + Case + VerbForm",
+      "status": "exploratory; not a baseline; not frozen in advance",
+      "sentences": 483,
+      "tokens": 5442,
+      "uas": 0.4970599044468945,
+      "las": 0.324696802646086,
+      "uas_difference_vs_full_feats_pp": 0.2021315692759984,
+      "las_difference_vs_full_feats_pp": -0.03675119441381436,
+      "fold_counts": [
+        {
+          "fold": 1,
+          "sentences": 97,
+          "tokens": 1001,
+          "uas_correct": 521,
+          "las_correct": 338
+        },
+        {
+          "fold": 2,
+          "sentences": 97,
+          "tokens": 1087,
+          "uas_correct": 547,
+          "las_correct": 360
+        },
+        {
+          "fold": 3,
+          "sentences": 97,
+          "tokens": 1053,
+          "uas_correct": 508,
+          "las_correct": 334
+        },
+        {
+          "fold": 4,
+          "sentences": 96,
+          "tokens": 1096,
+          "uas_correct": 533,
+          "las_correct": 357
+        },
+        {
+          "fold": 5,
+          "sentences": 96,
+          "tokens": 1205,
+          "uas_correct": 596,
+          "las_correct": 378
+        }
+      ]
+    }
+  ],
+  "rq2_deprel": {
+    "definition": "Gold DEPREL base label; subtype is ignored as in the pinned CoNLL 2018 LAS evaluator.",
+    "sentence_count_definition": "Sum of per-fold sentences containing at least one token of the relation.",
+    "previous_table": "The earlier top-10 table compared gold_upos_feats against form_only. It measured total POS-plus-FEATS difference, not morphology-only gain.",
+    "pos_contribution": {
+      "comparison": "gold_upos minus form_only",
+      "formula": "LAS(gold_upos) - LAS(form_only)",
+      "top_10": [
+        {
+          "deprel": "amod",
+          "sentences": 206,
+          "tokens": 310,
+          "form_las": 0.25161290322580643,
+          "gold_upos_las": 0.4612903225806452,
+          "gold_upos_feats_las": 0.43548387096774194,
+          "pos_contribution_pp": 20.967741935483875,
+          "morphology_contribution_pp": -2.580645161290324
+        },
+        {
+          "deprel": "advcl",
+          "sentences": 213,
+          "tokens": 317,
+          "form_las": 0.2113564668769716,
+          "gold_upos_las": 0.3785488958990536,
+          "gold_upos_feats_las": 0.3785488958990536,
+          "pos_contribution_pp": 16.7192429022082,
+          "morphology_contribution_pp": 0.0
+        },
+        {
+          "deprel": "obl",
+          "sentences": 310,
+          "tokens": 506,
+          "form_las": 0.10474308300395258,
+          "gold_upos_las": 0.2648221343873518,
+          "gold_upos_feats_las": 0.20355731225296442,
+          "pos_contribution_pp": 16.007905138339922,
+          "morphology_contribution_pp": -6.126482213438739
+        },
+        {
+          "deprel": "nummod",
+          "sentences": 77,
+          "tokens": 94,
+          "form_las": 0.6595744680851063,
+          "gold_upos_las": 0.7659574468085106,
+          "gold_upos_feats_las": 0.7127659574468085,
+          "pos_contribution_pp": 10.63829787234043,
+          "morphology_contribution_pp": -5.319148936170215
+        },
+        {
+          "deprel": "advmod",
+          "sentences": 139,
+          "tokens": 168,
+          "form_las": 0.22023809523809523,
+          "gold_upos_las": 0.31547619047619047,
+          "gold_upos_feats_las": 0.3333333333333333,
+          "pos_contribution_pp": 9.523809523809524,
+          "morphology_contribution_pp": 1.785714285714285
+        },
+        {
+          "deprel": "case",
+          "sentences": 65,
+          "tokens": 69,
+          "form_las": 0.0,
+          "gold_upos_las": 0.07246376811594203,
+          "gold_upos_feats_las": 0.0,
+          "pos_contribution_pp": 7.246376811594203,
+          "morphology_contribution_pp": -7.246376811594203
+        },
+        {
+          "deprel": "cc",
+          "sentences": 74,
+          "tokens": 80,
+          "form_las": 0.225,
+          "gold_upos_las": 0.275,
+          "gold_upos_feats_las": 0.2625,
+          "pos_contribution_pp": 5.000000000000002,
+          "morphology_contribution_pp": -1.250000000000001
+        },
+        {
+          "deprel": "discourse",
+          "sentences": 35,
+          "tokens": 42,
+          "form_las": 0.0,
+          "gold_upos_las": 0.047619047619047616,
+          "gold_upos_feats_las": 0.047619047619047616,
+          "pos_contribution_pp": 4.761904761904762,
+          "morphology_contribution_pp": 0.0
+        },
+        {
+          "deprel": "root",
+          "sentences": 483,
+          "tokens": 483,
+          "form_las": 0.7784679089026915,
+          "gold_upos_las": 0.8157349896480331,
+          "gold_upos_feats_las": 0.8157349896480331,
+          "pos_contribution_pp": 3.7267080745341685,
+          "morphology_contribution_pp": 0.0
+        },
+        {
+          "deprel": "mark",
+          "sentences": 26,
+          "tokens": 27,
+          "form_las": 0.0,
+          "gold_upos_las": 0.037037037037037035,
+          "gold_upos_feats_las": 0.037037037037037035,
+          "pos_contribution_pp": 3.7037037037037033,
+          "morphology_contribution_pp": 0.0
+        }
+      ]
+    },
+    "morphology_contribution": {
+      "comparison": "gold_upos_feats minus gold_upos",
+      "formula": "LAS(gold_upos_feats) - LAS(gold_upos)",
+      "top_10": [
+        {
+          "deprel": "det",
+          "sentences": 105,
+          "tokens": 124,
+          "form_las": 0.5483870967741935,
+          "gold_upos_las": 0.3790322580645161,
+          "gold_upos_feats_las": 0.7661290322580645,
+          "pos_contribution_pp": -16.935483870967737,
+          "morphology_contribution_pp": 38.70967741935484
+        },
+        {
+          "deprel": "xcomp",
+          "sentences": 104,
+          "tokens": 111,
+          "form_las": 0.12612612612612611,
+          "gold_upos_las": 0.0,
+          "gold_upos_feats_las": 0.2972972972972973,
+          "pos_contribution_pp": -12.612612612612612,
+          "morphology_contribution_pp": 29.72972972972973
+        },
+        {
+          "deprel": "acl",
+          "sentences": 89,
+          "tokens": 102,
+          "form_las": 0.16666666666666666,
+          "gold_upos_las": 0.0,
+          "gold_upos_feats_las": 0.24509803921568626,
+          "pos_contribution_pp": -16.666666666666664,
+          "morphology_contribution_pp": 24.509803921568626
+        },
+        {
+          "deprel": "obj",
+          "sentences": 226,
+          "tokens": 296,
+          "form_las": 0.12162162162162163,
+          "gold_upos_las": 0.0,
+          "gold_upos_feats_las": 0.22297297297297297,
+          "pos_contribution_pp": -12.162162162162163,
+          "morphology_contribution_pp": 22.2972972972973
+        },
+        {
+          "deprel": "nmod",
+          "sentences": 235,
+          "tokens": 372,
+          "form_las": 0.21236559139784947,
+          "gold_upos_las": 0.01881720430107527,
+          "gold_upos_feats_las": 0.1586021505376344,
+          "pos_contribution_pp": -19.35483870967742,
+          "morphology_contribution_pp": 13.978494623655912
+        },
+        {
+          "deprel": "nsubj",
+          "sentences": 414,
+          "tokens": 509,
+          "form_las": 0.060903732809430254,
+          "gold_upos_las": 0.047151277013752456,
+          "gold_upos_feats_las": 0.1787819253438114,
+          "pos_contribution_pp": -1.3752455795677798,
+          "morphology_contribution_pp": 13.163064833005894
+        },
+        {
+          "deprel": "ccomp",
+          "sentences": 61,
+          "tokens": 68,
+          "form_las": 0.07352941176470588,
+          "gold_upos_las": 0.0,
+          "gold_upos_feats_las": 0.11764705882352941,
+          "pos_contribution_pp": -7.352941176470589,
+          "morphology_contribution_pp": 11.76470588235294
+        },
+        {
+          "deprel": "compound",
+          "sentences": 202,
+          "tokens": 287,
+          "form_las": 0.20209059233449478,
+          "gold_upos_las": 0.0,
+          "gold_upos_feats_las": 0.059233449477351915,
+          "pos_contribution_pp": -20.209059233449477,
+          "morphology_contribution_pp": 5.923344947735192
+        },
+        {
+          "deprel": "advmod",
+          "sentences": 139,
+          "tokens": 168,
+          "form_las": 0.22023809523809523,
+          "gold_upos_las": 0.31547619047619047,
+          "gold_upos_feats_las": 0.3333333333333333,
+          "pos_contribution_pp": 9.523809523809524,
+          "morphology_contribution_pp": 1.785714285714285
+        },
+        {
+          "deprel": "advcl",
+          "sentences": 213,
+          "tokens": 317,
+          "form_las": 0.2113564668769716,
+          "gold_upos_las": 0.3785488958990536,
+          "gold_upos_feats_las": 0.3785488958990536,
+          "pos_contribution_pp": 16.7192429022082,
+          "morphology_contribution_pp": 0.0
+        }
+      ]
+    },
+    "all_labels": [
+      {
+        "deprel": "acl",
+        "sentences": 89,
+        "tokens": 102,
+        "form_las": 0.16666666666666666,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.24509803921568626,
+        "pos_contribution_pp": -16.666666666666664,
+        "morphology_contribution_pp": 24.509803921568626
+      },
+      {
+        "deprel": "advcl",
+        "sentences": 213,
+        "tokens": 317,
+        "form_las": 0.2113564668769716,
+        "gold_upos_las": 0.3785488958990536,
+        "gold_upos_feats_las": 0.3785488958990536,
+        "pos_contribution_pp": 16.7192429022082,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "advmod",
+        "sentences": 139,
+        "tokens": 168,
+        "form_las": 0.22023809523809523,
+        "gold_upos_las": 0.31547619047619047,
+        "gold_upos_feats_las": 0.3333333333333333,
+        "pos_contribution_pp": 9.523809523809524,
+        "morphology_contribution_pp": 1.785714285714285
+      },
+      {
+        "deprel": "amod",
+        "sentences": 206,
+        "tokens": 310,
+        "form_las": 0.25161290322580643,
+        "gold_upos_las": 0.4612903225806452,
+        "gold_upos_feats_las": 0.43548387096774194,
+        "pos_contribution_pp": 20.967741935483875,
+        "morphology_contribution_pp": -2.580645161290324
+      },
+      {
+        "deprel": "appos",
+        "sentences": 23,
+        "tokens": 27,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "aux",
+        "sentences": 20,
+        "tokens": 20,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "case",
+        "sentences": 65,
+        "tokens": 69,
+        "form_las": 0.0,
+        "gold_upos_las": 0.07246376811594203,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 7.246376811594203,
+        "morphology_contribution_pp": -7.246376811594203
+      },
+      {
+        "deprel": "cc",
+        "sentences": 74,
+        "tokens": 80,
+        "form_las": 0.225,
+        "gold_upos_las": 0.275,
+        "gold_upos_feats_las": 0.2625,
+        "pos_contribution_pp": 5.000000000000002,
+        "morphology_contribution_pp": -1.250000000000001
+      },
+      {
+        "deprel": "ccomp",
+        "sentences": 61,
+        "tokens": 68,
+        "form_las": 0.07352941176470588,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.11764705882352941,
+        "pos_contribution_pp": -7.352941176470589,
+        "morphology_contribution_pp": 11.76470588235294
+      },
+      {
+        "deprel": "compound",
+        "sentences": 202,
+        "tokens": 287,
+        "form_las": 0.20209059233449478,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.059233449477351915,
+        "pos_contribution_pp": -20.209059233449477,
+        "morphology_contribution_pp": 5.923344947735192
+      },
+      {
+        "deprel": "conj",
+        "sentences": 90,
+        "tokens": 134,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "cop",
+        "sentences": 38,
+        "tokens": 39,
+        "form_las": 0.0,
+        "gold_upos_las": 0.02564102564102564,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 2.564102564102564,
+        "morphology_contribution_pp": -2.564102564102564
+      },
+      {
+        "deprel": "csubj",
+        "sentences": 11,
+        "tokens": 11,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "dep",
+        "sentences": 5,
+        "tokens": 23,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "det",
+        "sentences": 105,
+        "tokens": 124,
+        "form_las": 0.5483870967741935,
+        "gold_upos_las": 0.3790322580645161,
+        "gold_upos_feats_las": 0.7661290322580645,
+        "pos_contribution_pp": -16.935483870967737,
+        "morphology_contribution_pp": 38.70967741935484
+      },
+      {
+        "deprel": "discourse",
+        "sentences": 35,
+        "tokens": 42,
+        "form_las": 0.0,
+        "gold_upos_las": 0.047619047619047616,
+        "gold_upos_feats_las": 0.047619047619047616,
+        "pos_contribution_pp": 4.761904761904762,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "dislocated",
+        "sentences": 1,
+        "tokens": 1,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "fixed",
+        "sentences": 7,
+        "tokens": 8,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "flat",
+        "sentences": 4,
+        "tokens": 6,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "iobj",
+        "sentences": 2,
+        "tokens": 2,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "mark",
+        "sentences": 26,
+        "tokens": 27,
+        "form_las": 0.0,
+        "gold_upos_las": 0.037037037037037035,
+        "gold_upos_feats_las": 0.037037037037037035,
+        "pos_contribution_pp": 3.7037037037037033,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "nmod",
+        "sentences": 235,
+        "tokens": 372,
+        "form_las": 0.21236559139784947,
+        "gold_upos_las": 0.01881720430107527,
+        "gold_upos_feats_las": 0.1586021505376344,
+        "pos_contribution_pp": -19.35483870967742,
+        "morphology_contribution_pp": 13.978494623655912
+      },
+      {
+        "deprel": "nsubj",
+        "sentences": 414,
+        "tokens": 509,
+        "form_las": 0.060903732809430254,
+        "gold_upos_las": 0.047151277013752456,
+        "gold_upos_feats_las": 0.1787819253438114,
+        "pos_contribution_pp": -1.3752455795677798,
+        "morphology_contribution_pp": 13.163064833005894
+      },
+      {
+        "deprel": "nummod",
+        "sentences": 77,
+        "tokens": 94,
+        "form_las": 0.6595744680851063,
+        "gold_upos_las": 0.7659574468085106,
+        "gold_upos_feats_las": 0.7127659574468085,
+        "pos_contribution_pp": 10.63829787234043,
+        "morphology_contribution_pp": -5.319148936170215
+      },
+      {
+        "deprel": "obj",
+        "sentences": 226,
+        "tokens": 296,
+        "form_las": 0.12162162162162163,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.22297297297297297,
+        "pos_contribution_pp": -12.162162162162163,
+        "morphology_contribution_pp": 22.2972972972973
+      },
+      {
+        "deprel": "obl",
+        "sentences": 310,
+        "tokens": 506,
+        "form_las": 0.10474308300395258,
+        "gold_upos_las": 0.2648221343873518,
+        "gold_upos_feats_las": 0.20355731225296442,
+        "pos_contribution_pp": 16.007905138339922,
+        "morphology_contribution_pp": -6.126482213438739
+      },
+      {
+        "deprel": "orphan",
+        "sentences": 4,
+        "tokens": 5,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "parataxis",
+        "sentences": 43,
+        "tokens": 47,
+        "form_las": 0.0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": 0.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "punct",
+        "sentences": 483,
+        "tokens": 1134,
+        "form_las": 0.42328042328042326,
+        "gold_upos_las": 0.41975308641975306,
+        "gold_upos_feats_las": 0.41975308641975306,
+        "pos_contribution_pp": -0.3527336860670194,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "root",
+        "sentences": 483,
+        "tokens": 483,
+        "form_las": 0.7784679089026915,
+        "gold_upos_las": 0.8157349896480331,
+        "gold_upos_feats_las": 0.8157349896480331,
+        "pos_contribution_pp": 3.7267080745341685,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "vocative",
+        "sentences": 20,
+        "tokens": 20,
+        "form_las": 0.05,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "pos_contribution_pp": -5.0,
+        "morphology_contribution_pp": 0.0
+      },
+      {
+        "deprel": "xcomp",
+        "sentences": 104,
+        "tokens": 111,
+        "form_las": 0.12612612612612611,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.2972972972972973,
+        "pos_contribution_pp": -12.612612612612612,
+        "morphology_contribution_pp": 29.72972972972973
+      }
+    ]
+  },
+  "manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+  "analysis_code_sha256": "1871e8c1c8ceeca810abc96459ae4b7bc0a763618f4174259edd8951a5046409",
+  "input_report_hashes": {
+    "stat_form_only": {
+      "path": "results\\baselines\\tier1_stat_form_only_tier1-v4-b6490ec03be4-seed42-fix1.json",
+      "sha256": "607ac964fa84d7b71392b14db1186ad8707e488119ba884e3f7932a6c01d3367"
+    },
+    "stat_gold_upos": {
+      "path": "results\\baselines\\tier1_stat_gold_upos_tier1-v4-b6490ec03be4-seed42-fix1.json",
+      "sha256": "4097055bb61f539d98c8ab8bb3a4c709febd242de902b8c6e99ac91a0d90ad28"
+    },
+    "stat_gold_upos_feats": {
+      "path": "results\\baselines\\tier1_stat_gold_upos_feats_tier1-v4-b6490ec03be4-seed42-fix1.json",
+      "sha256": "b9deb7c2b57e6aa3e4b7c9700e6791805631a77bc026623c034764e8e37148bb"
+    },
+    "posthoc_summary": {
+      "path": "results\\baselines\\tier1_extended_analysis_tier1-v4-b6490ec03be4-seed42-fix1.json",
+      "sha256": "e533446a545a0841d8907d335cf0f7f1d41a954e6d33e8f88ca7f72ccfa94e2c"
+    }
+  },
+  "run_id": "tier1-v4-b6490ec03be4-seed42-fix1"
+}
