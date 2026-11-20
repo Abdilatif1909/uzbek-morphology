@@ -1,11 +1,14 @@
 # Baseline va baholash rejasi
 
-Holat: faqat reja, 2026-11-19. Hech qanday parser o'rnatilmagan yoki
-o'qitilmagan, eksperiment natijasi yo'q. Manbalar shu sanada tekshirildi.
+Holat: Tier 1 baseline'lar 2026-11-20 da bajarildi. Qolgan parserlar
+o'rnatilmagan va o'qitilmagan; ularning tajribalari reja bo'lib qoladi.
 Ma'lumot: UD r2.19, [V4 manifest](../data/splits/v4/manifest.json);
 UzUDT train 483, test 197; UT 500 faqat alohida qo'shimcha test.
 `s117`, `s129`, `s130` va `s132` testdan chiqarilgan; `s110` va `s131`
 testda qoladi. `s563`/`s566` bir foldda.
+Tier 1 qoidalari [muzlatilgan siyosat](tier1_policy.json) va uning
+SHA-256 `b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`
+bilan belgilangan.
 
 ## 0. Harf registri va domen dalillari
 
@@ -28,34 +31,27 @@ Wikipedia oddiy matn. Asosiy UAS/LAS gold token chegarilarida hisoblanadi.
 Xom matn tokenizerining UzUDT va UT gold tokenizatsiyasiga mosligi
 kelajakdagi alohida baholash bosqichidir.
 
-## 1. Sodda baseline nomzodlari
+## 1. Tier 1 baseline'lar
 
-Quyidagilar **taklif**, hali kod yoki natija emas:
+Quyidagi besh baseline muzlatilgan qoidalar bilan implementatsiya qilinib,
+5-fold validation va final testda baholandi:
 
-1. **Majority / fixed-head:** gapdagi birinchi tokenni `root` deb tanlash;
-   boshqa tokenlarni unga ulash, non-root uchun faqat fold-train'dagi eng
-   ko'p DEPRELni qo'llash. Bitta root va siklsiz daraxt ta'minlanadi.
-   Bu kuchsiz structural reference, til qoidasi deb talqin qilinmaydi.
-2. **So'z darajasidagi frequency:** yuqoridagi head qoidasini saqlab,
-   FORM bo'yicha fold-train'dan eng ko'p labelni tanlash; noma'lum FORM
-   uchun fold-train majority label. Root uchun `root`. Lookup va fallback
-   hech qachon dev/test ma'lumotidan qurilmaydi.
-3. **Statistical morphology-aware nomzod:** fold-train'da head/dependent
-   POS va morfologik feature, yo'nalish va relation kombinatsiyalari
-   chastotasidan smoothing bilan arc score hisoblash; bitta root va daraxt
-   cheklovi bilan eng yaxshi struktura tanlash. Smoothing va feature
-   variantlari faqat CV'da tanlanadi. Maqola
-   [E06-1012](https://aclanthology.org/E06-1012/) turk tilidagi statistical
-   dependency parsing va inflectional group'larni o'rganadi. Bu taklif
-   so'z darajasida uning g'oyasiga yaqin, **maqolaning aynan replikatsiyasi
-   emas**; UzUDT'da alohida IG gold mavjudligi tasdiqlanmagan.
+1. `trivial_left_chain` va `trivial_right_chain`: PUNCT bo'lmagan tokenlar
+   zanjiri, fold-train majority DEPREL va siyosatda belgilangan root.
+2. `stat_form_only`: faqat normalizatsiyalangan kichik harfli FORM.
+3. `stat_gold_upos`: FORM va gold UPOS.
+4. `stat_gold_upos_feats`: FORM, gold UPOS va gold FEATS.
 
-Hamma model uchun boshlang'ich taqqoslashda gold token chegaralari bir
-xil beriladi. Testda gold UPOS/FEATS berilsa bu alohida **oracle-input**
-sharoiti bo'ladi; uni taxmin qilingan morphology bilan ishlaydigan
-pipeline bilan bir xil deb ko'rsatmaslik kerak. Oddiy FORM baseline
-gold UPOS/FEATS ni ko'rmaydi. End-to-end tokenization alohida natija
-sifatida rejalashtiriladi.
+Statistik baseline chastotalari faqat tegishli fold-train'dan tuziladi;
+final test prediction'lari uchun to'liq UzUDT train ishlatiladi. Gold
+UPOS/FEATS variantlari oracle-input nazorat sharoitlari bo'lib, predicted
+morphology deb talqin qilinmaydi. Hyperparameter qidiruvi yoki testga
+asoslangan model tanlovi qilinmagan. Batafsil qoidalar
+[tier1_policy.json](tier1_policy.json) da.
+
+Barcha sharoitlarda gold token chegaralari bir xil. End-to-end
+tokenization va predicted morphology pipeline'i alohida, hozircha
+rejalashtirilgan tajriba.
 
 ## 2. Qayta o'qitiladigan vositalar
 
@@ -99,16 +95,12 @@ natija berishi bu yerda tekshirilmagan.
 ### Blackwell va CPU bo'yicha dalillar
 
 - [NVIDIA jadvali](https://developer.nvidia.com/cuda/gpus): GeForce RTX
-  5070 compute capability `12.0` (`sm_120`). Bu maqsadli qurilma,
-  mahalliy mavjudligi tekshirilmagan.
-- [PyTorch 2.7 reliz qaydi](https://pytorch.org/blog/pytorch-2-7/)
-  Blackwell qo'llab-quvvatlashi va CUDA 12.8 wheel'larni e'lon qiladi;
-  o'sha relizda imkoniyat `prototype` deb belgilangan. Rasmiy
-  [cu128 wheel indeksida](https://download.pytorch.org/whl/cu128/torch/)
-  Windows, Python 3.12 uchun `torch-2.7.0+cu128` wheel mavjud. Bu
-  **nomzod pin**, ma'lum parser dependency'lari yoki haqiqiy GPU bilan
-  mosligi isbotlanmagan. Driver, CUDA build va `sm_120` kernel qo'llovi
-  o'sha mashinada alohida tekshirilishi kerak.
+  5070 compute capability `12.0` (`sm_120`); ushbu muhitda GPU mavjudligi
+  va qurilma bilan CUDA ishlashi tekshirilgan.
+- PyTorch rasmiy [o'rnatish sahifasida](https://pytorch.org/get-started/locally/)
+  2026-11-20 kuni Windows, pip, Python 3.12 va CUDA 13.4 tanlovi
+  tekshirildi. `torch==2.15.0+cu134` va `torchvision==0.29.2+cu134`
+  loyiha venv'iga pinlangan; `sm_120` diagnostikasi muvaffaqiyatli.
 - UDPipe 2 training [README](https://github.com/ufal/udpipe/blob/223da86f482d2242a89998599cfa614e26fb483d/README.md)
   TF 1 va Python 3.7 yoki eski talab qiladi. TensorFlow rasmiy
   [Linux build jadvali](https://www.tensorflow.org/install/source#gpu)
@@ -130,7 +122,7 @@ natija berishi bu yerda tekshirilmagan.
 
 | Tier | Tanlov | Asosiy xavf |
 |---|---|---|
-| 1: oddiy statistika | Majority, FORM frequency, morphology-aware arc score | Kuchsiz reference; gold morphology berilsa oracle rejimi |
+| 1: oddiy statistika | Trivial left/right chain va FORM, gold UPOS, gold UPOS+FEATS statistik baseline'lari | Bajarildi; gold morphology sharoitlari oracle-input nazorati |
 | 2: klassik | UDPipe 1 | Kichik train; mustaqil training seed boshqaruvi topilmadi |
 | 3: neyron | Stanza, SuPar | GPU/dependency va embedding provenance; seed, testga kirish va format xavflari |
 
@@ -166,26 +158,23 @@ litsenziya nomuvofiqligi. Bu sifati haqida eksperiment xulosasi emas.
   asosida `--punct` bilan kiritish rejalashtiriladi. Yakuniy hisob baribir
   rasmiy CoNLL skripti bilan, har vositada bir xil qoida asosida qilinadi.
 
-Faqat fold-valid model tanlash va early stopping uchun ishlatiladi. Yakuniy
-483-gap refit'da fold natijalaridan oldindan belgilangan training muddati
-ishlatiladi; final test early stopping yoki tanlovga berilmaydi. Barcha
-seedlar bilan belgilangan bitta yakuniy baholash bosqichidan keyin test
-natijasiga qarab sozlash mumkin emas.
+Faqat fold-valid model tanlash va early stopping uchun ishlatiladi. Tier 1
+baseline'lar fold-train'dan o'rganilgan holatda CV'da, so'ng to'liq 483-gap
+train statistikasi bilan final testda baholandi. Keyingi parserlar uchun
+yakuniy 483-gap refit'da training muddati oldindan belgilanadi; final test
+early stopping yoki tanlovga berilmaydi.
 
 ### Eksperiment matritsasi
 
-Split `K=5`, `seed=42`; training seed ro'yxati **reja**:
-`42, 43, 44, 45, 46`. Har bir model/config uchun barcha besh fold va
-qo'llab-quvvatlanadigan seedlar tekshiriladi; har fold natijalari
-alohida saqlanadi. Quyidagi runlar hali bajarilmagan.
+Split `K=5`, `seed=42`. Tier 1 uchun bajarilgan natijalar 6-bo'limda.
+Quyidagi jadvalda qolgan parser tajribalari va seed rejalari ko'rsatilgan;
+ular bajarilmagan.
 
 | Vosita | Fold | Training seed / boshqaruv | Resurs va vaqt |
 |---|---|---|---|
-| Majority, FORM | 1–5 | Deterministik variant uchun bitta run/fold; seedlar takroriy bir xil natija beradi | O'lchov va shu data uchun rasmiy vaqt manbasi topilmadi |
-| Statistical arc | 1–5 | Deterministik algoritm bo'lsa bitta run/fold; stoxastik variant uchun besh seed boshqaruvi implementatsiyada tekshiriladi | Topilmadi; hali kod yo'q |
-| UDPipe 1 | 1–5 | Besh training seedni mustaqil boshqarish usuli topilmadi. Rasmiy `run` random hyperparameter search ni ham o'zgartiradi, oddiy seed o'rnida ko'rsatilmaydi | CPU; maqsadli mashina va shu data uchun vaqt/RAM topilmadi |
-| Stanza | 1–5 | `--seed` bilan 42–46 nomzod; barcha GPU operatsiyalarining deterministikligi tekshirilmagan | PyTorch/CUDA nomzodi quyida; vaqt va VRAM topilmadi |
-| SuPar | 1–5 | `--seed` bilan 42–46 nomzod; to'liq deterministiklik tekshirilmagan | PyTorch/CUDA nomzodi quyida; vaqt va VRAM topilmadi |
+| UDPipe 1 | 1–5 | Besh training seedni mustaqil boshqarish usuli topilmadi. Rasmiy `run` random hyperparameter search'ni ham o'zgartiradi, oddiy seed o'rnida ko'rsatilmaydi | CPU; maqsadli mashina va shu data uchun vaqt/RAM topilmadi |
+| Stanza | 1–5 | `--seed` bilan 42–46 nomzod; barcha GPU operatsiyalarining deterministikligi tekshirilmagan | PyTorch/CUDA muhit pinlandi; training vaqti/VRAM topilmadi |
+| SuPar | 1–5 | `--seed` bilan 42–46 nomzod; to'liq deterministiklik tekshirilmagan | PyTorch/CUDA muhit pinlandi; training vaqti/VRAM topilmadi |
 
 UDPipe 1 [`run` hujjati](https://ufal.mff.cuni.cz/udpipe/1/users-manual#model_training_random_search)
 hyperparameterlarni ham o'zgartirishini bildiradi. Seed imkoniyati
@@ -216,6 +205,11 @@ commit/hash qo'llanadi; ularning tengligi taxmin qilinmaydi.
 
 ## 4. Tanlash, seed va ishonchlilik
 
+Tier 1 siyosati validation'dan oldin muzlatilgan; CV natijasi tuning yoki
+testga qarab tanlash uchun ishlatilmagan. Tier 1 deterministik bo'lgani
+uchun har foldda bitta run bajarilgan. Ushbu bo'limdagi training va seed
+qoidalari keyingi, hali bajarilmagan parser tajribalariga tegishli.
+
 1. Har bir nomzodning hyperparameter qidiruvi faqat seed `42` bilan
    yaratilgan besh fold train/validation'da. Tagger va preprocessing ham
    fold-train'dan o'qitiladi; validation yoki testga moslashtirilmaydi.
@@ -235,10 +229,12 @@ commit/hash qo'llanadi; ularning tengligi taxmin qilinmaydi.
    ammo belgilangan qo'lda ko'rib chiqiladigan test flagi sifatida saqlanadi.
    Har ikkala variant aynan bir xil muzlatilgan prediction fayllaridan
    hisoblanadi; ikkinchi variant uchun qayta training bo'lmaydi.
-5. Reja: gaplarni birlik qilib juftlangan bootstrap, 10 000 resample,
+5. Juftlangan bootstrap CI va randomization testi implementatsiya qilingan,
+   ammo Tier 1 natijalarida hisoblanmadi. Keyingi tahlil rejasi: gaplarni
+   birlik qilib juftlangan bootstrap, 10 000 resample,
    bootstrap seed `42`, percentile 95% interval; tizimlar farqi uchun
-   bir xil resample ID'lari ishlatiladi. Juftlangan permutation/randomization
-   testi ham oldindan belgilangan asosiy model juftligiga qo'llanadi.
+   bir xil resample ID'lari ishlatiladi. Juftlangan randomization testi
+   ham oldindan belgilangan asosiy model juftligiga qo'llanadi.
    Ko'p taqqoslash bo'lsa family va correction oldindan qayd etiladi.
    Test natijasidan keyin hech biri o'zgartirilmaydi.
 
@@ -247,21 +243,68 @@ gaplar confidence intervalni toraytirishi mumkin. Hujjat guruhlari
 tasdiqlansa cluster bootstrap varianti alohida ko'rib chiqiladi.
 UT sxema farqi sababli UzUDT bilan alohida baholanadi; gold o'zgarmaydi.
 
-## 5. Kuchli kompyuterga ko'chirish
+## 5. Muhit va qayta yaratish
 
-Foydalanuvchi ko'rsatgan maqsadli konfiguratsiya: i9-14900KF, 32 GB RAM,
-RTX 5070, taxminan 12 GB VRAM. Bu qurilma, driver, haqiqiy VRAM, OS va
-CUDA mosligi bu yerda tekshirilmagan; training vaqti yoki batch hajmi
-taxmin qilinmaydi.
+Windows venv'da Python 3.12.10, PyTorch `2.15.0+cu134` va torchvision
+`0.29.2+cu134` ishlatilgan. GPU tekshiruvida RTX 5070, `sm_120` va CUDA
+13.4 qayd etilgan. Tier 1 hisoblari CPU'da bajarilgan; GPU ishlatilmagan.
 
 - Git commitlar, [V4 manifest](../data/splits/v4/manifest.json), CC BY-SA
   attribution va raw/normalized/split fayl hashlarini tekshirib ko'chirish.
 - OS, Python, driver, CUDA, framework, dependency va embedding versiyalarini
-  har tanlangan vosita uchun alohida pinlash va mosligini avval tekshirish.
+  har tanlangan parser uchun alohida pinlash va mosligini avval tekshirish.
 - Test fayllarini training/CV konfiguratsiyasidan va avtomatik yuklab
   olinadigan model resurslaridan ajratish; internetga yuborilmasin.
-- Har run uchun seed, fold, resurs, configuration, log, checkpoint va
-  output hashini saqlash; o'lchangan vaqt, RAM va VRAMni keyin yozish.
+- Har run uchun seed, fold, configuration, log va output hashini saqlash.
 
-Hech bir yangi vosita o'rnatilmagan, model o'qitilmagan va test bahosi
-hisoblanmagan.
+## 6. Bajarilgan Tier 1 natijalari
+
+Run ID: `tier1-v4-b6490ec03be4-seed42-fix1`. Siyosat SHA-256:
+`b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`.
+5-fold CV'da 25 baseline-fold run va noto'g'ri daraxtlar soni 0 bo'ldi.
+Final test hisobotlarida har bir ko'rinish uchun noto'g'ri daraxtlar soni
+0. Primary UAS/LAS rasmiy CoNLL 2018 evaluator'dan, punctuation bilan;
+ikkilamchi ko'rsatkich gold `UPOS=PUNCT` tokenlarini chiqaradi.
+
+- CV: [Markdown hisoboti](../results/baselines/tier1_validation_tier1-v4-b6490ec03be4-seed42-fix1.md),
+  [JSON hisoboti](../results/baselines/tier1_validation_tier1-v4-b6490ec03be4-seed42-fix1.json).
+- Har bir baseline uchun final testning Markdown va JSON hisobotlari
+  [results/baselines](../results/baselines/) papkasida, run ID bo'yicha.
+
+| Baseline | CV rasmiy UAS | CV rasmiy LAS | CV PUNCTsiz UAS | CV PUNCTsiz LAS |
+|---|---:|---:|---:|---:|
+| `trivial_left_chain` | 6.36% | 1.55% | 6.12% | 0.04% |
+| `trivial_right_chain` | 50.23% | 15.77% | 52.28% | 8.75% |
+| `stat_form_only` | 50.26% | 27.23% | 52.31% | 23.23% |
+| `stat_gold_upos` | 50.20% | 27.60% | 52.32% | 23.77% |
+| `stat_gold_upos_feats` | 49.53% | 32.55% | 51.48% | 30.03% |
+
+| Baseline | Test ko'rinishi | UAS | LAS | PUNCTsiz UAS | PUNCTsiz LAS |
+|---|---|---:|---:|---:|---:|
+| `trivial_left_chain` | UzUDT, barcha 197 | 6.68% | 1.33% | 6.77% | 0.06% |
+| `trivial_left_chain` | UzUDT, flaglarsiz 195 | 6.71% | 1.33% | 6.81% | 0.06% |
+| `trivial_left_chain` | UT, 500 | 10.52% | 0.78% | 11.46% | 0.06% |
+| `trivial_right_chain` | UzUDT, barcha 197 | 50.99% | 16.43% | 52.61% | 9.26% |
+| `trivial_right_chain` | UzUDT, flaglarsiz 195 | 50.86% | 16.33% | 52.51% | 9.20% |
+| `trivial_right_chain` | UT, 500 | 43.79% | 11.94% | 43.77% | 6.51% |
+| `stat_form_only` | UzUDT, barcha 197 | 51.56% | 26.61% | 53.33% | 22.03% |
+| `stat_form_only` | UzUDT, flaglarsiz 195 | 51.43% | 26.57% | 53.23% | 22.04% |
+| `stat_form_only` | UT, 500 | 43.81% | 17.67% | 43.79% | 13.21% |
+| `stat_gold_upos` | UzUDT, barcha 197 | 49.72% | 28.60% | 51.01% | 24.52% |
+| `stat_gold_upos` | UzUDT, flaglarsiz 195 | 49.62% | 28.57% | 50.96% | 24.55% |
+| `stat_gold_upos` | UT, 500 | 42.75% | 23.05% | 42.98% | 19.94% |
+| `stat_gold_upos_feats` | UzUDT, barcha 197 | 49.05% | 34.04% | 50.12% | 31.29% |
+| `stat_gold_upos_feats` | UzUDT, flaglarsiz 195 | 48.90% | 34.00% | 50.00% | 31.30% |
+| `stat_gold_upos_feats` | UT, 500 | 42.24% | 23.17% | 42.39% | 20.08% |
+
+Gold UPOS/FEATS sharoitlari oracle-input nazoratidir; predicted morphology
+natijasi emas. Testdan model tanlash yoki tuning qilinmadi. Juftlangan
+bootstrap CI va randomization funksiyalari mavjud, lekin bu natijalarda
+hisoblanmadi.
+
+Final baholashning birinchi urinishida sensitivity gold fayl nomi to'qnashib,
+to'liq hisobot yaratilmagan; o'sha urinishdagi natijalar ko'rilmadi. Foydalanuvchi
+tasdiqlagach yangi run ID bilan to'liq baholash bajarildi. Yakuniy JSON
+summary xatosi faqat konsol chiqishida edi; beshta final hisoboti yozildi.
+Keyingi CLI tuzatishidan so'ng test ma'lumotlari qayta ochilmadi. Har bir
+hisobotda tajriba vaqtida ishlatilgan kod hashlar qayd etilgan.
