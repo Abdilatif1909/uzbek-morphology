@@ -123,19 +123,24 @@ yangilik+badiiy, Wikipedia ensiklopedik.
 - Tier 2/3 siyosati foydalanuvchi tomonidan 2026-11-20 da tasdiqlanib
   muzlatildi. [Mashina-o'qiydigan siyosat](tier23_policy.json) SHA-256:
   `bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
-  UDPipe 1 pipeline sinovi to'rt sharoitda o'tdi; 5 seed'lik taxmin
-  16.6825 soat bo'lgani uchun, seed mavjud bo'lmagan va deterministik
-  UDPipe qoidasi bo'yicha bir konfiguratsiya/fold/sharoitga bitta run
-  rejalangan. UDPipe CV hali boshlanmadi; Stanza va SuPar pipeline sinovlari
-  bajarilmadi. Final test alohida yozma tasdiqni talab qiladi.
+  UDPipe 1 pipeline sinovi va CV to'rt sharoitda o'tdi. 5 seed'lik xarajat
+  taxmini 16.6825 soat bo'lgani, seed argumenti yo'qligi va fold-1
+  takroriy bashoratlari aynan teng chiqqani sabab bir konfiguratsiya/fold/
+  sharoitga bitta run bajarildi: 240 fit. Barcha 483 validation gap bo'yicha
+  noto'g'ri daraxtlar 0; tanlangan konfiguratsiyalar va UAS/LAS
+  [CV hisobotida](../results/tier23/udpipe1/cv_v1.md), batafsil natijalar
+  [JSON hisobotida](../results/tier23/udpipe1/cv_v1.json). Final test
+  ochilmadi. Stanza `1.15.1` pinned commitda alohida venv'ga o'rnatilgan;
+  pipeline sinovi va CV hali bajarilmadi. SuPar o'rnatilmadi.
+  Final test alohida yozma tasdiqni talab qiladi.
 - Windows venv GPU pinlari: PyTorch `2.15.0+cu134`, torchvision
   `0.29.2+cu134`; RTX 5070 `sm_120` tekshiruvi o'tgan. Tier 1 hisoblari CPU'da.
 
 ## Qolgan/open masalalar
 
 - Yangi gold hajmi va train/dev/test nisbatlari.
-- Tier 2/3 pipeline mosligi, pipeline sinovlari, CV va tanlov hali
-  bajarilmagan; muzlatilgan siyosatga muvofiq ketma-ket bajariladi.
+- Stanza pipeline sinovi va CV, so'ng SuPar o'rnatish/pipeline sinovi va
+  CV qolgan. Ular muzlatilgan siyosatdagi tartib bilan bajariladi.
   Final test alohida yozma tasdiqsiz ochilmaydi.
 - Gold annotation hajmi va QA rejimi pilot natijasidan keyin.
 - Windows/Linux cross-platform test hali bajarilmagan.

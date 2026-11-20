@@ -371,9 +371,44 @@ Grid 12 nuqta va to'rt sharoit uchun 5 fold x 5 seed'lik taxmin
 16.6825 soat bo'lib, 12 soatlik chegaradan yuqori. UDPipe uchun seed
 argumenti yo'qligi va takroriy bashoratlar teng chiqqani sababli
 muzlatilgan determinism qoidasi ustun: har konfiguratsiya/sharoit/fold
-uchun bitta run, 240 fit va taxminan 3.3365 CPU-soat. CV hali
-boshlanmagan; pipeline sinovining validation ko'rsatkichlari model
-tanlashga ishlatilmagan. Final test ochilmadi.
+uchun bitta run, 240 fit va taxminan 3.3365 CPU-soat. Bu C24 qaydi CV
+boshlanishidan oldingi preflight holatini aks ettiradi; pipeline sinovining
+validation ko'rsatkichlari model tanlashda ishlatilmadi. Keyingi CV
+bajarilishi C25 da qayd etilgan. Final test ochilmadi.
+
+### C25. UDPipe 1 Tier 2 CV yakunlandi
+
+2026-11-20 da `tier23-udpipe1-cv-v1` run'i frozen policy SHA-256
+`bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`
+va V4 manifest SHA-256
+`37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb`
+asosida 5-fold validationda bajarildi. **240 fit** 12 grid sozlamasi
+× 4 kirish sharoiti × 5 fold × 1 takrorni tashkil qildi. Pipeline
+sinovidagi 5 seed xarajat taxmini 16.6825 soat bo'lib, 12 soatlik
+chegaradan oshdi; UDPipe binding seed argumentini bermadi va fold 1 dagi
+bir xil sozlama bilan ikki fit bashorati aynan teng bo'ldi. Shu sabab
+oldindan qayd etilgan determinism istisnosi bo'yicha har konfiguratsiya/
+fold/sharoitda bitta fit bajarildi. Metama'lumotlardagi training
+vaqtlar yig'indisi 11809.08 soniya.
+
+Pooled validation 483 gap va 5442 tokenni qamrab oldi. Har bir sharoitda
+noto'g'ri daraxtlar soni 0. Tanlangan konfiguratsiyalar va CoNLL 2018
+rasmiy evaluator metrikalari:
+
+| Sharoit | Tanlangan (`structured_interval`, `learning_rate`, `l2`) | UAS | LAS | PUNCTsiz UAS | PUNCTsiz LAS |
+|---|---|---:|---:|---:|---:|
+| `form_only` | `8, 0.03, 0.25` | 62.50% | 41.49% | 58.54% | 32.08% |
+| `gold_upos` | `8, 0.03, 0.55` | 67.48% | 51.40% | 64.23% | 43.92% |
+| `gold_upos_feats` | `10, 0.03, 0.55` | 69.28% | 56.32% | 66.81% | 50.44% |
+| `predicted_morphology` | `0, 0.03, 0.55` | 66.91% | 50.15% | 64.14% | 42.97% |
+
+Har sharoit uchun pooled official LAS eng yuqori bo'lgan sozlama tanlandi;
+tenglikda kamroq murakkablik, so'ng parametrlarning leksikografik tartibi
+qo'llandi. 240 validation bashorati saqlandi. UzUDT test va UT test
+fayllariga kirmadi. Dalil:
+[natijalar JSON](../results/tier23/udpipe1/cv_v1.json),
+[Markdown hisobot](../results/tier23/udpipe1/cv_v1.md).
+Stanza pipeline sinovi va SuPar CV navbatda.
 
 ## Ochiq qarorlar
 

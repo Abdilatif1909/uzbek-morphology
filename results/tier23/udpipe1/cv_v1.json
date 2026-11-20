@@ -1,0 +1,1710 @@
+{
+  "run_id": "tier23-udpipe1-cv-v1",
+  "tool": "UDPipe 1",
+  "tool_version": "1.4.0.1",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+  "official_evaluator": {
+    "name": "CoNLL 2018 UD evaluation script",
+    "version": "1.2",
+    "commit": "f2bc4dd16326d149d68bb53b427d3266fbe6a00a",
+    "sha256": "589506a892ccb4aa8b0164b2dcc6536ecb571441786f0618c0f6328656c1a582"
+  },
+  "scope": "V4 five-fold validation only; final test files were not loaded.",
+  "device": "CPU",
+  "seeds": "No seed argument; fold-1 determinism confirmed, one run per fold/configuration.",
+  "grid": {
+    "structured_interval": [
+      0,
+      8,
+      10
+    ],
+    "learning_rate": [
+      0.01,
+      0.03
+    ],
+    "l2": [
+      0.25,
+      0.55
+    ]
+  },
+  "supported_conditions": [
+    "form_only",
+    "gold_upos",
+    "gold_upos_feats",
+    "predicted_morphology"
+  ],
+  "selection_rule": "Pooled validation LAS per deterministic configuration; lower structured_interval is the less-complex tie-break, then lexicographic parameter order.",
+  "configuration_results": [
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.3908489525909592,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3282,
+          "las_correct": 2127,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2431,
+          "nonpunct_las_correct": 1279,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6030871003307607,
+            "las": 0.3908489525909592
+          },
+          "without_punct": {
+            "uas": 0.5642989786443825,
+            "las": 0.2968895078922934
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.3814773980154355,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3195,
+          "las_correct": 2076,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2349,
+          "nonpunct_las_correct": 1232,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.5871003307607497,
+            "las": 0.3814773980154355
+          },
+          "without_punct": {
+            "uas": 0.5452646239554317,
+            "las": 0.28597957288765086
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.40297684674751927,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3342,
+          "las_correct": 2193,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2478,
+          "nonpunct_las_correct": 1332,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6141124586549063,
+            "las": 0.40297684674751927
+          },
+          "without_punct": {
+            "uas": 0.575208913649025,
+            "las": 0.30919220055710306
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.40922454979786843,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3379,
+          "las_correct": 2227,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2506,
+          "nonpunct_las_correct": 1357,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6209114296214627,
+            "las": 0.40922454979786843
+          },
+          "without_punct": {
+            "uas": 0.5817084493964717,
+            "las": 0.3149953574744661
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.39011392870268286,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3235,
+          "las_correct": 2123,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2394,
+          "nonpunct_las_correct": 1283,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.5944505696435134,
+            "las": 0.39011392870268286
+          },
+          "without_punct": {
+            "uas": 0.5557103064066853,
+            "las": 0.2978180129990715
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.3838662256523337,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3216,
+          "las_correct": 2089,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2371,
+          "nonpunct_las_correct": 1246,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.5909592061742006,
+            "las": 0.3838662256523337
+          },
+          "without_punct": {
+            "uas": 0.5503714020427113,
+            "las": 0.2892293407613742
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4149209849320103,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3401,
+          "las_correct": 2258,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2522,
+          "nonpunct_las_correct": 1382,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6249540610069827,
+            "las": 0.4149209849320103
+          },
+          "without_punct": {
+            "uas": 0.585422469823584,
+            "las": 0.32079851439182916
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4049981624402793,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3384,
+          "las_correct": 2204,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2532,
+          "nonpunct_las_correct": 1353,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6218302094818081,
+            "las": 0.4049981624402793
+          },
+          "without_punct": {
+            "uas": 0.5877437325905293,
+            "las": 0.314066852367688
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.3950753399485483,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3306,
+          "las_correct": 2150,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2459,
+          "nonpunct_las_correct": 1305,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.607497243660419,
+            "las": 0.3950753399485483
+          },
+          "without_punct": {
+            "uas": 0.5707985143918292,
+            "las": 0.30292479108635095
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.38037486218302097,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3216,
+          "las_correct": 2070,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2371,
+          "nonpunct_las_correct": 1226,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.5909592061742006,
+            "las": 0.38037486218302097
+          },
+          "without_punct": {
+            "uas": 0.5503714020427113,
+            "las": 0.28458681522748375
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4077545020213157,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3371,
+          "las_correct": 2219,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2510,
+          "nonpunct_las_correct": 1360,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6194413818449099,
+            "las": 0.4077545020213157
+          },
+          "without_punct": {
+            "uas": 0.5826369545032498,
+            "las": 0.31569173630454966
+          }
+        }
+      ]
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4048144064682102,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3391,
+          "las_correct": 2203,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2535,
+          "nonpunct_las_correct": 1348,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6231165012862918,
+            "las": 0.4048144064682102
+          },
+          "without_punct": {
+            "uas": 0.5884401114206128,
+            "las": 0.3129062209842154
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.50808526277104,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3683,
+          "las_correct": 2765,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2783,
+          "nonpunct_las_correct": 1865,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6767732451304668,
+            "las": 0.50808526277104
+          },
+          "without_punct": {
+            "uas": 0.6460074280408542,
+            "las": 0.43291550603528317
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3653,
+          "las_correct": 2721,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2766,
+          "nonpunct_las_correct": 1834,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.671260565968394,
+            "las": 0.5
+          },
+          "without_punct": {
+            "uas": 0.6420612813370473,
+            "las": 0.425719591457753
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5104740904079382,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3656,
+          "las_correct": 2778,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2761,
+          "nonpunct_las_correct": 1883,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6718118338846012,
+            "las": 0.5104740904079382
+          },
+          "without_punct": {
+            "uas": 0.6409006499535748,
+            "las": 0.4370937790157846
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5073502388827636,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3654,
+          "las_correct": 2761,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2752,
+          "nonpunct_las_correct": 1860,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6714443219404631,
+            "las": 0.5073502388827636
+          },
+          "without_punct": {
+            "uas": 0.6388115134633241,
+            "las": 0.43175487465181056
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5036751194413819,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3643,
+          "las_correct": 2741,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2758,
+          "nonpunct_las_correct": 1856,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.669423006247703,
+            "las": 0.5036751194413819
+          },
+          "without_punct": {
+            "uas": 0.6402042711234912,
+            "las": 0.4308263695450325
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.49852995222344726,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3621,
+          "las_correct": 2713,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2734,
+          "nonpunct_las_correct": 1826,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.665380374862183,
+            "las": 0.49852995222344726
+          },
+          "without_punct": {
+            "uas": 0.6346332404828227,
+            "las": 0.42386258124419685
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5060639470782801,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3626,
+          "las_correct": 2754,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2723,
+          "nonpunct_las_correct": 1851,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6662991547225284,
+            "las": 0.5060639470782801
+          },
+          "without_punct": {
+            "uas": 0.6320798514391829,
+            "las": 0.4296657381615599
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.513965453877251,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3672,
+          "las_correct": 2797,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2767,
+          "nonpunct_las_correct": 1892,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6747519294377067,
+            "las": 0.513965453877251
+          },
+          "without_punct": {
+            "uas": 0.6422934076137419,
+            "las": 0.4391829155060353
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5060639470782801,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3647,
+          "las_correct": 2754,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2763,
+          "nonpunct_las_correct": 1870,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6701580301359794,
+            "las": 0.5060639470782801
+          },
+          "without_punct": {
+            "uas": 0.6413649025069638,
+            "las": 0.4340761374187558
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5012862918044837,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3618,
+          "las_correct": 2728,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2735,
+          "nonpunct_las_correct": 1845,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6648291069459757,
+            "las": 0.5012862918044837
+          },
+          "without_punct": {
+            "uas": 0.6348653667595172,
+            "las": 0.42827298050139273
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5091877986034546,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3649,
+          "las_correct": 2771,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2750,
+          "nonpunct_las_correct": 1872,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6705255420801176,
+            "las": 0.5091877986034546
+          },
+          "without_punct": {
+            "uas": 0.638347260909935,
+            "las": 0.43454038997214484
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5104740904079382,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3668,
+          "las_correct": 2778,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2766,
+          "nonpunct_las_correct": 1876,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6740169055494304,
+            "las": 0.5104740904079382
+          },
+          "without_punct": {
+            "uas": 0.6420612813370473,
+            "las": 0.43546889507892295
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5523704520396913,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3771,
+          "las_correct": 3006,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2891,
+          "nonpunct_las_correct": 2126,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6929437706725469,
+            "las": 0.5523704520396913
+          },
+          "without_punct": {
+            "uas": 0.6710770659238626,
+            "las": 0.4935004642525534
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5540242557883132,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3779,
+          "las_correct": 3015,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2888,
+          "nonpunct_las_correct": 2124,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6944138184490996,
+            "las": 0.5540242557883132
+          },
+          "without_punct": {
+            "uas": 0.6703806870937791,
+            "las": 0.49303621169916434
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5538404998162441,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3732,
+          "las_correct": 3014,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2845,
+          "nonpunct_las_correct": 2127,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6857772877618522,
+            "las": 0.5538404998162441
+          },
+          "without_punct": {
+            "uas": 0.6603992571959145,
+            "las": 0.4937325905292479
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5610069827269386,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3756,
+          "las_correct": 3053,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2878,
+          "nonpunct_las_correct": 2175,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6901874310915105,
+            "las": 0.5610069827269386
+          },
+          "without_punct": {
+            "uas": 0.6680594243268339,
+            "las": 0.504874651810585
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5534729878721059,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3766,
+          "las_correct": 3012,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2880,
+          "nonpunct_las_correct": 2126,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6920249908122014,
+            "las": 0.5534729878721059
+          },
+          "without_punct": {
+            "uas": 0.6685236768802229,
+            "las": 0.4935004642525534
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5554943035648658,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3750,
+          "las_correct": 3023,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2858,
+          "nonpunct_las_correct": 2131,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6890848952590959,
+            "las": 0.5554943035648658
+          },
+          "without_punct": {
+            "uas": 0.6634168987929434,
+            "las": 0.494661095636026
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.561742006615215,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3759,
+          "las_correct": 3057,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2856,
+          "nonpunct_las_correct": 2154,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6907386990077178,
+            "las": 0.561742006615215
+          },
+          "without_punct": {
+            "uas": 0.6629526462395543,
+            "las": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5630282984196986,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3754,
+          "las_correct": 3064,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2860,
+          "nonpunct_las_correct": 2170,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6898199191473723,
+            "las": 0.5630282984196986
+          },
+          "without_punct": {
+            "uas": 0.6638811513463324,
+            "las": 0.5037140204271123
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.561742006615215,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3811,
+          "las_correct": 3057,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2908,
+          "nonpunct_las_correct": 2154,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7002940095553105,
+            "las": 0.561742006615215
+          },
+          "without_punct": {
+            "uas": 0.6750232126276694,
+            "las": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5470415288496876,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3730,
+          "las_correct": 2977,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2843,
+          "nonpunct_las_correct": 2090,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6854097758177141,
+            "las": 0.5470415288496876
+          },
+          "without_punct": {
+            "uas": 0.6599350046425255,
+            "las": 0.4851439182915506
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.5556780595369349,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3729,
+          "las_correct": 3024,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2840,
+          "nonpunct_las_correct": 2135,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.685226019845645,
+            "las": 0.5556780595369349
+          },
+          "without_punct": {
+            "uas": 0.659238625812442,
+            "las": 0.49558960074280406
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5632120543917677,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3770,
+          "las_correct": 3065,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2878,
+          "nonpunct_las_correct": 2173,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6927600147004778,
+            "las": 0.5632120543917677
+          },
+          "without_punct": {
+            "uas": 0.6680594243268339,
+            "las": 0.5044103992571959
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4862183020948181,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3583,
+          "las_correct": 2646,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2727,
+          "nonpunct_las_correct": 1790,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6583976479235575,
+            "las": 0.4862183020948181
+          },
+          "without_punct": {
+            "uas": 0.633008356545961,
+            "las": 0.4155060352831941
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.48529952223447265,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3582,
+          "las_correct": 2641,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2724,
+          "nonpunct_las_correct": 1783,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6582138919514884,
+            "las": 0.48529952223447265
+          },
+          "without_punct": {
+            "uas": 0.6323119777158774,
+            "las": 0.4138811513463324
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4928335170893054,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3593,
+          "las_correct": 2682,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2719,
+          "nonpunct_las_correct": 1808,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6602352076442485,
+            "las": 0.4928335170893054
+          },
+          "without_punct": {
+            "uas": 0.6311513463324049,
+            "las": 0.41968430826369546
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5014700477765527,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3641,
+          "las_correct": 2729,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2763,
+          "nonpunct_las_correct": 1851,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6690554943035648,
+            "las": 0.5014700477765527
+          },
+          "without_punct": {
+            "uas": 0.6413649025069638,
+            "las": 0.4296657381615599
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.49595736861448,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3625,
+          "las_correct": 2699,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2753,
+          "nonpunct_las_correct": 1827,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6661153987504594,
+            "las": 0.49595736861448
+          },
+          "without_punct": {
+            "uas": 0.6390436397400185,
+            "las": 0.42409470752089135
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4838294744579199,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3571,
+          "las_correct": 2633,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2713,
+          "nonpunct_las_correct": 1775,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6561925762587284,
+            "las": 0.4838294744579199
+          },
+          "without_punct": {
+            "uas": 0.6297585886722377,
+            "las": 0.41202414113277624
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4970599044468945,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3595,
+          "las_correct": 2705,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2720,
+          "nonpunct_las_correct": 1830,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6606027195883867,
+            "las": 0.4970599044468945
+          },
+          "without_punct": {
+            "uas": 0.6313834726090993,
+            "las": 0.42479108635097496
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4976111723631018,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3607,
+          "las_correct": 2708,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2731,
+          "nonpunct_las_correct": 1832,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6628077912532158,
+            "las": 0.4976111723631018
+          },
+          "without_punct": {
+            "uas": 0.6339368616527391,
+            "las": 0.42525533890436396
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4865858140389563,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3613,
+          "las_correct": 2648,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2749,
+          "nonpunct_las_correct": 1784,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6639103270856302,
+            "las": 0.4865858140389563
+          },
+          "without_punct": {
+            "uas": 0.6381151346332404,
+            "las": 0.4141132776230269
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4865858140389563,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3580,
+          "las_correct": 2648,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2738,
+          "nonpunct_las_correct": 1806,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6578463800073502,
+            "las": 0.4865858140389563
+          },
+          "without_punct": {
+            "uas": 0.6355617455896008,
+            "las": 0.4192200557103064
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4906284454244763,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3564,
+          "las_correct": 2670,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2689,
+          "nonpunct_las_correct": 1795,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6549062844542448,
+            "las": 0.4906284454244763
+          },
+          "without_punct": {
+            "uas": 0.6241875580315692,
+            "las": 0.4166666666666667
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.4996324880558618,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3633,
+          "las_correct": 2719,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2759,
+          "nonpunct_las_correct": 1845,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6675854465270121,
+            "las": 0.4996324880558618
+          },
+          "without_punct": {
+            "uas": 0.6404363974001857,
+            "las": 0.42827298050139273
+          }
+        }
+      ]
+    }
+  ],
+  "selected_configurations": [
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "selection_las_mean_over_replicates": 0.4149209849320103,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3401,
+          "las_correct": 2258,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2522,
+          "nonpunct_las_correct": 1382,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6249540610069827,
+            "las": 0.4149209849320103
+          },
+          "without_punct": {
+            "uas": 0.585422469823584,
+            "las": 0.32079851439182916
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.513965453877251,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3672,
+          "las_correct": 2797,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2767,
+          "nonpunct_las_correct": 1892,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6747519294377067,
+            "las": 0.513965453877251
+          },
+          "without_punct": {
+            "uas": 0.6422934076137419,
+            "las": 0.4391829155060353
+          }
+        }
+      ]
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5632120543917677,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3770,
+          "las_correct": 3065,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2878,
+          "nonpunct_las_correct": 2173,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6927600147004778,
+            "las": 0.5632120543917677
+          },
+          "without_punct": {
+            "uas": 0.6680594243268339,
+            "las": 0.5044103992571959
+          }
+        }
+      ]
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "selection_las_mean_over_replicates": 0.5014700477765527,
+      "replicates": [
+        {
+          "replicate": 1,
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3641,
+          "las_correct": 2729,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2763,
+          "nonpunct_las_correct": 1851,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6690554943035648,
+            "las": 0.5014700477765527
+          },
+          "without_punct": {
+            "uas": 0.6413649025069638,
+            "las": 0.4296657381615599
+          }
+        }
+      ]
+    }
+  ],
+  "trial_count": 240,
+  "invalid_tree_count_total": 0,
+  "predictions_saved": true,
+  "test_access": false
+}

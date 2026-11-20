@@ -1,0 +1,1384 @@
+# sent_id = s202
+# text = sen kishilarga kishilik hayotining naqadar rango-rang va egri - toʻgʻriligini aytib berasan .
+1	sen	sen	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	nsubj	_	_
+2	kishilarga	kishi	NOUN	N	_	3	nmod:poss	_	_
+3	kishilik	kishi	ADJ	A	_	4	nmod:poss	_	_
+4	hayotining	hayot	NOUN	N	Case=Gen	5	obj	_	_
+5	naqadar	naqadar	INTJ	E	_	10	amod	_	_
+6	rango-rang	rango-rang	ADJ	A	_	10	amod	_	_
+7	va	va	CCONJ	C	_	10	cc	_	_
+8	egri	egri	ADJ	A	_	10	compound:redup	_	_
+9	-	-	PUNCT	Y	_	8	punct	_	_
+10	toʻgʻriligini	toʻgʻrilik	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	11	obj	_	_
+11	aytib	ayt	VERB	V	_	12	xcomp	_	_
+12	berasan	ber	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s212
+# text = sen orzu - armonning pallada chaqnashi .
+1	sen	sen	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	6	nsubj	_	_
+2	orzu	orzu	NOUN	N	Case=Nom	4	compound:redup	_	_
+3	-	-	PUNCT	Y	_	2	punct	_	_
+4	armonning	armon	NOUN	N	Case=Gen	5	nmod:poss	_	_
+5	pallada	palla	NOUN	N	_	6	obj	_	_
+6	chaqnashi	chaqna	VERB	V	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s213
+# text = biz koʻrib turgan odatdagi turmush bilan yuksak gʻoyaviy dunyo sening quchogʻingda birlashadi .
+1	biz	biz	PRON	P	Case=Nom|Number=Plur|Person=1|PronType=Prs	3	obj	_	_
+2	koʻrib	koʻr	VERB	V	Aspect=Perf|VerbForm=Conv	3	advcl	_	_
+3	turgan	tur	VERB	V	Tense=Past|VerbForm=Part	4	acl	_	_
+4	odatdagi	odat	NOUN	N	_	5	amod	_	_
+5	turmush	turmush	NOUN	N	Case=Nom	8	obl	_	_
+6	bilan	bilan	ADP	R	_	5	case	_	_
+7	yuksak	yuksak	ADJ	A	_	8	amod	_	_
+8	gʻoyaviy	gʻoyaviy	ADJ	A	_	9	amod	_	_
+9	dunyo	dunyo	NOUN	N	Case=Nom	10	amod	_	_
+10	sening	sen	PRON	P	PronType=Prs	11	nmod:poss	_	_
+11	quchogʻingda	quchoq	NOUN	N	_	12	obj	_	_
+12	birlashadi	birlash	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s215
+# text = navobaxsh sen rostgoʻy , samimiy boʻlib , turmushni haqiqiyligi bilan aks ettirsang , oʻzgaruvchan  taqdirning suratini chizib berasan , kishilar qudratingdan hayajonga choʻmib , ixtiyorsiz oh urishadi .
+1	navobaxsh	navobaxsh	ADV	C	_	3	nsubj	_	_
+2	sen	sen	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	3	obl	_	_
+3	rostgoʻy	rostgoʻy	ADJ	A	_	27	advcl	_	_
+4	,	,	PUNCT	Y	_	3	punct	_	_
+5	samimiy	samimiy	ADJ	A	_	6	amod	_	_
+6	boʻlib	boʻl	VERB	V	Aspect=Perf|VerbForm=Conv	12	advcl	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	turmushni	turmush	NOUN	N	Case=Acc	9	obj	_	_
+9	haqiqiyligi	haqiqiylik	NOUN	N	Case=Nom	12	obl	_	_
+10	bilan	bilan	ADP	R	_	9	case	_	_
+11	aks	aks	NOUN	N	_	12	advmod	_	_
+12	ettirsang	et	VERB	V	_	27	parataxis	_	_
+13	,	,	PUNCT	Y	_	12	punct	_	_
+14	oʻzgaruvchan	oʻzgaruvchan	ADJ	A	_	15	amod	_	_
+15	taqdirning	taqdir	NOUN	N	_	16	amod	_	_
+16	suratini	surat	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	17	obj	_	_
+17	chizib	chiz	VERB	V	_	18	advcl	_	_
+18	berasan	ber	VERB	V	_	27	advcl	_	_
+19	,	,	PUNCT	Y	_	27	punct	_	_
+20	kishilar	kishi	NOUN	N	_	23	nsubj	_	_
+21	qudratingdan	qudrat	NOUN	N	_	22	nmod	_	_
+22	hayajonga	hayajon	NOUN	N	Case=Dat	23	obl	_	_
+23	choʻmib	choʻm	VERB	V	Aspect=Perf|VerbForm=Conv	27	advcl	_	_
+24	,	,	PUNCT	Y	_	23	punct	_	_
+25	ixtiyorsiz	ixtiyorsiz	ADV	D	_	26	amod	_	_
+26	oh	oh	NOUN	E	Case=Nom	27	obj	_	_
+27	urishadi	ur	VERB	V	_	0	root	_	_
+28	.	.	PUNCT	Y	_	27	punct	_	_
+
+# sent_id = s222
+# text = sen bir samimiy va vafodor doʻst .
+1	sen	sen	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	6	nsubj	_	_
+2	bir	bir	NUM	M	_	3	nummod	_	_
+3	samimiy	samimiy	ADJ	A	_	6	amod	_	_
+4	va	va	CCONJ	C	_	5	cc	_	_
+5	vafodor	vafodor	NOUN	A	Case=Nom	3	conj	_	_
+6	doʻst	doʻst	NOUN	N	_	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s225
+# text = ularga kishilik hayotining haqiqatini tanitasan .
+1	ularga	u	PRON	P	Case=Dat|Number=Plur|Person=3|PronType=Prs	5	nsubj	_	_
+2	kishilik	kishilik	ADJ	A	_	3	amod	_	_
+3	hayotining	hayot	NOUN	N	Case=Gen	4	nmod:poss	_	_
+4	haqiqatini	haqiqat	NOUN	N	Case=Acc|Number=Sing|Person[psor]=3	5	obj	_	_
+5	tanitasan	tani	VERB	V	Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s232
+# text = bir - biriga mingashib , irmash - chirmash boʻlib ketgan togʻlar orasida ketyapmiz .
+1	bir	bir	NUM	M	NumType=Ord	3	compound:redup	_	_
+2	-	-	PUNCT	Y	_	1	punct	_	_
+3	biriga	bir	NUM	M	_	4	nsubj	_	_
+4	mingashib	min	VERB	V	_	13	advcl	_	_
+5	,	,	PUNCT	Y	_	4	punct	_	_
+6	irmash	irmash	NUM	M	_	8	compound:redup	_	_
+7	-	-	PUNCT	Y	_	6	punct	_	_
+8	chirmash	chirmash	ADJ	M	_	10	obl	_	_
+9	boʻlib	boʻl	VERB	V	Aspect=Perf|VerbForm=Conv	10	advcl	_	_
+10	ketgan	ket	VERB	V	Tense=Past|VerbForm=Part	11	acl	_	_
+11	togʻlar	togʻ	NOUN	N	Case=Nom|Number=Plur	13	obj	_	_
+12	orasida	ora	VERB	V	_	13	obl	_	_
+13	ketyapmiz	ket	VERB	V	_	0	root	_	_
+14	.	.	PUNCT	Y	_	13	punct	_	_
+
+# sent_id = s235
+# text = razm solib qaraydigan boʻlsangiz , har bir choʻqqida bir tanish obrazni koʻrasiz .
+1	razm	razm	NOUN	N	Case=Nom	2	obj	_	_
+2	solib	sol	VERB	V	_	3	advcl	_	_
+3	qaraydigan	qara	VERB	V	_	12	advcl	_	_
+4	boʻlsangiz	boʻl	AUX	V	Mood=Cnd|Number=Sing|Person=2	12	advmod	_	_
+5	,	,	PUNCT	Y	_	12	punct	_	_
+6	har	har	DET	D	PronType=Tot	7	det	_	_
+7	bir	bir	NUM	M	NumType=Card	8	nummod	_	_
+8	choʻqqida	choʻqqi	NOUN	N	Case=Loc	12	nmod	_	_
+9	bir	bir	NUM	M	_	10	nummod	_	_
+10	tanish	tanish	VERB	A	Case=Nom	11	nmod	_	_
+11	obrazni	obraz	NOUN	N	Case=Acc	12	obj	_	_
+12	koʻrasiz	koʻr	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s242
+# text = kapitan ‹ ‹ normandi › › nomli bu paraxotni ehtiyot bilan haydab ketayotgandi ,
+1	kapitan	kapitan	NOUN	N	_	4	nsubj	_	_
+2	‹	‹	PUNCT	N	_	4	punct	_	_
+3	‹	‹	PUNCT	N	_	4	punct	_	_
+4	normandi	normandi	NOUN	N	_	13	obl	_	_
+5	›	›	PUNCT	N	_	4	punct	_	_
+6	›	›	PUNCT	N	_	4	punct	_	_
+7	nomli	nomli	ADJ	A	_	4	amod	_	_
+8	bu	bu	PRON	P	Case=Nom|PronType=Dem	9	det	_	_
+9	paraxotni	paraxot	NOUN	N	_	4	appos	_	_
+10	ehtiyot	ehtiyot	NOUN	N	Case=Nom	12	obl	_	_
+11	bilan	bilan	ADP	R	_	10	case	_	_
+12	haydab	hayda	VERB	V	_	13	obj	_	_
+13	ketayotgandi	ket	VERB	V	_	0	root	_	_
+14	,	,	PUNCT	Y	_	13	punct	_	_
+
+# sent_id = s243
+# text = yoʻlovchilar shirin uyquda edi .
+1	yoʻlovchilar	yoʻlovchi	NOUN	N	Case=Nom|Number=Plur	2	amod	_	_
+2	shirin	shirin	ADJ	A	_	3	nsubj	_	_
+3	uyquda	uyqu	NOUN	V	Case=Loc	0	root	_	_
+4	edi	edi	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	3	cop	_	_
+5	.	.	PUNCT	Y	_	3	punct	_	_
+
+# sent_id = s246
+# text = dengizchilar uni eng ‹ ‹ yosh › › kema deb atashardi .
+1	dengizchilar	dengizchi	NOUN	N	_	2	amod	_	_
+2	uni	u	PRON	P	Case=Acc|Number=Sing|Person=3|PronType=Prs	6	obj	_	_
+3	eng	eng	ADV	D	Case=Nom	4	advmod	_	_
+4	‹	‹	PUNCT	A	_	6	punct	_	_
+5	‹	‹	PUNCT	Y	_	6	punct	_	_
+6	yosh	yosh	ADJ	A	_	10	compound	_	_
+7	›	›	PUNCT	N	_	6	punct	_	_
+8	›	›	PUNCT	A	_	6	punct	_	_
+9	kema	kema	NOUN	N	Case=Acc	6	amod	_	_
+10	deb	deb	VERB	V	Aspect=Perf|VerbForm=Conv	11	advcl	_	_
+11	atashardi	ata	VERB	V	_	0	root	_	_
+12	.	.	PUNCT	Y	_	11	punct	_	_
+
+# sent_id = s248
+# text = tuman borgan sari quyuqlasha  boshladi .
+1	tuman	tuman	NOUN	N	Case=Nom	2	compound	_	_
+2	borgan	bor	VERB	V	Tense=Past|VerbForm=Part	3	amod	_	_
+3	sari	sari	ADP	ADP	_	5	nsubj	_	_
+4	quyuqlasha	quyuqlash	VERB	V	VerbForm=Inf	5	amod	_	_
+5	boshladi	boshla	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s249
+# text = ikoyi togʻ tizmasiga taxminan oʻn besh dengiz mili qolgandi .
+1	ikoyi	ikoyi	NOUN	N	_	2	amod	_	_
+2	togʻ	togʻ	NOUN	N	Case=Nom	3	nmod:poss	_	_
+3	tizmasiga	tizma	NOUN	N	_	6	amod	_	_
+4	taxminan	taxminan	ADV	N	_	6	amod	_	_
+5	oʻn	oʻn	NUM	M	Case=Nom|NumType=Ord	6	amod	_	_
+6	besh	besh	NUM	M	_	9	nsubj	_	_
+7	dengiz	dengiz	NOUN	N	Case=Nom	8	nmod:poss	_	_
+8	mili	mil	NOUN	N	_	9	obj	_	_
+9	qolgandi	qol	VERB	V	_	0	root	_	_
+10	.	.	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s254
+# text = toʻsatdan , quyuq tuman orasida togʻ choʻqqisiga oʻxshab ketadigan bir qora koʻlangga paydo boʻldi .
+1	toʻsatdan	toʻsatdan	ADV	D	_	14	obl	_	_
+2	,	,	PUNCT	Y	_	14	punct	_	_
+3	quyuq	quyuq	ADJ	A	_	4	nmod	_	_
+4	tuman	tuman	NOUN	N	Case=Nom	9	nsubj	_	_
+5	orasida	ora	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	6	nmod:poss	_	_
+6	togʻ	togʻ	NOUN	N	Case=Nom	7	nmod	_	_
+7	choʻqqisiga	choʻqqi	NOUN	N	Case=Dat|Number[psor]=Plur,Sing|Person[psor]=3	9	obl	_	_
+8	oʻxshab	oʻxsha	VERB	V	_	9	xcomp	_	_
+9	ketadigan	ket	VERB	V	_	12	acl	_	_
+10	bir	bir	NUM	M	_	12	nummod	_	_
+11	qora	qora	ADJ	A	_	12	amod	_	_
+12	koʻlangga	koʻlanka	NOUN	N	Case=Nom	14	nsubj	_	_
+13	paydo	paydo	ADJ	N	_	14	compound	_	_
+14	boʻldi	boʻl	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+15	.	.	PUNCT	Y	_	14	punct	_	_
+
+# sent_id = s257
+# text = u ustiga bosilgan ogʻir yukni olib shiddat bilan ulugʻ ‹ ‹ normandi › › namli paraxotga qarab kelayotgandi .
+1	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+2	ustiga	ust	NOUN	N	_	3	obl	_	_
+3	bosilgan	bos	VERB	V	_	5	amod	_	_
+4	ogʻir	ogʻir	ADJ	A	_	5	amod	_	_
+5	yukni	yuk	NOUN	N	Case=Acc	6	obj	_	_
+6	olib	ol	VERB	V	Aspect=Perf|VerbForm=Conv	10	advcl	_	_
+7	shiddat	shiddat	NOUN	N	Case=Nom	9	obl	_	_
+8	bilan	bilan	ADP	R	_	7	case	_	_
+9	ulugʻ	ulugʻ	ADJ	D	_	10	amod	_	_
+10	‹	‹	PUNCT	N	_	12	punct	_	_
+11	‹	‹	PUNCT	N	_	12	punct	_	_
+12	normandi	normandi	NOUN	N	_	16	nmod:poss	_	_
+13	›	›	PUNCT	N	_	12	punct	_	_
+14	›	›	PUNCT	N	_	12	punct	_	_
+15	namli	namli	ADJ	A	_	12	amod	_	_
+16	paraxotga	paraxot	NOUN	N	_	17	obj	_	_
+17	qarab	qara	VERB	V	Aspect=Perf|VerbForm=Conv	18	advcl	_	_
+18	kelayotgandi	kel	VERB	V	_	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s261
+# text = keshilar nima ish boʻlganligini anglab bolguncha dengizga tushib baliqlarga yem boʻlib ketadi .
+1	keshilar	kesh	NOUN	N	_	2	amod	_	_
+2	nima	nima	NOUN	P	Case=Nom	4	obj	_	_
+3	ish	ish	NOUN	N	Case=Nom	4	obj	_	_
+4	boʻlganligini	boʻl	VERB	V	_	5	xcomp	_	_
+5	anglab	angla	VERB	V	Aspect=Perf|VerbForm=Conv	6	amod	_	_
+6	bolguncha	bol	VERB	V	_	10	nsubj	_	_
+7	dengizga	dengiz	NOUN	N	_	8	obl	_	_
+8	tushib	tush	VERB	V	Aspect=Perf|VerbForm=Conv	10	advcl	_	_
+9	baliqlarga	baliq	NOUN	N	_	10	amod	_	_
+10	yem	yem	NOUN	N	Case=Nom	11	obj	_	_
+11	boʻlib	boʻl	VERB	V	Aspect=Perf|VerbForm=Inf	12	xcomp	_	_
+12	ketadi	ket	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s263
+# text = qattiq toʻqnashuvdan zaxmat yegan ‹ ‹ mari › › namli paraxot toʻxtab qoldi .
+1	qattiq	qattiq	ADJ	A	_	2	amod	_	_
+2	toʻqnashuvdan	toʻqnashuv	NOUN	N	_	3	amod	_	_
+3	zaxmat	zaxmat	NOUN	N	Case=Nom	4	obj	_	_
+4	yegan	ye	VERB	V	_	7	acl	_	_
+5	‹	‹	PUNCT	N	_	7	punct	_	_
+6	‹	‹	PUNCT	Y	_	7	punct	_	_
+7	mari	mari	VERB	N	Mood=Imp|VerbForm=Fin	13	obl	_	_
+8	›	›	PUNCT	N	_	7	punct	_	_
+9	›	›	PUNCT	N	_	7	punct	_	_
+10	namli	namli	ADJ	A	_	7	amod	_	_
+11	paraxot	paraxot	NOUN	N	_	7	appos	_	_
+12	toʻxtab	toʻxta	VERB	V	_	13	advcl	_	_
+13	qoldi	qol	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+14	.	.	PUNCT	Y	_	13	punct	_	_
+
+# sent_id = s266
+# text = kema dahshatli zilziladan qattiq chayqalishni boshladi .
+1	kema	kema	NOUN	N	_	2	amod	_	_
+2	dahshatli	dahshatli	ADJ	A	_	6	nsubj	_	_
+3	zilziladan	zilzila	NOUN	N	Case=Abl	5	obl	_	_
+4	qattiq	qattiq	ADJ	A	_	5	amod	_	_
+5	chayqalishni	chay	VERB	V	Case=Dat|Voice=Pass	6	obj	_	_
+6	boshladi	bosh	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s269
+# text = dod – paryod urishdi ,
+1	dod	dod	NOUN	N	Case=Nom	3	compound:redup	_	_
+2	–	-	PUNCT	N	_	1	punct	_	_
+3	paryod	paryod	NOUN	N	Case=Nom	4	obj	_	_
+4	urishdi	ur	VERB	V	_	0	root	_	_
+5	,	,	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s270
+# text = hamma odam qattiq sarosimiga tushkanidi .
+1	hamma	hamma	DET	P	PronType=Tot	2	det	_	_
+2	odam	odam	NOUN	N	Case=Nom	4	nsubj	_	_
+3	qattiq	qattiq	ADJ	A	_	4	amod	_	_
+4	sarosimiga	sarosima	NOUN	N	_	5	nsubj	_	_
+5	tushkanidi	tush	VERB	V	_	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s271
+# text = dengiz suvi kemaning ichiga sharqirap quyilayotgandi .
+1	dengiz	dengiz	NOUN	N	Case=Nom	2	nmod:poss	_	_
+2	suvi	suv	NOUN	N	_	6	nsubj	_	_
+3	kemaning	kema	NOUN	N	_	4	amod	_	_
+4	ichiga	ich	ADP	N	_	6	obl	_	_
+5	sharqirap	sharqira	VERB	V	_	6	compound	_	_
+6	quyilayotgandi	quy	VERB	V	_	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s278
+# text = qutqarish qayiqlarini pastga tushiringlar .
+1	qutqarish	qutqar	VERB	V	_	2	nmod	_	_
+2	qayiqlarini	qayiq	NOUN	N	Case=Acc|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	4	obj	_	_
+3	pastga	past	NOUN	A	Case=Dat	4	obl	_	_
+4	tushiringlar	tush	VERB	V	_	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s279
+# text = ayollar , bolalar eng oldida chiqsin .
+1	ayollar	ayol	NOUN	N	Case=Nom|Number=Plur	6	nsubj	_	_
+2	,	,	PUNCT	Y	_	6	punct	_	_
+3	bolalar	bolaq	NOUN	N	Case=Nom|Number=Plur	6	nsubj	_	_
+4	eng	eng	ADV	D	Case=Nom	6	obl	_	_
+5	oldida	old	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	6	obj	_	_
+6	chiqsin	chiq	VERB	V	_	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s288
+# text = ammo tez kelgan balo – falokatdan qutulib qolay degan kishilarning ularning gapiga quloq solgudak ahvoli yoʻq edi .
+1	ammo	ammo	CCONJ	C	_	8	cc	_	_
+2	tez	tez	ADV	D	_	3	compound	_	_
+3	kelgan	kel	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	8	advcl	_	_
+4	balo	balo	NOUN	N	Case=Nom	6	compound:redup	_	_
+5	–	-	PUNCT	N	_	4	punct	_	_
+6	falokatdan	falokat	NOUN	N	_	7	obl	_	_
+7	qutulib	qutil	VERB	V	Aspect=Perf|VerbForm=Conv	8	advcl	_	_
+8	qolay	qol	VERB	V	_	9	advcl	_	_
+9	degan	degan	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	10	acl	_	_
+10	kishilarning	kishi	NOUN	N	_	12	nmod:poss	_	_
+11	ularning	u	PRON	P	Case=Gen|Number=Plur|Person=3|PronType=Prs	12	nmod:poss	_	_
+12	gapiga	gap	NOUN	N	_	13	amod	_	_
+13	quloq	quloq	NOUN	N	Case=Nom	14	amod	_	_
+14	solgudak	solgu	VERB	V	_	15	nmod:poss	_	_
+15	ahvoli	ahvol	NOUN	N	_	16	nsubj	_	_
+16	yoʻq	yoʻq	ADJ	A	_	0	root	_	_
+17	edi	edi	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	16	cop	_	_
+18	.	.	PUNCT	Y	_	16	punct	_	_
+
+# sent_id = s289
+# text = evoh , hali necha daqiqa oldin kishilar shirin uyqu qoʻynida edi ,
+1	evoh	evoh	PART	T	_	10	amod	_	_
+2	,	,	PUNCT	Y	_	1	punct	_	_
+3	hali	hali	ADV	D	_	4	advmod	_	_
+4	necha	necha	DET	P	PronType=Int	5	det	_	_
+5	daqiqa	daqiqa	NOUN	N	Case=Gen	7	nmod	_	_
+6	oldin	oldin	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	7	amod	_	_
+7	kishilar	kishi	NOUN	N	_	10	nsubj	_	_
+8	shirin	shirin	ADJ	A	_	10	nmod	_	_
+9	uyqu	uyqu	NOUN	V	Case=Nom	10	nmod:poss	_	_
+10	qoʻynida	qoʻyin	NOUN	N	_	0	root	_	_
+11	edi	edi	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	10	cop	_	_
+12	,	,	PUNCT	Y	_	10	punct	_	_
+
+# sent_id = s295
+# text = - oʻchoq qanday ahvolda ?
+1	-	-	PUNCT	Y	_	4	punct	_	_
+2	oʻchoq	oʻchoq	NOUN	N	Case=Nom	4	nsubj	_	_
+3	qanday	qanday	ADV	P	PronType=Int	4	det	_	_
+4	ahvolda	ahvol	NOUN	N	Case=Loc	0	root	_	_
+5	?	?	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s297
+# text = - toʻxtab qoldi .
+1	-	-	PUNCT	Y	_	3	punct	_	_
+2	toʻxtab	toʻxta	VERB	V	VerbForm=Conv	3	advmod	_	_
+3	qoldi	qol	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+4	.	.	PUNCT	Y	_	3	punct	_	_
+
+# sent_id = s298
+# text = kapitan yana chaqirdi :
+1	kapitan	kapitan	NOUN	N	_	3	nsubj	_	_
+2	yana	yana	ADV	D	_	3	advmod	_	_
+3	chaqirdi	chaqr	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+4	:	:	PUNCT	Y	_	3	punct	_	_
+
+# sent_id = s315
+# text = kichkina bir ish yoki birar odammi uning nazaridin qochib qutulolmaydi ,
+1	kichkina	kichkin	ADJ	A	_	3	amod	_	_
+2	bir	bir	NUM	M	_	3	nummod	_	_
+3	ish	kichkina	NOUN	N	Case=Nom	10	nmod	_	_
+4	yoki	yoki	CCONJ	C	_	10	cc	_	_
+5	birar	bir	NOUN	M	Case=Nom	8	amod	_	_
+6	odammi	odam	NOUN	N	Case=Nom	8	amod	_	_
+7	uning	u	PRON	P	Case=Gen|Number=Sing|Person=3|PronType=Prs	8	nmod:poss	_	_
+8	nazaridin	nazar	NOUN	N	_	9	obj	_	_
+9	qochib	qoch	VERB	V	Aspect=Perf|VerbForm=Conv	10	advcl	_	_
+10	qutulolmaydi	qutulol	VERB	V	_	0	root	_	_
+11	,	,	PUNCT	Y	_	10	punct	_	_
+
+# sent_id = s319
+# text = - kleyminni qutqarib kelinglar !
+1	-	baq	PUNCT	Y	_	4	punct	_	_
+2	kleyminni	kleymin	NOUN	N	_	3	obj	_	_
+3	qutqarib	qutqar	VERB	V	Aspect=Perf|VerbForm=Inf	4	advcl	_	_
+4	kelinglar	kel	VERB	V	_	0	root	_	_
+5	!	!	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s329
+# text = u biror qoʻl ishorasi , biror ogʻiz gap qilmadi ,
+1	u	tur	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+2	biror	biro	NOUN	M	Case=Nom	3	amod	_	_
+3	qoʻl	qoʻl	NOUN	N	Case=Nom	4	amod	_	_
+4	ishorasi	ishora	NOUN	V	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	9	nsubj	_	_
+5	,	ishora	PUNCT	Y	_	9	punct	_	_
+6	biror	biro	NOUN	M	Case=Nom	7	amod	_	_
+7	ogʻiz	ogʻiz	NOUN	N	Case=Nom	8	amod	_	_
+8	gap	ogʻiz	NOUN	N	Case=Nom	9	obj	_	_
+9	qilmadi	qilma	VERB	V	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	0	root	_	_
+10	,	qilma	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s336
+# text = shoir ham husni , ham ifori ham tikoni , ham yaprogʻi bor guldek ketdiki , husni bilan dilni oʻziga maftun qilar ;
+1	shoir	shoir	NOUN	N	Case=Nom	3	nsubj	_	_
+2	ham	ham	CCONJ	C	_	3	advmod	_	_
+3	husni	husn	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	14	obj	_	_
+4	,	,	PUNCT	Y	_	8	punct	_	_
+5	ham	ham	CCONJ	C	_	6	amod	_	_
+6	ifori	ifor	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	8	nsubj	_	_
+7	ham	ham	CCONJ	C	_	8	amod	_	_
+8	tikoni	tikon	ADJ	V	Number[psor]=Plur,Sing|Person[psor]=3	14	nsubj	_	_
+9	,	,	PUNCT	Y	_	14	punct	_	_
+10	ham	ham	CCONJ	C	_	12	discourse	_	_
+11	yaprogʻi	yaprogʻ	NOUN	N	_	12	amod	_	_
+12	bor	bor	ADJ	A	_	14	obj	_	_
+13	guldek	gul	NOUN	N	_	14	obj	_	_
+14	ketdiki	ket	VERB	V	_	16	conj	_	_
+15	,	,	PUNCT	Y	_	14	punct	_	_
+16	husni	husn	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	18	obl	_	_
+17	bilan	bilan	ADP	R	_	16	case	_	_
+18	dilni	dil	NOUN	N	Case=Acc	19	obj	_	_
+19	oʻziga	oʻz	PRON	P	PronType=Prs|Reflex=Yes	21	nsubj	_	_
+20	maftun	maftun	ADJ	N	_	21	amod	_	_
+21	qilar	qil	VERB	V	_	0	root	_	_
+22	;	;	PUNCT	Y	_	21	punct	_	_
+
+# sent_id = s341
+# text = u kishilarning samimiyligiga va jamiyatning xavfsizligiga ishonib , itini darvoza oldidagi daraxtga bogʻlab qoʻyib mehmonxonaga kirib yotib qoldi .
+1	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+2	kishilarning	kishi	NOUN	N	_	3	amod	_	_
+3	samimiyligiga	samimiylig	NOUN	N	_	7	obj	_	_
+4	va	va	CCONJ	C	_	5	cc	_	_
+5	jamiyatning	jamiyat	NOUN	N	Case=Gen	3	conj	_	_
+6	xavfsizligiga	xavfsizlig	NOUN	N	Case=Dat|Number[psor]=Plur,Sing|Person[psor]=3	7	obl	_	_
+7	ishonib	ishon	VERB	V	Aspect=Perf|VerbForm=Conv	14	advcl	_	_
+8	,	,	PUNCT	Y	_	7	punct	_	_
+9	itini	it	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	10	obj	_	_
+10	darvoza	darvoza	NOUN	V	Case=Nom	11	amod	_	_
+11	oldidagi	old	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	14	nsubj	_	_
+12	daraxtga	daraxt	NOUN	N	Case=Dat	13	obj	_	_
+13	bogʻlab	bogʻla	VERB	V	_	14	xcomp	_	_
+14	qoʻyib	qoʻy	VERB	V	_	16	advcl	_	_
+15	mehmonxonaga	mehmonxona	NOUN	N	Case=Dat	16	obl	_	_
+16	kirib	kir	VERB	V	Aspect=Perf|VerbForm=Conv	17	advcl	_	_
+17	yotib	yot	VERB	V	VerbForm=Conv	18	xcomp	_	_
+18	qoldi	qol	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s342
+# text = tun yarmida bir oʻgʻri uning otini ogʻirlab ketdi .
+1	tun	tun	NOUN	N	Case=Nom	2	nmod:poss	_	_
+2	yarmida	yarm	NOUN	N	_	4	amod	_	_
+3	bir	bir	NUM	M	_	4	nummod	_	_
+4	oʻgʻri	oʻgʻri	NOUN	N	Case=Nom	8	nmod	_	_
+5	uning	u	PRON	P	Case=Gen|Number=Sing|Person=3|PronType=Prs	6	nmod:poss	_	_
+6	otini	ot	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	7	obj	_	_
+7	ogʻirlab	ogʻirla	VERB	V	Aspect=Perf|VerbForm=Conv	8	advcl	_	_
+8	ketdi	ket	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+9	.	.	PUNCT	Y	_	8	punct	_	_
+
+# sent_id = s349
+# text = _ _ dengiz boʻyiga otli sayohatga kelishdan ortiq bemaʼnilik yoʻq , - dedi uchinchisi .
+1	_	_	PUNCT	Y	_	13	punct	_	_
+2	_	_	PUNCT	Y	_	9	punct	_	_
+3	dengiz	dengiz	NOUN	N	Case=Nom	4	nmod:poss	_	_
+4	boʻyiga	boʻy	NOUN	N	Case=Dat|Number[psor]=Plur,Sing|Person[psor]=3	7	obl	_	_
+5	otli	otli	ADJ	A	_	6	amod	_	_
+6	sayohatga	sayohat	NOUN	N	Case=Dat	7	obl	_	_
+7	kelishdan	kel	VERB	V	Case=Abl	9	acl	_	_
+8	ortiq	ortiq	ADJ	A	_	9	amod	_	_
+9	bemaʼnilik	bemaʼnilik	NOUN	N	_	10	nsubj	_	_
+10	yoʻq	yoʻq	ADJ	A	_	13	ccomp	_	_
+11	,	,	PUNCT	Y	_	10	punct	_	_
+12	-	-	PUNCT	Y	_	10	punct	_	_
+13	dedi	de	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+14	uchinchisi	uch	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	13	nsubj	_	_
+15	.	.	PUNCT	Y	_	13	punct	_	_
+
+# sent_id = s365
+# text = u hamma odamga baxt ato qiladi .
+1	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+2	hamma	hamma	PRON	P	PronType=Tot	3	det	_	_
+3	odamga	odam	NOUN	N	Case=Dat	4	amod	_	_
+4	baxt	baxt	NOUN	N	Case=Nom	6	obj	_	_
+5	ato	ato	NOUN	N	Case=Nom	6	compound	_	_
+6	qiladi	qil	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s370
+# text = qor oq paxtadek yumshoq edi .
+1	qor	qor	NOUN	N	Case=Nom	4	nsubj	_	_
+2	oq	oq	ADJ	A	_	3	amod	_	_
+3	paxtadek	paxta	NOUN	N	_	4	obj	_	_
+4	yumshoq	yumshoq	ADJ	A	_	0	root	_	_
+5	edi	edi	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	4	cop	_	_
+6	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s371
+# text = hatto yovvoyi quyon uni koʻkragi bilan turtib , uning ostida bemalol harakatlanayapti .
+1	hatto	hatto	CCONJ	C	_	7	cc	_	_
+2	yovvoyi	yovvoyi	ADJ	A	_	3	amod	_	_
+3	quyon	quyon	ADJ	N	_	4	amod	_	_
+4	uni	u	PRON	P	Case=Acc|Number=Sing|Person=3|PronType=Prs	5	obj	_	_
+5	koʻkragi	koʻkrak	NOUN	N	_	7	obl	_	_
+6	bilan	bilan	ADP	R	_	5	case	_	_
+7	turtib	turt	VERB	V	_	12	advcl	_	_
+8	,	,	PUNCT	Y	_	7	punct	_	_
+9	uning	u	PRON	P	Case=Gen|Number=Sing|Person=3|PronType=Prs	10	nmod:poss	_	_
+10	ostida	ost	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	11	obj	_	_
+11	bemalol	bemalol	ADV	D	_	12	obj	_	_
+12	harakatlanayapti	harakatlan	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s378
+# text = uning oyoq izlari yumshoqqina sohil ustiga gul boʻlib chekilardi .
+1	uning	u	PRON	P	Case=Gen|Number=Sing|Person=3|PronType=Prs	3	nmod:poss	_	_
+2	oyoq	oyoq	NOUN	N	Case=Nom	3	amod	_	_
+3	izlari	iz	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	4	amod	_	_
+4	yumshoqqina	yumshoq	NOUN	N	_	6	nmod	_	_
+5	sohil	sohil	NOUN	N	Case=Nom	6	amod	_	_
+6	ustiga	ust	NOUN	N	_	8	obj	_	_
+7	gul	gul	NOUN	N	Case=Nom	8	compound	_	_
+8	boʻlib	boʻl	AUX	V	_	9	xcomp	_	_
+9	chekilardi	chek	VERB	V	_	0	root	_	_
+10	.	.	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s382
+# text = lekin, oʻn yetti yoshda yetganda kishilar meni barakalla; ofarin; pahlavon, botir yurakli san! olgʻa; pahlavon; deb maqtashadigan boʻldi.
+1	lekin	lekin	CCONJ	C	_	6	cc	_	SpaceAfter=No
+2	,	,	PUNCT	Y	_	1	punct	_	_
+3	oʻn	oʻn	NUM	M	NumType=Card	4	compound	_	_
+4	yetti	yetti	NUM	M	NumType=Card	5	nummod	_	_
+5	yoshda	yosh	NOUN	N	Case=Loc	6	obl	_	_
+6	yetganda	yet	VERB	V	VerbForm=Conv	7	nmod:poss	_	_
+7	kishilar	kishi	NOUN	N	Case=Nom|Number=Plur	9	nsubj	_	_
+8	meni	men	PRON	P	Case=Acc|Person=1|PronType=Prs	9	obj	_	_
+9	barakalla	barakalla	INTJ	E	_	13	amod	_	SpaceAfter=No
+10	;	;	PUNCT	Y	_	9	punct	_	_
+11	ofarin	ofarin	INTJ	E	_	13	compound	_	SpaceAfter=No
+12	;	;	PUNCT	Y	_	11	punct	_	_
+13	pahlavon	pahlavon	NOUN	N	Case=Nom	17	obj	_	SpaceAfter=No
+14	,	,	PUNCT	Y	_	17	punct	_	_
+15	botir	botir	ADJ	A	_	17	obj	_	_
+16	yurakli	yurakli	ADJ	A	_	17	advmod	_	_
+17	san	san	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	19	advcl	_	SpaceAfter=No
+18	!	!	PUNCT	Y	_	17	punct	_	_
+19	olgʻa	olgʻa	INTJ	E	_	23	obj	_	SpaceAfter=No
+20	;	;	PUNCT	Y	_	19	punct	_	_
+21	pahlavon	pahlavon	NOUN	N	Case=Nom	23	compound	_	SpaceAfter=No
+22	;	;	PUNCT	Y	_	21	punct	_	_
+23	deb	deb	SCONJ	C	_	24	advcl	_	_
+24	maqtashadigan	maqta	VERB	V	Tense=Pres|VerbForm=Part	25	advcl	_	_
+25	boʻldi	boʻl	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No
+26	.	.	PUNCT	Y	_	25	punct	_	_
+
+# sent_id = s383
+# text = oqar suvdek oʻtayotgan umrimga pushaymon qilmaydigan , hatto qancha yugursam kishilar meni shuncha maqtaydiganga oʻxshaydi , deb oʻylab qoldim .
+1	oqar	oq	VERB	P	_	2	amod	_	_
+2	suvdek	suv	NOUN	N	_	3	obj	_	_
+3	oʻtayotgan	oʻt	VERB	V	_	6	advcl	_	_
+4	umrimga	umr	NOUN	N	_	6	obl	_	_
+5	pushaymon	pushaymon	NOUN	N	Case=Nom	6	compound	_	_
+6	qilmaydigan	qil	VERB	V	_	17	advcl	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	hatto	hatto	CCONJ	C	_	15	cc	_	_
+9	qancha	qancha	DET	P	PronType=Int	10	obj	_	_
+10	yugursam	yugur	VERB	V	Mood=Cnd|Number=Sing|Person=1|VerbForm=Conv	15	nsubj	_	_
+11	kishilar	kishi	NOUN	N	_	15	nsubj	_	_
+12	meni	men	PRON	P	PronType=Prs	15	obj	_	_
+13	shuncha	shunch	NOUN	N	_	15	advmod	_	_
+14	maqtaydiganga	maqta	VERB	V	_	15	nsubj	_	_
+15	oʻxshaydi	oʻxsha	VERB	V	_	6	conj	_	_
+16	,	,	PUNCT	Y	_	15	punct	_	_
+17	deb	de	VERB	V	Aspect=Perf|VerbForm=Conv	18	advcl	_	_
+18	oʻylab	oʻyla	VERB	V	Aspect=Perf|VerbForm=Conv	19	advcl	_	_
+19	qoldim	qol	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+20	.	.	PUNCT	Y	_	19	punct	_	_
+
+# sent_id = s387
+# text = men bor kuchim bilan ishladim.
+1	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	2	nsubj	_	_
+2	bor	bor	ADJ	A	_	3	nmod	_	_
+3	kuchim	kuch	NOUN	N	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=1	5	obl	_	_
+4	bilan	bilan	ADP	ADP	_	3	case	_	_
+5	ishladim	ishla	VERB	V	Aspect=Perf|Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s397
+# text = men koʻnglimdagi tahlikani oxiri bosib oldim ;
+1	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+2	koʻnglimdagi	koʻngil	NOUN	N	_	3	amod	_	_
+3	tahlikani	tahlika	NOUN	N	Case=Acc	5	obj	_	_
+4	oxiri	oxir	NOUN	D	Case=Nom	5	obj	_	_
+5	bosib	bos	VERB	V	VerbForm=Conv	6	compound	_	_
+6	oldim	ol	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	0	root	_	_
+7	;	;	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s398
+# text = < < nechi yoshga kirdingiz deysiz ? oʻzingizga ham boqing , mana men bu vaqtda ishlayotibmanku .
+1	<	<	PUNCT	Y	_	6	punct	_	_
+2	<	<	PUNCT	Y	_	6	punct	_	_
+3	nechi	nechi	PRON	P	PronType=Int	4	det	_	_
+4	yoshga	yosh	VERB	N	Case=Dat	5	obl	_	_
+5	kirdingiz	kir	VERB	V	Mood=Ind|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	6	ccomp	_	_
+6	deysiz	de	VERB	T	Aspect=Hab|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin	10	advcl	_	_
+7	?	?	PUNCT	Y	_	6	punct	_	_
+8	oʻzingizga	oʻz	PRON	P	Case=Nom|PronType=Prs|Reflex=Yes	10	nsubj	_	_
+9	ham	ham	VERB	V	Aspect=Perf|VerbForm=Inf	10	advmod	_	_
+10	boqing	boq	VERB	V	_	16	parataxis	_	_
+11	,	,	PUNCT	Y	_	10	punct	_	_
+12	mana	mana	PRON	P	PronType=Dem	13	mark	_	_
+13	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	16	nsubj	_	_
+14	bu	bu	DET	DET	PronType=Dem	15	det	_	_
+15	vaqtda	vaqt	NOUN	N	Case=Loc	16	obl	_	_
+16	ishlayotibmanku	ishla	VERB	V	_	0	root	_	_
+17	.	.	PUNCT	Y	_	16	punct	_	_
+
+# sent_id = s408
+# text = daraxtning eng yuqori shoxlariga tushib turgan quyoshning oxirgi nurlari xiralashdi .
+1	daraxtning	daraxt	NOUN	N	Case=Gen	4	amod	_	_
+2	eng	eng	ADV	N	_	4	obl	_	_
+3	yuqori	yuqori	ADJ	A	_	4	amod	_	_
+4	shoxlariga	shox	NOUN	N	_	5	obj	_	_
+5	tushib	tush	VERB	V	Aspect=Perf|VerbForm=Conv	6	advcl	_	_
+6	turgan	tur	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	8	acl	_	_
+7	quyoshning	quyosh	NOUN	N	Case=Gen	8	amod	_	_
+8	oxirgi	oxirgi	NOUN	N	Case=Nom	10	nsubj	_	_
+9	nurlari	nur	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	10	obl	_	_
+10	xiralashdi	xiralash	VERB	V	_	0	root	_	_
+11	.	.	PUNCT	Y	_	10	punct	_	_
+
+# sent_id = s409
+# text = rassom qalamini tashlab qoʻydi .
+1	rassom	rassom	NOUN	N	Case=Nom	2	amod	_	_
+2	qalamini	qalam	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	3	obj	_	_
+3	tashlab	tashla	VERB	V	_	4	xcomp	_	_
+4	qoʻydi	qoʻy	VERB	V	_	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s413
+# text = ozroq vaqt boʻlsa yetadi .
+1	ozroq	oz	ADJ	A	_	2	amod	_	_
+2	vaqt	vaqt	NOUN	N	Case=Nom	4	nsubj	_	_
+3	boʻlsa	boʻl	VERB	V	Mood=Cnd|Number=Plur|Person=3|VerbForm=Conv	4	advcl	_	_
+4	yetadi	yet	VERB	V	_	0	root	_	_
+5	.	y.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s415
+# text = < < albatta kelolmaydi .
+1	<	<	PUNCT	Y	_	4	punct	_	_
+2	<	<	PUNCT	Y	_	4	punct	_	_
+3	albatta	albatta	ADV	T	_	4	advmod	_	_
+4	kelolmaydi	kel	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s419
+# text = < < albatta ! Agar bir odam oʻtib ketgan shundoq paytlarni xotirasida saqlayolmasa uni odam deb boʻlmaydi ?
+1	<	<	PUNCT	Y	_	17	punct	_	_
+2	<	<	PUNCT	Y	_	17	punct	_	_
+3	albatta	albatta	ADV	T	_	17	discourse	_	_
+4	!	!	PUNCT	N	_	3	punct	_	_
+5	Agar	Agar	SCONJ	C	_	17	nsubj	_	_
+6	bir	bir	NUM	M	_	7	nummod	_	_
+7	odam	odam	NOUN	N	Case=Nom	8	nsubj	_	_
+8	oʻtib	oʻtib	VERB	V	Aspect=Perf|VerbForm=Conv	12	advcl	_	_
+9	ketgan	ket	NOUN	N	_	10	acl	_	_
+10	shundoq	shu	ADV	P	_	12	advmod	_	_
+11	paytlarni	payt	NOUN	V	Case=Acc|Number=Plur	12	obj	_	_
+12	xotirasida	xotira	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	17	advcl	_	_
+13	saqlayolmasa	saqla	NOUN	N	_	17	advmod	_	_
+14	uni	u	PRON	P	Case=Acc|Number=Sing|Person=3|PronType=Prs	16	obj	_	_
+15	odam	odam	NOUN	N	Case=Nom	16	compound	_	_
+16	deb	de	VERB	V	_	17	advcl	_	_
+17	boʻlmaydi	boʻl	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Pres|VerbForm=Fin	0	root	_	_
+18	?	?	PUNCT	Y	_	17	punct	_	_
+
+# sent_id = s422
+# text = < < men oʻz orzuyim boʻyicha yashayman , > > dedi biri .
+1	<	<	PUNCT	Y	_	7	punct	_	_
+2	<	<	PUNCT	Y	_	7	punct	_	_
+3	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	7	nsubj	_	_
+4	oʻz	oʻz	NOUN	N	_	5	det	_	_
+5	orzuyim	orzu	NOUN	N	_	7	obl	_	_
+6	boʻyicha	boʻyicha	ADP	R	_	5	case	_	_
+7	yashayman	yasha	VERB	V	_	11	ccomp	_	_
+8	,	,	PUNCT	Y	_	7	punct	_	_
+9	>	>	PUNCT	Y	_	7	punct	_	_
+10	>	>	PUNCT	Y	_	7	punct	_	_
+11	dedi	de	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+12	biri	bir	NUM	M	Case=Nom|Number[psor]=Plur,Sing|NumType=Ord|Person[psor]=3	11	nsubj	_	_
+13	.	.	PUNCT	Y	_	11	punct	_	_
+
+# sent_id = s432
+# text = ular oʻzlarining yoqimli ovozlari bilan ikki tup qari qayinning koʻngil sirlarini izhorlamoqda .
+1	ular	u	PRON	P	Case=Nom|Number=Plur|Person=3|PronType=Prs	12	nsubj	_	_
+2	oʻzlarining	oʻz	PRON	P	PronType=Prs|Reflex=Yes	4	amod	_	_
+3	yoqimli	yoqimli	ADJ	A	_	4	amod	_	_
+4	ovozlari	ovoz	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	12	obl	_	_
+5	bilan	bilan	ADP	R	_	4	case	_	_
+6	ikki	ikki	NUM	M	_	7	nummod	_	_
+7	tup	tup	NOUN	Q	Case=Nom	9	amod	_	_
+8	qari	qari	ADJ	A	Number[psor]=Plur,Sing|Person[psor]=3	9	amod	_	_
+9	qayinning	qayin	NOUN	N	Case=Gen	12	obj	_	_
+10	koʻngil	koʻngil	NOUN	N	Case=Nom	11	nmod:poss	_	_
+11	sirlarini	sir	NOUN	N	Case=Acc|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	12	obj	_	_
+12	izhorlamoqda	izhorla	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s434
+# text = chunki , ularning umri foydasiz ketmadi .
+1	chunki	chunki	SCONJ	C	_	6	cc	_	_
+2	,	,	PUNCT	Y	_	1	punct	_	_
+3	ularning	u	PRON	P	Case=Gen|Number=Plur|Person=3|PronType=Prs	4	nmod:poss	_	_
+4	umri	umr	NOUN	N	_	5	obj	_	_
+5	foydasiz	foydasiz	ADJ	A	_	6	xcomp	_	_
+6	ketmadi	ket	VERB	V	Mood=Ind|Number=Sing|Person=3|Polarity=Neg|Tense=Past|VerbForm=Fin	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s435
+# text = ularning qoʻynida qush uyalari bor .
+1	ularning	u	PRON	P	Case=Gen|Number=Plur|Person=3|PronType=Prs	2	nmod:poss	_	_
+2	qoʻynida	qoʻyin	NOUN	N	_	3	amod	_	_
+3	qush	qush	NOUN	N	Case=Nom	4	nmod:poss	_	_
+4	uyalari	uy	NOUN	N	_	5	nsubj	_	_
+5	bor	bor	VERB	A	Mood=Imp|VerbForm=Fin	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s438
+# text = uning aytganlarini xalq qoʻllabdi .
+1	uning	u	PRON	P	Case=Gen|Number=Sing|Person=3|PronType=Prs	2	nmod:poss	_	_
+2	aytganlarini	ayt	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	3	obj	_	_
+3	xalq	xalq	NOUN	N	_	4	compound	_	_
+4	qoʻllabdi	qoʻlla	VERB	V	_	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s444
+# text = u tushdan burun soat oʻnda , 21 - asrdagi eng yangi dunyo kemasiga oʻtirib yoʻlga chiqmoqchi edi .
+1	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	16	nsubj	_	_
+2	tushdan	tush	NOUN	N	Case=Abl	3	obl	_	_
+3	burun	burun	NOUN	D	Case=Nom	4	amod	_	_
+4	soat	soat	NOUN	N	Case=Nom	16	obj	_	_
+5	oʻnda	oʻn	NUM	V	Case=Loc|NumType=Ord	16	obl	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+7	21	21	NUM	M	NumType=Ord	9	compound:redup	_	_
+8	-	-	PUNCT	Y	_	7	punct	_	_
+9	asrdagi	asr	NOUN	N	Case=Nom	13	amod	_	_
+10	eng	eng	ADV	D	Case=Nom	13	nmod	_	_
+11	yangi	yangi	ADJ	A	Number[psor]=Plur,Sing|Person[psor]=3	12	amod	_	_
+12	dunyo	dunyo	NOUN	N	Case=Nom	13	amod	_	_
+13	kemasiga	kema	NOUN	N	_	14	obj	_	_
+14	oʻtirib	oʻtir	VERB	V	Aspect=Perf|VerbForm=Conv	16	advcl	_	_
+15	yoʻlga	yoʻl	NOUN	N	Case=Dat	16	obl	_	_
+16	chiqmoqchi	chiq	VERB	V	_	0	root	_	_
+17	edi	edi	VERB	V	_	16	cop	_	_
+18	.	.	PUNCT	Y	_	16	punct	_	_
+
+# sent_id = s457
+# text = xoʻsh , buvi , sal turib koʻrishaylik ! - dedi odiljon ,
+1	xoʻsh	xoʻsh	INTJ	E	_	5	amod	_	_
+2	,	,	PUNCT	Y	_	1	punct	_	_
+3	buvi	buvi	NOUN	N	Case=Nom	1	conj	_	_
+4	,	,	PUNCT	Y	_	3	punct	_	_
+5	sal	sal	ADV	R	_	6	obj	_	_
+6	turib	tur	VERB	V	VerbForm=Conv	7	advcl	_	_
+7	koʻrishaylik	koʻr	VERB	V	Mood=Imp|Number=Plur|Person=1|VerbForm=Fin	10	ccomp	_	_
+8	!	!	PUNCT	Y	_	7	punct	_	_
+9	-	-	PUNCT	Y	_	7	punct	_	_
+10	dedi	de	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+11	odiljon	odiljon	PROPN	N	Case=Nom	10	nsubj	_	_
+12	,	,	PUNCT	Y	_	10	punct	_	_
+
+# sent_id = s461
+# text = tushdan keyin soat ikkida olgani boraman . . .
+1	tushdan	tush	NOUN	N	Case=Abl	6	nsubj	_	_
+2	keyin	keyin	ADP	R	_	3	advmod	_	_
+3	soat	soat	NOUN	N	Case=Nom	4	amod	_	_
+4	ikkida	ikki	NUM	M	Case=Loc|NumType=Card	5	obj	_	_
+5	olgani	ol	VERB	V	VerbForm=Vnoun	6	xcomp	_	_
+6	boraman	bor	VERB	V	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
+7	.	.	PUNCT	Y	_	6	punct	_	_
+8	.	.	PUNCT	Y	_	6	punct	_	_
+9	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s467
+# text = keyin : tushim ekan - da dedi .
+1	keyin	keyin	NOUN	C	Case=Abl	7	nmod	_	_
+2	:	:	PUNCT	Y	_	1	punct	_	_
+3	tushim	tush	NOUN	N	Case=Nom|Number=Sing|Poss=Yes	6	compound:redup	_	_
+4	ekan	ekan	AUX	V	Mood=Ind|Tense=Pres	3	cop	_	_
+5	-	-	PUNCT	Y	_	3	punct	_	_
+6	da	da	PART	T	_	7	obj	_	_
+7	dedi	de	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+8	.	.	PUNCT	Y	_	7	punct	_	_
+
+# sent_id = s485
+# text = qaldirgʻoch degan mavsum qushi , u uzoqlarga uchib boroladigan boʻlsa , nimaga bu qaldirgʻochlarni poyezd bilan oborib qoʻymoqchi boʻlishgandi ?
+1	qaldirgʻoch	qaldirgʻoch	NOUN	N	Case=Nom	2	amod	_	_
+2	degan	de	VERB	V	Case=Nom|Tense=Past	4	acl	_	_
+3	mavsum	mavsum	NOUN	N	Case=Nom	4	nmod:poss	_	_
+4	qushi	qush	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	9	nsubj	_	_
+5	,	,	PUNCT	Y	_	4	punct	_	_
+6	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	9	nsubj	_	_
+7	uzoqlarga	uzoq	NOUN	A	Case=Dat|Number=Plur	9	obl	_	_
+8	uchib	uch	VERB	V	Aspect=Perf|VerbForm=Conv	9	advcl	_	_
+9	boroladigan	bor	VERB	V	_	19	advcl	_	_
+10	boʻlsa	boʻl	AUX	V	Mood=Cnd|Number=Sing|Person=3	9	aux	_	_
+11	,	,	PUNCT	Y	_	10	punct	_	_
+12	nimaga	nima	PRON	P	PronType=Int	18	advmod	_	_
+13	bu	bu	PRON	P	Case=Nom|PronType=Dem	14	det	_	_
+14	qaldirgʻochlarni	qaldirgʻoch	NOUN	N	Case=Acc|Number=Plur	17	obj	_	_
+15	poyezd	poyezd	NOUN	N	Case=Nom	17	obl	_	_
+16	bilan	bilan	ADP	R	_	15	case	_	_
+17	oborib	obor	VERB	V	_	18	obj	_	_
+18	qoʻymoqchi	qoʻy	VERB	V	Mood=Des|VerbForm=Vnoun	19	obj	_	_
+19	boʻlishgandi	boʻl	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+20	?	?	PUNCT	Y	_	19	punct	_	_
+
+# sent_id = s487
+# text = shu yili bahorda minglab - millionlab qaldirgʻochlar janubdan shimolga qaytib kelayotganda , shvetsariya chegarasi ichida halokatga yoʻliqdi .
+1	shu	shu	PRON	P	Case=Nom|PronType=Dem	2	det	_	_
+2	yili	yil	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	3	amod	_	_
+3	bahorda	bahor	NOUN	N	Case=Loc	4	obl	_	_
+4	minglab	minglab	NUM	M	_	11	advcl	_	_
+5	-	-	PUNCT	Y	_	4	punct	_	_
+6	millionlab	millionlab	NUM	M	_	11	advmod	_	_
+7	qaldirgʻochlar	qaldirgʻoch	NOUN	N	Case=Nom|Number=Plur	11	nsubj	_	_
+8	janubdan	janub	NOUN	N	_	9	amod	_	_
+9	shimolga	shimol	NOUN	N	Case=Dat	10	obj	_	_
+10	qaytib	qayt	VERB	V	Aspect=Perf|VerbForm=Conv	11	advcl	_	_
+11	kelayotganda	kel	VERB	V	_	14	acl	_	_
+12	,	,	PUNCT	Y	_	11	punct	_	_
+13	shvetsariya	shvetsariya	NOUN	N	_	14	nmod:poss	_	_
+14	chegarasi	chegara	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	17	nsubj	_	_
+15	ichida	ich	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	16	nmod	_	_
+16	halokatga	halokat	NOUN	N	_	17	obl	_	_
+17	yoʻliqdi	yoʻliq	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+18	.	.	PUNCT	Y	_	17	punct	_	_
+
+# sent_id = s496
+# text = ular oppoq qor qoplagan togʻ va qiya tosh oraliqlaridan qaldirgʻochlarni izladi .
+1	ular	u	PRON	P	Case=Nom|Number=Plur|Person=3|PronType=Prs	4	nsubj	_	_
+2	oppoq	oppoq	ADJ	A	_	3	amod	_	_
+3	qor	qor	NOUN	N	Case=Nom	4	obj	_	_
+4	qoplagan	qopla	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	11	advcl	_	_
+5	togʻ	togʻ	NOUN	N	Case=Nom	11	nsubj	_	_
+6	va	va	CCONJ	C	_	7	cc	_	_
+7	qiya	qiya	NOUN	D	Case=Nom	5	conj	_	_
+8	tosh	tosh	NOUN	N	Case=Nom	9	amod	_	_
+9	oraliqlaridan	oraliq	NOUN	N	_	10	nmod:poss	_	_
+10	qaldirgʻochlarni	qaldirgʻoch	NOUN	N	Case=Acc|Number=Plur	11	obj	_	_
+11	izladi	izla	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+12	.	.	PUNCT	Y	_	11	punct	_	_
+
+# sent_id = s503
+# text = oldin bir togʻ jilgʻasida toleyi chiroyli bir shahar boʻlgan ekan .
+1	oldin	oldin	NOUN	D	Case=Nom	5	nmod:poss	_	_
+2	bir	bir	DET	M	PronType=Ind	3	nummod	_	_
+3	togʻ	togʻ	NOUN	N	Case=Nom	4	nmod	_	_
+4	jilgʻasida	jilgʻa	NOUN	N	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	5	nmod:poss	_	_
+5	toleyi	tole	ADV	D	_	9	nsubj	_	_
+6	chiroyli	chiroyli	ADJ	A	_	8	amod	_	_
+7	bir	bir	NUM	M	_	8	nummod	_	_
+8	shahar	shahar	NOUN	N	Case=Nom	9	obj	_	_
+9	boʻlgan	boʻl	VERB	V	_	0	root	_	_
+10	ekan	ekan	AUX	V	_	9	cop	_	_
+11	.	.	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s514
+# text = dov - daraxtlar qator – qator uylarga , xilma - xil jihozlarga , uy buyumlariga aylanibdi .
+1	dov	dov	ADV	D	_	3	compound:redup	_	_
+2	-	-	PUNCT	Y	_	1	punct	_	_
+3	daraxtlar	daraxt	NOUN	N	_	7	nsubj	_	_
+4	qator	qator	NOUN	N	Case=Nom	6	compound:redup	_	_
+5	–	–	PUNCT	V	_	4	punct	_	_
+6	qator	qator	NOUN	N	Case=Nom	7	amod	_	_
+7	uylarga	uy	NOUN	V	Case=Dat|Number=Plur	16	advcl	_	_
+8	,	,	PUNCT	Y	_	7	punct	_	_
+9	xilma	xil	NOUN	N	Case=Nom	11	compound:redup	_	_
+10	-	-	PUNCT	Y	_	9	punct	_	_
+11	xil	xil	NOUN	N	Case=Nom	12	nsubj	_	_
+12	jihozlarga	jihoz	NOUN	N	Case=Dat|Number=Plur	15	amod	_	_
+13	,	,	PUNCT	Y	_	15	punct	_	_
+14	uy	uy	NOUN	N	Case=Nom	15	nmod:poss	_	_
+15	buyumlariga	buyum	NOUN	N	_	16	obl	_	_
+16	aylanibdi	aylan	VERB	V	_	0	root	_	_
+17	.	.	PUNCT	Y	_	16	punct	_	_
+
+# sent_id = s516
+# text = shu bilan , barcha oilalar oʻtkir boltalariga ishonib kunlarini shu taxlitda oʻtkazibdi .
+1	shu	shu	PRON	P	Case=Gen|PronType=Dem	5	det	_	_
+2	bilan	bilan	ADP	R	_	1	fixed	_	_
+3	,	,	PUNCT	Y	_	1	punct	_	_
+4	barcha	barcha	DET	P	PronType=Tot	5	det	_	_
+5	oilalar	oila	NOUN	N	_	12	nsubj	_	_
+6	oʻtkir	oʻtkir	ADJ	A	_	7	amod	_	_
+7	boltalariga	bolta	NOUN	N	Case=Dat|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	8	obj	_	_
+8	ishonib	ishon	VERB	V	_	9	acl	_	_
+9	kunlarini	kun	NOUN	N	Case=Acc|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	10	obj	_	_
+10	shu	shu	ADJ	A	_	11	det	_	_
+11	taxlitda	taxlit	ADV	V	_	12	obl	_	_
+12	oʻtkazibdi	oʻt	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s521
+# text = bolta bilan barpo qilingan narsalar , hatto ana shu oʻtkir boltalarda gʻoyib boʻlibdi .
+1	bolta	bolta	NOUN	N	Case=Nom	4	obl	_	_
+2	bilan	bilan	ADP	R	_	1	case	_	_
+3	barpo	barpo	NOUN	N	Case=Nom	4	compound	_	_
+4	qilingan	qil	VERB	V	Tense=Past|VerbForm=Part|Voice=Pass	5	acl	_	_
+5	narsalar	narsa	NOUN	N	Case=Nom|Number=Plur	0	root	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+7	hatto	hatto	ADV	R	_	13	cc	_	_
+8	ana	ana	ADV	R	_	13	nsubj	_	_
+9	shu	shu	DET	P	PronType=Dem	10	det	_	_
+10	oʻtkir	oʻtkir	ADJ	A	_	11	amod	_	_
+11	boltalarda	bolta	NOUN	N	Case=Loc|Number=Plur	13	obl	_	_
+12	gʻoyib	gʻoyib	ADJ	A	_	13	compound	_	_
+13	boʻlibdi	boʻl	AUX	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	5	conj	_	_
+14	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s524
+# text = oʻzi uy yonidaki shoxda oʻtirarkan .
+1	oʻzi	oʻz	PRON	P	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3|PronType=Prs|Reflex=Yes	5	nsubj	_	_
+2	uy	uy	NOUN	N	Case=Nom	3	amod	_	_
+3	yonidaki	yon	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	4	nmod:poss	_	_
+4	shoxda	shox	NOUN	N	Case=Nom	5	obj	_	_
+5	oʻtirarkan	oʻtir	VERB	V	_	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s525
+# text = olma tekis barg chiqaribdi .
+1	olma	olma	NOUN	N	_	2	amod	_	_
+2	tekis	tekis	ADJ	A	_	3	amod	_	_
+3	barg	barg	VERB	N	_	4	obj	_	_
+4	chiqaribdi	chiq	VERB	V	_	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s528
+# text = - ona , men yey , men yeyman !
+1	-	-	PUNCT	Y	_	8	punct	_	_
+2	ona	ona	NOUN	N	Case=Nom	8	vocative	_	_
+3	,	,	PUNCT	Y	_	2	punct	_	_
+4	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+5	yey	ye	VERB	V	_	8	advcl	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+7	men	men	PRON	P	Case=Nom|Number=Sing|Person=1|PronType=Prs	8	nsubj	_	_
+8	yeyman	ye	VERB	V	_	0	root	_	_
+9	!	!	PUNCT	Y	_	8	punct	_	_
+
+# sent_id = s535
+# text = u yeb qusib chiqargan yaproqlarni oʻraydi - da , oʻzi ichiga yashirinib olib , barg oʻtlarini yeydi , - debdi .
+1	u	u	PRON	P	Case=Nom|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+2	yeb	ye	NOUN	N	Case=Nom	3	obj	_	_
+3	qusib	qus	NOUN	N	_	4	advcl	_	_
+4	chiqargan	chiq	ADJ	A	_	5	acl	_	_
+5	yaproqlarni	yaproq	NOUN	N	_	6	obj	_	_
+6	oʻraydi	oʻra	VERB	V	_	13	advcl	_	_
+7	-	-	PUNCT	Y	_	8	punct	_	_
+8	da	da	PART	T	_	6	mark	_	_
+9	,	,	PUNCT	Y	_	8	punct	_	_
+10	oʻzi	oʻz	PRON	P	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3|PronType=Prs|Reflex=Yes	13	nsubj	_	_
+11	ichiga	ich	ADP	N	_	12	obj	_	_
+12	yashirinib	yashir	VERB	V	Aspect=Perf|VerbForm=Conv	13	xcomp	_	_
+13	olib	ol	VERB	V	Aspect=Perf|VerbForm=Conv	17	advcl	_	_
+14	,	,	PUNCT	Y	_	13	punct	_	_
+15	barg	barg	VERB	N	_	16	amod	_	_
+16	oʻtlarini	oʻt	NOUN	N	Case=Acc|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	17	obj	_	_
+17	yeydi	ye	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	20	ccomp	_	_
+18	,	,	PUNCT	Y	_	17	punct	_	_
+19	-	-	PUNCT	Y	_	17	punct	_	_
+20	debdi	de	VERB	V	_	0	root	_	_
+21	.	.	PUNCT	Y	_	20	punct	_	_
+
+# sent_id = s538
+# text = boyoʻgʻlining bolalari hayron boʻlishib chirqirishibdi :
+1	boyoʻgʻlining	boyoʻgʻli	NOUN	N	_	2	amod	_	_
+2	bolalari	bola	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	4	nsubj	_	_
+3	hayron	hayron	NOUN	N	_	4	obj	_	_
+4	boʻlishib	boʻl	VERB	V	_	5	advcl	_	_
+5	chirqirishibdi	chirqir	VERB	V	_	0	root	_	_
+6	:	:	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s543
+# text = bu maxsus meva shinnisini yeydi .
+1	bu	bu	PRON	P	Case=Nom|PronType=Dem	2	det	_	_
+2	maxsus	maxsus	ADJ	A	_	3	amod	_	_
+3	meva	meva	NOUN	N	_	5	obj	_	_
+4	shinnisini	shinni	NOUN	N	Case=Acc|Number[psor]=Plur,Sing|Person[psor]=3	5	obj	_	_
+5	yeydi	ye	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s544
+# text = sariq qoʻngʻiz yomonlikda uchiga chiqqan narsa , - debdi - da , yana bir sariq qoʻngʻizni tishlaganicha bolalarining yoniga uchib ketibdi .
+1	sariq	sariq	ADJ	A	_	2	amod	_	_
+2	qoʻngʻiz	qoʻngʻiz	NOUN	N	Case=Nom	3	nmod	_	_
+3	yomonlikda	yomonlik	NOUN	N	Case=Loc	5	obj	_	_
+4	uchiga	uch	NOUN	N	Case=Dat	5	obj	_	_
+5	chiqqan	chiq	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	21	advcl	_	_
+6	narsa	narsa	NOUN	N	Case=Nom	5	case	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	-	-	PUNCT	Y	_	6	punct	_	_
+9	debdi	de	VERB	V	_	11	compound:redup	_	_
+10	-	-	PUNCT	Y	_	9	punct	_	_
+11	da	da	PART	T	_	21	mark	_	_
+12	,	,	PUNCT	Y	_	11	punct	_	_
+13	yana	yana	ADV	D	_	21	advmod	_	_
+14	bir	bir	NUM	M	NumType=Ord	15	nummod	_	_
+15	sariq	sariq	ADJ	A	_	16	amod	_	_
+16	qoʻngʻizni	qoʻngʻiz	NOUN	N	Case=Acc	19	amod	_	_
+17	tishlaganicha	tishla	NOUN	N	_	18	amod	_	_
+18	bolalarining	bola	NOUN	N	Case=Gen|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	19	amod	_	_
+19	yoniga	yon	NOUN	N	_	20	obj	_	_
+20	uchib	uch	VERB	V	Aspect=Perf|VerbForm=Inf	21	advcl	_	_
+21	ketibdi	ket	VERB	V	_	0	root	_	_
+22	.	.	PUNCT	Y	_	21	punct	_	_
+
+# sent_id = s551
+# text = siz « yetti oʻlchab bir kes » , « yaxshi chora ishning yarmi » , « savob qilsang savatda suv toʻxtaydi » degan maqollarni tushunib olganmisiz ?
+1	siz	siz	PRON	P	Case=Nom|Number=Plur|Person=2|PronType=Prs	6	nsubj	_	_
+2	«	«	PUNCT	Y	_	6	punct	_	_
+3	yetti	yetti	NUM	M	Case=Nom|NumType=Card	4	obl	_	_
+4	oʻlchab	oʻlcha	VERB	V	VerbForm=Conv	6	advcl	_	_
+5	bir	bir	NUM	M	Case=Nom|NumType=Card	6	obl	_	_
+6	kes	kes	VERB	V	Mood=Imp|VerbForm=Fin	26	parataxis	_	_
+7	»	»	PUNCT	Y	_	6	punct	_	_
+8	,	,	PUNCT	Y	_	6	punct	_	_
+9	«	«	PUNCT	Y	_	13	punct	_	_
+10	yaxshi	yaxshi	ADJ	A	_	11	amod	_	_
+11	chora	chora	NOUN	N	Case=Nom	12	amod	_	_
+12	ishning	ish	NOUN	N	Case=Gen	13	nsubj	_	_
+13	yarmi	yarim	NOUN	N	Case=Nom	26	obj	_	_
+14	»	»	PUNCT	Y	_	13	punct	_	_
+15	,	,	PUNCT	Y	_	13	punct	_	_
+16	«	«	PUNCT	Y	_	26	punct	_	_
+17	savob	savob	NOUN	N	Case=Nom	19	amod	_	_
+18	qilsang	qil	VERB	V	Mood=Cnd|Number=Sing|Person=2|VerbForm=Conv	19	amod	_	_
+19	savatda	savat	NOUN	N	Case=Loc	21	obl	_	_
+20	suv	suv	NOUN	N	Case=Nom	21	obj	_	_
+21	toʻxtaydi	toʻxta	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	23	ccomp	_	_
+22	»	»	PUNCT	Y	_	21	punct	_	_
+23	degan	de	VERB	V	Tense=Past|VerbForm=Part	24	acl	_	_
+24	maqollarni	maqol	NOUN	N	Case=Acc|Number=Plur	25	obj	_	_
+25	tushunib	tushun	VERB	V	VerbForm=Conv	26	obj	_	_
+26	olganmisiz	ol	VERB	V	Mood=Int|Number=Plur|Person=2|Tense=Past|VerbForm=Fin	0	root	_	_
+27	?	?	PUNCT	Y	_	26	punct	_	_
+
+# sent_id = s561
+# text = kesib boʻlib qarasa , yogʻoch qisqa boʻlib qolibdi .
+1	kesib	kes	VERB	V	VerbForm=Conv	2	obj	_	_
+2	boʻlib	boʻl	VERB	V	VerbForm=Conv	3	advcl	_	_
+3	qarasa	qara	VERB	V	Mood=Cnd|Person=3|VerbForm=Conv	8	advcl	_	_
+4	,	,	PUNCT	Y	_	3	punct	_	_
+5	yogʻoch	yogʻoch	NOUN	N	Case=Nom	8	nsubj	_	_
+6	qisqa	qisqa	ADJ	A	_	7	obj	_	_
+7	boʻlib	boʻl	VERB	V	VerbForm=Conv	8	advcl	_	_
+8	qolibdi	qol	VERB	V	Mood=Ind|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+9	.	.	PUNCT	Y	_	8	punct	_	_
+
+# sent_id = s564
+# text = bola endi uni ketmonga dasta qilmoqchi boʻlibdi .
+1	bola	bola	NOUN	N	Case=Nom	6	nsubj	_	_
+2	endi	endi	NOUN	D	Case=Nom	3	advmod	_	_
+3	uni	u	PRON	P	Case=Acc|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	ketmonga	ketmon	NOUN	N	Case=Dat	6	obl	_	_
+5	dasta	dasta	NOUN	N	Case=Nom	6	obj	_	_
+6	qilmoqchi	qil	VERB	V	VerbForm=Conv	0	root	_	_
+7	boʻlibdi	boʻl	VERB	V	Mood=Ind|Tense=Past|VerbForm=Fin	6	aux	_	_
+8	.	.	PUNCT	Y	_	6	punct	_	_
+
+# sent_id = s573
+# text = kunlarning birida chol ogʻir kasal boʻlib , toʻshakka mixlanib yotib qolibdi .
+1	kunlarning	kun	NOUN	N	Case=Gen|Number=Plur	3	nmod:poss	_	_
+2	birida	bir	NUM	NUM	Case=Loc|NumType=Card	3	amod	_	_
+3	chol	chol	NOUN	N	Case=Nom	6	nsubj	_	_
+4	ogʻir	ogʻir	ADJ	A	_	5	amod	_	_
+5	kasal	kasal	NOUN	N	Case=Nom	6	obj	_	_
+6	boʻlib	boʻl	VERB	V	Aspect=Perf|VerbForm=Conv	10	advcl	_	_
+7	,	,	PUNCT	PUNCT	_	10	punct	_	_
+8	toʻshakka	toʻshak	NOUN	N	Case=Dat	9	amod	_	_
+9	mixlanib	mixlan	VERB	VERB	Aspect=Perf|VerbForm=Conv	10	obj	_	Translit=tutup
+10	yotib	yot	VERB	VERB	Aspect=Perf|VerbForm=Conv	11	advcl	_	_
+11	qolibdi	qol	VERB	VERB	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+12	.	.	PUNCT	PUNCT	_	11	punct	_	_
+
+# sent_id = s576
+# text = - chelagimiz teshilib qolibdi ,
+1	-	-	PUNCT	Y	_	4	punct	_	_
+2	chelagimiz	chelak	NOUN	N	_	3	obj	_	_
+3	teshilib	tesh	VERB	V	_	4	xcomp	_	_
+4	qolibdi	qol	VERB	V	_	0	root	_	_
+5	,	,	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s585
+# text = - shogirdlari moʻtabar ustozni yoʻqlagani keldi , - dedi yigit darhol ,
+1	-	-	PUNCT	Y	_	6	punct	_	_
+2	shogirdlari	shogird	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	6	nsubj	_	_
+3	moʻtabar	moʻtabar	NOUN	N	_	4	amod	_	_
+4	ustozni	ustoz	NOUN	N	Case=Acc	5	amod	_	_
+5	yoʻqlagani	yoʻqla	NOUN	N	_	6	obj	_	_
+6	keldi	kel	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	9	ccomp	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	-	-	PUNCT	Y	_	6	punct	_	_
+9	dedi	de	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	0	root	_	_
+10	yigit	yigit	NOUN	N	_	9	nsubj	_	_
+11	darhol	darhol	ADV	D	_	9	nsubj	_	_
+12	,	,	PUNCT	Y	_	11	punct	_	_
+
+# sent_id = s587
+# text = - botir ekansiz - da , - deydi donishmand ,
+1	-	-	PUNCT	Y	_	3	punct	_	_
+2	botir	botir	NOUN	N	_	3	ccomp	_	_
+3	ekansiz	ekan	AUX	V	_	9	amod	_	_
+4	-	-	PUNCT	Y	_	5	punct	_	_
+5	da	da	PART	T	_	8	mark	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+7	-	-	PUNCT	Y	_	5	punct	_	_
+8	deydi	de	VERB	V	Aspect=Hab|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	9	amod	_	_
+9	donishmand	donishmand	NOUN	N	_	0	root	_	_
+10	,	,	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s594
+# text = siz bilimda kamolotga yetkan kishi ,
+1	siz	siz	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	nsubj	_	_
+2	bilimda	bilim	NOUN	N	_	3	amod	_	_
+3	kamolotga	kamolot	NOUN	N	Case=Dat	5	obl	_	_
+4	yetkan	yet	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	5	obj	_	_
+5	kishi	kishi	NOUN	N	Case=Nom	0	root	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s600
+# text = omonniso besh yoshga qadam qoʻydi .
+1	omonniso	omonniso	NOUN	N	_	5	nsubj	_	_
+2	besh	besh	NUM	M	_	3	amod	_	_
+3	yoshga	yosh	NOUN	N	Case=Dat	4	nmod	_	_
+4	qadam	qadam	NOUN	N	Case=Nom	5	obj	_	_
+5	qoʻydi	qoʻy	VERB	V	_	0	root	_	_
+6	.	.	PUNCT	Y	_	5	punct	_	_
+
+# sent_id = s604
+# text = gohi chogʻlarda , esida qolgan misralarni yarim - yorti holatta chuchuk tili bilan dadasiga kuyga solib aytardi.
+1	gohi	gohi	ADV	ADV	_	17	advmod	_	_
+2	chogʻlarda	chogʻ	NOUN	NOUN	Case=Loc|Number=Plur	17	nsubj	_	_
+3	,	,	PUNCT	PUNCT	_	2	punct	_	_
+4	esida	es	NOUN	NOUN	Case=Loc|Number[psor]=Sing|Person[psor]=3	5	compound	_	_
+5	qolgan	qol	VERB	VERB	Tense=Past|VerbForm=Part	6	acl	_	_
+6	misralarni	misra	NOUN	NOUN	Case=Acc|Number=Plur	9	obj	_	_
+7	yarim	yarim	ADJ	ADJ	_	9	compound	_	_
+8	-	-	PUNCT	PUNCT	_	7	punct	_	_
+9	yorti	yorti	ADJ	ADJ	_	17	advcl	_	_
+10	holatta	holat	NOUN	NOUN	Case=Loc	12	nmod:poss	_	_
+11	chuchuk	chuchuk	ADJ	ADJ	_	12	amod	_	_
+12	tili	til	NOUN	NOUN	Case=Nom|Number=Sing|Number[psor]=Sing|Person[psor]=3	17	obl	_	_
+13	bilan	bilan	ADP	ADP	_	12	case	_	_
+14	dadasiga	dada	NOUN	NOUN	Case=Dat|Number[psor]=Sing|Person[psor]=3	15	amod	_	_
+15	kuyga	kuy	NOUN	NOUN	Case=Dat	16	obj	_	_
+16	solib	sol	VERB	VERB	Aspect=Perf|VerbForm=Conv	17	xcomp	_	_
+17	aytardi	ayt	VERB	VERB	Aspect=Imp|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No
+18	.	.	PUNCT	PUNCT	_	17	punct	_	_
+
+# sent_id = s605
+# text = gohi chogʻlarda , boʻyidan katta sozlarni qoʻliga olib , turib tarang torlarni tortar , turib boʻsh torlarni taranglashtirardi .
+1	gohi	gohi	VERB	V	_	2	amod	_	_
+2	chogʻlarda	chogʻ	NOUN	N	Case=Loc|Number=Plur	8	obl	_	_
+3	,	,	PUNCT	Y	_	2	punct	_	_
+4	boʻyidan	boʻy	NOUN	N	Case=Abl|Number[psor]=Plur,Sing|Person[psor]=3	6	amod	_	_
+5	katta	katta	ADJ	A	_	6	amod	_	_
+6	sozlarni	soz	NOUN	N	Case=Acc|Number=Plur	8	obj	_	_
+7	qoʻliga	qoʻl	NOUN	N	Case=Dat|Number[psor]=Plur,Sing|Person[psor]=3	8	obl	_	_
+8	olib	ol	VERB	V	_	10	advcl	_	_
+9	,	,	PUNCT	Y	_	8	punct	_	_
+10	turib	tur	VERB	V	Aspect=Perf|VerbForm=Conv	13	advcl	_	_
+11	tarang	tarang	ADJ	A	_	12	amod	_	_
+12	torlarni	tor	NOUN	N	_	13	obj	_	_
+13	tortar	tort	VERB	V	_	15	advcl	_	_
+14	,	,	PUNCT	Y	_	13	punct	_	_
+15	turib	tur	VERB	V	Aspect=Perf|VerbForm=Conv	18	advcl	_	_
+16	boʻsh	boʻsh	ADJ	A	_	17	nmod	_	_
+17	torlarni	tor	NOUN	N	_	18	obj	_	_
+18	taranglashtirardi	tarangla	VERB	V	_	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s614
+# text = mirza mahmud bir oz oʻylangandan keyin , toʻrt misralik bir kuflet sheʼrni dona - dona qilib oʻqishni boshladi .
+1	mirza	mirza	PROPN	N	Case=Nom	2	nmod	_	_
+2	mahmud	mahmud	NOUN	N	_	5	nsubj	_	_
+3	bir	bir	NUM	M	Case=Nom|NumType=Ord	4	nummod	_	_
+4	oz	oz	ADJ	A	_	5	compound	_	_
+5	oʻylangandan	oʻyla	VERB	V	_	18	advcl	_	_
+6	keyin	keyin	NOUN	D	Case=Nom	12	amod	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	toʻrt	toʻrt	NUM	M	_	9	amod	_	_
+9	misralik	misralik	NOUN	N	_	6	nsubj	_	_
+10	bir	bir	NUM	M	_	11	nummod	_	_
+11	kuflet	kuflet	NOUN	N	_	12	amod	_	_
+12	sheʼrni	sheʼr	NOUN	N	Case=Acc	16	obj	_	_
+13	dona	dona	NOUN	N	_	15	compound:redup	_	_
+14	-	-	PUNCT	Y	_	13	punct	_	_
+15	dona	dona	NOUN	Q	Case=Nom	16	advmod	_	_
+16	qilib	qil	VERB	V	Aspect=Perf|VerbForm=Conv	18	advcl	_	_
+17	oʻqishni	oʻqi	NOUN	V	Case=Dat	18	obl	_	_
+18	boshladi	boshla	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s615
+# text = omonniso qamish qalamni siyohdonga botirib xush xatchilab chiroyli qilib yozishga kirishdi .
+1	omonniso	omonniso	NOUN	N	_	5	nsubj	_	_
+2	qamish	qamish	NOUN	N	Case=Nom	3	amod	_	_
+3	qalamni	qalam	NOUN	N	Case=Acc	4	amod	_	_
+4	siyohdonga	siyohdon	NOUN	N	_	5	obl	_	_
+5	botirib	bot	VERB	V	_	7	advcl	_	_
+6	xush	xush	ADJ	A	_	7	amod	_	_
+7	xatchilab	xatchila	NOUN	N	_	9	obj	_	_
+8	chiroyli	chiroyli	ADJ	A	_	9	obj	_	_
+9	qilib	qil	VERB	V	Aspect=Perf|VerbForm=Conv	11	advcl	_	_
+10	yozishga	yoz	VERB	V	_	11	obl	_	_
+11	kirishdi	kir	VERB	V	_	0	root	_	_
+12	.	.	PUNCT	Y	_	11	punct	_	_
+
+# sent_id = s620
+# text = diqqat qilib tinglash .
+1	diqqat	diqqat	NOUN	N	Case=Nom	2	obj	_	_
+2	qilib	qil	VERB	V	Aspect=Perf|VerbForm=Conv	3	advcl	_	_
+3	tinglash	tingla	VERB	V	_	0	root	_	_
+4	.	.	PUNCT	Y	_	3	punct	_	_
+
+# sent_id = s628
+# text = - rostdan yodlab boʻldingizmi , qizim ? - dedi mirza mahmud qiziga qarab ,
+1	-	-	PUNCT	Y	_	4	punct	_	_
+2	rostdan	rost	ADJ	A	_	4	obl	_	_
+3	yodlab	yodla	NOUN	N	_	4	compound	_	_
+4	boʻldingizmi	boʻl	VERB	V	Mood=Int|Number=Sing|Person=2|Tense=Past|VerbForm=Fin	6	acl	_	_
+5	,	,	PUNCT	Y	_	6	punct	_	_
+6	qizim	qiz	NOUN	N	_	9	ccomp	_	_
+7	?	?	PUNCT	Y	_	6	punct	_	_
+8	-	-	PUNCT	Y	_	6	punct	_	_
+9	dedi	de	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+10	mirza	mirza	PROPN	N	Case=Nom	11	nmod	_	_
+11	mahmud	mahmud	NOUN	N	_	9	nsubj	_	_
+12	qiziga	qiz	NOUN	N	Case=Dat|Number[psor]=Plur,Sing|Person[psor]=3	13	obj	_	_
+13	qarab	qara	VERB	V	Aspect=Perf|VerbForm=Conv	9	advcl	_	_
+14	,	,	PUNCT	Y	_	9	punct	_	_
+
+# sent_id = s629
+# text = - qani bir oʻqing bir tinglab koʻray .
+1	-	-	PUNCT	Y	_	7	punct	_	_
+2	qani	qani	PART	T	_	6	discourse	_	_
+3	bir	bir	NUM	M	Case=Nom|NumType=Ord	4	nummod	_	_
+4	oʻqing	oʻqi	NOUN	N	_	6	obj	_	_
+5	bir	bir	NUM	M	Case=Nom|NumType=Ord	6	compound	_	_
+6	tinglab	tingla	VERB	V	_	7	obj	_	_
+7	koʻray	koʻr	VERB	V	_	0	root	_	_
+8	.	.	PUNCT	Y	_	7	punct	_	_
+
+# sent_id = s641
+# text = bu payt , koʻzlaridan nur yogʻib turgan , kipriklari toʻkilib turgan bir bola shoxli hayvonlarning nomini aytib turdi .
+1	bu	bu	PRON	P	Case=Nom|PronType=Dem	2	det	_	_
+2	payt	payt	NOUN	N	Case=Loc	4	nmod	_	_
+3	,	,	PUNCT	Y	_	2	punct	_	_
+4	koʻzlaridan	koʻz	NOUN	N	Case=Abl|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	7	nsubj	_	_
+5	nur	nur	NOUN	N	Case=Nom	6	amod	_	_
+6	yogʻib	yogʻ	VERB	V	_	7	obl	_	_
+7	turgan	tur	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	11	advcl	_	_
+8	,	,	PUNCT	Y	_	7	punct	_	_
+9	kipriklari	kiprik	NOUN	N	Case=Nom|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	11	obl	_	_
+10	toʻkilib	toʻk	VERB	V	_	11	advcl	_	_
+11	turgan	tur	VERB	V	Case=Nom|Tense=Past	13	acl	_	_
+12	bir	bir	DET	M	PronType=Int	13	nummod	_	_
+13	bola	bola	NOUN	N	Case=Nom	16	nmod	_	_
+14	shoxli	shoxli	ADJ	A	_	15	amod	_	_
+15	hayvonlarning	hayvon	NOUN	N	Case=Gen|Number=Plur	16	nmod:poss	_	_
+16	nomini	nom	NOUN	N	Case=Acc	17	obj	_	_
+17	aytib	ayt	VERB	V	VerbForm=Conv	18	advcl	_	_
+18	turdi	tur	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s644
+# text = ular varqirishib joylaridan turib , yanglishib qolgan bobur ismli bolani tutib , oʻyinning qoidasi boʻyicha jazolashga harakat qilishdi .
+1	ular	u	PRON	P	Case=Nom|Number=Plur|Person=3|PronType=Prs	4	nsubj	_	_
+2	varqirishib	varqir	VERB	V	_	3	amod	_	_
+3	joylaridan	joy	NOUN	N	Case=Abl|Number=Plur|Number[psor]=Plur,Sing|Person[psor]=3	4	obl	_	_
+4	turib	tur	VERB	V	_	11	advcl	_	_
+5	,	,	PUNCT	Y	_	4	punct	_	_
+6	yanglishib	yanglish	NOUN	N	_	7	obl	_	_
+7	qolgan	qol	VERB	V	Case=Nom|Tense=Past|VerbForm=Part	8	acl	_	_
+8	bobur	bobur	NOUN	N	Case=Nom	11	nsubj	_	_
+9	ismli	ismli	ADJ	A	_	10	amod	_	_
+10	bolani	bola	NOUN	N	Case=Acc	11	obj	_	_
+11	tutib	tut	VERB	V	Aspect=Perf|VerbForm=Inf	18	advcl	_	_
+12	,	,	PUNCT	Y	_	11	punct	_	_
+13	oʻyinning	oʻyin	NOUN	A	Case=Gen	14	nmod:poss	_	_
+14	qoidasi	qoida	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	18	obl	_	_
+15	boʻyicha	boʻyicha	ADP	R	_	14	case	_	_
+16	jazolashga	jazola	VERB	V	_	17	amod	_	_
+17	harakat	harakat	NOUN	N	Case=Acc	18	obj	_	_
+18	qilishdi	qil	VERB	V	Mood=Ind|Number=Plur|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s645
+# text = aslida boburni ikki qoʻli va ikki oyogʻidan tutib daryoga tashlashga toʻgʻri keladi .
+1	aslida	asl	NOUN	D	Case=Loc|Number[psor]=Plur,Sing|Person[psor]=3	12	advmod	_	_
+2	boburni	bobur	NOUN	N	Case=Acc	3	nsubj	_	_
+3	ikki	ikki	NUM	M	_	4	amod	_	_
+4	qoʻli	qoʻl	NOUN	N	Case=Nom|Number[psor]=Plur,Sing|Person[psor]=3	12	advmod	_	_
+5	va	va	CCONJ	C	_	12	cc	_	_
+6	ikki	ikki	NUM	M	_	7	amod	_	_
+7	oyogʻidan	oyoq	NOUN	N	Case=Abl|Number[psor]=Plur,Sing|Person[psor]=3	8	obl	_	_
+8	tutib	tut	VERB	V	Aspect=Perf|VerbForm=Conv	12	advcl	_	_
+9	daryoga	daryo	NOUN	N	_	10	nmod:poss	_	_
+10	tashlashga	tashla	VERB	V	_	12	obj	_	_
+11	toʻgʻri	toʻgʻri	NOUN	A	Case=Nom	12	advmod	_	_
+12	keladi	kel	VERB	V	_	0	root	_	_
+13	.	.	PUNCT	Y	_	12	punct	_	_
+
+# sent_id = s649
+# text = bobur bir qancha marotaba qum kovlab , oxiri nihoyatda chiroyli chechakni tishlab oldi .
+1	bobur	bobur	NOUN	N	Case=Nom	4	amod	_	_
+2	bir	bir	NUM	M	_	3	nummod	_	_
+3	qancha	qancha	DET	P	PronType=Int	4	amod	_	_
+4	marotaba	marotaba	ADV	Q	_	6	obj	_	_
+5	qum	qum	NOUN	N	Case=Nom	6	obj	_	_
+6	kovlab	kovla	VERB	V	_	12	advcl	_	_
+7	,	,	PUNCT	Y	_	6	punct	_	_
+8	oxiri	oxir	NOUN	D	Case=Nom	11	amod	_	_
+9	nihoyatda	nihoyat	ADV	D	_	11	advmod	_	_
+10	chiroyli	chiroyli	ADJ	A	Case=Loc	11	amod	_	_
+11	chechakni	chechak	NOUN	N	Case=Acc	12	obj	_	_
+12	tishlab	tishla	VERB	V	_	13	obj	_	_
+13	oldi	ol	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+14	.	.	PUNCT	Y	_	13	punct	_	_
+
+# sent_id = s651
+# text = bu oʻyin bolalarning zehnini ochib , tasavvurini kuchaytirib , hayvonlar haqidagi fikrlashini , tabiat dunyosiga boʻlgan fikrlashini oshiradi .
+1	bu	bu	PRON	P	Case=Nom|PronType=Dem	2	det	_	_
+2	oʻyin	oʻyin	NOUN	N	Case=Nom	3	amod	_	_
+3	bolalarning	bola	NOUN	N	Case=Gen|Number=Plur	4	nmod:poss	_	_
+4	zehnini	zehn	NOUN	N	_	5	obj	_	_
+5	ochib	och	VERB	V	Aspect=Perf|VerbForm=Conv	8	advcl	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+7	tasavvurini	tasavvur	NOUN	N	_	8	obj	_	_
+8	kuchaytirib	kuchay	VERB	V	_	12	advcl	_	_
+9	,	,	PUNCT	Y	_	8	punct	_	_
+10	hayvonlar	hayvon	NOUN	N	Case=Nom|Number=Plur	11	amod	_	_
+11	haqidagi	haqida	ADP	R	_	12	obj	_	_
+12	fikrlashini	fikrla	NOUN	N	Case=Acc|Number[psor]=Sing|Person[psor]=3	18	advcl	_	_
+13	,	,	PUNCT	Y	_	12	punct	_	_
+14	tabiat	tabiat	NOUN	N	Case=Nom	15	nmod:poss	_	_
+15	dunyosiga	dunyo	NOUN	N	_	17	nmod	_	_
+16	boʻlgan	boʻl	VERB	V	Tense=Past|VerbForm=Part	17	acl	_	_
+17	fikrlashini	fikrla	NOUN	N	Case=Acc|Number[psor]=Sing|Person[psor]=3	18	obj	_	_
+18	oshiradi	osh	VERB	V	_	0	root	_	_
+19	.	.	PUNCT	Y	_	18	punct	_	_
+
+# sent_id = s653
+# text = bolalar oʻyinni davom etdi .
+1	bolalar	bola	NOUN	N	Case=Nom|Number=Plur	2	nmod:poss	_	_
+2	oʻyinni	oʻyin	NOUN	N	Case=Acc	3	amod	_	_
+3	davom	davom	NOUN	N	_	4	obj	_	_
+4	etdi	et	VERB	V	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+5	.	.	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s670
+# text = - bir tishi yoʻqmidi ?
+1	-	-	PUNCT	Y	_	4	punct	_	_
+2	bir	bir	NUM	M	_	3	nummod	_	_
+3	tishi	tish	ADJ	A	_	4	obj	_	_
+4	yoʻqmidi	yoʻq	ADJ	A	_	0	root	_	_
+5	?	?	PUNCT	Y	_	4	punct	_	_
+
+# sent_id = s675
+# text = tuyamni oʻgʻirlab sen yashirib qoʻyibsan ,
+1	tuyamni	tuya	NOUN	N	Case=Acc|Number[psor]=Sing|Person[psor]=1	2	amod	_	_
+2	oʻgʻirlab	oʻgʻirla	ADV	D	_	5	advcl	_	_
+3	sen	sen	PRON	P	Case=Nom|Number=Sing|Person=2|PronType=Prs	5	nsubj	_	_
+4	yashirib	yashir	VERB	V	Aspect=Perf|VerbForm=Inf	5	xcomp	_	_
+5	qoʻyibsan	qoʻy	VERB	V	_	0	root	_	_
+6	,	,	PUNCT	Y	_	5	punct	_	_
+

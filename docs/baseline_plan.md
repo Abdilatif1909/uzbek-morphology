@@ -1,8 +1,10 @@
 # Baseline va baholash rejasi
 
 Holat: Tier 1 baseline'lar 2026-11-20 da bajarildi. Tier 2/3 siyosati
-muzlatilgan. UDPipe 1 alohida venv'ga o'rnatilib, fold 1 pipeline sinovi
-o'tdi; CV hali boshlanmadi. Stanza va SuPar o'rnatilmagan va o'qitilmagan.
+muzlatilgan. UDPipe 1 alohida venv'ga o'rnatilib, pipeline sinovi va
+5-fold CV bajarildi. Stanza pinned commitda alohida venv'ga o'rnatilgan,
+ammo pipeline sinovi va CV hali bajarilmadi. SuPar o'rnatilmagan va
+o'qitilmagan.
 Ma'lumot: UD r2.19, [V4 manifest](../data/splits/v4/manifest.json);
 UzUDT train 483, test 197; UT 500 faqat alohida qo'shimcha test.
 `s117`, `s129`, `s130` va `s132` testdan chiqarilgan; `s110` va `s131`
@@ -14,8 +16,8 @@ Tier 2/3 siyosati foydalanuvchi tomonidan 2026-11-20 da tasdiqlanib
 muzlatildi: [tier23_policy.json](tier23_policy.json), SHA-256
 `bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
 Siyosatga muvofiq alohida venv, pipeline sinovlari va CV bajarilishi
-kerak; bu ishlar hali boshlanmagan. Yakuniy test alohida yozma tasdiq
-talab qiladi. Draft'dagi texnik asos va havolalar
+kerak. UDPipe bosqichi tugagan; Stanza va SuPar bosqichlari qolgan.
+Yakuniy test alohida yozma tasdiq talab qiladi. Draft'dagi texnik asos va havolalar
 [tier23_policy_draft.md](tier23_policy_draft.md) da saqlanadi.
 
 ## 0. Harf registri va domen dalillari
@@ -65,9 +67,10 @@ rejalashtirilgan tajriba.
 
 Tier 2/3 vositalari, pinlar, gridlar va test gate'i muzlatilgan
 [mashina-o'qiydigan siyosat](tier23_policy.json) bilan boshqariladi.
-Pipeline mosligi va CV natijalari hali bajarilmagan. Quyidagi tarixiy
-jadvalda chiqarilgan vositalar ham sabablari bilan saqlanadi, lekin
-muzlatilgan tajriba matritsasiga kirmaydi.
+UDPipe 1 pipeline sinovi va CV yakunlangan; Stanza pipeline sinovi/CV
+hamda SuPar bosqichi qolgan. Quyidagi tarixiy jadvalda chiqarilgan
+vositalar ham sabablari bilan saqlanadi, lekin muzlatilgan tajriba
+matritsasiga kirmaydi.
 
 | Vosita / pin nomzodi | Training kodi va o'zbek konfiguratsiyasi | Kod litsenziyasi | Qurilma va cheklov |
 |---|---|---|---|

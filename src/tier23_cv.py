@@ -387,7 +387,7 @@ def _write_udpipe_cv_markdown(report, path):
         "",
         f"- Run ID: `{report['run_id']}`.",
         f"- Siyosat SHA-256: `{report['policy_sha256']}`.",
-        f"- Qurilma: {report['device']}; seed: {report['seeds']}.",
+        f"- Qurilma: {report['device']}; seed: {report['seeds']}",
         "- Faqat validation ishlatildi; final test ochilmadi.",
         f"- Noto'g'ri daraxtlar jami: {report['invalid_tree_count_total']}.",
         "",
