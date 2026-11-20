@@ -703,7 +703,7 @@ def run_final_tests(run_id, validation_report_path, output_dir=OUTPUT_DIR, loade
                 if item["selected_ids"] is None:
                     gold_path = item["source_path"]
                 else:
-                    gold_path = temp_dir / f"gold_{safe_name}.conllu"
+                    gold_path = temp_dir / f"gold_{baseline_name}_{safe_name}.conllu"
                     render_conllu(
                         item["source_path"], item["sentences"], None, gold_path,
                         selected_ids=item["selected_ids"])

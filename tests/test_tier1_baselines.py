@@ -1,3 +1,4 @@
+import json
 import sys
 import tempfile
 import unittest
@@ -8,11 +9,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tier1_baselines import (
+    BASELINE_SPECS,
+    POLICY_SHA256,
     Prediction,
     StatisticalBaseline,
     TrivialChain,
+    _code_hashes,
     is_punctuation_form,
     render_conllu,
+    run_final_tests,
     run_validation,
     validate_tree,
 )
@@ -185,6 +190,97 @@ class Tier1BaselineTests(unittest.TestCase):
         self.assertEqual(0, report["invalid_tree_count"])
         self.assertEqual(25, len(report["runs"]))
         self.assertTrue(all(run["metrics"] is not None for run in report["runs"]))
+
+    def test_final_test_reports_use_distinct_gold_files_per_baseline(self):
+        flagged = sentence("s110", (
+            token(1, "Men", "PRON", 2, "nsubj"),
+            token(2, "keldim", "VERB", 0, "root"),
+            token(3, ".", "PUNCT", 2, "punct"),
+        ), split="test")
+        unflagged = sentence("other", (
+            token(1, "Men", "PRON", 2, "nsubj"),
+            token(2, "keldim", "VERB", 0, "root"),
+            token(3, ".", "PUNCT", 2, "punct"),
+        ), split="test")
+        ut_sentence = SentenceRecord(
+            "ut-1", "ut", "test", unflagged.tokens, False)
+        sentence_block = (
+            "# text = Men keldim .\n"
+            "1\tMen\tmen\tPRON\t_\t_\t2\tnsubj\t_\t_\n"
+            "2\tkeldim\tkelmoq\tVERB\t_\t_\t0\troot\t_\t_\n"
+            "3\t.\t.\tPUNCT\t_\t_\t2\tpunct\t_\t_\n"
+        )
+        fake_evaluation = {
+            "primary_official_punct_included": {
+                "UAS": {"f1": 1.0}, "LAS": {"f1": 1.0}},
+            "secondary_without_punct": {
+                "UAS": {"score": 1.0}, "LAS": {"score": 1.0}},
+            "corpus": {"sentences": 1, "tokens": 3},
+        }
+
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            root = Path(directory)
+            (root / "uzudt_test.conllu").write_text(
+                f"# sent_id = s110\n{sentence_block}\n"
+                f"# sent_id = other\n{sentence_block}\n",
+                encoding="utf-8")
+            (root / "ut_test.conllu").write_text(
+                f"# sent_id = ut-1\n{sentence_block}\n", encoding="utf-8")
+
+            class Loader:
+                split_dir = root
+
+                def load_train(self):
+                    return self_train
+
+                def load_uzudt_test(self, *, deliberate=False):
+                    if deliberate is not True:
+                        raise PermissionError
+                    return flagged, unflagged
+
+                def load_ut_test(self, *, deliberate=False):
+                    if deliberate is not True:
+                        raise PermissionError
+                    return (ut_sentence,)
+
+            self_train = self.train
+            baseline_names = [spec[0] for spec in BASELINE_SPECS]
+            fake_metrics = {
+                "official_punctuation_included": {"uas": 1.0, "las": 1.0},
+                "without_punct": {"uas": 1.0, "las": 1.0},
+            }
+            validation = {
+                "phase": "validation",
+                "run_id": "unit-final",
+                "policy_sha256": POLICY_SHA256,
+                "invalid_tree_count": 0,
+                "folds_completed": [1, 2, 3, 4, 5],
+                "code_sha256": _code_hashes(),
+                "runs": [
+                    {"baseline": name, "fold": fold, "metrics": fake_metrics}
+                    for name in baseline_names
+                    for fold in range(1, 6)
+                ],
+                "fold_averages": {name: {} for name in baseline_names},
+            }
+            validation_path = root / "validation.json"
+            validation_path.write_text(json.dumps(validation), encoding="utf-8")
+            fake_views = {"without_flagged": (unflagged,)}
+
+            with patch("tier1_baselines.uzudt_test_variants",
+                       return_value=fake_views), patch(
+                    "tier1_baselines.evaluate_files",
+                    return_value=fake_evaluation) as evaluate:
+                reports = run_final_tests(
+                    "unit-final", validation_path,
+                    output_dir=root / "reports", loader=Loader())
+
+        self.assertEqual(5, len(reports))
+        self.assertEqual(15, evaluate.call_count)
+        self.assertTrue(all(
+            "uzudt_test_without_flagged" in report["final_tests"]
+            for report in reports
+        ))
 
 
 if __name__ == "__main__":
