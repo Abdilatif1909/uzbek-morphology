@@ -1,0 +1,100 @@
+{
+  "version": "tier1-policy-v1",
+  "frozen_date": "2026-11-20",
+  "data": {
+    "split": "V4",
+    "training_sentences": 483,
+    "validation_folds": 5,
+    "split_seed": 42
+  },
+  "flagged_sentences": {
+    "uzudt_test": ["s110", "s131"],
+    "evaluation_views": {
+      "all": 197,
+      "without_flagged": 195,
+      "same_predictions": true
+    }
+  },
+  "input_conditions": [
+    {
+      "id": "form_only",
+      "available_features": ["model_form"],
+      "model_form": "NFC -> R1/R2 apostrophe normalization -> lower() tartibi"
+    },
+    {
+      "id": "gold_upos",
+      "available_features": ["model_form", "gold_upos"]
+    },
+    {
+      "id": "gold_upos_feats",
+      "available_features": ["model_form", "gold_upos", "gold_feats"]
+    }
+  ],
+  "punctuation": {
+    "detection": "Asl FORM dagi barcha Unicode belgilarining umumiy kategoriyasi P* yoki S* bo'lsa; bo'sh FORM tinish belgisi emas.",
+    "role": "Ildiz va tinish belgisi bo'lmagan arc tanlovidan chiqariladi; tanlangan ildizga bevosita ulanadi.",
+    "deprel_key": "Barcha kirish sharoitlarida model_form.",
+    "deprel_estimator": "Fold-train'dagi shu model_formga mos PUNCT tokenlar orasida eng ko'p uchraydigan non-root DEPREL; OOV uchun barcha train tokenlaridagi global non-root DEPREL ko'pligi.",
+    "evaluation_exclusion": "Rasmiy asosiy metrikalar tinish belgilarini qo'shadi; ikkilamchi metrika gold UPOS=PUNCT tokenlarini chiqaradi."
+  },
+  "trivial_chains": {
+    "left_chain": "Ildiz birinchi PUNCT bo'lmagan token; keyingi har bir PUNCT bo'lmagan token oldingi PUNCT bo'lmagan tokenning head'i.",
+    "right_chain": "Ildiz oxirgi PUNCT bo'lmagan token; oldingi har bir PUNCT bo'lmagan token keyingi PUNCT bo'lmagan tokenning head'i.",
+    "all_punctuation": "Birinchi token ildiz.",
+    "punctuation_head": "Tanlangan ildiz.",
+    "root_deprel": "root",
+    "non_root_deprel": "Fold-train'dagi barcha non-root DEPRELlar orasida eng ko'p uchraydigani; tenglikda leksikografik eng kichigi."
+  },
+  "statistical_baseline": {
+    "root": {
+      "gold_upos": "Oxirgi VERB yoki AUX token; topilmasa oxirgi PUNCT bo'lmagan token.",
+      "gold_upos_feats": "Oxirgi VERB yoki AUX token; topilmasa oxirgi PUNCT bo'lmagan token.",
+      "form_only": "Oxirgi PUNCT bo'lmagan token.",
+      "all_punctuation": "Birinchi token.",
+      "rationale": "Foydalanuvchi belgilagan, o'zbek tilidagi fe'l-oxirgi tartibga tayanuvchi lingvistik prior; validationdan oldin muzlatiladi va validation natijasi bilan tanlanmaydi."
+    },
+    "deprel": {
+      "form_only_key": "model_form",
+      "gold_upos_key": "gold_upos",
+      "gold_upos_feats_key": ["gold_upos", "gold_feats"],
+      "training_population": "Sharoitga mos kalit bo'yicha non-PUNCT, non-root dependent tokenlar.",
+      "global_fallback_population": "Fold-train'dagi barcha non-root tokenlar, PUNCT ham qo'shiladi.",
+      "oov_backoff": {
+        "form_only": ["model_form", "global_non_root_deprel"],
+        "gold_upos": ["gold_upos", "global_non_root_deprel"],
+        "gold_upos_feats": ["gold_upos_feats", "gold_upos", "global_non_root_deprel"]
+      },
+      "tie_break": "Leksikografik eng kichik DEPREL."
+    },
+    "head_offset": {
+      "offset": "head_id - dependent_id",
+      "training_population": "Dependenti PUNCT bo'lmagan, root bo'lmagan va head tokeni ham PUNCT bo'lmagan arc'lar.",
+      "pair_key": "Head va dependent uchun tanlangan kirish sharoitining feature kaliti.",
+      "modal_offset_tie_break": "Chastota kamayish tartibida, keyin abs(offset) kichikligi, keyin signed offset kichikligi.",
+      "arc_match": "Arc faqat juftlik fold-train'da uchragan va uning offseti shu juftlik modal offsetiga teng bo'lsa mos.",
+      "oov": "Ko'rilmagan juftlik mos emas; juftlik yoki offset uchun backoff yo'q."
+    },
+    "tree_growth": {
+      "initial_tree": "Tanlangan ildizni yetib borilgan yagona token sifatida boshlash.",
+      "arc_order": "Har qadamda yetib borilgan PUNCT bo'lmagan head'lardan hali ulanmagan PUNCT bo'lmagan dependent'larga arc'larni ko'rib, train chastotasi eng yuqori modal-offset mosligini tanlash.",
+      "arc_tie_break": "abs(offset) kichigi, keyin dependent token ID kichigi, keyin head token ID kichigi.",
+      "no_match_fallback": "Ildizga eng yaqin ulanmagan tokenni tanlash, tenglikda kichik token ID; uni yetib borilgan eng yaqin head'ga ulash, tenglikda kichik head ID.",
+      "punctuation": "PUNCT bo'lmagan daraxt qurilgach, barcha PUNCT tokenlarini bevosita ildizga ulash."
+    }
+  },
+  "determinism": {
+    "frequency_ties": "Leksikografik eng kichik label.",
+    "distance_ties": "Eng yaqin arc, keyin eng kichik token ID.",
+    "training_and_validation": "Chastota jadvallari faqat joriy fold-train yoki to'liq UzUDT train'dan tuziladi."
+  },
+  "tree_validation": {
+    "checks": ["aynan bitta ildiz", "barcha head'lar belgilangan va oraliqda", "siklsiz", "barcha tokenlar ildizga yetadi"],
+    "expected_invalid_tree_count": 0,
+    "action_on_invalid_tree": "Noto'g'ri daraxtlar sonini log qilib, metrika hisobidan oldin to'xtash."
+  },
+  "evaluation_protocol": {
+    "validation": "V4 bo'yicha 5 fold; tuning va testga kirish yo'q.",
+    "final_test": "Har bir yakuniy test to'plamini faqat validation va konfiguratsiya muzlatilgach yuklash; model tanlash yoki tuning yo'q.",
+    "policy_hash": "Ushbu faylning SHA-256 qiymati har bir run logida yoziladi."
+  }
+}
