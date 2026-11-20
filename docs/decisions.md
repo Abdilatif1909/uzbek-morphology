@@ -353,6 +353,28 @@ Paket yoki model training'i tool-specific venv'dan tashqarida
 o'tkazilmaydi. Test to'plamlari CV davomida ochilmaydi. Siyosat
 muzlatilgach o'zgarish faqat yangi versiya va yozma asoslash bilan.
 
+### C24. UDPipe 1 pipeline sinovi va CV xarajat qoidasi
+
+Foydalanuvchi tasdiqlagan siyosat hash'i saqlanib, UDPipe 1
+`venv-udpipe` ichiga `ufal.udpipe==1.4.0.1` sifatida o'rnatildi.
+Fold 1 pipeline sinovi original gold `FORM`ni o'zgartirmaydigan
+normalizatsiyalangan hosila bilan to'rt kirish sharoitini sinadi:
+`form_only`, `gold_upos`, `gold_upos_feats` va fold-train taggerli
+`predicted_morphology`. CoNLL-U round-trip o'tdi; har sharoitda noto'g'ri
+daraxtlar soni 0. `gold_upos_feats` sharoitining ikki fitidagi validation
+bashoratlari aynan teng; UDPipe binding seed argumentini bermaydi.
+
+Pipeline sinovidagi o'lchangan vaqtlar va xarajat taxmini
+[hisobotda](../results/tier23/udpipe1/pipeline_trial_v1.md) va
+[siyosat logida](../results/tier23/udpipe1/search_budget_v1.json).
+Grid 12 nuqta va to'rt sharoit uchun 5 fold x 5 seed'lik taxmin
+16.6825 soat bo'lib, 12 soatlik chegaradan yuqori. UDPipe uchun seed
+argumenti yo'qligi va takroriy bashoratlar teng chiqqani sababli
+muzlatilgan determinism qoidasi ustun: har konfiguratsiya/sharoit/fold
+uchun bitta run, 240 fit va taxminan 3.3365 CPU-soat. CV hali
+boshlanmagan; pipeline sinovining validation ko'rsatkichlari model
+tanlashga ishlatilmagan. Final test ochilmadi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

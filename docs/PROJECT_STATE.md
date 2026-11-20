@@ -123,8 +123,11 @@ yangilik+badiiy, Wikipedia ensiklopedik.
 - Tier 2/3 siyosati foydalanuvchi tomonidan 2026-11-20 da tasdiqlanib
   muzlatildi. [Mashina-o'qiydigan siyosat](tier23_policy.json) SHA-256:
   `bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
-  Alohida venv'lardagi pipeline sinovlari va CV hali bajarilmadi;
-  final test alohida yozma tasdiqni talab qiladi.
+  UDPipe 1 pipeline sinovi to'rt sharoitda o'tdi; 5 seed'lik taxmin
+  16.6825 soat bo'lgani uchun, seed mavjud bo'lmagan va deterministik
+  UDPipe qoidasi bo'yicha bir konfiguratsiya/fold/sharoitga bitta run
+  rejalangan. UDPipe CV hali boshlanmadi; Stanza va SuPar pipeline sinovlari
+  bajarilmadi. Final test alohida yozma tasdiqni talab qiladi.
 - Windows venv GPU pinlari: PyTorch `2.15.0+cu134`, torchvision
   `0.29.2+cu134`; RTX 5070 `sm_120` tekshiruvi o'tgan. Tier 1 hisoblari CPU'da.
 

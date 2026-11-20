@@ -1,7 +1,8 @@
 # Baseline va baholash rejasi
 
-Holat: Tier 1 baseline'lar 2026-11-20 da bajarildi. Qolgan parserlar
-o'rnatilmagan va o'qitilmagan; ularning tajribalari reja bo'lib qoladi.
+Holat: Tier 1 baseline'lar 2026-11-20 da bajarildi. Tier 2/3 siyosati
+muzlatilgan. UDPipe 1 alohida venv'ga o'rnatilib, fold 1 pipeline sinovi
+o'tdi; CV hali boshlanmadi. Stanza va SuPar o'rnatilmagan va o'qitilmagan.
 Ma'lumot: UD r2.19, [V4 manifest](../data/splits/v4/manifest.json);
 UzUDT train 483, test 197; UT 500 faqat alohida qo'shimcha test.
 `s117`, `s129`, `s130` va `s132` testdan chiqarilgan; `s110` va `s131`
@@ -62,10 +63,11 @@ rejalashtirilgan tajriba.
 
 ## 2. Qayta o'qitiladigan vositalar
 
-Vositalar foydalanuvchi tomonidan tanlangan; pin va konfiguratsiyalar
-nomzod. Moslik va tashqi model/embedding litsenziyasi tekshirilmaguncha
-tajriba boshlangan degani emas. Quyidagi tarixiy jadvalda chiqarilgan
-vositalar ham sabablari bilan saqlanadi, lekin tajriba matritsasiga kirmaydi.
+Tier 2/3 vositalari, pinlar, gridlar va test gate'i muzlatilgan
+[mashina-o'qiydigan siyosat](tier23_policy.json) bilan boshqariladi.
+Pipeline mosligi va CV natijalari hali bajarilmagan. Quyidagi tarixiy
+jadvalda chiqarilgan vositalar ham sabablari bilan saqlanadi, lekin
+muzlatilgan tajriba matritsasiga kirmaydi.
 
 | Vosita / pin nomzodi | Training kodi va o'zbek konfiguratsiyasi | Kod litsenziyasi | Qurilma va cheklov |
 |---|---|---|---|

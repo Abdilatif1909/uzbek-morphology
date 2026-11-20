@@ -1,0 +1,33 @@
+{
+  "run_id": "tier23-udpipe1-search-budget-v1",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "tool": "UDPipe 1",
+  "grid_points": 12,
+  "supported_conditions": [
+    "form_only",
+    "gold_upos",
+    "gold_upos_feats",
+    "predicted_morphology"
+  ],
+  "pipeline_training_seconds_by_condition": {
+    "form_only": 36.01124210000853,
+    "gold_upos": 46.88719950000814,
+    "gold_upos_feats": 53.902925549999054,
+    "predicted_morphology": 63.388697400005185
+  },
+  "estimated_five_seed_hours": 16.682505379168408,
+  "threshold_hours": 12,
+  "threshold_branch": "above_threshold",
+  "seed_argument_available": false,
+  "determinism_confirmed": true,
+  "applied_udpipe_rule": "No seed is exposed and fold-1 validation predictions matched exactly across two trainings; therefore use one run per configuration, condition, and fold.",
+  "replicates_per_configuration_condition_fold": 1,
+  "planned_fit_count": 240,
+  "estimated_actual_compute_hours": 3.3365010758336817,
+  "time_basis": "Measured CPU training wall time; no GPU training.",
+  "test_access": false,
+  "folds": 5,
+  "five_seed_scenario_seeds": 5,
+  "estimated_five_seed_fit_count": 1200,
+  "cost_formula": "sum(mean measured training seconds per supported condition) x grid points x folds x seed count / 3600"
+}

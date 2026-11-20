@@ -1,0 +1,61 @@
+{
+  "run_id": "tier23-udpipe1-pipeline-trial-v1",
+  "tool": "UDPipe 1",
+  "tool_version": "1.4.0.1",
+  "package": "ufal.udpipe==1.4.0.1",
+  "python_version": "3.12.10",
+  "venv": "venv-udpipe",
+  "device": "CPU",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+  "conditions": [
+    {
+      "condition": "form_only",
+      "training_seconds": [
+        36.01124210000853
+      ],
+      "round_trip": "passed",
+      "invalid_tree_count": 0,
+      "validation_sentences": 97
+    },
+    {
+      "condition": "gold_upos",
+      "training_seconds": [
+        46.88719950000814
+      ],
+      "round_trip": "passed",
+      "invalid_tree_count": 0,
+      "validation_sentences": 97
+    },
+    {
+      "condition": "gold_upos_feats",
+      "training_seconds": [
+        54.06731030000083,
+        53.73854079999728
+      ],
+      "round_trip": "passed",
+      "invalid_tree_count": 0,
+      "validation_sentences": 97
+    },
+    {
+      "condition": "predicted_morphology",
+      "training_seconds": [
+        63.388697400005185
+      ],
+      "round_trip": "passed",
+      "invalid_tree_count": 0,
+      "validation_sentences": 97
+    }
+  ],
+  "validation_sentences": 97,
+  "determinism": {
+    "condition": "gold_upos_feats",
+    "first_two_prediction_match": true,
+    "prediction_match": true,
+    "replicates": 2,
+    "seed_argument_available": false
+  },
+  "test_access": false,
+  "selection_use": false,
+  "pooled_metrics_computed": false
+}
