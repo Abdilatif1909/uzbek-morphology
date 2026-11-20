@@ -48,6 +48,24 @@ run logida pinlanadi. Keyin:
 .\venv\Scripts\python.exe -m unittest .\tests\smoke_test.py
 ```
 
+## 2.1. Alohida qayta yaratish tekshiruvi
+
+Ko'chirilgan hosilalarni ustidan yozmasdan tekshirish uchun yangi, bo'sh
+chiqish papkasidan foydalaning. `make_splits.py` ning
+`--normalized-root` parametri normallashtirilgan kirishni alohida joydan
+oladi; skript mavjud chiqish papkasini ustidan yozmaydi.
+
+```powershell
+$verify = ".\data\external\_verify"
+.\venv\Scripts\python.exe -B .\src\normalize_apostrophes.py `
+  --output-root "$verify\normalized\r2.19" `
+  --csv "$verify\normalization_changes.csv" `
+  --report "$verify\normalization_report.json"
+.\venv\Scripts\python.exe -B .\src\make_splits.py `
+  --output "$verify\v4" `
+  --normalized-root "$verify\normalized\r2.19"
+```
+
 ## 3. Qaysi ma'lumot qayerda
 
 Git'da:

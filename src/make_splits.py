@@ -156,13 +156,16 @@ def read_records(raw_path, normalized_path):
     return records
 
 
-def run(output):
+def run(output, normalized_root=None):
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite {output}")
+    normalized_root = Path(normalized_root) if normalized_root else (
+        ROOT / "data" / "normalized" / "r2.19"
+    )
     data = {}
     sources = {}
     for key, (treebank, filename, expected) in SOURCES.items():
-        normalized = ROOT / "data" / "normalized" / "r2.19" / treebank / filename
+        normalized = normalized_root / treebank / filename
         raw = ROOT / "data" / "raw" / treebank / filename
         digest = hashlib.sha256(normalized.read_bytes()).hexdigest()
         if digest != expected:
@@ -261,5 +264,7 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=ROOT / "data" / "splits" / "v4")
+    parser.add_argument("--normalized-root", type=Path,
+                        help="Root directory containing normalized treebank copies")
     args = parser.parse_args()
-    run(args.output)
+    run(args.output, args.normalized_root)
