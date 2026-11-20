@@ -464,8 +464,8 @@ def _write_json_and_markdown(payload, output_dir, basename, markdown):
 def _fold_averages(runs):
     result = {}
     metric_names = (
-        ("official_punct_included", "uas"),
-        ("official_punct_included", "las"),
+        ("official_punctuation_included", "uas"),
+        ("official_punctuation_included", "las"),
         ("without_punct", "uas"),
         ("without_punct", "las"),
     )
@@ -539,7 +539,7 @@ def run_validation(run_id, output_dir=OUTPUT_DIR, loader=None):
             fold = loader.load_fold(fold_number)
             valid_source = loader.split_dir / f"fold{fold_number}_valid.conllu"
             for baseline_name, kind, direction, condition in BASELINE_SPECS:
-                model = _make_baseline(fold.train, kind, direction, condition)
+                model = _make_baseline(kind, fold.train, direction, condition)
                 predictions = [model.predict(sentence) for sentence in fold.validation]
                 errors = [
                     {"sent_id": sentence.sent_id,
@@ -625,7 +625,7 @@ def run_final_tests(run_id, validation_report_path, output_dir=OUTPUT_DIR, loade
     prepared = []
     invalid_trees = []
     for baseline_name, kind, direction, condition in BASELINE_SPECS:
-        model = _make_baseline(train, kind, direction, condition)
+        model = _make_baseline(kind, train, direction, condition)
         uzudt_predictions = [model.predict(sentence) for sentence in uzudt_test]
         predictions_by_id = {
             prediction.sent_id: prediction for prediction in uzudt_predictions
