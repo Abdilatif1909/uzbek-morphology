@@ -16,6 +16,7 @@ from tier1_baselines import (
     run_validation,
     validate_tree,
 )
+from evaluation import evaluate_files
 from v4_data import FoldData, SentenceRecord, TokenRecord
 
 
@@ -133,6 +134,12 @@ class Tier1BaselineTests(unittest.TestCase):
                              [row[6] + "/" + row[7] for row in gold_rows])
             self.assertEqual(["2/dep", "0/root", "2/punct"],
                              [row[6] + "/" + row[7] for row in predicted_rows])
+            self.assertTrue(predicted.read_bytes().endswith(b"\n\n"))
+            self.assertEqual(
+                1.0,
+                evaluate_files(gold_copy, predicted)
+                ["primary_official_punct_included"]["UAS"]["f1"],
+            )
 
     def test_validation_runs_each_baseline_with_fold_train(self):
         train = self.train

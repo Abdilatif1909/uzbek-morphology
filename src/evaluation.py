@@ -221,8 +221,10 @@ def evaluate_files(gold_path, system_path, official_script=None, run_id=None):
                 f"Gold-tokenization FORM mismatch in sent_id={gold_sentence.sent_id}.")
 
     official = _load_official_evaluator(official_script)
-    gold_ud = official.load_conllu_file(str(gold_path))
-    system_ud = official.load_conllu_file(str(system_path))
+    with gold_path.open("r", encoding="utf-8") as stream:
+        gold_ud = official.load_conllu(stream)
+    with system_path.open("r", encoding="utf-8") as stream:
+        system_ud = official.load_conllu(stream)
     official_scores = official.evaluate(gold_ud, system_ud)
 
     sentence_counts = []

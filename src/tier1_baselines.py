@@ -413,7 +413,7 @@ def render_conllu(source_path, sentences, predictions, destination, selected_ids
         raise ValueError(f"Source file is missing sentences: {sorted(desired_ids - seen)}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("x", encoding="utf-8", newline="\n") as stream:
-        stream.write("\n\n".join(rendered) + "\n")
+        stream.write("\n\n".join(rendered) + "\n\n")
     return destination
 
 
