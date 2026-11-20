@@ -33,14 +33,23 @@ Setup quyidagilarni qiladi:
 6. `src\make_splits.py` ni vaqtinchalik papkada ishga tushiradi va har
    V4 chiqish hashini hamda butun manifestni Gitdagi manifestga solishtiradi.
 
-Setup PyTorch o'rnatmaydi. PyTorch/CUDA versiyasini maqsadli driver va
-platforma mos ravishda rasmiy selector sahifasidan tanlang:
-https://pytorch.org/get-started/locally/. Tanlangan buyruq README yoki
-run logida pinlanadi. Keyin:
+Setup PyTorch o'rnatmaydi. NVIDIA GPU uchun tekshirilgan pinlar:
+PyTorch `2.15.0+cu134`, torchvision `0.29.2+cu134` (CUDA 13.4).
+Tanlov Windows, pip va Python 3.12 uchun PyTorch rasmiy selectorida
+2026-11-20 kuni tekshirildi:
+https://pytorch.org/get-started/locally/. GPU wheel indeksi:
+https://download.pytorch.org/whl/cu134. Ushbu konfiguratsiya faqat loyiha
+`venv` iga o'rnatiladi; asosiy `requirements.txt` o'zgarmaydi.
+
+`scripts\setup.ps1` tugagach, venv Python'i bilan o'rnating va tekshiring:
 
 ```powershell
+.\venv\Scripts\python.exe -m pip install -r .\requirements-gpu.txt
 .\venv\Scripts\python.exe -B .\scripts\check_gpu.py
 ```
+
+2026-11-20 dagi RTX 5070 tekshiruvida `sm_120` arxitekturasi build
+ro'yxatida borligi va CUDA matritsa ko'paytirishi ishlagani qayd etildi.
 
 ## 2. Yengil tekshiruv
 
