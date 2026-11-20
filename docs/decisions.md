@@ -259,6 +259,48 @@ topilmaguncha tajriba ma'lumotlari qayta tiklangan deb hisoblanmaydi.
 Pinlangan reviziyaning dataset kartasi bilan joriy kartani taqqoslash ham
 API `404` sababli aniqlanmadi.
 
+### C21. Tier 1 baseline siyosati
+
+2026-11-20 da foydalanuvchi Tier 1 baseline siyosatini validation va
+testdan oldin muzlatdi. Mashina-o'qiydigan nusxa
+[tier1_policy.json](tier1_policy.json), SHA-256:
+`b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`.
+Har bir run logida aynan shu hash yoziladi; validation yoki test natijasi
+ko'rilgach siyosat o'zgartirilmaydi.
+
+PUNCT modeli gold UPOS'dan emas, asl `FORM` dagi barcha Unicode belgilar
+P* yoki S* kategoriyasida ekanidan aniqlanadi. Ular ildiz tanlash va
+non-PUNCT arc qurishdan chetda qoladi, ildizga ulanadi va fold-train'dagi
+shu kichik harfli FORM uchun eng ko'p uchraydigan non-root DEPRELni oladi;
+FORM OOV bo'lsa global non-root label ishlatiladi. Bu baseline qurish
+qoidasi; baholashdagi PUNCTsiz ikkilamchi metrika gold UPOS=PUNCT bo'yicha
+chiqariladi.
+
+Left-chain ildizi birinchi non-PUNCT, right-chain ildizi oxirgi
+non-PUNCT token; chain arc'lari qo'shni non-PUNCT tokenlarga ulanadi.
+Barcha tokenlar PUNCT bo'lsa birinchi token ildiz. Root DEPREL `root`,
+qolgan chain tokenlariga fold-train global non-root majority beriladi.
+
+Statistik baseline sharoitlari alohida: faqat `model_form`, gold UPOS va
+gold UPOS+FEATS. DEPREL lookup tegishli kalit bilan tuziladi; FEATS kaliti
+OOV bo'lsa UPOS, keyin global non-root labelga qaytadi. Offset
+`head_id - dependent_id`; faqat PUNCT bo'lmagan train arc'larida
+(head'i ham PUNCT bo'lmasa) o'rganiladi. Arc juftligi ko'rilmagan bo'lsa
+moslik yo'q va root-nearest fallback ishlaydi. Daraxt ildizdan boshlab
+yetib borilgan head'lardan yangi dependent'larni qo'shib o'stiriladi;
+har bir qadamda modal-offset arc eng yuqori train chastotasi bilan
+tanlanadi. Root/offset tanlash va tenglik qoidalari
+[siyosat faylida](tier1_policy.json) aniq qayd etilgan.
+
+Gold UPOS sharoitlarida statistical root oxirgi VERB/AUX; topilmasa
+oxirgi non-PUNCT token. `form_only` sharoitida UPOS ishlatilmaydi va
+oxirgi non-PUNCT token olinadi. Oxirgi VERB/AUX tanlovi foydalanuvchi
+belgilagan, o'zbek tilidagi fe'l-oxirgi tartibga tayanuvchi lingvistik
+prior; u validation natijasiga qarab tanlanmagan. Barcha bashorat
+daraxtlari bitta ildiz, to'liq head, siklsizlik va ildizga yetib borish
+bo'yicha tekshiriladi; kutilgan noto'g'ri daraxtlar soni 0. Dalil:
+foydalanuvchining 2026-11-20 dagi baseline siyosati tasdig'i.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
