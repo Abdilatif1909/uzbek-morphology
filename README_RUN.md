@@ -51,11 +51,17 @@ https://download.pytorch.org/whl/cu134. Ushbu konfiguratsiya faqat loyiha
 2026-11-20 dagi RTX 5070 tekshiruvida `sm_120` arxitekturasi build
 ro'yxatida borligi va CUDA matritsa ko'paytirishi ishlagani qayd etildi.
 
-## 2. Yengil tekshiruv
+## 2. Testlar
 
 ```powershell
-.\venv\Scripts\python.exe -m unittest .\tests\smoke_test.py
+.\venv\Scripts\python.exe -m pytest tests
+.\venv\Scripts\python.exe -B .\tests\smoke_test.py
 ```
+
+Test yo'lini aniq `tests` deb bering: ildizdan `pytest` chaqiruvi tashqi
+UD-tools testlarini ham yig'ib, loyiha tashqarisidagi import xatosiga olib
+kelishi mumkin. `pytest.ini` standart test qidiruvini `tests` bilan
+cheklaydi.
 
 ## 2.1. Alohida qayta yaratish tekshiruvi
 
