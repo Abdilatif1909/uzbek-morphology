@@ -120,22 +120,25 @@ yangilik+badiiy, Wikipedia ensiklopedik.
   ma'lumotlar CLI tuzatishidan so'ng qayta ochilmadi. Birinchi to'liq
   urinish fayl nomi to'qnashuvi bilan to'xtagan, yakuniy run esa foydalanuvchi
   tasdig'idan keyin bajarilgan.
-- Tier 2/3 siyosat loyihasi tayyor, muzlatilmagan va
-  [tasdiqni kutmoqda](tier23_policy_draft.md); parser o'rnatish va training
-  bajarilmadi.
+- Tier 2/3 siyosati foydalanuvchi tomonidan 2026-11-20 da tasdiqlanib
+  muzlatildi. [Mashina-o'qiydigan siyosat](tier23_policy.json) SHA-256:
+  `bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
+  Alohida venv'lardagi pipeline sinovlari va CV hali bajarilmadi;
+  final test alohida yozma tasdiqni talab qiladi.
 - Windows venv GPU pinlari: PyTorch `2.15.0+cu134`, torchvision
   `0.29.2+cu134`; RTX 5070 `sm_120` tekshiruvi o'tgan. Tier 1 hisoblari CPU'da.
 
 ## Qolgan/open masalalar
 
 - Yangi gold hajmi va train/dev/test nisbatlari.
-- Tier 2/Tier 3 parser tanlash, o'rnatish va training; foydalanuvchi
-  tasdig'isiz boshlanmaydi.
+- Tier 2/3 pipeline mosligi, pipeline sinovlari, CV va tanlov hali
+  bajarilmagan; muzlatilgan siyosatga muvofiq ketma-ket bajariladi.
+  Final test alohida yozma tasdiqsiz ochilmaydi.
 - Gold annotation hajmi va QA rejimi pilot natijasidan keyin.
 - Windows/Linux cross-platform test hali bajarilmagan.
-- Tier 2/3 uchun input morphology sharoitlari, UDPipe seed boshqaruvi,
-  Windows compatibility va hyperparameter siyosati foydalanuvchi
-  tasdig'ini kutmoqda; draft'dagi ochiq nuqtalar hal qilinishi kerak.
+- Tier 2/3 runtime, input sharoitlari va Windows/Blackwell mosligi
+  pipeline sinovlarida aniqlanishi kerak; siyosatdagi pinlarni o'zgartirish
+  yangi versiya va asoslashni talab qiladi.
 
 ## Hujjatlar xaritasi
 

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "policy_id": "tier23-frozen-v1",
+  "status": "frozen",
+  "approved_at": "2026-11-20T15:04:44.539+05:00",
+  "approval": "User-approved Tier 2/3 policy with explicit amendments.",
+  "data": {
+    "split": "V4",
+    "manifest": "data/splits/v4/manifest.json",
+    "manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+    "folds": 5,
+    "fold_seed": 42,
+    "training_partition": "foldN_train.conllu",
+    "validation_partition": "foldN_valid.conllu"
+  },
+  "execution": {
+    "python": "3.12.10",
+    "operating_system": "Windows",
+    "track": "A",
+    "external_pretrained_resources": false,
+    "separate_virtual_environments": {
+      "udpipe1": "venv-udpipe",
+      "stanza": "venv-stanza",
+      "supar": "venv-supar"
+    },
+    "primary_venv_must_not_be_modified": true,
+    "stop_if_tool_requires_different_torch_or_cuda_or_is_incompatible_with_blackwell": true
+  },
+  "input_conditions": {
+    "required": [
+      "form_only",
+      "gold_upos",
+      "gold_upos_feats"
+    ],
+    "conditional": {
+      "predicted_morphology": "Run only if a fold-train-only tagger pipeline is supported and can be verified without external pretrained resources."
+    },
+    "gold_inputs_are_oracle_conditions": true,
+    "preserve_original_form": true,
+    "model_form_normalization": [
+      "NFC",
+      "R1/R2 apostrophe normalization",
+      "lower()"
+    ],
+    "unsupported_condition_handling": "Record unsupported conditions with evidence; do not relabel another condition as equivalent."
+  },
+  "pipeline_trial": {
+    "fold": 1,
+    "settings": "Tool standard/default training settings from the approved draft.",
+    "round_trip": "Check adapter output in CoNLL-U and preserve gold tokenization and FORM.",
+    "test_access": false,
+    "training_time_measurement": "Measure training wall time separately from adapter and validation time.",
+    "gold_condition_checks": "Check gold UPOS and gold UPOS+FEATS only where supported.",
+    "selection_use": false
+  },
+  "evaluation": {
+    "primary_metric": "Official CoNLL 2018 LAS including punctuation.",
+    "secondary_metrics": [
+      "Official CoNLL 2018 UAS including punctuation",
+      "LAS without PUNCT",
+      "UAS without PUNCT"
+    ],
+    "validation_predictions": "Save predictions for every completed fold/configuration/seed/condition.",
+    "invalid_tree_count": "Report for every run."
+  },
+  "search_budget": {
+    "threshold_hours": 12,
+    "cost_estimation": "Use fold-1 pipeline training wall time as the per-fit estimate; multiply by grid points, supported input conditions, five folds, and the applicable seed or replicate count. Report GPU execution time for GPU runs and CPU wall time for CPU-only runs; include both in the conservative total-hours gate.",
+    "at_or_below_threshold": {
+      "search_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "selected_configuration_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "above_threshold": {
+      "search_seeds": [
+        42,
+        43
+      ],
+      "selected_configuration_seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "selection_log": "Record measured pipeline durations, trial-count arithmetic, estimated hours, threshold branch, and resulting seed lists before CV."
+  },
+  "selection": {
+    "objective": "Mean of the five per-seed pooled validation LAS values; within each seed, pool correct tokens over five folds.",
+    "search_scope": "V4 fold validation only.",
+    "tie_break": [
+      "Choose the less complex configuration.",
+      "Then choose lexicographically by parameter values."
+    ],
+    "conditions_selected_independently": true
+  },
+  "tools": {
+    "execution_order": [
+      "udpipe1",
+      "stanza",
+      "supar"
+    ],
+    "udpipe1": {
+      "package": "ufal.udpipe",
+      "version": "1.4.0.1",
+      "source": "https://pypi.org/project/ufal.udpipe/",
+      "venv": "venv-udpipe",
+      "device": "CPU",
+      "grid": {
+        "structured_interval": [
+          0,
+          8,
+          10
+        ],
+        "learning_rate": [
+          0.01,
+          0.03
+        ],
+        "l2": [
+          0.25,
+          0.55
+        ]
+      },
+      "fixed_settings": {
+        "method": "morphodita_parsito",
+        "iterations": 10,
+        "hidden_layer": 200,
+        "batch_size": 10,
+        "learning_rate_final": 0.001,
+        "early_stopping": 1
+      },
+      "determinism_check": {
+        "fold": 1,
+        "first_action": "Train the same fold-1 configuration twice and compare validation predictions exactly.",
+        "identical_predictions": "Use one run per fold.",
+        "different_predictions": "Repeat three times and report variability; use three replicates per fold in the CV estimate and record the absence of an exposed seed."
+      }
+    },
+    "stanza": {
+      "package": "stanza",
+      "version": "1.15.1",
+      "source": "https://github.com/stanfordnlp/stanza",
+      "commit": "53d604d067c507837471354bbee16938585c164b",
+      "venv": "venv-stanza",
+      "track_a_flags": [
+        "--no_pretrain",
+        "--no_bert_model"
+      ],
+      "grid": {
+        "hidden_dim": [
+          200,
+          400
+        ],
+        "dropout": [
+          0.33,
+          0.5
+        ],
+        "max_steps_before_stop": [
+          1000,
+          2000
+        ]
+      },
+      "fixed_settings": {
+        "eval_interval": 100,
+        "max_steps": 50000,
+        "batch_size": 5000
+      },
+      "test_path_must_be_omitted": true
+    },
+    "supar": {
+      "package": "supar",
+      "version": "1.1.4",
+      "source": "https://github.com/yzhangcs/parser",
+      "commit": "bebdd350e034c517cd5b71185e056503290164fa",
+      "venv": "venv-supar",
+      "grid": {
+        "epochs": [
+          50,
+          100
+        ],
+        "patience": [
+          5,
+          10
+        ],
+        "batch_size": [
+          1000,
+          2000
+        ]
+      },
+      "fixed_settings": {
+        "encoder": "lstm",
+        "workers": 0,
+        "update_steps": 1,
+        "amp": false,
+        "embed": null
+      },
+      "seed_argument": "--seed",
+      "test_argument": "--test \"\"",
+      "external_embeddings": false
+    }
+  },
+  "final_test": {
+    "enabled": false,
+    "requires_separate_written_user_approval": true,
+    "datasets": [
+      "UzUDT test",
+      "UT test"
+    ],
+    "runs_per_dataset": 1,
+    "reuse_selected_configuration_only": true,
+    "no_selection_or_tuning_from_test": true
+  },
+  "policy_change_rule": "After freeze, changes require a new policy version and a documented justification."
+}

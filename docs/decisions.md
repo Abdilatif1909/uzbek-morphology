@@ -335,6 +335,24 @@ CLI `ad4820d` da tuzatildi; undan keyin final ma'lumot qayta ochilmadi.
 Baseline bashoratlari deterministic, test natijalari bilan tuning
 qilinmagan.
 
+### C23. Tier 2/3 siyosati muzlatildi
+
+2026-11-20 da foydalanuvchi Tier 2/3 siyosat loyihasini o'zgartirishlar
+bilan tasdiqladi va muzlatdi. Mashina-o'qiydigan siyosat
+[tier23_policy.json](tier23_policy.json), SHA-256:
+`bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
+Siyosatda UDPipe 1, Stanza va SuPar pinlari, alohida venv'lar, Track A,
+input sharoitlari, gridlar, xarajatga qarab seed qoidasi, model tanlash
+va final testga alohida yozma tasdiq talabi qayd etilgan.
+
+CV boshlanishidan oldin siyosat alohida commit qilinadi. Pipeline
+sinovlari va xarajat logi CV'dan oldin bajariladi. UDPipe 1 uchun
+fold 1 determinism tekshiruvi, Stanza/SuPar uchun tashqi pretrained
+resurssiz sozlamalar va model/device mosligi alohida tekshiriladi.
+Paket yoki model training'i tool-specific venv'dan tashqarida
+o'tkazilmaydi. Test to'plamlari CV davomida ochilmaydi. Siyosat
+muzlatilgach o'zgarish faqat yangi versiya va yozma asoslash bilan.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

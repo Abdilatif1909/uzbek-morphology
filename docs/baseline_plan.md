@@ -9,6 +9,13 @@ testda qoladi. `s563`/`s566` bir foldda.
 Tier 1 qoidalari [muzlatilgan siyosat](tier1_policy.json) va uning
 SHA-256 `b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`
 bilan belgilangan.
+Tier 2/3 siyosati foydalanuvchi tomonidan 2026-11-20 da tasdiqlanib
+muzlatildi: [tier23_policy.json](tier23_policy.json), SHA-256
+`bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63`.
+Siyosatga muvofiq alohida venv, pipeline sinovlari va CV bajarilishi
+kerak; bu ishlar hali boshlanmagan. Yakuniy test alohida yozma tasdiq
+talab qiladi. Draft'dagi texnik asos va havolalar
+[tier23_policy_draft.md](tier23_policy_draft.md) da saqlanadi.
 
 ## 0. Harf registri va domen dalillari
 
