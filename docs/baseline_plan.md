@@ -229,14 +229,15 @@ qoidalari keyingi, hali bajarilmagan parser tajribalariga tegishli.
    ammo belgilangan qo'lda ko'rib chiqiladigan test flagi sifatida saqlanadi.
    Har ikkala variant aynan bir xil muzlatilgan prediction fayllaridan
    hisoblanadi; ikkinchi variant uchun qayta training bo'lmaydi.
-5. Juftlangan bootstrap CI va randomization testi implementatsiya qilingan,
-   ammo Tier 1 natijalarida hisoblanmadi. Keyingi tahlil rejasi: gaplarni
-   birlik qilib juftlangan bootstrap, 10 000 resample,
-   bootstrap seed `42`, percentile 95% interval; tizimlar farqi uchun
-   bir xil resample ID'lari ishlatiladi. Juftlangan randomization testi
-   ham oldindan belgilangan asosiy model juftligiga qo'llanadi.
-   Ko'p taqqoslash bo'lsa family va correction oldindan qayd etiladi.
-   Test natijasidan keyin hech biri o'zgartirilmaydi.
+5. Juftlangan bootstrap CI va randomization test Tier 1 saqlangan
+   bashoratlardan bajarildi: 3 baseline jufti x 2 metrika x 4 to'plam =
+   24 ta taqqoslash. Bootstrap 10 000 resample, seed `42`, percentile 95%
+   interval bilan gap darajasida; randomization ikki tomonlama va gap
+   darajasida. Holm tuzatishi bitta 24 p-qiymatli oilaga qo'llandi.
+   `CV`, UzUDT test (197 gap), flaglarsiz UzUDT test (195 gap) va UT test
+   (500 gap) natijalari [post-hoc hisobotda](../results/baselines/tier1_extended_analysis_tier1-v4-b6490ec03be4-seed42-fix1.md).
+   Test CoNLL-U fayllari qayta ochilmadi; mavjud final hisobotlaridagi
+   sentence score'lardan foydalanildi.
 
 Gaplar bir-biridan mustaqil ekanligi isbotlanmagan; qo'shni va yaqin
 gaplar confidence intervalni toraytirishi mumkin. Hujjat guruhlari
@@ -298,9 +299,17 @@ ikkilamchi ko'rsatkich gold `UPOS=PUNCT` tokenlarini chiqaradi.
 | `stat_gold_upos_feats` | UT, 500 | 42.24% | 23.17% | 42.39% | 20.08% |
 
 Gold UPOS/FEATS sharoitlari oracle-input nazoratidir; predicted morphology
-natijasi emas. Testdan model tanlash yoki tuning qilinmadi. Juftlangan
-bootstrap CI va randomization funksiyalari mavjud, lekin bu natijalarda
-hisoblanmadi.
+natijasi emas. Testdan model tanlash yoki tuning qilinmadi.
+
+Juftlangan bootstrap/randomization natijalari, RQ2 bo'yicha CV DEPREL LAS
+va CV FEATS ablation [post-hoc JSON/Markdown hisobotida](../results/baselines/tier1_extended_analysis_tier1-v4-b6490ec03be4-seed42-fix1.md)
+saqlangan. RQ2 CV prediction'lari deterministik qayta hosil qilindi va
+har bir gapning UAS/LAS/token sanog'i saqlangan CV hisoboti bilan
+taqqoslandi; nomuvofiqlik bo'lsa analiz to'xtaydigan tekshiruv qo'llandi.
+UT/UzUDT FEATS farqining faqat tavsifiy sanog'i
+[alohida hisobotda](../results/baselines/ut_feats_diagnostic_v4.md);
+UT gold to'plamiga ataylab kirildi, lekin model baholash yoki tuning
+qilinmadi.
 
 Final baholashning birinchi urinishida sensitivity gold fayl nomi to'qnashib,
 to'liq hisobot yaratilmagan; o'sha urinishdagi natijalar ko'rilmadi. Foydalanuvchi

@@ -1,0 +1,127 @@
+{
+  "purpose": "descriptive FEATS inventory only; no model scoring or tuning",
+  "uzudt_train": {
+    "sentences": 483,
+    "tokens": 5442,
+    "feature_key_count": 17,
+    "feature_key_value_count": 54
+  },
+  "ut_test": {
+    "sentences": 500,
+    "tokens": 5930,
+    "feature_key_count": 17,
+    "feature_key_value_count": 47
+  },
+  "feature_keys": {
+    "common": [
+      "Aspect",
+      "Case",
+      "ExtPos",
+      "Mood",
+      "NumType",
+      "Number",
+      "Person",
+      "Polarity",
+      "Poss",
+      "PronType",
+      "Reflex",
+      "Tense",
+      "VerbForm",
+      "Voice"
+    ],
+    "common_count": 14,
+    "only_uzudt_train": [
+      "Evident",
+      "Number[psor]",
+      "Person[psor]"
+    ],
+    "only_uzudt_train_count": 3,
+    "only_ut": [
+      "Abbr",
+      "Degree",
+      "Foreign"
+    ],
+    "only_ut_count": 3
+  },
+  "feature_key_values": {
+    "common": [
+      "Aspect=Prog",
+      "Case=Abl",
+      "Case=Acc",
+      "Case=Dat",
+      "Case=Gen",
+      "Case=Loc",
+      "Case=Nom",
+      "Mood=Cnd",
+      "Mood=Imp",
+      "Mood=Ind",
+      "Mood=Int",
+      "Mood=Opt",
+      "Mood=Pot",
+      "NumType=Card",
+      "NumType=Ord",
+      "Number=Plur",
+      "Number=Sing",
+      "Person=1",
+      "Person=2",
+      "Person=3",
+      "Polarity=Neg",
+      "Poss=Yes",
+      "PronType=Dem",
+      "PronType=Ind",
+      "PronType=Int",
+      "PronType=Neg",
+      "PronType=Prs",
+      "PronType=Rcp",
+      "PronType=Rel",
+      "PronType=Tot",
+      "Reflex=Yes",
+      "Tense=Fut",
+      "Tense=Past",
+      "Tense=Pres",
+      "VerbForm=Conv",
+      "VerbForm=Fin",
+      "VerbForm=Inf",
+      "VerbForm=Part",
+      "VerbForm=Vnoun",
+      "Voice=Pass"
+    ],
+    "common_count": 40,
+    "only_uzudt_train": [
+      "Aspect=Hab",
+      "Aspect=Imp",
+      "Aspect=Perf",
+      "Evident=Fh",
+      "ExtPos=ADP",
+      "Mood=Des",
+      "Number[psor]=Plur",
+      "Number[psor]=Plur,Sing",
+      "Number[psor]=Sing",
+      "Person[psor]=1",
+      "Person[psor]=2",
+      "Person[psor]=3",
+      "Polarity=Pos",
+      "Voice=Act"
+    ],
+    "only_uzudt_train_count": 14,
+    "only_ut": [
+      "Abbr=Yes",
+      "Degree=Cmp",
+      "ExtPos=ADJ",
+      "Foreign=Yes",
+      "NumType=Frac",
+      "NumType=Range",
+      "NumType=Sets"
+    ],
+    "only_ut_count": 7
+  },
+  "upos_feats_bundle_coverage": {
+    "definition": "complete (UPOS, canonical FEATS tuple) signature",
+    "train_distinct_bundles": 255,
+    "ut_distinct_bundles": 315,
+    "ut_unseen_tokens": 1229,
+    "ut_total_tokens": 5930,
+    "ut_unseen_percent": 20.72512647554806
+  },
+  "manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb"
+}
