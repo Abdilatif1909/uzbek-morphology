@@ -1,3 +1,5 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 import sys
 import tempfile
@@ -16,6 +18,7 @@ from tier1_baselines import (
     TrivialChain,
     _code_hashes,
     is_punctuation_form,
+    main,
     render_conllu,
     run_final_tests,
     run_validation,
@@ -281,6 +284,29 @@ class Tier1BaselineTests(unittest.TestCase):
             "uzudt_test_without_flagged" in report["final_tests"]
             for report in reports
         ))
+
+    def test_final_cli_summarizes_list_of_baseline_reports(self):
+        reports = [{
+            "policy_sha256": POLICY_SHA256,
+            "baseline": "fixture",
+            "final_tests": {
+                "uzudt_test_all": {"invalid_tree_count": 0},
+                "ut_test_all": {"invalid_tree_count": 0},
+            },
+        }]
+        output = StringIO()
+        with patch("tier1_baselines.run_final_tests", return_value=reports), \
+                redirect_stdout(output):
+            status = main([
+                "--phase", "final", "--run-id", "unit-final",
+                "--validation-report", "validation.json",
+            ])
+
+        self.assertEqual(0, status)
+        summary = json.loads(output.getvalue())
+        self.assertEqual("final", summary["phase"])
+        self.assertEqual(0, summary["invalid_tree_count"])
+        self.assertEqual(["fixture"], summary["baselines"])
 
 
 if __name__ == "__main__":

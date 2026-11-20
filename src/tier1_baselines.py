@@ -797,12 +797,26 @@ def main(argv=None):
         if args.validation_report is None:
             parser.error("--validation-report is required for --phase final.")
         report = run_final_tests(args.run_id, args.validation_report)
-    print(json.dumps({
-        "phase": args.phase,
-        "run_id": args.run_id,
-        "policy_sha256": report.get("policy_sha256"),
-        "invalid_tree_count": report.get("invalid_tree_count", 0),
-    }, ensure_ascii=False, indent=2))
+    if args.phase == "final":
+        summary = {
+            "phase": args.phase,
+            "run_id": args.run_id,
+            "policy_sha256": report[0]["policy_sha256"] if report else None,
+            "invalid_tree_count": sum(
+                result["invalid_tree_count"]
+                for model in report
+                for result in model["final_tests"].values()
+            ),
+            "baselines": [model["baseline"] for model in report],
+        }
+    else:
+        summary = {
+            "phase": args.phase,
+            "run_id": args.run_id,
+            "policy_sha256": report.get("policy_sha256"),
+            "invalid_tree_count": report.get("invalid_tree_count", 0),
+        }
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 
 
