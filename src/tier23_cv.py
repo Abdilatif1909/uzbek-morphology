@@ -21,7 +21,7 @@ from v4_data import V4DataLoader
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = ROOT / "docs" / "tier23_policy.json"
-POLICY_SHA256 = "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63"
+POLICY_SHA256 = "87114e353fd59ec28dd1ece22ed11a0135f14e82"
 TIER_OUTPUT = ROOT / "results" / "tier23"
 LOG_ROOT = ROOT / "logs" / "tier23" / "udpipe1"
 UDPIPE_PYTHON = ROOT / "venv-udpipe" / "Scripts" / "python.exe"
