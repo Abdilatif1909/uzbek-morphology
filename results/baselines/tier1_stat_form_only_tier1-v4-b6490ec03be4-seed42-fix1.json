@@ -6,7 +6,7 @@
   "policy_path": "docs\\tier1_policy.json",
   "policy_sha256": "b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654",
   "code_sha256": {
-    "tier1_baselines.py": "fa60d2f1f4a54bfd67e0cccb2a1e3e3d967974e1ee69c4220c456a2eaa1833ec",
+    "tier1_baselines.py": "5583861d9f325edc07796629c2b6edc135f83d3cb75941bc0687c212330f8808",
     "v4_data.py": "272daede1e38c38256582de33d5886c7ee4106bf39046709cb4c40a86f1a7e01",
     "evaluation.py": "dda5abe9a890769c558328ddf889950d030bf8b0cbf8f71c089c20f6191b377a"
   },

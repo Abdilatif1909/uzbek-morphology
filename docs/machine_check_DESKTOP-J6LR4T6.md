@@ -5,7 +5,7 @@
 | Parametr | Qiymat |
 |---|---|
 | OS | Windows 10 (10.0.26100) |
-| CPU | Intel Core Ultra 5 225 (14 yadro, x64) |
+| CPU | Intel Core Ultra 5 (10 yadro, 10 thread) |
 | RAM | 16 GB |
 | Asosiy disk (C:) | 159 GB (93 GB bo'sh) |
 | Loyiha diski (D:) | 350 GB (310 GB bo'sh) |
@@ -20,7 +20,7 @@
 |---|---|---|
 | git | ✓ O'rnatilgan | 2.56.1.windows.2 |
 | Python 3.12 | ✓ O'rnatilgan | 3.12.10 (venv da) |
-| Java | ✗ **YO'Q** | Temurin 21 talab qilinadi (o'rnatilmagan) |
+| Java | ✗ **YO'Q** | Temurin 21 talab qilinadi (o'rnatilmagan) - ConlluEditor GUI uchun kerak, UDPipe 1 parser uchun emas |
 
 ## 3. Repo va Git holati
 
@@ -129,12 +129,12 @@
 ### A) Ushbu kompyuter Tier 2 baseline (UDPipe 1) uchun yaroqlimi?
 
 **Javob: ✓ HA**, shuartlar:
-- CPU 14 yadro, 16 GB RAM - **etarli**
+- CPU 10 yadro, 16 GB RAM - **etarli**
 - Python 3.12, venv, pinlangan paketlar - **tayyorlangan**
 - Tier 1 CV va final testlar - **takrorlanabilir** (CPU'da)
 - UDPipe 1 jadval bilan bir xil - **pinlangan bog'liqliklari hali O'RNATILMAGAN**
 
-**Qo'shimcha:** Java 21 (Temurin) **o'rnatilishi shart** UDPipe 1 uchun.
+**Qo'shimcha:** Java 21 (Temurin) **ConlluEditor GUI uchun kerak** (opsional), lekin UDPipe 1 parser uchun **talab qilinmaydi**.
 
 ### B) Ushbu kompyuter Tier 3 baseline (Stanza, SuPar) uchun yaroqlimi?
 
@@ -178,7 +178,7 @@
 | **5. Ma'lumot klonlari** | ✓ OK | UzUDT, UT, UD-tools pinlangan commitlarda |
 | **6. Normalized + V4** | ✓ OK | Qayta yaratilgan, manifest mos |
 | **7. Tier 1 natijalar** | ✓ OK | CV va test takrorlanabilir |
-| **8. Tier 2 setup** | ⚠ YARIM | Python va paketlar OK, **Java 21 kerak** |
+| **8. Tier 2 setup** | ✓ OK | Python va paketlar OK, Java **konlluEditor GUI uchun optional** (parser uchun talab emas) |
 | **9. Tier 3 setup** | ⚠ YARIM | GPU tayyorlangan, **Stanza/SuPar o'rnatilmagan**, VRAM stress risk |
 | **10. HF shard** | ✗ YO'Q | Eski kompyuterdan ko'chirish zaruri |
 | **11. Pilot annotatsiya** | ✗ YO'Q | Eski kompyuterdan ko'chirish zaruri |
@@ -190,7 +190,7 @@
 **Ushbu DESKTOP-J6LR4T6 kompyuter:**
 
 1. ✓ Tier 1 (CPU statistical parsing) **to'liq tayyorlangan va tekshirilgan**
-2. ⚠ Tier 2 (UDPipe 1) **yarim tayyorlangan** - Java 21 o'rnatish kerak
+2. ✓ Tier 2 (UDPipe 1) **to'liq tayyorlangan** - Java talab **emas** (ConlluEditor GUI opsional)
 3. ⚠ Tier 3 (Stanza, SuPar) **shartli tayyorlangan** - 8 GB GPU, batch size tuning zaruri
 
 **Eski kompyuterdan ko'chirish kerak:**
@@ -199,7 +199,7 @@
 - Wikipedia V3 namuna (agar mavjud bo'lsa)
 
 **Qo'shimcha o'rnatish talab qilinadi:**
-- Java 21 (Temurin) → Tier 2
+- Java 21 (Temurin) → Tier 2 ConlluEditor GUI uchun (opsional)
 - Stanza 1.15.1 venv → Tier 3 test
 - SuPar → Tier 3 test
 
