@@ -41,7 +41,32 @@ def prepare_condition_file(source_path, output_path, condition):
             token["form"] = normalize_form(token["form"])
             token["lemma"] = None
             token["xpos"] = None
-            # Clear parsing (HEAD/DEPREL) - only morphology is input
+            if condition == "form_only":
+                token["upos"] = None
+                token["feats"] = None
+            elif condition == "gold_upos":
+                token["feats"] = None
+            # Note: HEAD/DEPREL PRESERVED for training/validation
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write("".join(sentence.serialize() for sentence in sentences))
+    return output_path
+
+
+def prepare_predict_input(source_path, output_path, condition):
+    """Prepare input for predict phase: clear HEAD/DEPREL (no gold syntax)."""
+    if condition not in CONDITIONS:
+        raise ValueError(f"Unknown input condition: {condition}.")
+    sentences = _read_conllu(source_path)
+    for sentence in sentences:
+        for token in sentence:
+            if not isinstance(token.get("id"), int):
+                continue
+            token["form"] = normalize_form(token["form"])
+            token["lemma"] = None
+            token["xpos"] = None
+            # Clear parsing: no gold syntax in predict input
             token["head"] = None
             token["deprel"] = None
             if condition == "form_only":
