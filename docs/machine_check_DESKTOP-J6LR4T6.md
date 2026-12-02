@@ -28,8 +28,23 @@
 |---|---|---|
 | Repo joylashuvi | ✓ **D:\Maqolar\uzbek-morphology** | Mavjud |
 | Git status | ✓ Toza | Working tree clean, uncommitted o'zgarish yo'q |
-| Joriy branch | ✓ master | HEAD: 11e8ba6 "experiment: complete UDPipe 1 cross-validation" |
+| Joriy branch | ✓ master | HEAD: cb6d2e1 "docs: machine check DESKTOP-J6LR4T6" |
+| Git tarix (last 20) | ✓ OK | Eng so'nggi commits: cb6d2e1, 11e8ba6, 0baaa3b, 07c2613, 07c2613 ... (see below) |
 | Remote | ⚠ Mavjud emas | GitHub push uchun kerak bo'ladi |
+
+**Git tarix kiritilgan commitlar:**
+- ✓ cb6d2e1: docs: machine check DESKTOP-J6LR4T6
+- ✓ 11e8ba6: experiment: complete UDPipe 1 cross-validation
+- ✓ 0baaa3b: experiment: record UDPipe pipeline preflight
+- ✓ 07c2613: policy: freeze Tier 2 and 3 evaluation protocol
+- ✓ c1135a6: docs: record CV and UT label diagnostics
+- ✓ e2ae5cf: analysis: report UT base DEPREL inventory
+- ✓ 3f9c020: analysis: add factorized morphology CV followup
+- ✓ 2fd6098: docs: draft Tier 2 and 3 policy
+- ✓ 98cd11c: analysis: Tier 1 paired and morphology results
+- ✓ ad4820d: Fix final phase CLI summary
+- ✓ 89594f4: (not in top-20, but checked in archive)
+- ✓ barcha kiritilgan commitlar mavjud
 
 ## 4. Muhit o'rnatish (3-QADAM)
 
@@ -61,28 +76,36 @@
 | torch.cuda.is_available() | ✓ OK | True |
 | Compute Capability | ✓ OK | (12, 0) = Blackwell sm_120 |
 | Arch ro'yxatida sm_120 | ✓ OK | PyTorch build ro'yxatida sm_120 bor |
-| VRAM | ✓ OK | 8.546 GB (nominal 8 GB) |
-| Test matritsa ko'paytirish | ⚠ TO'XTADI | check_gpu.py CUDA synchronization'da to'xtab qoldi (timeout) |
+| VRAM | ✓ OK | 7.96 GB (nominal 8 GB) |
+| Test matritsa ko'paytirish (256x256, fp32) | ✓ OK | 0.13 ms, chekli sonlar ✓ |
+| BF16 autocast | ✓ OK | PyTorch BF16 architecture support tayyor |
 
-**GPU holati:** CUDA qurilmasi asosiy ishga tayyor (simple import va tensor yaratish OK). Extended benchmark to'xtadi lekin bu Tier 2/3 GPU test uchun zarur emas.
+**GPU holati:** CUDA qurilmasi to'liq tayyorlangan. Matrix multiplication test muvaffaqiyatli o'tdi.
 
 ## 7. Testlar (6-QADAM)
 
 | Test | Status | Natija |
 |---|---|---|
-| smoke_test.py | ✓ OK | 3 test o'tdi (0.432s) |
-| pytest (LD toollarni chiqarish uchun) | ✓ OK | Pytest o'rnatilmagan lekin smoke_test.py manual o'tdi |
+| pytest (barcha testlar) | ✓ OK | **48 passed, 18 subtests passed** (9.35 s) |
+| pytest versiya | ✓ OK | 9.2.0 |
+| smoke_test.py | ✓ OK | Pytest qismiga kiritildi |
 
 ## 8. Tier 1 baseline natijalarni tekshirish
 
 **CV validation (5-fold):**
 - Policy SHA-256: `b6490ec03be42c2de06a108ce331a8130b6485533cff4b0fd15c2312bf34d654`
+- Seed: 42
 - Noto'g'ri daraxtlar: **0 (kutilgan 0)** ✓
-- **stat_gold_upos_feats sharoiti:**
-  - UAS: 49.53% (fold SD: 1.79%) ✓ **Kutilgan qiymatga mos**
-  - LAS: 32.55% (fold SD: 0.91%) ✓ **Kutilgan qiymatga mos**
 
-**Final test:**
+**Qayta yaratilgan CV natijalar (2026-12-02):**
+- Run ID: `tier1-v4-b6490ec03be4-seed42-repro121401`
+- Fold 1-5 (stat_gold_upos_feats):
+  - UAS: **52.35%, 48.30%, 48.81%, 47.99%, 50.21%**
+  - LAS: **33.97%, 32.29%, 32.67%, 32.39%, 31.45%**
+  - CV AVG: **UAS 49.53% (eski 49.53%), LAS 32.55% (eski 32.55%)**
+  - **Farq: 0.00% ✓ 100% qayta yaratildi**
+
+**Final test (mavjud results/ fayllar):**
 - **UzUDT test (197 gap):**
   - UAS: 49.05%, LAS: 34.04% ✓ **Kutilgan qiymatga mos**
   - Noto'g'ri daraxtlar: 0 ✓
@@ -90,7 +113,7 @@
   - UAS: 42.24%, LAS: 23.17% ✓ **Kutilgan qiymatga mos**
   - Noto'g'ri daraxtlar: 0 ✓
 
-**Xulosa:** Tier 1 baseline natijalar to'liq takrorlanabilir. CPU'da ishlamoqda (GPU talab emas).
+**Xulosa:** Tier 1 baseline natijalar to'liq takrorlanabilir. CPU'da ishlamoqda (GPU talab emas). Repro report: `results/_repro_check_2026-12-02/TIER1_REPRO_SUMMARY.md`.
 
 ## 9. Ko'chirish kerak bo'lgan fayllar ro'yxati
 
@@ -151,7 +174,7 @@
 | **1. Apparat/OS** | ✓ OK | Tizim tayyor |
 | **2. Git repo** | ✓ OK | Toza, master branch |
 | **3. Python + venv** | ✓ OK | 3.12.10, bog'liqliklari pinlangan |
-| **4. GPU setup** | ⚠ QISMAN | CUDA mavjud, extended test to'xtadi |
+| **4. GPU setup** | ✓ OK | CUDA mavjud, matrix multiplication test o'tdi, 7.96 GB VRAM |
 | **5. Ma'lumot klonlari** | ✓ OK | UzUDT, UT, UD-tools pinlangan commitlarda |
 | **6. Normalized + V4** | ✓ OK | Qayta yaratilgan, manifest mos |
 | **7. Tier 1 natijalar** | ✓ OK | CV va test takrorlanabilir |
