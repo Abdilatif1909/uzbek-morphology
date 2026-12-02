@@ -1,0 +1,1924 @@
+{
+  "run_id": "udpipe1-gold-upos-feats-fold1-selected-20261202",
+  "official_evaluator": {
+    "name": "CoNLL 2018 UD evaluation script",
+    "version": "1.2",
+    "commit": "f2bc4dd16326d149d68bb53b427d3266fbe6a00a",
+    "sha256": "589506a892ccb4aa8b0164b2dcc6536ecb571441786f0618c0f6328656c1a582",
+    "source": "https://github.com/ufal/conll2018/blob/f2bc4dd16326d149d68bb53b427d3266fbe6a00a/evaluation_script/conll18_ud_eval.py"
+  },
+  "files": {
+    "gold": {
+      "name": "fold1_valid.conllu",
+      "sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+    },
+    "system": {
+      "name": "tier23-udpipe1-cv-v1-fold1-gold_upos_feats-cfg12-rep1.conllu",
+      "sha256": "f5f370524c12d40a4626767b56fc0ae4ff49fbcc4d73e61a3c1335a789f3a1cc"
+    }
+  },
+  "corpus": {
+    "sentences": 97,
+    "tokens": 1001,
+    "punct_tokens": 208
+  },
+  "primary_official_punct_included": {
+    "UAS": {
+      "precision": 0.7392607392607392,
+      "recall": 0.7392607392607392,
+      "f1": 0.7392607392607392,
+      "aligned_accuracy": 0.7392607392607392,
+      "correct": 740,
+      "gold_total": 1001,
+      "system_total": 1001,
+      "aligned_total": 1001
+    },
+    "LAS": {
+      "precision": 0.6053946053946054,
+      "recall": 0.6053946053946054,
+      "f1": 0.6053946053946054,
+      "aligned_accuracy": 0.6053946053946054,
+      "correct": 606,
+      "gold_total": 1001,
+      "system_total": 1001,
+      "aligned_total": 1001
+    }
+  },
+  "secondary_without_punct": {
+    "UAS": {
+      "correct": 575,
+      "total": 793,
+      "score": 0.725094577553594
+    },
+    "LAS": {
+      "correct": 441,
+      "total": 793,
+      "score": 0.5561160151324086
+    }
+  },
+  "breakdowns": {
+    "deprel_base": {
+      "all_tokens": {
+        "acl": {
+          "sentences": 12,
+          "tokens": 15,
+          "uas": {
+            "correct": 5,
+            "total": 15,
+            "score": 0.3333333333333333
+          },
+          "las": {
+            "correct": 5,
+            "total": 15,
+            "score": 0.3333333333333333
+          }
+        },
+        "advcl": {
+          "sentences": 37,
+          "tokens": 53,
+          "uas": {
+            "correct": 36,
+            "total": 53,
+            "score": 0.6792452830188679
+          },
+          "las": {
+            "correct": 30,
+            "total": 53,
+            "score": 0.5660377358490566
+          }
+        },
+        "advmod": {
+          "sentences": 21,
+          "tokens": 33,
+          "uas": {
+            "correct": 21,
+            "total": 33,
+            "score": 0.6363636363636364
+          },
+          "las": {
+            "correct": 17,
+            "total": 33,
+            "score": 0.5151515151515151
+          }
+        },
+        "amod": {
+          "sentences": 36,
+          "tokens": 60,
+          "uas": {
+            "correct": 50,
+            "total": 60,
+            "score": 0.8333333333333334
+          },
+          "las": {
+            "correct": 42,
+            "total": 60,
+            "score": 0.7
+          }
+        },
+        "appos": {
+          "sentences": 3,
+          "tokens": 3,
+          "uas": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          }
+        },
+        "aux": {
+          "sentences": 4,
+          "tokens": 4,
+          "uas": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          },
+          "las": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          }
+        },
+        "case": {
+          "sentences": 12,
+          "tokens": 12,
+          "uas": {
+            "correct": 10,
+            "total": 12,
+            "score": 0.8333333333333334
+          },
+          "las": {
+            "correct": 10,
+            "total": 12,
+            "score": 0.8333333333333334
+          }
+        },
+        "cc": {
+          "sentences": 13,
+          "tokens": 13,
+          "uas": {
+            "correct": 7,
+            "total": 13,
+            "score": 0.5384615384615384
+          },
+          "las": {
+            "correct": 6,
+            "total": 13,
+            "score": 0.46153846153846156
+          }
+        },
+        "ccomp": {
+          "sentences": 15,
+          "tokens": 16,
+          "uas": {
+            "correct": 9,
+            "total": 16,
+            "score": 0.5625
+          },
+          "las": {
+            "correct": 8,
+            "total": 16,
+            "score": 0.5
+          }
+        },
+        "compound": {
+          "sentences": 44,
+          "tokens": 62,
+          "uas": {
+            "correct": 57,
+            "total": 62,
+            "score": 0.9193548387096774
+          },
+          "las": {
+            "correct": 33,
+            "total": 62,
+            "score": 0.532258064516129
+          }
+        },
+        "conj": {
+          "sentences": 18,
+          "tokens": 24,
+          "uas": {
+            "correct": 5,
+            "total": 24,
+            "score": 0.20833333333333334
+          },
+          "las": {
+            "correct": 5,
+            "total": 24,
+            "score": 0.20833333333333334
+          }
+        },
+        "cop": {
+          "sentences": 8,
+          "tokens": 8,
+          "uas": {
+            "correct": 8,
+            "total": 8,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 8,
+            "total": 8,
+            "score": 1.0
+          }
+        },
+        "csubj": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "dep": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 2,
+            "total": 2,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "det": {
+          "sentences": 20,
+          "tokens": 23,
+          "uas": {
+            "correct": 18,
+            "total": 23,
+            "score": 0.782608695652174
+          },
+          "las": {
+            "correct": 17,
+            "total": 23,
+            "score": 0.7391304347826086
+          }
+        },
+        "discourse": {
+          "sentences": 7,
+          "tokens": 10,
+          "uas": {
+            "correct": 6,
+            "total": 10,
+            "score": 0.6
+          },
+          "las": {
+            "correct": 2,
+            "total": 10,
+            "score": 0.2
+          }
+        },
+        "fixed": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 2,
+            "total": 2,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 1,
+            "total": 2,
+            "score": 0.5
+          }
+        },
+        "flat": {
+          "sentences": 1,
+          "tokens": 2,
+          "uas": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "iobj": {
+          "sentences": 1,
+          "tokens": 1,
+          "uas": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          }
+        },
+        "mark": {
+          "sentences": 3,
+          "tokens": 3,
+          "uas": {
+            "correct": 1,
+            "total": 3,
+            "score": 0.3333333333333333
+          },
+          "las": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          }
+        },
+        "nmod": {
+          "sentences": 43,
+          "tokens": 58,
+          "uas": {
+            "correct": 46,
+            "total": 58,
+            "score": 0.7931034482758621
+          },
+          "las": {
+            "correct": 28,
+            "total": 58,
+            "score": 0.4827586206896552
+          }
+        },
+        "nsubj": {
+          "sentences": 83,
+          "tokens": 99,
+          "uas": {
+            "correct": 63,
+            "total": 99,
+            "score": 0.6363636363636364
+          },
+          "las": {
+            "correct": 49,
+            "total": 99,
+            "score": 0.494949494949495
+          }
+        },
+        "nummod": {
+          "sentences": 6,
+          "tokens": 7,
+          "uas": {
+            "correct": 6,
+            "total": 7,
+            "score": 0.8571428571428571
+          },
+          "las": {
+            "correct": 6,
+            "total": 7,
+            "score": 0.8571428571428571
+          }
+        },
+        "obj": {
+          "sentences": 45,
+          "tokens": 61,
+          "uas": {
+            "correct": 42,
+            "total": 61,
+            "score": 0.6885245901639344
+          },
+          "las": {
+            "correct": 21,
+            "total": 61,
+            "score": 0.3442622950819672
+          }
+        },
+        "obl": {
+          "sentences": 63,
+          "tokens": 93,
+          "uas": {
+            "correct": 68,
+            "total": 93,
+            "score": 0.7311827956989247
+          },
+          "las": {
+            "correct": 49,
+            "total": 93,
+            "score": 0.5268817204301075
+          }
+        },
+        "orphan": {
+          "sentences": 1,
+          "tokens": 1,
+          "uas": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          }
+        },
+        "parataxis": {
+          "sentences": 4,
+          "tokens": 5,
+          "uas": {
+            "correct": 2,
+            "total": 5,
+            "score": 0.4
+          },
+          "las": {
+            "correct": 1,
+            "total": 5,
+            "score": 0.2
+          }
+        },
+        "punct": {
+          "sentences": 97,
+          "tokens": 208,
+          "uas": {
+            "correct": 165,
+            "total": 208,
+            "score": 0.7932692307692307
+          },
+          "las": {
+            "correct": 165,
+            "total": 208,
+            "score": 0.7932692307692307
+          }
+        },
+        "root": {
+          "sentences": 97,
+          "tokens": 97,
+          "uas": {
+            "correct": 87,
+            "total": 97,
+            "score": 0.8969072164948454
+          },
+          "las": {
+            "correct": 87,
+            "total": 97,
+            "score": 0.8969072164948454
+          }
+        },
+        "vocative": {
+          "sentences": 4,
+          "tokens": 4,
+          "uas": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          },
+          "las": {
+            "correct": 1,
+            "total": 4,
+            "score": 0.25
+          }
+        },
+        "xcomp": {
+          "sentences": 20,
+          "tokens": 20,
+          "uas": {
+            "correct": 18,
+            "total": 20,
+            "score": 0.9
+          },
+          "las": {
+            "correct": 12,
+            "total": 20,
+            "score": 0.6
+          }
+        }
+      },
+      "without_punct": {
+        "acl": {
+          "sentences": 12,
+          "tokens": 15,
+          "uas": {
+            "correct": 5,
+            "total": 15,
+            "score": 0.3333333333333333
+          },
+          "las": {
+            "correct": 5,
+            "total": 15,
+            "score": 0.3333333333333333
+          }
+        },
+        "advcl": {
+          "sentences": 37,
+          "tokens": 53,
+          "uas": {
+            "correct": 36,
+            "total": 53,
+            "score": 0.6792452830188679
+          },
+          "las": {
+            "correct": 30,
+            "total": 53,
+            "score": 0.5660377358490566
+          }
+        },
+        "advmod": {
+          "sentences": 21,
+          "tokens": 33,
+          "uas": {
+            "correct": 21,
+            "total": 33,
+            "score": 0.6363636363636364
+          },
+          "las": {
+            "correct": 17,
+            "total": 33,
+            "score": 0.5151515151515151
+          }
+        },
+        "amod": {
+          "sentences": 36,
+          "tokens": 60,
+          "uas": {
+            "correct": 50,
+            "total": 60,
+            "score": 0.8333333333333334
+          },
+          "las": {
+            "correct": 42,
+            "total": 60,
+            "score": 0.7
+          }
+        },
+        "appos": {
+          "sentences": 3,
+          "tokens": 3,
+          "uas": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          }
+        },
+        "aux": {
+          "sentences": 4,
+          "tokens": 4,
+          "uas": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          },
+          "las": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          }
+        },
+        "case": {
+          "sentences": 12,
+          "tokens": 12,
+          "uas": {
+            "correct": 10,
+            "total": 12,
+            "score": 0.8333333333333334
+          },
+          "las": {
+            "correct": 10,
+            "total": 12,
+            "score": 0.8333333333333334
+          }
+        },
+        "cc": {
+          "sentences": 13,
+          "tokens": 13,
+          "uas": {
+            "correct": 7,
+            "total": 13,
+            "score": 0.5384615384615384
+          },
+          "las": {
+            "correct": 6,
+            "total": 13,
+            "score": 0.46153846153846156
+          }
+        },
+        "ccomp": {
+          "sentences": 15,
+          "tokens": 16,
+          "uas": {
+            "correct": 9,
+            "total": 16,
+            "score": 0.5625
+          },
+          "las": {
+            "correct": 8,
+            "total": 16,
+            "score": 0.5
+          }
+        },
+        "compound": {
+          "sentences": 44,
+          "tokens": 62,
+          "uas": {
+            "correct": 57,
+            "total": 62,
+            "score": 0.9193548387096774
+          },
+          "las": {
+            "correct": 33,
+            "total": 62,
+            "score": 0.532258064516129
+          }
+        },
+        "conj": {
+          "sentences": 18,
+          "tokens": 24,
+          "uas": {
+            "correct": 5,
+            "total": 24,
+            "score": 0.20833333333333334
+          },
+          "las": {
+            "correct": 5,
+            "total": 24,
+            "score": 0.20833333333333334
+          }
+        },
+        "cop": {
+          "sentences": 8,
+          "tokens": 8,
+          "uas": {
+            "correct": 8,
+            "total": 8,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 8,
+            "total": 8,
+            "score": 1.0
+          }
+        },
+        "csubj": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "dep": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 2,
+            "total": 2,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "det": {
+          "sentences": 20,
+          "tokens": 23,
+          "uas": {
+            "correct": 18,
+            "total": 23,
+            "score": 0.782608695652174
+          },
+          "las": {
+            "correct": 17,
+            "total": 23,
+            "score": 0.7391304347826086
+          }
+        },
+        "discourse": {
+          "sentences": 7,
+          "tokens": 10,
+          "uas": {
+            "correct": 6,
+            "total": 10,
+            "score": 0.6
+          },
+          "las": {
+            "correct": 2,
+            "total": 10,
+            "score": 0.2
+          }
+        },
+        "fixed": {
+          "sentences": 2,
+          "tokens": 2,
+          "uas": {
+            "correct": 2,
+            "total": 2,
+            "score": 1.0
+          },
+          "las": {
+            "correct": 1,
+            "total": 2,
+            "score": 0.5
+          }
+        },
+        "flat": {
+          "sentences": 1,
+          "tokens": 2,
+          "uas": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 2,
+            "score": 0.0
+          }
+        },
+        "iobj": {
+          "sentences": 1,
+          "tokens": 1,
+          "uas": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          }
+        },
+        "mark": {
+          "sentences": 3,
+          "tokens": 3,
+          "uas": {
+            "correct": 1,
+            "total": 3,
+            "score": 0.3333333333333333
+          },
+          "las": {
+            "correct": 0,
+            "total": 3,
+            "score": 0.0
+          }
+        },
+        "nmod": {
+          "sentences": 43,
+          "tokens": 58,
+          "uas": {
+            "correct": 46,
+            "total": 58,
+            "score": 0.7931034482758621
+          },
+          "las": {
+            "correct": 28,
+            "total": 58,
+            "score": 0.4827586206896552
+          }
+        },
+        "nsubj": {
+          "sentences": 83,
+          "tokens": 99,
+          "uas": {
+            "correct": 63,
+            "total": 99,
+            "score": 0.6363636363636364
+          },
+          "las": {
+            "correct": 49,
+            "total": 99,
+            "score": 0.494949494949495
+          }
+        },
+        "nummod": {
+          "sentences": 6,
+          "tokens": 7,
+          "uas": {
+            "correct": 6,
+            "total": 7,
+            "score": 0.8571428571428571
+          },
+          "las": {
+            "correct": 6,
+            "total": 7,
+            "score": 0.8571428571428571
+          }
+        },
+        "obj": {
+          "sentences": 45,
+          "tokens": 61,
+          "uas": {
+            "correct": 42,
+            "total": 61,
+            "score": 0.6885245901639344
+          },
+          "las": {
+            "correct": 21,
+            "total": 61,
+            "score": 0.3442622950819672
+          }
+        },
+        "obl": {
+          "sentences": 63,
+          "tokens": 93,
+          "uas": {
+            "correct": 68,
+            "total": 93,
+            "score": 0.7311827956989247
+          },
+          "las": {
+            "correct": 49,
+            "total": 93,
+            "score": 0.5268817204301075
+          }
+        },
+        "orphan": {
+          "sentences": 1,
+          "tokens": 1,
+          "uas": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          },
+          "las": {
+            "correct": 0,
+            "total": 1,
+            "score": 0.0
+          }
+        },
+        "parataxis": {
+          "sentences": 4,
+          "tokens": 5,
+          "uas": {
+            "correct": 2,
+            "total": 5,
+            "score": 0.4
+          },
+          "las": {
+            "correct": 1,
+            "total": 5,
+            "score": 0.2
+          }
+        },
+        "root": {
+          "sentences": 97,
+          "tokens": 97,
+          "uas": {
+            "correct": 87,
+            "total": 97,
+            "score": 0.8969072164948454
+          },
+          "las": {
+            "correct": 87,
+            "total": 97,
+            "score": 0.8969072164948454
+          }
+        },
+        "vocative": {
+          "sentences": 4,
+          "tokens": 4,
+          "uas": {
+            "correct": 3,
+            "total": 4,
+            "score": 0.75
+          },
+          "las": {
+            "correct": 1,
+            "total": 4,
+            "score": 0.25
+          }
+        },
+        "xcomp": {
+          "sentences": 20,
+          "tokens": 20,
+          "uas": {
+            "correct": 18,
+            "total": 20,
+            "score": 0.9
+          },
+          "las": {
+            "correct": 12,
+            "total": 20,
+            "score": 0.6
+          }
+        }
+      }
+    },
+    "sentence_length_tokens": {
+      "all_tokens": {
+        "1-5": {
+          "sentences": 13,
+          "tokens": 60,
+          "uas": {
+            "correct": 58,
+            "total": 60,
+            "score": 0.9666666666666667
+          },
+          "las": {
+            "correct": 48,
+            "total": 60,
+            "score": 0.8
+          }
+        },
+        "11-20": {
+          "sentences": 36,
+          "tokens": 479,
+          "uas": {
+            "correct": 332,
+            "total": 479,
+            "score": 0.6931106471816284
+          },
+          "las": {
+            "correct": 280,
+            "total": 479,
+            "score": 0.5845511482254697
+          }
+        },
+        "21+": {
+          "sentences": 4,
+          "tokens": 114,
+          "uas": {
+            "correct": 71,
+            "total": 114,
+            "score": 0.6228070175438597
+          },
+          "las": {
+            "correct": 55,
+            "total": 114,
+            "score": 0.4824561403508772
+          }
+        },
+        "6-10": {
+          "sentences": 44,
+          "tokens": 348,
+          "uas": {
+            "correct": 279,
+            "total": 348,
+            "score": 0.8017241379310345
+          },
+          "las": {
+            "correct": 223,
+            "total": 348,
+            "score": 0.6408045977011494
+          }
+        }
+      },
+      "without_punct": {
+        "1-5": {
+          "sentences": 13,
+          "tokens": 45,
+          "uas": {
+            "correct": 43,
+            "total": 45,
+            "score": 0.9555555555555556
+          },
+          "las": {
+            "correct": 33,
+            "total": 45,
+            "score": 0.7333333333333333
+          }
+        },
+        "11-20": {
+          "sentences": 36,
+          "tokens": 376,
+          "uas": {
+            "correct": 251,
+            "total": 376,
+            "score": 0.6675531914893617
+          },
+          "las": {
+            "correct": 199,
+            "total": 376,
+            "score": 0.5292553191489362
+          }
+        },
+        "21+": {
+          "sentences": 4,
+          "tokens": 91,
+          "uas": {
+            "correct": 58,
+            "total": 91,
+            "score": 0.6373626373626373
+          },
+          "las": {
+            "correct": 42,
+            "total": 91,
+            "score": 0.46153846153846156
+          }
+        },
+        "6-10": {
+          "sentences": 44,
+          "tokens": 281,
+          "uas": {
+            "correct": 223,
+            "total": 281,
+            "score": 0.7935943060498221
+          },
+          "las": {
+            "correct": 167,
+            "total": 281,
+            "score": 0.594306049822064
+          }
+        }
+      }
+    }
+  },
+  "sentence_scores": [
+    {
+      "sent_id": "s205",
+      "tokens": 15,
+      "uas_correct": 7,
+      "las_correct": 6,
+      "nonpunct_tokens": 14,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s211",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s214",
+      "tokens": 16,
+      "uas_correct": 11,
+      "las_correct": 8,
+      "nonpunct_tokens": 14,
+      "nonpunct_uas_correct": 10,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s218",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s231",
+      "tokens": 9,
+      "uas_correct": 7,
+      "las_correct": 4,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s234",
+      "tokens": 22,
+      "uas_correct": 13,
+      "las_correct": 9,
+      "nonpunct_tokens": 18,
+      "nonpunct_uas_correct": 11,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s236",
+      "tokens": 40,
+      "uas_correct": 26,
+      "las_correct": 20,
+      "nonpunct_tokens": 34,
+      "nonpunct_uas_correct": 21,
+      "nonpunct_las_correct": 15
+    },
+    {
+      "sent_id": "s239",
+      "tokens": 10,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s251",
+      "tokens": 6,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s265",
+      "tokens": 8,
+      "uas_correct": 7,
+      "las_correct": 7,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s268",
+      "tokens": 7,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s273",
+      "tokens": 12,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s280",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s285",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s286",
+      "tokens": 12,
+      "uas_correct": 9,
+      "las_correct": 6,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s304",
+      "tokens": 7,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s305",
+      "tokens": 13,
+      "uas_correct": 9,
+      "las_correct": 8,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s311",
+      "tokens": 12,
+      "uas_correct": 9,
+      "las_correct": 8,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s314",
+      "tokens": 12,
+      "uas_correct": 9,
+      "las_correct": 8,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s333",
+      "tokens": 9,
+      "uas_correct": 7,
+      "las_correct": 5,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s334",
+      "tokens": 14,
+      "uas_correct": 10,
+      "las_correct": 8,
+      "nonpunct_tokens": 12,
+      "nonpunct_uas_correct": 9,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s338",
+      "tokens": 11,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s343",
+      "tokens": 11,
+      "uas_correct": 7,
+      "las_correct": 6,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s346",
+      "tokens": 7,
+      "uas_correct": 4,
+      "las_correct": 4,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s347",
+      "tokens": 11,
+      "uas_correct": 9,
+      "las_correct": 6,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s351",
+      "tokens": 7,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s357",
+      "tokens": 19,
+      "uas_correct": 17,
+      "las_correct": 13,
+      "nonpunct_tokens": 16,
+      "nonpunct_uas_correct": 14,
+      "nonpunct_las_correct": 10
+    },
+    {
+      "sent_id": "s360",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 6,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s362",
+      "tokens": 11,
+      "uas_correct": 10,
+      "las_correct": 9,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 8,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s368",
+      "tokens": 6,
+      "uas_correct": 4,
+      "las_correct": 3,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s379",
+      "tokens": 7,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s381",
+      "tokens": 13,
+      "uas_correct": 9,
+      "las_correct": 9,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s384",
+      "tokens": 9,
+      "uas_correct": 5,
+      "las_correct": 2,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 1
+    },
+    {
+      "sent_id": "s386",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 4,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s394",
+      "tokens": 7,
+      "uas_correct": 7,
+      "las_correct": 5,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s401",
+      "tokens": 18,
+      "uas_correct": 10,
+      "las_correct": 8,
+      "nonpunct_tokens": 14,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s402",
+      "tokens": 12,
+      "uas_correct": 9,
+      "las_correct": 9,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s407",
+      "tokens": 7,
+      "uas_correct": 5,
+      "las_correct": 2,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 1
+    },
+    {
+      "sent_id": "s410",
+      "tokens": 11,
+      "uas_correct": 11,
+      "las_correct": 9,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s424",
+      "tokens": 8,
+      "uas_correct": 8,
+      "las_correct": 8,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s427",
+      "tokens": 10,
+      "uas_correct": 4,
+      "las_correct": 4,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s436",
+      "tokens": 11,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s447",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 3,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s449",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s451",
+      "tokens": 11,
+      "uas_correct": 9,
+      "las_correct": 9,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s455",
+      "tokens": 10,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s458",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 3,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s460",
+      "tokens": 8,
+      "uas_correct": 5,
+      "las_correct": 3,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s462",
+      "tokens": 12,
+      "uas_correct": 9,
+      "las_correct": 7,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s463",
+      "tokens": 9,
+      "uas_correct": 7,
+      "las_correct": 6,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s465",
+      "tokens": 8,
+      "uas_correct": 8,
+      "las_correct": 6,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s466",
+      "tokens": 8,
+      "uas_correct": 8,
+      "las_correct": 8,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s469",
+      "tokens": 4,
+      "uas_correct": 4,
+      "las_correct": 4,
+      "nonpunct_tokens": 3,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s470",
+      "tokens": 4,
+      "uas_correct": 4,
+      "las_correct": 3,
+      "nonpunct_tokens": 3,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s472",
+      "tokens": 8,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s478",
+      "tokens": 31,
+      "uas_correct": 18,
+      "las_correct": 14,
+      "nonpunct_tokens": 21,
+      "nonpunct_uas_correct": 14,
+      "nonpunct_las_correct": 10
+    },
+    {
+      "sent_id": "s498",
+      "tokens": 13,
+      "uas_correct": 7,
+      "las_correct": 5,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s500",
+      "tokens": 3,
+      "uas_correct": 3,
+      "las_correct": 3,
+      "nonpunct_tokens": 2,
+      "nonpunct_uas_correct": 2,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s508",
+      "tokens": 13,
+      "uas_correct": 11,
+      "las_correct": 7,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 9,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s509",
+      "tokens": 21,
+      "uas_correct": 14,
+      "las_correct": 12,
+      "nonpunct_tokens": 18,
+      "nonpunct_uas_correct": 12,
+      "nonpunct_las_correct": 10
+    },
+    {
+      "sent_id": "s513",
+      "tokens": 13,
+      "uas_correct": 12,
+      "las_correct": 12,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 9,
+      "nonpunct_las_correct": 9
+    },
+    {
+      "sent_id": "s520",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 3,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s522",
+      "tokens": 6,
+      "uas_correct": 6,
+      "las_correct": 6,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s523",
+      "tokens": 4,
+      "uas_correct": 3,
+      "las_correct": 3,
+      "nonpunct_tokens": 3,
+      "nonpunct_uas_correct": 2,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s530",
+      "tokens": 9,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s536",
+      "tokens": 12,
+      "uas_correct": 8,
+      "las_correct": 8,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s541",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s557",
+      "tokens": 7,
+      "uas_correct": 6,
+      "las_correct": 3,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s562",
+      "tokens": 15,
+      "uas_correct": 10,
+      "las_correct": 8,
+      "nonpunct_tokens": 12,
+      "nonpunct_uas_correct": 9,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s563",
+      "tokens": 9,
+      "uas_correct": 8,
+      "las_correct": 5,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s566",
+      "tokens": 10,
+      "uas_correct": 7,
+      "las_correct": 4,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s568",
+      "tokens": 10,
+      "uas_correct": 7,
+      "las_correct": 5,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s569",
+      "tokens": 12,
+      "uas_correct": 8,
+      "las_correct": 8,
+      "nonpunct_tokens": 10,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s586",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 3,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 2
+    },
+    {
+      "sent_id": "s593",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 3,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s598",
+      "tokens": 8,
+      "uas_correct": 4,
+      "las_correct": 2,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 1
+    },
+    {
+      "sent_id": "s611",
+      "tokens": 7,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s612",
+      "tokens": 14,
+      "uas_correct": 11,
+      "las_correct": 9,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s616",
+      "tokens": 17,
+      "uas_correct": 13,
+      "las_correct": 11,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 9,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s619",
+      "tokens": 8,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s622",
+      "tokens": 10,
+      "uas_correct": 8,
+      "las_correct": 6,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s623",
+      "tokens": 16,
+      "uas_correct": 12,
+      "las_correct": 10,
+      "nonpunct_tokens": 14,
+      "nonpunct_uas_correct": 10,
+      "nonpunct_las_correct": 8
+    },
+    {
+      "sent_id": "s633",
+      "tokens": 5,
+      "uas_correct": 4,
+      "las_correct": 2,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 3,
+      "nonpunct_las_correct": 1
+    },
+    {
+      "sent_id": "s636",
+      "tokens": 10,
+      "uas_correct": 9,
+      "las_correct": 9,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 7
+    },
+    {
+      "sent_id": "s637",
+      "tokens": 10,
+      "uas_correct": 10,
+      "las_correct": 8,
+      "nonpunct_tokens": 8,
+      "nonpunct_uas_correct": 8,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s643",
+      "tokens": 11,
+      "uas_correct": 9,
+      "las_correct": 8,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s647",
+      "tokens": 12,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s650",
+      "tokens": 17,
+      "uas_correct": 9,
+      "las_correct": 5,
+      "nonpunct_tokens": 12,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s654",
+      "tokens": 10,
+      "uas_correct": 7,
+      "las_correct": 7,
+      "nonpunct_tokens": 9,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s656",
+      "tokens": 16,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 14,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s659",
+      "tokens": 7,
+      "uas_correct": 5,
+      "las_correct": 5,
+      "nonpunct_tokens": 6,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s668",
+      "tokens": 15,
+      "uas_correct": 9,
+      "las_correct": 8,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 5
+    },
+    {
+      "sent_id": "s669",
+      "tokens": 9,
+      "uas_correct": 6,
+      "las_correct": 5,
+      "nonpunct_tokens": 7,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s672",
+      "tokens": 5,
+      "uas_correct": 5,
+      "las_correct": 4,
+      "nonpunct_tokens": 4,
+      "nonpunct_uas_correct": 4,
+      "nonpunct_las_correct": 3
+    },
+    {
+      "sent_id": "s679",
+      "tokens": 14,
+      "uas_correct": 8,
+      "las_correct": 8,
+      "nonpunct_tokens": 12,
+      "nonpunct_uas_correct": 6,
+      "nonpunct_las_correct": 6
+    },
+    {
+      "sent_id": "s682",
+      "tokens": 7,
+      "uas_correct": 7,
+      "las_correct": 6,
+      "nonpunct_tokens": 5,
+      "nonpunct_uas_correct": 5,
+      "nonpunct_las_correct": 4
+    },
+    {
+      "sent_id": "s684",
+      "tokens": 12,
+      "uas_correct": 8,
+      "las_correct": 7,
+      "nonpunct_tokens": 11,
+      "nonpunct_uas_correct": 7,
+      "nonpunct_las_correct": 6
+    }
+  ],
+  "configuration_id": "cfg12",
+  "configuration": {
+    "structured_interval": 10,
+    "learning_rate": 0.03,
+    "l2": 0.55
+  },
+  "prediction_path": "results/tier23/udpipe1/predictions/tier23-udpipe1-cv-v1-fold1-gold_upos_feats-cfg12-rep1.conllu",
+  "gold_path": "data/splits/v4/fold1_valid.conllu",
+  "invalid_trees": [],
+  "invalid_tree_count": 0
+}

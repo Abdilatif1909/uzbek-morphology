@@ -1,5 +1,10 @@
 # Hisobot: Stanza Held-Out Evaluation Muassafallangan va UDPipe/Stanza Fold-1 Taqqoslash
 
+> Tuzatish: bu tarixiy hisobotdagi Stanza metrikalari, leakage yo'qligi,
+> UDPipe `cfg01` tanlangani va parallel worker haqidagi xulosalar
+> tasdiqlanmagan yoki noto'g'ri. Joriy tekshiruv va UDPipe `cfg12`
+> fold-1 natijalari [tuzatilgan hisobotda](docs/progress_2026-12-02_final.md).
+
 **Sana:** 2026-12-02T15:24  
 **Vaqti:** ~15 minut
 
