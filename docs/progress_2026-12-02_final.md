@@ -35,10 +35,12 @@ evaluatorning gold UPOS asosidagi ikkilamchi hisobidir. Oldingi
 
 ## To'xtash sababi
 
-Fold-1 held-out qismi ichki dev sifatida ishlatilmasligi kerak. Muzlatilgan
-siyosat va loyiha hujjatlarida fold-train ichidan dev ajratishning aniq
-usuli belgilanmagan. Uni tanlash ilmiy qaror bo'lgani uchun yangi
-o'qitish va CV boshlanmadi. Eski runner held-out faylni `--eval_file`
+Fold-1 held-out qismi ichki dev sifatida ishlatilmasligi kerak. Oldin
+ichki dev usuli belgilanmagani uchun yangi o'qitish va CV boshlanmagan.
+2026-12-02 da foydalanuvchi ichki dev qarorini tasdiqladi; tafsilotlar
+[qarorlar jurnalida](decisions.md), yaratilgan ID va hashlar
+[manifestda](../data/splits/v4_internal_dev/manifest.json).
+Eski runner held-out faylni `--eval_file`
 sifatida ishlatadi, mavjud tayyorlangan fayllarni tekshirmasdan qayta
 ishlatadi va muvaffaqiyatsiz manifest yozuvlarini ham o'tkazib yuboradi.
 Shu sababli u xavfsiz resumable runner sifatida tasdiqlanmagan.

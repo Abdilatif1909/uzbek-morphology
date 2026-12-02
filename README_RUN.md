@@ -81,6 +81,22 @@ $verify = ".\data\external\_verify"
   --normalized-root "$verify\normalized\r2.19"
 ```
 
+## 2.2. V4 ichki dev bo'linishini yaratish
+
+Pinlangan V4 fold fayllari mavjud bo'lsa, Stanza va SuPar uchun bir xil
+ichki train/dev fayllari quyidagi buyruq bilan yaratiladi:
+
+```powershell
+.\venv\Scripts\python.exe -B .\src\make_inner_splits.py
+```
+
+Skript siyosat, V4 manifest va fold fayllarining hashlarini tekshiradi.
+Natija `data\splits\v4_internal_dev` ichida: CoNLL-U fayllar lokal,
+IDlar va SHA-256 qiymatlari manifestda. Mavjud manifest va fayllar
+taqqoslanadi; mos bo'lsa, faqat yetishmagan fayllar yaratiladi, mos
+bo'lmasa skript to'xtaydi. Qaror va yaxlitlash qoidasi
+[qarorlar jurnalida](docs/decisions.md).
+
 ## 3. Qaysi ma'lumot qayerda
 
 Git'da:

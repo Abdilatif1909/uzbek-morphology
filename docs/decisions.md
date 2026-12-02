@@ -410,6 +410,34 @@ fayllariga kirmadi. Dalil:
 [Markdown hisobot](../results/tier23/udpipe1/cv_v1.md).
 Stanza pipeline sinovi va SuPar CV navbatda.
 
+### C26. Stanza va SuPar uchun ichki dev
+
+2026-12-02 da foydalanuvchi muzlatilgan Tier 2/3 siyosatini
+o'zgartirmaydigan qo'shimcha qarorni tasdiqladi: har bir tashqi fold
+train qismining 10% gapi seed 42 bilan ichki devga ajratiladi; V4
+yaqin gaplarning tranzitiv guruhlari bo'linmaydi. Bir fold uchun barcha
+sharoitlar va seedlarda aynan bitta bo'linish, Stanza va SuPar uchun
+bir xil fayllar qo'llanadi. Ichki dev faqat checkpoint tanlash va
+early stopping uchun; konfiguratsiya tanlash tashqi CV LAS bo'yicha.
+Sabab: tashqi validationni checkpoint tanlashga ishlatmaslik va har bir
+tizim uchun takrorlanuvchi, guruhlarni saqlovchi dev yaratish.
+
+Takrorlanadigan texnik tartib: 10% gap soni eng yaqin butun songa,
+yarim holatda yuqoriga yaxlitlanadi; V4 manifestidagi bog'langan
+komponentlar seed 42 bilan aralashtirilib, shu songa to'liq mos keladigan
+guruhlar tanlanadi. Aniq son imkonsiz bo'lsa, skript xato bilan to'xtaydi.
+Gap IDlari va fayllar hashlarini
+[ichki dev manifesti](../data/splits/v4_internal_dev/manifest.json) qayd etadi.
+
+UDPipe 1 qayta o'qitilmaydi. Unda tashqi fold validation fayli
+`Trainer.train`ga validation sifatida uzatilgan va `early_stopping=1`
+qo'llangan; xuddi shu tashqi fold bashoratlari CV bahosi va
+konfiguratsiya tanlashda ishlatilgan. Shu bois UDPipe bahosi ichki dev
+bilan checkpoint tanlaydigan Stanza/SuPar protokolidan farq qiladi:
+UDPipe uchun tashqi fold early stoppingdan mustaqil held-out emas.
+Dalil: [worker](../src/tier23_worker.py),
+[CV orchestration](../src/tier23_cv.py).
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
