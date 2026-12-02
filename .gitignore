@@ -25,3 +25,13 @@ data/splits/**/*.conllu
 
 # Local setup logs
 logs/
+
+# Model checkpoints (too large, >100MB) - local training outputs only
+results/**/*_checkpoint*
+results/**/*.pt
+results/**/*.pth
+results/**/*.bin
+results/_trials_*/
+results/_stanza_cv_*/
+results/_supar_*/
+*.log

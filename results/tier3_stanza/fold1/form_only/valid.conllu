@@ -1,0 +1,1292 @@
+# sent_id = s205
+# text = eng tanish zamondoshlaringni tasvirlash orqali ularga odam boshidan oʻtkazib kelishi mumkin boʻlgan qiyinchiliklarni soʻzlatasan .
+1	eng	_	_	_	_	2	advmod	_	_
+2	tanish	_	_	_	_	3	amod	_	_
+3	zamondoshlaringni	_	_	_	_	4	obj	_	_
+4	tasvirlash	_	_	_	_	14	obl	_	_
+5	orqali	_	_	_	_	4	case	_	_
+6	ularga	_	_	_	_	14	iobj	_	_
+7	odam	_	_	_	_	10	nsubj	_	_
+8	boshidan	_	_	_	_	10	obl	_	_
+9	oʻtkazib	_	_	_	_	10	compound:svc	_	_
+10	kelishi	_	_	_	_	12	csubj	_	_
+11	mumkin	_	_	_	_	12	aux	_	_
+12	boʻlgan	_	_	_	_	13	acl	_	_
+13	qiyinchiliklarni	_	_	_	_	14	obj	_	_
+14	soʻzlatasan	_	_	_	_	0	root	_	_
+15	.	_	_	_	_	14	punct	_	_
+
+# sent_id = s211
+# text = sen hayotning aks sadosi .
+1	sen	_	_	_	_	4	nsubj	_	_
+2	hayotning	_	_	_	_	4	nmod:poss	_	_
+3	aks	_	_	_	_	4	amod	_	_
+4	sadosi	_	_	_	_	0	root	_	_
+5	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s214
+# text = sen baʼzan uzoq bir tarixni aks ettirsang , baʼzan unutilmas kichik bir daqiqani tasvirlab berasan .
+1	sen	_	_	_	_	7	nsubj	_	_
+2	baʼzan	_	_	_	_	7	advmod	_	_
+3	uzoq	_	_	_	_	5	amod	_	_
+4	bir	_	_	_	_	5	nummod	_	_
+5	tarixni	_	_	_	_	7	obj	_	_
+6	aks	_	_	_	_	7	compound	_	_
+7	ettirsang	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	15	punct	_	_
+9	baʼzan	_	_	_	_	15	advmod	_	_
+10	unutilmas	_	_	_	_	13	amod	_	_
+11	kichik	_	_	_	_	13	amod	_	_
+12	bir	_	_	_	_	13	nummod	_	_
+13	daqiqani	_	_	_	_	14	dep	_	_
+14	tasvirlab	_	_	_	_	15	xcomp	_	_
+15	berasan	_	_	_	_	7	conj	_	_
+16	.	_	_	_	_	15	punct	_	_
+
+# sent_id = s218
+# text = bu dunyodagi eng taʼsirchan ovoz .
+1	bu	_	_	_	_	2	det	_	_
+2	dunyodagi	_	_	_	_	5	amod	_	_
+3	eng	_	_	_	_	4	obl	_	_
+4	taʼsirchan	_	_	_	_	5	amod	_	_
+5	ovoz	_	_	_	_	0	root	_	_
+6	.	_	_	_	_	5	punct	_	_
+
+# sent_id = s231
+# text = seni shuhratparaslikning qalami  qilishni xayol qilganlarga hargiz ochilmaysan .
+1	seni	_	_	_	_	4	obj	_	_
+2	shuhratparaslikning	_	_	_	_	3	nmod:poss	_	_
+3	qalami	_	_	_	_	4	xcomp	_	_
+4	qilishni	_	_	_	_	6	ccomp	_	_
+5	xayol	_	_	_	_	6	compound:lvc	_	_
+6	qilganlarga	_	_	_	_	8	obl	_	_
+7	hargiz	_	_	_	_	8	advmod	_	_
+8	ochilmaysan	_	_	_	_	0	root	_	_
+9	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s234
+# text = boshingiz ustida haybatlanib turgan bu togʻlar goʻyo jahonning barcha oʻy - hayosini , ajoyib - gʻaroyib rang va koʻrinishlarini oʻzida mujassamlashtirgandek .
+1	boshingiz	_	_	_	_	2	nmod	_	_
+2	ustida	_	_	_	_	4	obl	_	_
+3	haybatlanib	_	_	_	_	4	advcl	_	_
+4	turgan	_	_	_	_	6	amod	_	_
+5	bu	_	_	_	_	6	det	_	_
+6	togʻlar	_	_	_	_	21	nsubj	_	_
+7	goʻyo	_	_	_	_	21	mark	_	_
+8	jahonning	_	_	_	_	12	nmod:poss	_	_
+9	barcha	_	_	_	_	12	det	_	_
+10	oʻy	_	_	_	_	12	compound:redup	_	_
+11	-	_	_	_	_	10	punct	_	_
+12	hayosini	_	_	_	_	21	obj	_	_
+13	,	_	_	_	_	17	punct	_	_
+14	ajoyib	_	_	_	_	16	compound:redup	_	_
+15	-	_	_	_	_	14	punct	_	_
+16	gʻaroyib	_	_	_	_	17	amod	_	_
+17	rang	_	_	_	_	12	conj	_	_
+18	va	_	_	_	_	19	cc	_	_
+19	koʻrinishlarini	_	_	_	_	12	conj	_	_
+20	oʻzida	_	_	_	_	21	obl	_	_
+21	mujassamlashtirgandek	_	_	_	_	0	root	_	_
+22	.	_	_	_	_	21	punct	_	_
+
+# sent_id = s236
+# text = birlari boshini quyi solib , koʻzlarini yumib , hasrat ichida mungli turgan qari boboga oʻxshasa , gohi birlari boshiga toj taqqan , ustiga oltin jilvali uzun koʻylak kiygan qizga , yana birlari yoʻgʻon chopon kiyib olgan zabardast polvonlarga oʻxshaydi .
+1	birlari	_	_	_	_	15	nsubj	_	_
+2	boshini	_	_	_	_	4	obj	_	_
+3	quyi	_	_	_	_	4	advmod	_	_
+4	solib	_	_	_	_	15	advcl	_	_
+5	,	_	_	_	_	4	punct	_	_
+6	koʻzlarini	_	_	_	_	7	obj	_	_
+7	yumib	_	_	_	_	4	conj	_	_
+8	,	_	_	_	_	7	punct	_	_
+9	hasrat	_	_	_	_	12	obl	_	_
+10	ichida	_	_	_	_	9	case	_	_
+11	mungli	_	_	_	_	14	amod	_	_
+12	turgan	_	_	_	_	14	acl	_	_
+13	qari	_	_	_	_	14	amod	_	_
+14	boboga	_	_	_	_	15	obl	_	_
+15	oʻxshasa	_	_	_	_	39	advcl	_	_
+16	,	_	_	_	_	39	punct	_	_
+17	gohi	_	_	_	_	39	advmod	_	_
+18	birlari	_	_	_	_	39	nsubj	_	_
+19	boshiga	_	_	_	_	21	obl	_	_
+20	toj	_	_	_	_	21	obj	_	_
+21	taqqan	_	_	_	_	29	acl	_	_
+22	,	_	_	_	_	21	punct	_	_
+23	ustiga	_	_	_	_	28	obl	_	_
+24	oltin	_	_	_	_	27	amod	_	_
+25	jilvali	_	_	_	_	27	amod	_	_
+26	uzun	_	_	_	_	27	amod	_	_
+27	koʻylak	_	_	_	_	28	obj	_	_
+28	kiygan	_	_	_	_	21	conj	_	_
+29	qizga	_	_	_	_	39	obl	_	_
+30	,	_	_	_	_	29	punct	_	_
+31	yana	_	_	_	_	32	advmod	_	_
+32	birlari	_	_	_	_	18	conj	_	_
+33	yoʻgʻon	_	_	_	_	34	amod	_	_
+34	chopon	_	_	_	_	36	obj	_	_
+35	kiyib	_	_	_	_	36	compound:svc	_	_
+36	olgan	_	_	_	_	38	acl	_	_
+37	zabardast	_	_	_	_	38	amod	_	_
+38	polvonlarga	_	_	_	_	39	obl	_	_
+39	oʻxshaydi	_	_	_	_	0	root	_	_
+40	.	_	_	_	_	39	punct	_	_
+
+# sent_id = s239
+# text = ‹ ‹ uh , ajabo qattiq uxlabman ! › ›
+1	‹	_	_	_	_	7	punct	_	_
+2	‹	_	_	_	_	7	punct	_	_
+3	uh	_	_	_	_	7	discourse	_	_
+4	,	_	_	_	_	3	punct	_	_
+5	ajabo	_	_	_	_	7	advmod	_	_
+6	qattiq	_	_	_	_	7	advmod	_	_
+7	uxlabman	_	_	_	_	0	root	_	_
+8	!	_	_	_	_	7	punct	_	_
+9	›	_	_	_	_	7	punct	_	_
+10	›	_	_	_	_	7	punct	_	_
+
+# sent_id = s251
+# text = tong sahar soat toʻrtlar edi .
+1	tong	_	_	_	_	2	nmod	_	_
+2	sahar	_	_	_	_	4	obl	_	_
+3	soat	_	_	_	_	4	obl	_	_
+4	toʻrtlar	_	_	_	_	0	root	_	_
+5	edi	_	_	_	_	4	cop	_	_
+6	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s265
+# text = ularning orasida oʻn ikki ayol bor edi .
+1	ularning	_	_	_	_	2	nmod:poss	_	_
+2	orasida	_	_	_	_	6	nmod	_	_
+3	oʻn	_	_	_	_	4	compound	_	_
+4	ikki	_	_	_	_	5	nummod	_	_
+5	ayol	_	_	_	_	6	nsubj	_	_
+6	bor	_	_	_	_	0	root	_	_
+7	edi	_	_	_	_	6	cop	_	_
+8	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s268
+# text = ular chirqirgancha uyoqdan – buyoqqa yuguryapti ,
+1	ular	_	_	_	_	6	nsubj	_	_
+2	chirqirgancha	_	_	_	_	6	obl	_	_
+3	uyoqdan	_	_	_	_	5	compound:redup	_	_
+4	–	_	_	_	_	3	punct	_	_
+5	buyoqqa	_	_	_	_	6	obl	_	_
+6	yuguryapti	_	_	_	_	0	root	_	_
+7	,	_	_	_	_	6	punct	_	_
+
+# sent_id = s273
+# text = kemada paloba bilan teshilgan yerni yamaydigan biror parcha narsa yoʻq edi ,
+1	kemada	_	_	_	_	10	nmod	_	_
+2	paloba	_	_	_	_	4	obl	_	_
+3	bilan	_	_	_	_	2	case	_	_
+4	teshilgan	_	_	_	_	5	acl	_	_
+5	yerni	_	_	_	_	6	obj	_	_
+6	yamaydigan	_	_	_	_	9	acl	_	_
+7	biror	_	_	_	_	8	nummod	_	_
+8	parcha	_	_	_	_	9	nmod	_	_
+9	narsa	_	_	_	_	10	nsubj	_	_
+10	yoʻq	_	_	_	_	0	root	_	_
+11	edi	_	_	_	_	10	cop	_	_
+12	,	_	_	_	_	10	punct	_	_
+
+# sent_id = s280
+# text = dengizchilar eng oxirida chiqinglar .
+1	dengizchilar	_	_	_	_	4	nsubj	_	_
+2	eng	_	_	_	_	3	nmod	_	_
+3	oxirida	_	_	_	_	4	obl	_	_
+4	chiqinglar	_	_	_	_	0	root	_	_
+5	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s285
+# text = hamma odam unga oʻzini otdi ,
+1	hamma	_	_	_	_	2	det	_	_
+2	odam	_	_	_	_	5	nsubj	_	_
+3	unga	_	_	_	_	5	obl	_	_
+4	oʻzini	_	_	_	_	5	obj	_	_
+5	otdi	_	_	_	_	0	root	_	_
+6	,	_	_	_	_	5	punct	_	_
+
+# sent_id = s286
+# text = bir – birini itariship , qistaship , qayiqlarga oʻrnashishga harakat qilardi .
+1	bir	_	_	_	_	3	compound:redup	_	_
+2	–	_	_	_	_	1	punct	_	_
+3	birini	_	_	_	_	4	obj	_	_
+4	itariship	_	_	_	_	9	parataxis	_	_
+5	,	_	_	_	_	6	punct	_	_
+6	qistaship	_	_	_	_	4	conj	_	_
+7	,	_	_	_	_	4	punct	_	_
+8	qayiqlarga	_	_	_	_	9	obj	_	_
+9	oʻrnashishga	_	_	_	_	11	obl	_	_
+10	harakat	_	_	_	_	11	compound	_	_
+11	qilardi	_	_	_	_	0	root	_	_
+12	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s304
+# text = besh yordamchi kelsin , taponchingiz bormi ?
+1	besh	_	_	_	_	2	amod	_	_
+2	yordamchi	_	_	_	_	3	amod	_	_
+3	kelsin	_	_	_	_	6	dep	_	_
+4	,	_	_	_	_	3	punct	_	_
+5	taponchingiz	_	_	_	_	6	nsubj	_	_
+6	bormi	_	_	_	_	0	root	_	_
+7	?	_	_	_	_	6	punct	_	_
+
+# sent_id = s305
+# text = - qaysi erkak nomus qilmay ayollardan oldinga oʻtib olsa , oʻq oting !
+1	-	_	_	_	_	11	punct	_	_
+2	qaysi	_	_	_	_	3	det	_	_
+3	erkak	_	_	_	_	8	nsubj	_	_
+4	nomus	_	_	_	_	5	compound	_	_
+5	qilmay	_	_	_	_	8	advcl	_	_
+6	ayollardan	_	_	_	_	7	nmod:poss	_	_
+7	oldinga	_	_	_	_	8	obl	_	_
+8	oʻtib	_	_	_	_	9	advcl	_	_
+9	olsa	_	_	_	_	11	advcl	_	_
+10	,	_	_	_	_	9	punct	_	_
+11	oʻq	_	_	_	_	12	obj	_	_
+12	oting	_	_	_	_	0	root	_	_
+13	!	_	_	_	_	12	punct	_	_
+
+# sent_id = s311
+# text = hech qanday talash – tortish yoki janjal – mojaro yuz bermadi .
+1	hech	_	_	_	_	2	advmod	_	_
+2	qanday	_	_	_	_	9	amod	_	_
+3	talash	_	_	_	_	5	compound:redup	_	_
+4	–	_	_	_	_	3	punct	_	_
+5	tortish	_	_	_	_	11	nsubj	_	_
+6	yoki	_	_	_	_	9	cc	_	_
+7	janjal	_	_	_	_	9	compound:redup	_	_
+8	–	_	_	_	_	7	punct	_	_
+9	mojaro	_	_	_	_	5	conj	_	_
+10	yuz	_	_	_	_	11	compound	_	_
+11	bermadi	_	_	_	_	0	root	_	_
+12	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s314
+# text = xarver hali oʻzining kapitanlik oʻrnida qatiy turib , hammaga qomondonlik qilibyotgandi .
+1	xarver	_	_	_	_	11	nsubj	_	_
+2	hali	_	_	_	_	11	obl	_	_
+3	oʻzining	_	_	_	_	5	nmod:poss	_	_
+4	kapitanlik	_	_	_	_	5	amod	_	_
+5	oʻrnida	_	_	_	_	7	obl	_	_
+6	qatiy	_	_	_	_	7	advmod	_	_
+7	turib	_	_	_	_	11	advcl	_	_
+8	,	_	_	_	_	7	punct	_	_
+9	hammaga	_	_	_	_	11	obl	_	_
+10	qomondonlik	_	_	_	_	11	compound	_	_
+11	qilibyotgandi	_	_	_	_	0	root	_	_
+12	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s333
+# text = engiz dengizi bogʻozidagi hech qanday dengizchi uningdek ulugʻlanmagandi .
+1	engiz	_	_	_	_	2	compound	_	_
+2	dengizi	_	_	_	_	3	compound	_	_
+3	bogʻozidagi	_	_	_	_	6	amod	_	_
+4	hech	_	_	_	_	5	advmod	_	_
+5	qanday	_	_	_	_	6	det	_	_
+6	dengizchi	_	_	_	_	8	nsubj	_	_
+7	uningdek	_	_	_	_	8	obl	_	_
+8	ulugʻlanmagandi	_	_	_	_	0	root	_	_
+9	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s334
+# text = u umr boʻyi oʻz vazifasiga sodiq boʻlib , odamiylik burchini ado qilib qolgandi .
+1	u	_	_	_	_	13	nsubj	_	_
+2	umr	_	_	_	_	3	amod	_	_
+3	boʻyi	_	_	_	_	7	obl	_	_
+4	oʻz	_	_	_	_	5	det	_	_
+5	vazifasiga	_	_	_	_	7	obl	_	_
+6	sodiq	_	_	_	_	7	compound	_	_
+7	boʻlib	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	13	punct	_	_
+9	odamiylik	_	_	_	_	10	amod	_	_
+10	burchini	_	_	_	_	12	obj	_	_
+11	ado	_	_	_	_	12	compound	_	_
+12	qilib	_	_	_	_	13	xcomp	_	_
+13	qolgandi	_	_	_	_	7	conj	_	_
+14	.	_	_	_	_	13	punct	_	_
+
+# sent_id = s338
+# text = ishq ahli uni quloqqa qistirar yoki guldasta yasab jononiga tutar ;
+1	ishq	_	_	_	_	2	amod	_	_
+2	ahli	_	_	_	_	5	nsubj	_	_
+3	uni	_	_	_	_	5	obj	_	_
+4	quloqqa	_	_	_	_	5	obl	_	_
+5	qistirar	_	_	_	_	0	root	_	_
+6	yoki	_	_	_	_	10	cc	_	_
+7	guldasta	_	_	_	_	8	nsubj	_	_
+8	yasab	_	_	_	_	10	advcl	_	_
+9	jononiga	_	_	_	_	10	obl	_	_
+10	tutar	_	_	_	_	5	conj	_	_
+11	;	_	_	_	_	5	punct	_	_
+
+# sent_id = s343
+# text = ertasi ertalab otining yoʻqalganligini bilgan sayohatchi hasrat chekib qaqshap ketdi .
+1	ertasi	_	_	_	_	2	amod	_	_
+2	ertalab	_	_	_	_	5	nmod	_	_
+3	otining	_	_	_	_	4	nmod:poss	_	_
+4	yoʻqalganligini	_	_	_	_	5	obj	_	_
+5	bilgan	_	_	_	_	6	acl	_	_
+6	sayohatchi	_	_	_	_	9	nsubj	_	_
+7	hasrat	_	_	_	_	8	compound	_	_
+8	chekib	_	_	_	_	9	advcl	_	_
+9	qaqshap	_	_	_	_	10	advcl	_	_
+10	ketdi	_	_	_	_	0	root	_	_
+11	.	_	_	_	_	10	punct	_	_
+
+# sent_id = s346
+# text = _ _ namuncha ahmoq odam bu ,
+1	_	_	_	_	_	6	punct	_	_
+2	_	_	_	_	_	6	punct	_	_
+3	namuncha	_	_	_	_	4	det	_	_
+4	ahmoq	_	_	_	_	5	amod	_	_
+5	odam	_	_	_	_	6	nsubj	_	_
+6	bu	_	_	_	_	0	root	_	_
+7	,	_	_	_	_	6	punct	_	_
+
+# sent_id = s347
+# text = otni otxonaning tashqarisiga bogʻlab qoʻygan bormi ? - dedi biri .
+1	otni	_	_	_	_	4	obj	_	_
+2	otxonaning	_	_	_	_	3	nmod:poss	_	_
+3	tashqarisiga	_	_	_	_	5	obl	_	Translit=sirtighimu|Morf=Unknown
+4	bogʻlab	_	_	_	_	5	xcomp	_	_
+5	qoʻygan	_	_	_	_	6	nmod	_	_
+6	bormi	_	_	_	_	9	ccomp	_	_
+7	?	_	_	_	_	6	punct	_	_
+8	-	_	_	_	_	6	punct	_	_
+9	dedi	_	_	_	_	0	root	_	_
+10	biri	_	_	_	_	9	nsubj	_	_
+11	.	_	_	_	_	10	punct	_	_
+
+# sent_id = s351
+# text = sayohatchi choʻchib ketdi va baqirib ketdi :
+1	sayohatchi	_	_	_	_	2	nsubj	_	_
+2	choʻchib	_	_	_	_	3	advcl	_	_
+3	ketdi	_	_	_	_	0	root	_	_
+4	va	_	_	_	_	5	cc	_	_
+5	baqirib	_	_	_	_	6	advcl	_	_
+6	ketdi	_	_	_	_	3	conj	_	_
+7	:	_	_	_	_	6	punct	_	_
+
+# sent_id = s357
+# text = marmar haykal oʻlik narsa , u yer ostida ming yillab yotgan , uni hech kim xayoliga keltirib qaramagan .
+1	marmar	_	_	_	_	2	amod	_	_
+2	haykal	_	_	_	_	4	nsubj	_	_
+3	oʻlik	_	_	_	_	4	amod	_	_
+4	narsa	_	_	_	_	11	parataxis	_	_
+5	,	_	_	_	_	4	punct	_	_
+6	u	_	_	_	_	11	nsubj	_	_
+7	yer	_	_	_	_	8	nmod:poss	_	_
+8	ostida	_	_	_	_	11	obl	_	_
+9	ming	_	_	_	_	10	nummod	_	_
+10	yillab	_	_	_	_	11	nmod	_	_
+11	yotgan	_	_	_	_	17	parataxis	_	_
+12	,	_	_	_	_	11	punct	_	_
+13	uni	_	_	_	_	16	obj	_	_
+14	hech	_	_	_	_	15	det	_	_
+15	kim	_	_	_	_	18	nsubj	_	_
+16	xayoliga	_	_	_	_	18	obl	_	_
+17	keltirib	_	_	_	_	18	xcomp	_	_
+18	qaramagan	_	_	_	_	0	root	_	_
+19	.	_	_	_	_	18	punct	_	_
+
+# sent_id = s360
+# text = u oʻz - oʻziga pichirlayapti :
+1	u	_	_	_	_	5	nsubj	_	_
+2	oʻz	_	_	_	_	4	compound:redup	_	_
+3	-	_	_	_	_	2	punct	_	_
+4	oʻziga	_	_	_	_	5	obl	_	_
+5	pichirlayapti	_	_	_	_	0	root	_	_
+6	:	_	_	_	_	5	punct	_	_
+
+# sent_id = s362
+# text = ular oxiri toʻlqinlarga qoʻshildi , hatto uzoq dengizlargacha oqib boradi .
+1	ular	_	_	_	_	4	nsubj	_	_
+2	oxiri	_	_	_	_	4	obl	_	_
+3	toʻlqinlarga	_	_	_	_	4	obl	_	_
+4	qoʻshildi	_	_	_	_	10	parataxis	_	_
+5	,	_	_	_	_	4	punct	_	_
+6	hatto	_	_	_	_	10	cc	_	_
+7	uzoq	_	_	_	_	8	amod	_	_
+8	dengizlargacha	_	_	_	_	10	obl	_	_
+9	oqib	_	_	_	_	10	advcl	_	_
+10	boradi	_	_	_	_	0	root	_	_
+11	.	_	_	_	_	10	punct	_	_
+
+# sent_id = s368
+# text = u kishilarga goʻzallik baxsh etadi .
+1	u	_	_	_	_	5	nsubj	_	_
+2	kishilarga	_	_	_	_	5	obl	_	_
+3	goʻzallik	_	_	_	_	5	obl	_	_
+4	baxsh	_	_	_	_	5	compound	_	_
+5	etadi	_	_	_	_	0	root	_	_
+6	.	_	_	_	_	5	punct	_	_
+
+# sent_id = s379
+# text = goʻdak chogʻlarimda yiqilib ketishdan juda xavfsirardim .
+1	goʻdak	_	_	_	_	2	amod	_	_
+2	chogʻlarimda	_	_	_	_	6	obl	_	_
+3	yiqilib	_	_	_	_	4	advcl	_	_
+4	ketishdan	_	_	_	_	6	obl	_	_
+5	juda	_	_	_	_	6	advmod	_	_
+6	xavfsirardim	_	_	_	_	0	root	_	_
+7	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s381
+# text = shuning uchun , oʻn yetti yoshga kirguncha oʻz - oʻzimni ayblab yurdim .
+1	shuning	_	_	_	_	12	obl	_	_
+2	uchun	_	_	_	_	1	case	_	_
+3	,	_	_	_	_	12	punct	_	_
+4	oʻn	_	_	_	_	5	compound	_	_
+5	yetti	_	_	_	_	6	nummod	_	_
+6	yoshga	_	_	_	_	7	obl	_	_
+7	kirguncha	_	_	_	_	12	advcl	_	_
+8	oʻz	_	_	_	_	10	compound:redup	_	_
+9	-	_	_	_	_	8	punct	_	_
+10	oʻzimni	_	_	_	_	11	obj	_	_
+11	ayblab	_	_	_	_	12	advcl	_	_
+12	yurdim	_	_	_	_	0	root	_	_
+13	.	_	_	_	_	12	punct	_	_
+
+# sent_id = s384
+# text = bir kuni tongda mehribon ayol mashinamizni yuvishga yordamlashdi .
+1	bir	_	_	_	_	2	det	_	_
+2	kuni	_	_	_	_	8	nmod	_	_
+3	tongda	_	_	_	_	8	nsubj	_	_
+4	mehribon	_	_	_	_	3	compound	_	_
+5	ayol	_	_	_	_	3	appos	_	_
+6	mashinamizni	_	_	_	_	7	obj	_	_
+7	yuvishga	_	_	_	_	8	obl	_	_
+8	yordamlashdi	_	_	_	_	0	root	_	_
+9	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s386
+# text = men kiyik terisi bilan surtdim .
+1	men	_	_	_	_	5	nsubj	_	_
+2	kiyik	_	_	_	_	3	compound	_	_
+3	terisi	_	_	_	_	5	obl	_	_
+4	bilan	_	_	_	_	3	cc	_	_
+5	surtdim	_	_	_	_	0	root	_	_
+6	.	_	_	_	_	5	punct	_	_
+
+# sent_id = s394
+# text = men noqulay holda uning savolini takrorladim :
+1	men	_	_	_	_	6	nsubj	_	_
+2	noqulay	_	_	_	_	6	obl	_	_
+3	holda	_	_	_	_	2	case	_	_
+4	uning	_	_	_	_	5	nmod:poss	_	_
+5	savolini	_	_	_	_	6	obj	_	_
+6	takrorladim	_	_	_	_	0	root	_	_
+7	:	_	_	_	_	6	punct	_	_
+
+# sent_id = s401
+# text = ayni vaqtda ishlayapmanku, dedim men soʻzimni takrorlab, kishilar otga minib olganda, otning yurishi qarimaydida.
+1	ayni	_	_	_	_	2	amod	_	_
+2	vaqtda	_	_	_	_	3	obl	_	_
+3	ishlayapmanku	_	_	_	_	5	ccomp	_	SpaceAfter=No|Clitic=ku
+4	,	_	_	_	_	3	punct	_	_
+5	dedim	_	_	_	_	0	root	_	_
+6	men	_	_	_	_	5	nsubj	_	_
+7	soʻzimni	_	_	_	_	8	obj	_	_
+8	takrorlab	_	_	_	_	5	advcl	_	SpaceAfter=No
+9	,	_	_	_	_	8	punct	_	_
+10	kishilar	_	_	_	_	12	nsubj	_	_
+11	otga	_	_	_	_	12	obl	_	_
+12	minib	_	_	_	_	13	advcl	_	_
+13	olganda	_	_	_	_	5	advcl	_	SpaceAfter=No
+14	,	_	_	_	_	13	punct	_	_
+15	otning	_	_	_	_	16	nmod:poss	_	_
+16	yurishi	_	_	_	_	17	nsubj	_	_
+17	qarimaydida	_	_	_	_	5	ccomp	_	SpaceAfter=No
+18	.	_	_	_	_	17	punct	_	_
+
+# sent_id = s402
+# text = < < joyida gap qildingiz ! > > ayol fikrini bildirdi .
+1	<	_	_	_	_	11	punct	_	_
+2	<	_	_	_	_	11	punct	_	_
+3	joyida	_	_	_	_	5	obl	_	_
+4	gap	_	_	_	_	5	compound	_	_
+5	qildingiz	_	_	_	_	11	ccomp	_	_
+6	!	_	_	_	_	5	punct	_	_
+7	>	_	_	_	_	5	punct	_	_
+8	>	_	_	_	_	5	punct	_	_
+9	ayol	_	_	_	_	11	nsubj	_	_
+10	fikrini	_	_	_	_	11	obl	_	_
+11	bildirdi	_	_	_	_	0	root	_	_
+12	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s407
+# text = kulchaday toʻlinoy quyosh oʻrnida chiqishga tayyorlanadi .
+1	kulchaday	_	_	_	_	2	amod	_	_
+2	toʻlinoy	_	_	_	_	6	nsubj	_	_
+3	quyosh	_	_	_	_	4	nmod	_	_
+4	oʻrnida	_	_	_	_	6	obl	_	_
+5	chiqishga	_	_	_	_	6	advcl	_	_
+6	tayyorlanadi	_	_	_	_	0	root	_	_
+7	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s410
+# text = < < chizib boʻlay degandim , > > dedi u .
+1	<	_	_	_	_	5	punct	_	_
+2	<	_	_	_	_	5	punct	_	_
+3	chizib	_	_	_	_	5	xcomp	_	_
+4	boʻlay	_	_	_	_	5	compound	_	_
+5	degandim	_	_	_	_	9	ccomp	_	_
+6	,	_	_	_	_	5	punct	_	_
+7	>	_	_	_	_	5	punct	_	_
+8	>	_	_	_	_	5	punct	_	_
+9	dedi	_	_	_	_	0	root	_	_
+10	u	_	_	_	_	9	nsubj	_	_
+11	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s424
+# text = ular shu turli orzulari boʻyicha ayrilib ketishti .
+1	ular	_	_	_	_	7	nsubj	_	_
+2	shu	_	_	_	_	4	det	_	_
+3	turli	_	_	_	_	4	amod	_	_
+4	orzulari	_	_	_	_	7	obl	_	_
+5	boʻyicha	_	_	_	_	4	case	_	_
+6	ayrilib	_	_	_	_	7	xcomp	_	_
+7	ketishti	_	_	_	_	0	root	_	_
+8	.	_	_	_	_	7	punct	_	_
+
+# sent_id = s427
+# text = boʻronlar qum va toʻzonlarni uchirib kelib ularning orasiga tindirdi .
+1	boʻronlar	_	_	_	_	9	nsubj	_	_
+2	qum	_	_	_	_	5	obj	_	_
+3	va	_	_	_	_	4	cc	_	_
+4	toʻzonlarni	_	_	_	_	2	conj	_	_
+5	uchirib	_	_	_	_	9	advcl	_	_
+6	kelib	_	_	_	_	5	advcl	_	_
+7	ularning	_	_	_	_	8	nmod	_	_
+8	orasiga	_	_	_	_	9	obj	_	_
+9	tindirdi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s436
+# text = qushlar bu yerni avlodma avlod makon etib doimo sayrab turibdi .
+1	qushlar	_	_	_	_	9	nsubj	_	_
+2	bu	_	_	_	_	3	det	_	_
+3	yerni	_	_	_	_	7	obj	_	_
+4	avlodma	_	_	_	_	5	compound:redup	_	_
+5	avlod	_	_	_	_	7	obl	_	_
+6	makon	_	_	_	_	7	compound	_	_
+7	etib	_	_	_	_	9	advcl	_	_
+8	doimo	_	_	_	_	9	advcl	_	_
+9	sayrab	_	_	_	_	10	advcl	_	_
+10	turibdi	_	_	_	_	0	root	_	_
+11	.	_	_	_	_	10	punct	_	_
+
+# sent_id = s447
+# text = odiljon biroz oʻylanib qoldi ,
+1	odiljon	_	_	_	_	3	nsubj	_	_
+2	biroz	_	_	_	_	3	obl	_	_
+3	oʻylanib	_	_	_	_	4	advcl	_	_
+4	qoldi	_	_	_	_	0	root	_	_
+5	,	_	_	_	_	4	punct	_	_
+
+# sent_id = s449
+# text = buvisi telefon ekranida foyda boʻldi .
+1	buvisi	_	_	_	_	5	nsubj	_	_
+2	telefon	_	_	_	_	3	amod	_	_
+3	ekranida	_	_	_	_	5	obl	_	_
+4	foyda	_	_	_	_	5	compound	_	_
+5	boʻldi	_	_	_	_	0	root	_	_
+6	.	_	_	_	_	5	punct	_	_
+
+# sent_id = s451
+# text = buvi , ikki soatdan keyin yetib boraman » dedi odiljon .
+1	buvi	_	_	_	_	7	vocative	_	_
+2	,	_	_	_	_	1	punct	_	_
+3	ikki	_	_	_	_	4	nummod	_	_
+4	soatdan	_	_	_	_	7	obl	_	_
+5	keyin	_	_	_	_	4	case	_	_
+6	yetib	_	_	_	_	7	advcl	_	_
+7	boraman	_	_	_	_	9	ccomp	_	_
+8	»	_	_	_	_	7	punct	_	_
+9	dedi	_	_	_	_	0	root	_	_
+10	odiljon	_	_	_	_	9	nsubj	_	_
+11	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s455
+# text = bu narsa bozorda bormi ? - deb soʻradi odiljon .
+1	bu	_	_	_	_	2	det	_	_
+2	narsa	_	_	_	_	4	nsubj	_	_
+3	bozorda	_	_	_	_	4	nmod	_	_
+4	bormi	_	_	_	_	7	ccomp	_	_
+5	?	_	_	_	_	4	punct	_	_
+6	-	_	_	_	_	4	punct	_	_
+7	deb	_	_	_	_	8	advcl	_	_
+8	soʻradi	_	_	_	_	0	root	_	_
+9	odiljon	_	_	_	_	8	nsubj	_	_
+10	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s458
+# text = keyin oldidagi kompyuterini ochdi .
+1	keyin	_	_	_	_	4	obl	_	_
+2	oldidagi	_	_	_	_	3	nmod	_	_
+3	kompyuterini	_	_	_	_	4	obj	_	_
+4	ochdi	_	_	_	_	0	root	_	_
+5	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s460
+# text = men quyosh energiyasi manbayidan birini sotib olmoqchiydim ,
+1	men	_	_	_	_	6	nsubj	_	_
+2	quyosh	_	_	_	_	3	compound	_	_
+3	energiyasi	_	_	_	_	4	amod	_	_
+4	manbayidan	_	_	_	_	6	obl	_	_
+5	birini	_	_	_	_	6	obj	_	_
+6	sotib	_	_	_	_	7	compound	_	_
+7	olmoqchiydim	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	7	punct	_	_
+
+# sent_id = s462
+# text = aziz sayohatchilar , olam kemamiz uchmoqda , xavfsizlik kamarini taqib olinglar !
+1	aziz	_	_	_	_	2	amod	_	_
+2	sayohatchilar	_	_	_	_	6	vocative	_	_
+3	,	_	_	_	_	2	punct	_	_
+4	olam	_	_	_	_	5	compound	_	_
+5	kemamiz	_	_	_	_	6	nsubj	_	_
+6	uchmoqda	_	_	_	_	10	parataxis	_	_
+7	,	_	_	_	_	6	punct	_	_
+8	xavfsizlik	_	_	_	_	9	compound	_	_
+9	kamarini	_	_	_	_	10	obj	_	_
+10	taqib	_	_	_	_	11	compound	_	_
+11	olinglar	_	_	_	_	0	root	_	_
+12	!	_	_	_	_	11	punct	_	_
+
+# sent_id = s463
+# text = olam kemasi ving - ng qilib boʻshliqqa koʻtarildi .
+1	olam	_	_	_	_	2	compound	_	_
+2	kemasi	_	_	_	_	8	nsubj	_	_
+3	ving	_	_	_	_	5	compound	_	_
+4	-	_	_	_	_	3	punct	_	_
+5	ng	_	_	_	_	6	obj	_	_
+6	qilib	_	_	_	_	8	advcl	_	_
+7	boʻshliqqa	_	_	_	_	8	obl	_	_
+8	koʻtarildi	_	_	_	_	0	root	_	_
+9	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s465
+# text = voyjon ! - deb ovoz chiqardi Odiljon .
+1	voyjon	_	_	_	_	4	ccomp	_	_
+2	!	_	_	_	_	1	punct	_	_
+3	-	_	_	_	_	1	punct	_	_
+4	deb	_	_	_	_	6	advcl	_	_
+5	ovoz	_	_	_	_	6	obj	_	_
+6	chiqardi	_	_	_	_	0	root	_	_
+7	odiljon	_	_	_	_	6	nsubj	_	_
+8	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s466
+# text = u koʻzini ochib atrofga hayronlik bilan qaradi ,
+1	u	_	_	_	_	7	nsubj	_	_
+2	koʻzini	_	_	_	_	3	obj	_	_
+3	ochib	_	_	_	_	7	advcl	_	_
+4	atrofga	_	_	_	_	7	obl	_	_
+5	hayronlik	_	_	_	_	7	obl	_	_
+6	bilan	_	_	_	_	5	case	_	_
+7	qaradi	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	7	punct	_	_
+
+# sent_id = s469
+# text = ajoyib fantaziyalarni qiladi ,
+1	ajoyib	_	_	_	_	2	amod	_	_
+2	fantaziyalarni	_	_	_	_	3	obj	_	_
+3	qiladi	_	_	_	_	0	root	_	_
+4	,	_	_	_	_	3	punct	_	_
+
+# sent_id = s470
+# text = bolalar hayoloti shunday .
+1	bolalar	_	_	_	_	3	nsubj	_	_
+2	hayoloti	_	_	_	_	3	obl	_	_
+3	shunday	_	_	_	_	0	root	_	_
+4	.	_	_	_	_	3	punct	_	_
+
+# sent_id = s472
+# text = oyga va marsga chiqish kishilarnng xayoli edi ,
+1	oyga	_	_	_	_	4	obl	_	_
+2	va	_	_	_	_	3	cc	_	_
+3	marsga	_	_	_	_	1	conj	_	_
+4	chiqish	_	_	_	_	0	root	_	_
+5	kishilarnng	_	_	_	_	6	nmod:poss	_	_
+6	xayoli	_	_	_	_	4	conj	_	_
+7	edi	_	_	_	_	6	cop	_	_
+8	,	_	_	_	_	6	punct	_	_
+
+# sent_id = s478
+# text = osmonni koʻm-koʻk , daryo , koʻl suvlarini tiniq turishga , dov - daraxtlarni yashil - baquvvat boʻlishiga , hayvonlarni erkin holatda yashashga ega qilish . . . bizning umumiy orzuyimiz .
+1	osmonni	_	_	_	_	30	csubj	_	_
+2	koʻm-koʻk	_	_	_	_	1	xcomp	_	_
+3	,	_	_	_	_	9	punct	_	_
+4	daryo	_	_	_	_	7	nmod:poss	_	_
+5	,	_	_	_	_	6	punct	_	_
+6	koʻl	_	_	_	_	4	conj	_	_
+7	suvlarini	_	_	_	_	9	obj	_	_
+8	tiniq	_	_	_	_	9	advmod	_	_
+9	turishga	_	_	_	_	1	conj	_	_
+10	,	_	_	_	_	17	punct	_	_
+11	dov	_	_	_	_	13	compound:redup	_	_
+12	-	_	_	_	_	11	punct	_	_
+13	daraxtlarni	_	_	_	_	17	obj	_	_
+14	yashil	_	_	_	_	16	compound	_	_
+15	-	_	_	_	_	14	punct	_	_
+16	baquvvat	_	_	_	_	17	advmod	_	_
+17	boʻlishiga	_	_	_	_	9	orphan	_	_
+18	,	_	_	_	_	17	punct	_	_
+19	hayvonlarni	_	_	_	_	24	obj	_	_
+20	erkin	_	_	_	_	21	compound:redup	_	_
+21	holatda	_	_	_	_	22	advmod	_	_
+22	yashashga	_	_	_	_	24	advcl	_	_
+23	ega	_	_	_	_	24	compound	_	_
+24	qilish	_	_	_	_	1	conj	_	_
+25	.	_	_	_	_	1	punct	_	_
+26	.	_	_	_	_	1	punct	_	_
+27	.	_	_	_	_	1	punct	_	_
+28	bizning	_	_	_	_	30	nmod:poss	_	_
+29	umumiy	_	_	_	_	30	amod	_	_
+30	orzuyimiz	_	_	_	_	0	root	_	_
+31	.	_	_	_	_	30	punct	_	_
+
+# sent_id = s498
+# text = uning yuzi qotib qip-qizil boʻlib ketgan , qoʻllari sovuqda qotib qolay degandi .
+1	uning	_	_	_	_	2	nmod:poss	_	_
+2	yuzi	_	_	_	_	3	nsubj	_	_
+3	qotib	_	_	_	_	5	advcl	_	_
+4	qip-qizil	_	_	_	_	5	nsubj	_	_
+5	boʻlib	_	_	_	_	6	advcl	_	_
+6	ketgan	_	_	_	_	11	acl	_	_
+7	,	_	_	_	_	6	punct	_	_
+8	qoʻllari	_	_	_	_	11	nsubj	_	_
+9	sovuqda	_	_	_	_	11	advmod	_	_
+10	qotib	_	_	_	_	11	xcomp	_	_
+11	qolay	_	_	_	_	12	ccomp	_	_
+12	degandi	_	_	_	_	0	root	_	_
+13	.	_	_	_	_	12	punct	_	_
+
+# sent_id = s500
+# text = poyezd qoʻzgʻaldi .
+1	poyezd	_	_	_	_	2	nsubj	_	_
+2	qoʻzgʻaldi	_	_	_	_	0	root	_	_
+3	.	_	_	_	_	2	punct	_	_
+
+# sent_id = s508
+# text = uzoq zamonlardan beri , har bir oilada oʻtkir boltalar paydo boʻlib qolibdi .
+1	uzoq	_	_	_	_	2	amod	_	_
+2	zamonlardan	_	_	_	_	3	nmod	_	_
+3	beri	_	_	_	_	12	obl	_	_
+4	,	_	_	_	_	3	punct	_	_
+5	har	_	_	_	_	6	compound	_	_
+6	bir	_	_	_	_	7	amod	_	_
+7	oilada	_	_	_	_	12	obl	_	_
+8	oʻtkir	_	_	_	_	9	amod	_	_
+9	boltalar	_	_	_	_	12	nsubj	_	_
+10	paydo	_	_	_	_	11	compound	_	_
+11	boʻlib	_	_	_	_	12	xcomp	_	_
+12	qolibdi	_	_	_	_	0	root	_	_
+13	.	_	_	_	_	12	punct	_	_
+
+# sent_id = s509
+# text = qaysi oila uy qurmoqchi , qaysi oila supa yasamoqchi boʻlsa , shu oilalar bolta koʻtarib togʻga chiqib daraxtlarni kesar ekan .
+1	qaysi	_	_	_	_	2	amod	_	_
+2	oila	_	_	_	_	4	nsubj	_	_
+3	uy	_	_	_	_	4	obj	_	_
+4	qurmoqchi	_	_	_	_	19	advcl	_	_
+5	,	_	_	_	_	9	punct	_	_
+6	qaysi	_	_	_	_	7	nmod	_	_
+7	oila	_	_	_	_	9	nsubj	_	_
+8	supa	_	_	_	_	9	obj	_	_
+9	yasamoqchi	_	_	_	_	4	conj	_	_
+10	boʻlsa	_	_	_	_	9	aux	_	_
+11	,	_	_	_	_	10	punct	_	_
+12	shu	_	_	_	_	13	det	_	_
+13	oilalar	_	_	_	_	19	nsubj	_	_
+14	bolta	_	_	_	_	15	obj	_	_
+15	koʻtarib	_	_	_	_	19	advcl	_	_
+16	togʻga	_	_	_	_	17	obl	_	_
+17	chiqib	_	_	_	_	19	advcl	_	_
+18	daraxtlarni	_	_	_	_	19	obj	_	_
+19	kesar	_	_	_	_	20	ccomp	_	Translit=kesar
+20	ekan	_	_	_	_	0	root	_	Translit=ekan
+21	.	_	_	_	_	20	punct	_	_
+
+# sent_id = s513
+# text = togʻ bagʻridagi dov - daraxtlar davomli ozayib , taqir yerlar uzluksiz kengayibdi .
+1	togʻ	_	_	_	_	2	nmod:poss	_	_
+2	bagʻridagi	_	_	_	_	5	amod	_	_
+3	dov	_	_	_	_	5	compound:redup	_	_
+4	-	_	_	_	_	3	punct	_	_
+5	daraxtlar	_	_	_	_	7	nsubj	_	_
+6	davomli	_	_	_	_	7	advmod	_	_
+7	ozayib	_	_	_	_	12	advcl	_	_
+8	,	_	_	_	_	7	punct	_	_
+9	taqir	_	_	_	_	10	amod	_	_
+10	yerlar	_	_	_	_	12	nsubj	_	_
+11	uzluksiz	_	_	_	_	12	advmod	_	_
+12	kengayibdi	_	_	_	_	0	root	_	_
+13	.	_	_	_	_	12	punct	_	_
+
+# sent_id = s520
+# text = mana endi hech narsa qolmabdi ,
+1	mana	_	_	_	_	5	discourse	_	_
+2	endi	_	_	_	_	5	obl	_	_
+3	hech	_	_	_	_	4	det	_	_
+4	narsa	_	_	_	_	5	nsubj	_	_
+5	qolmabdi	_	_	_	_	0	root	_	_
+6	,	_	_	_	_	5	punct	_	_
+
+# sent_id = s522
+# text = boyoʻgʻlining uyi daraxt kavagida ekan .
+1	boyoʻgʻlining	_	_	_	_	2	nmod:poss	_	_
+2	uyi	_	_	_	_	4	nsubj	_	_
+3	daraxt	_	_	_	_	4	nmod:poss	_	_
+4	kavagida	_	_	_	_	0	root	_	_
+5	ekan	_	_	_	_	4	cop	_	_
+6	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s523
+# text = uyida bolalari uxlarkan ,
+1	uyida	_	_	_	_	3	obl	_	_
+2	bolalari	_	_	_	_	3	nsubj	_	_
+3	uxlarkan	_	_	_	_	0	root	_	_
+4	,	_	_	_	_	3	punct	_	_
+
+# sent_id = s530
+# text = bu bolasi qurtni mazza qilib yebdi va soʻrabdi' :
+1	bu	_	_	_	_	2	det	_	_
+2	bolasi	_	_	_	_	8	nsubj	_	_
+3	qurtni	_	_	_	_	6	obj	_	_
+4	mazza	_	_	_	_	5	compound	_	_
+5	qilib	_	_	_	_	6	advcl	_	_
+6	yebdi	_	_	_	_	0	root	_	_
+7	va	_	_	_	_	8	cc	_	_
+8	soʻrabdi'	_	_	_	_	6	conj	_	_
+9	:	_	_	_	_	6	punct	_	_
+
+# sent_id = s536
+# text = bir togʻ qushi uchib kelib , uning yonidagi nok daraxtiga qoʻnibdi ,
+1	bir	_	_	_	_	3	det	_	_
+2	togʻ	_	_	_	_	3	nmod:poss	_	_
+3	qushi	_	_	_	_	11	nsubj	_	_
+4	uchib	_	_	_	_	11	advcl	_	_
+5	kelib	_	_	_	_	4	advcl	_	_
+6	,	_	_	_	_	5	punct	_	_
+7	uning	_	_	_	_	8	nmod:poss	_	_
+8	yonidagi	_	_	_	_	10	nmod	_	_
+9	nok	_	_	_	_	10	nmod:poss	_	_
+10	daraxtiga	_	_	_	_	11	obl	_	_
+11	qoʻnibdi	_	_	_	_	0	root	_	_
+12	,	_	_	_	_	11	punct	_	_
+
+# sent_id = s541
+# text = bu daraxt poʻsti emas ,
+1	bu	_	_	_	_	3	nsubj	_	_
+2	daraxt	_	_	_	_	3	nmod:poss	_	_
+3	poʻsti	_	_	_	_	0	root	_	_
+4	emas	_	_	_	_	3	cop	_	_
+5	,	_	_	_	_	3	punct	_	_
+
+# sent_id = s557
+# text = u ish qilganda aqlini ishlatmas ekan ,
+1	u	_	_	_	_	5	nsubj	_	_
+2	ish	_	_	_	_	3	compound	_	_
+3	qilganda	_	_	_	_	5	obl	_	_
+4	aqlini	_	_	_	_	5	obj	_	_
+5	ishlatmas	_	_	_	_	0	root	_	_
+6	ekan	_	_	_	_	5	aux	_	_
+7	,	_	_	_	_	5	punct	_	_
+
+# sent_id = s562
+# text = shuning bilan u eshik qilmoqchi boʻlibdi - da , darhol chot bilan yoʻnishni boshlabdi .
+1	shuning	_	_	_	_	14	obl	_	_
+2	bilan	_	_	_	_	1	fixed	_	_
+3	u	_	_	_	_	5	nsubj	_	_
+4	eshik	_	_	_	_	5	obj	_	_
+5	qilmoqchi	_	_	_	_	14	advcl	_	_
+6	boʻlibdi	_	_	_	_	5	aux	_	_
+7	-	_	_	_	_	5	punct	_	_
+8	da	_	_	_	_	5	discourse	_	_
+9	,	_	_	_	_	14	punct	_	_
+10	darhol	_	_	_	_	14	advmod	_	_
+11	chot	_	_	_	_	14	obl	_	_
+12	bilan	_	_	_	_	11	case	_	_
+13	yoʻnishni	_	_	_	_	14	obj	_	_
+14	boshlabdi	_	_	_	_	0	root	_	_
+15	.	_	_	_	_	14	punct	_	_
+
+# sent_id = s563
+# text = bir payt qarasa , yogʻoch kichik boʻlib qolibdi .
+1	bir	_	_	_	_	2	compound	_	_
+2	payt	_	_	_	_	3	nmod	_	_
+3	qarasa	_	_	_	_	8	advcl	_	_
+4	,	_	_	_	_	3	punct	_	_
+5	yogʻoch	_	_	_	_	8	nsubj	_	_
+6	kichik	_	_	_	_	8	xcomp	_	_
+7	boʻlib	_	_	_	_	6	cop	_	_
+8	qolibdi	_	_	_	_	0	root	_	_
+9	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s566
+# text = bir payt qarasa , yogʻoch juda ingichka boʻlib qolibdi .
+1	bir	_	_	_	_	2	compound	_	_
+2	payt	_	_	_	_	3	nmod	_	_
+3	qarasa	_	_	_	_	9	advcl	_	_
+4	,	_	_	_	_	3	punct	_	_
+5	yogʻoch	_	_	_	_	9	nsubj	_	_
+6	juda	_	_	_	_	9	advmod	_	_
+7	ingichka	_	_	_	_	9	xcomp	_	_
+8	boʻlib	_	_	_	_	7	cop	_	_
+9	qolibdi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s568
+# text = shuning bilan yogʻoch shunday ingichkalab tish kovlagich boʻlib qoldi     .
+1	shuning	_	_	_	_	8	cc	_	_
+2	bilan	_	_	_	_	1	fixed	_	_
+3	yogʻoch	_	_	_	_	9	nsubj	_	_
+4	shunday	_	_	_	_	5	obl	_	_
+5	ingichkalab	_	_	_	_	9	advcl	_	_
+6	tish	_	_	_	_	7	compound	_	_
+7	kovlagich	_	_	_	_	9	obl	_	_
+8	boʻlib	_	_	_	_	9	xcomp	_	_
+9	qoldi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s569
+# text = bola u bilan tishini kovlagan ekan , shu hamon sinib ketibdi .
+1	bola	_	_	_	_	5	nsubj	_	_
+2	u	_	_	_	_	5	obl	_	_
+3	bilan	_	_	_	_	2	case	_	_
+4	tishini	_	_	_	_	5	obj	_	_
+5	kovlagan	_	_	_	_	6	acl	_	_
+6	ekan	_	_	_	_	11	advcl	_	_
+7	,	_	_	_	_	6	punct	_	_
+8	shu	_	_	_	_	9	compound	_	_
+9	hamon	_	_	_	_	11	advmod	_	_
+10	sinib	_	_	_	_	11	xcomp	_	_
+11	ketibdi	_	_	_	_	0	root	_	_
+12	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s586
+# text = - shogirdlarini qabul qilgaylar .
+1	-	_	_	_	_	4	punct	_	_
+2	shogirdlarini	_	_	_	_	4	obj	_	_
+3	qabul	_	_	_	_	4	compound	_	_
+4	qilgaylar	_	_	_	_	0	root	_	_
+5	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s593
+# text = - oʻrganishning cheki boʻlmas ,
+1	-	_	_	_	_	4	punct	_	_
+2	oʻrganishning	_	_	_	_	3	nmod:poss	_	_
+3	cheki	_	_	_	_	4	nsubj	_	_
+4	boʻlmas	_	_	_	_	0	root	_	_
+5	,	_	_	_	_	4	punct	_	_
+
+# sent_id = s598
+# text = kishilar shogird bilan ustozning bilimiga qoyil qoladi ,
+1	kishilar	_	_	_	_	6	nsubj	_	_
+2	shogird	_	_	_	_	5	nmod:poss	_	_
+3	bilan	_	_	_	_	4	cc	_	_
+4	ustozning	_	_	_	_	2	conj	_	_
+5	bilimiga	_	_	_	_	6	nmod	_	_
+6	qoyil	_	_	_	_	7	compound:lvc	_	_
+7	qoladi	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	7	punct	_	_
+
+# sent_id = s611
+# text = omonniso xursandlikdan dadasining moʻylovini soʻyib ketadi .
+1	omonniso	_	_	_	_	6	nsubj	_	_
+2	xursandlikdan	_	_	_	_	6	obl	_	_
+3	dadasining	_	_	_	_	4	nmod:poss	_	_
+4	moʻylovini	_	_	_	_	6	obl	_	_
+5	soʻyib	_	_	_	_	6	xcomp	_	_
+6	ketadi	_	_	_	_	0	root	_	_
+7	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s612
+# text = qani boshladik , qogʻoz qalamingizni tayyorlang , qizim , - dedi mirza mahmud .
+1	qani	_	_	_	_	6	discourse	_	_
+2	boshladik	_	_	_	_	6	discourse	_	_
+3	,	_	_	_	_	2	punct	_	_
+4	qogʻoz	_	_	_	_	6	obj	_	_
+5	qalamingizni	_	_	_	_	4	conj	_	_
+6	tayyorlang	_	_	_	_	11	ccomp	_	_
+7	,	_	_	_	_	8	punct	_	_
+8	qizim	_	_	_	_	6	vocative	_	_
+9	,	_	_	_	_	6	punct	_	_
+10	-	_	_	_	_	6	punct	_	_
+11	dedi	_	_	_	_	0	root	_	_
+12	mirza	_	_	_	_	13	nmod	_	_
+13	mahmud	_	_	_	_	11	nsubj	_	_
+14	.	_	_	_	_	11	punct	_	_
+
+# sent_id = s616
+# text = - qani , endi yozganingizni oʻzingiz bir oʻqib bering , qizim , - dedi mirza mahmud .
+1	-	_	_	_	_	14	punct	_	_
+2	qani	_	_	_	_	9	discourse	_	_
+3	,	_	_	_	_	2	punct	_	_
+4	endi	_	_	_	_	9	discourse	_	_
+5	yozganingizni	_	_	_	_	8	obj	_	_
+6	oʻzingiz	_	_	_	_	9	nsubj	_	_
+7	bir	_	_	_	_	9	obl	_	_
+8	oʻqib	_	_	_	_	9	xcomp	_	_
+9	bering	_	_	_	_	14	ccomp	_	_
+10	,	_	_	_	_	9	punct	_	_
+11	qizim	_	_	_	_	9	vocative	_	_
+12	,	_	_	_	_	11	punct	_	_
+13	-	_	_	_	_	9	punct	_	_
+14	dedi	_	_	_	_	0	root	_	_
+15	mirza	_	_	_	_	16	nmod	_	_
+16	mahmud	_	_	_	_	14	nsubj	_	_
+17	.	_	_	_	_	14	punct	_	_
+
+# sent_id = s619
+# text = endi men sizga oʻqib beray , ha ,
+1	endi	_	_	_	_	5	discourse	_	_
+2	men	_	_	_	_	5	nsubj	_	_
+3	sizga	_	_	_	_	5	obl	_	_
+4	oʻqib	_	_	_	_	5	xcomp	_	_
+5	beray	_	_	_	_	0	root	_	_
+6	,	_	_	_	_	7	punct	_	_
+7	ha	_	_	_	_	5	discourse	_	_
+8	,	_	_	_	_	7	punct	_	_
+
+# sent_id = s622
+# text = dada qoniqish boʻlmagan misralarni qiziga qayta - qayta oʻqitdi .
+1	dada	_	_	_	_	9	nsubj	_	_
+2	qoniqish	_	_	_	_	3	compound	_	_
+3	boʻlmagan	_	_	_	_	4	acl	_	_
+4	misralarni	_	_	_	_	9	obj	_	_
+5	qiziga	_	_	_	_	9	nmod	_	_
+6	qayta	_	_	_	_	8	compound:redup	_	_
+7	-	_	_	_	_	6	punct	_	_
+8	qayta	_	_	_	_	9	advmod	_	_
+9	oʻqitdi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s623
+# text = oxiri u bir oz qanoat hosil qilgandan keyin , sheʼr yozilgan qogʻozni qiziga qaytarib berdi .
+1	oxiri	_	_	_	_	15	obl	_	_
+2	u	_	_	_	_	15	nsubj	_	_
+3	bir	_	_	_	_	4	compound	_	_
+4	oz	_	_	_	_	7	advmod	_	_
+5	qanoat	_	_	_	_	7	obj	_	_
+6	hosil	_	_	_	_	7	compound	_	_
+7	qilgandan	_	_	_	_	15	advcl	_	_
+8	keyin	_	_	_	_	7	advmod	_	_
+9	,	_	_	_	_	8	punct	_	_
+10	sheʼr	_	_	_	_	11	nsubj	_	_
+11	yozilgan	_	_	_	_	12	acl	_	_
+12	qogʻozni	_	_	_	_	14	obj	_	_
+13	qiziga	_	_	_	_	15	obl	_	_
+14	qaytarib	_	_	_	_	15	xcomp	_	_
+15	berdi	_	_	_	_	0	root	_	_
+16	.	_	_	_	_	15	punct	_	_
+
+# sent_id = s633
+# text = uni bir xush qiling .
+1	uni	_	_	_	_	3	obj	_	_
+2	bir	_	_	_	_	3	obl	_	_
+3	xush	_	_	_	_	4	compound	_	_
+4	qiling	_	_	_	_	0	root	_	_
+5	.	_	_	_	_	4	punct	_	_
+
+# sent_id = s636
+# text = butun tabiat qishlik choponlarini yechib , yam-yashil toʻn kiydi .
+1	butun	_	_	_	_	2	amod	_	_
+2	tabiat	_	_	_	_	9	nsubj	_	_
+3	qishlik	_	_	_	_	4	amod	_	_
+4	choponlarini	_	_	_	_	5	obj	_	_
+5	yechib	_	_	_	_	9	advcl	_	_
+6	,	_	_	_	_	5	punct	_	_
+7	yam-yashil	_	_	_	_	8	amod	_	_
+8	toʻn	_	_	_	_	9	obj	_	_
+9	kiydi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s637
+# text = tungi ochilgan gul - chechaklar tabiatning husniga husn qoʻshdi .
+1	tungi	_	_	_	_	2	obl	_	_
+2	ochilgan	_	_	_	_	5	acl	_	_
+3	gul	_	_	_	_	5	compound:redup	_	_
+4	-	_	_	_	_	3	punct	_	_
+5	chechaklar	_	_	_	_	9	nsubj	_	_
+6	tabiatning	_	_	_	_	9	obl	_	_
+7	husniga	_	_	_	_	9	obl	_	_
+8	husn	_	_	_	_	9	obj	_	_
+9	qoʻshdi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s643
+# text = - jirafa . . . bolalar orasida qattiq kulgu koʻtarildi .
+1	-	_	_	_	_	10	punct	_	_
+2	jirafa	_	_	_	_	10	discourse	_	_
+3	.	_	_	_	_	2	punct	_	_
+4	.	_	_	_	_	2	punct	_	_
+5	.	_	_	_	_	2	punct	_	_
+6	bolalar	_	_	_	_	7	nmod:poss	_	_
+7	orasida	_	_	_	_	10	obl	_	_
+8	qattiq	_	_	_	_	9	amod	_	_
+9	kulgu	_	_	_	_	10	nsubj	_	_
+10	koʻtarildi	_	_	_	_	0	root	_	_
+11	.	_	_	_	_	10	punct	_	_
+
+# sent_id = s647
+# text = shunga , bobur qoʻlini qoʻyniga tutib , bu chechakni tishlab oladi ,
+1	shunga	_	_	_	_	11	cc	_	_
+2	,	_	_	_	_	1	punct	_	_
+3	bobur	_	_	_	_	11	nsubj	_	_
+4	qoʻlini	_	_	_	_	6	obj	_	_
+5	qoʻyniga	_	_	_	_	6	obl	_	_
+6	tutib	_	_	_	_	11	advcl	_	_
+7	,	_	_	_	_	6	punct	_	_
+8	bu	_	_	_	_	9	det	_	_
+9	chechakni	_	_	_	_	11	obj	_	_
+10	tishlab	_	_	_	_	11	advcl	_	_
+11	oladi	_	_	_	_	0	root	_	_
+12	,	_	_	_	_	11	punct	_	_
+
+# sent_id = s650
+# text = bu oʻyin oʻz davrida avj olgan bolalar oʻyini - « shoxi - shoxi » oʻyini edi .
+1	bu	_	_	_	_	2	det	_	_
+2	oʻyin	_	_	_	_	8	nsubj	_	_
+3	oʻz	_	_	_	_	4	det	_	_
+4	davrida	_	_	_	_	6	obl	_	_
+5	avj	_	_	_	_	6	compound	_	_
+6	olgan	_	_	_	_	8	acl	_	_
+7	bolalar	_	_	_	_	8	nmod:poss	_	_
+8	oʻyini	_	_	_	_	0	root	_	_
+9	-	_	_	_	_	15	punct	_	_
+10	«	_	_	_	_	13	punct	_	_
+11	shoxi	_	_	_	_	13	nmod	_	_
+12	-	_	_	_	_	11	punct	_	_
+13	shoxi	_	_	_	_	15	nmod:poss	_	_
+14	»	_	_	_	_	13	punct	_	_
+15	oʻyini	_	_	_	_	8	appos	_	_
+16	edi	_	_	_	_	8	ccomp	_	_
+17	.	_	_	_	_	8	punct	_	_
+
+# sent_id = s654
+# text = boshlovchi bola oʻzini shuncha erkin va xushxol his qiladi .
+1	boshlovchi	_	_	_	_	2	nmod	_	_
+2	bola	_	_	_	_	9	nsubj	_	_
+3	oʻzini	_	_	_	_	9	obj	_	_
+4	shuncha	_	_	_	_	9	advmod:emph	_	_
+5	erkin	_	_	_	_	9	advmod	_	_
+6	va	_	_	_	_	7	cc	_	_
+7	xushxol	_	_	_	_	5	conj	_	_
+8	his	_	_	_	_	9	compound	_	_
+9	qiladi	_	_	_	_	0	root	_	_
+10	.	_	_	_	_	9	punct	_	_
+
+# sent_id = s656
+# text = bu chechan bola keyingi vaqtlardagi buyuk mutafakkir , mashhur mamlakat arbobi yusuf xos hojib edi .
+1	bu	_	_	_	_	3	det	_	_
+2	chechan	_	_	_	_	3	amod	_	_
+3	bola	_	_	_	_	11	nsubj	_	_
+4	keyingi	_	_	_	_	5	amod	_	_
+5	vaqtlardagi	_	_	_	_	11	amod	_	_
+6	buyuk	_	_	_	_	7	amod	_	_
+7	mutafakkir	_	_	_	_	0	root	_	_
+8	,	_	_	_	_	11	punct	_	_
+9	mashhur	_	_	_	_	11	amod	_	_
+10	mamlakat	_	_	_	_	11	nmod:poss	_	_
+11	arbobi	_	_	_	_	7	conj	_	_
+12	yusuf	_	_	_	_	11	appos	_	_
+13	xos	_	_	_	_	12	flat	_	_
+14	hojib	_	_	_	_	12	flat	_	_
+15	edi	_	_	_	_	12	ccomp	_	_
+16	.	_	_	_	_	12	punct	_	_
+
+# sent_id = s659
+# text = biz qadimgi mutafakkirlar bilan tanishib olamiz ,
+1	biz	_	_	_	_	5	nsubj	_	_
+2	qadimgi	_	_	_	_	3	amod	_	_
+3	mutafakkirlar	_	_	_	_	5	obl	_	_
+4	bilan	_	_	_	_	3	case	_	_
+5	tanishib	_	_	_	_	6	advcl	_	_
+6	olamiz	_	_	_	_	0	root	_	_
+7	,	_	_	_	_	6	punct	_	_
+
+# sent_id = s668
+# text = - siz soʻragan tuyaning chap oyogʻi sal oqsoq edi ? - deb soʻrabdi chol .
+1	-	_	_	_	_	9	punct	_	_
+2	siz	_	_	_	_	3	nsubj	_	_
+3	soʻragan	_	_	_	_	4	acl	_	_
+4	tuyaning	_	_	_	_	6	nmod:poss	_	_
+5	chap	_	_	_	_	6	amod	_	_
+6	oyogʻi	_	_	_	_	8	nsubj	_	_
+7	sal	_	_	_	_	8	obl	_	_
+8	oqsoq	_	_	_	_	9	xcomp	_	_
+9	edi	_	_	_	_	13	ccomp	_	_
+10	?	_	_	_	_	9	punct	_	_
+11	-	_	_	_	_	9	punct	_	_
+12	deb	_	_	_	_	13	mark	_	_
+13	soʻrabdi	_	_	_	_	0	root	_	_
+14	chol	_	_	_	_	13	nsubj	_	_
+15	.	_	_	_	_	13	punct	_	_
+
+# sent_id = s669
+# text = chap tarafiga asal , oʻng tarafiga guruch artilganmi ?
+1	chap	_	_	_	_	2	amod	_	_
+2	tarafiga	_	_	_	_	3	nmod	_	_
+3	asal	_	_	_	_	8	nsubj	_	_
+4	,	_	_	_	_	7	punct	_	_
+5	oʻng	_	_	_	_	6	amod	_	_
+6	tarafiga	_	_	_	_	7	nmod	_	_
+7	guruch	_	_	_	_	3	conj	_	_
+8	artilganmi	_	_	_	_	0	root	_	_
+9	?	_	_	_	_	8	punct	_	_
+
+# sent_id = s672
+# text = uning qayoqqa ketganligini koʻrdingizmi ?
+1	uning	_	_	_	_	3	nmod:poss	_	_
+2	qayoqqa	_	_	_	_	3	advmod	_	_
+3	ketganligini	_	_	_	_	4	obj	_	_
+4	koʻrdingizmi	_	_	_	_	0	root	_	_
+5	?	_	_	_	_	4	punct	_	_
+
+# sent_id = s679
+# text = buncha ogʻir tosh osmondan tushadigan boʻlsa , yerga shunday ogʻir kuch bilan tushadi .
+1	buncha	_	_	_	_	2	advmod	_	_
+2	ogʻir	_	_	_	_	3	amod	_	_
+3	tosh	_	_	_	_	13	nsubj	_	_
+4	osmondan	_	_	_	_	5	obl	_	_
+5	tushadigan	_	_	_	_	13	advcl	_	_
+6	boʻlsa	_	_	_	_	5	mark	_	_
+7	,	_	_	_	_	6	punct	_	_
+8	yerga	_	_	_	_	13	advmod	_	_
+9	shunday	_	_	_	_	10	advmod:emph	_	_
+10	ogʻir	_	_	_	_	11	amod	_	_
+11	kuch	_	_	_	_	13	obl	_	_
+12	bilan	_	_	_	_	11	case	_	_
+13	tushadi	_	_	_	_	0	root	_	_
+14	.	_	_	_	_	13	punct	_	_
+
+# sent_id = s682
+# text = - men bunga bir nima deyolmayman .
+1	-	_	_	_	_	6	punct	_	_
+2	men	_	_	_	_	6	nsubj	_	_
+3	bunga	_	_	_	_	6	obl	_	_
+4	bir	_	_	_	_	5	compound	_	_
+5	nima	_	_	_	_	6	obj	_	_
+6	deyolmayman	_	_	_	_	0	root	_	_
+7	.	_	_	_	_	6	punct	_	_
+
+# sent_id = s684
+# text = chaqchayib turgan bu katta tosh bu yerga aslida qanday kelib qolgandi ?
+1	chaqchayib	_	_	_	_	2	advcl	_	_
+2	turgan	_	_	_	_	5	acl	_	_
+3	bu	_	_	_	_	5	det	_	_
+4	katta	_	_	_	_	5	amod	_	_
+5	tosh	_	_	_	_	11	nsubj	_	_
+6	bu	_	_	_	_	7	det	_	_
+7	yerga	_	_	_	_	10	obl	_	_
+8	aslida	_	_	_	_	9	advmod	_	_
+9	qanday	_	_	_	_	11	advmod	_	_
+10	kelib	_	_	_	_	11	xcomp	_	_
+11	qolgandi	_	_	_	_	0	root	_	_
+12	?	_	_	_	_	11	punct	_	_
+

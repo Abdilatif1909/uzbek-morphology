@@ -1,0 +1,28 @@
+[2026-12-02 14:45:35 INFO] 
+amp: false
+bert: bert-base-cased
+binarize: false
+buckets: 32
+build: true
+cache: false
+checkpoint: false
+dev: D:\Maqolar\uzbek-morphology\data\splits\v4\fold1_valid.conllu
+device: '-1'
+dist: ddp
+embed: glove-6b-100
+encoder: lstm
+feat: null
+max_len: null
+mode: train
+partial: false
+path: null
+proj: false
+punct: false
+seed: 1
+test: ''
+threads: 16
+train: D:\Maqolar\uzbek-morphology\data\splits\v4\fold1_train.conllu
+tree: false
+wandb: false
+workers: 0
+
