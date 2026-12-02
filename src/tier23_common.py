@@ -41,6 +41,9 @@ def prepare_condition_file(source_path, output_path, condition):
             token["form"] = normalize_form(token["form"])
             token["lemma"] = None
             token["xpos"] = None
+            # Clear parsing (HEAD/DEPREL) - only morphology is input
+            token["head"] = None
+            token["deprel"] = None
             if condition == "form_only":
                 token["upos"] = None
                 token["feats"] = None

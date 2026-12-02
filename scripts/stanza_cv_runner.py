@@ -2,6 +2,7 @@
 """
 Stanza CV resumable runner (5-fold, search phase).
 Logs manifest, tracks completed fits, resumes from last checkpoint.
+Prepares condition files with HEAD/DEPREL cleared per policy.
 """
 
 import subprocess
@@ -12,8 +13,13 @@ import time
 from pathlib import Path
 from datetime import datetime
 
+# Add src to path for tier23_common import
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from tier23_common import prepare_condition_file
+
 # Directories
 checkpoint_base = Path('results/_trials_2026_12_02/stanza')
+input_base = checkpoint_base / 'train_inputs'
 manifest_file = checkpoint_base / 'stanza_cv_manifest.json'
 log_file = checkpoint_base / 'stanza_cv_run.log'
 
@@ -56,18 +62,36 @@ def log_message(msg):
         f.write(full_msg + '\n')
 
 def stanza_train_command(config_id, fold, condition, seed):
-    """Generate Stanza training command."""
+    """
+    Generate Stanza training command.
+    Prepares condition-specific train file (HEAD/DEPREL cleared per condition).
+    """
     cfg = stanza_configs[config_id]
     
-    train_file = f'data/splits/v4/fold{fold}_train.conllu'
-    valid_file = f'data/splits/v4/fold{fold}_valid.conllu'
+    # Prepare train file: clear HEAD/DEPREL based on condition
+    source_train = f'data/splits/v4/fold{fold}_train.conllu'
+    prepared_train = input_base / f'fold{fold}_{condition}_train.conllu'
+    
+    # Only prepare once per fold+condition; reuse if exists
+    if not prepared_train.exists():
+        log_message(f"  Preparing train input: {condition} -> {prepared_train}")
+        prepare_condition_file(source_train, prepared_train, condition)
+    
+    # Prepare valid file (same as train for consistency)
+    source_valid = f'data/splits/v4/fold{fold}_valid.conllu'
+    prepared_valid = input_base / f'fold{fold}_{condition}_valid.conllu'
+    
+    if not prepared_valid.exists():
+        log_message(f"  Preparing valid input: {condition} -> {prepared_valid}")
+        prepare_condition_file(source_valid, prepared_valid, condition)
+    
     save_name = f'cv_fold{fold}_{condition}_s{seed}_cfg{config_id}'
     
     cmd = [
         sys.executable, '-m', 'stanza.models.parser',
         '--mode', 'train',
-        '--train_file', train_file,
-        '--eval_file', valid_file,
+        '--train_file', str(prepared_train),
+        '--eval_file', str(prepared_valid),
         '--lang', 'uz',
         '--save_dir', str(checkpoint_base),
         '--save_name', save_name,
@@ -88,9 +112,15 @@ def stanza_train_command(config_id, fold, condition, seed):
 # Initialize
 log_message(f"[STANZA CV RUNNER]")
 log_message(f"Checkpoint base: {checkpoint_base}")
+log_message(f"Input base: {input_base}")
 log_message(f"Manifest: {manifest_file}")
 log_message(f"Log: {log_file}")
 log_message(f"Policy: search seeds [42, 43], {len(stanza_configs)} configs, {len(conditions)} conditions, {len(folds)} folds")
+log_message(f"Total runtime estimate: ~{len(stanza_configs) * len(conditions) * len(folds) * len(search_seeds) * 20 / 60:.1f} hours (single worker, 20 min/fit)")
+
+# Create directories
+checkpoint_base.mkdir(parents=True, exist_ok=True)
+input_base.mkdir(parents=True, exist_ok=True)
 
 manifest = load_manifest()
 log_message(f"Manifest loaded: {manifest['completed_count']} completed fits")
@@ -136,8 +166,22 @@ for i, (cfg_id, fold, condition, seed, fit_id) in enumerate(run_list, 1):
     env['PATH'] = str(Path('venv-stanza/Scripts').resolve()) + ';' + env.get('PATH', '')
     
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=3600, env=env)
+        # Capture both stdout and stderr for logging
+        # Note: We use capture_output=False to let subprocess write directly to log
+        # Actually, to ensure log flush, we'll capture and write ourselves
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=3600,
+            env=env,
+            cwd=Path.cwd()  # Ensure working directory
+        )
         elapsed = time.time() - start_time
+        
+        # Log any output from subprocess
+        if result.stdout:
+            log_message(f"  stdout (last 500 chars): {result.stdout[-500:]}")
         
         if result.returncode == 0:
             log_message(f"  Status: SUCCESS (elapsed {elapsed/60:.1f} min)")
@@ -148,11 +192,11 @@ for i, (cfg_id, fold, condition, seed, fit_id) in enumerate(run_list, 1):
             }
             manifest['completed_count'] += 1
         else:
-            log_message(f"  Status: FAILED")
-            log_message(f"  stderr: {result.stderr[:500]}")
+            log_message(f"  Status: FAILED (exit code {result.returncode})")
+            log_message(f"  stderr (last 500 chars): {result.stderr[-500:] if result.stderr else 'none'}")
             manifest['fits'][fit_id] = {
                 'status': 'failed',
-                'error': result.stderr[:200]
+                'error': result.stderr[:200] if result.stderr else 'unknown'
             }
         
         save_manifest(manifest)
