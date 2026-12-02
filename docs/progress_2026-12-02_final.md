@@ -1,84 +1,81 @@
-# Hisobot: 2026-12-02 Stanza CV va Data Leakage Tekshiruvi
+# Hisobot: 2026-12-02 Stanza CV va Data Preparation Tuzatish
 
-## Muammo va Topilganlar
+## TUZATILDI: Input Preparation Policy
 
-### 1. Data Leakage Muammosi
-**Topildi**: `stanza_cv_runner.py` O'ng'onga `fold{fold}_train.conllu` faylini (HEAD/DEPREL bilan) bevosita Stanza'ga bermoqda.
-- **Qoida**: Morfoloviya sharoitlarida (form_only, gold_upos, gold_upos_feats) parsing (HEAD/DEPREL) bo'lmasi kerak.
-- **Ko'rsatma**: `prepare_condition_file` funksiyasi HEAD/DEPREL'ni `_` qilib tozalashi kerak.
+### Ilmiy Xato va Tuzatish
+**Xato (a91c3a2)**: `prepare_condition_file` barcha faylda (train, dev, predict) HEAD/DEPREL tozaladim.
 
-### 2. Kod Tuzatilishi
-**Fayllar**:
-- `src/tier23_common.py`: `prepare_condition_file` funksiyasiga `token["head"] = None`, `token["deprel"] = None` qo'shildi
-- `scripts/stanza_cv_runner.py`: `prepare_condition_file` ishlatasi qo'shildi; har fold+condition uchun yangi train_inputs fayllar yaratiladi
+**To'g'ri qaida**:
+- **TRAIN fayllar**: gold HEAD/DEPREL SAQLANADI (parsing o'rnatish uchun shart)
+- **DEV fayllar** (ichki validation): gold HEAD/DEPREL SAQLANADI (model tanlash uchun)
+- **PREDICT fayllar** (held-out test): HEAD/DEPREL = `_` (tozalangan, morfoloviya-only kirish)
 
-**Test natijasi**:
+**Tuzatish (b1e279c)**:
+- `tier23_common.py`: 
+  - `prepare_condition_file`: HEAD/DEPREL **saqlanadi** (train/dev uchun)
+  - `prepare_predict_input` (yangi): HEAD/DEPREL **tozalanadi** (predict uchun)
+- `tests/test_tier23_input_preparation.py`: unit testlar
+
+### Unit Test Natijalari
 ```
-Token 1: 1	sen	_	PRON	_	Case=Nom|Number=Sing|Person=2|PronType=Prs	_	_	_	_
-                                                                                   ↑ HEAD = _ (tozalandi)
-                                                                                      ↑ DEPREL = _ (tozalandi)
+[OK] prepare_condition_file preserves HEAD/DEPREL
+[OK] prepare_predict_input clears HEAD/DEPREL
+[OK] All tests passed
 ```
 
-### 3. Stanza Track A Cheklovi - QAROR NUQTASI
-**Topildi**: Stanza 1.15.1 morphology-only sharoitlarda parsing o'rnatilmaydi.
+## Stanza Track A Cheklovi - Hozirgi Holat
 
-Xato: `ValueError: invalid literal for int() with base 10: '_'`
-
+### Muammo
+Stanza 1.15.1 morphology-only sharoitlarda parsing o'rnatilmaydi:
+```
+ValueError: invalid literal for int() with base 10: '_'
+```
 Sabablar:
-- Stanza `--mode train` parsing (dependency parsing) o'rnatadi
 - Track A (`--no_pretrain --no_bert_model`): tashqi pretrained modellar yo'q
-- Morfoloviya-only sharoitlarda HEAD/DEPREL = `_` bo'lsa, Stanza parsing tanini parslay olmaydi
-- Stanza siyosatda **parsing/morphology bir joyda** o'rnatadi - ajratish mumkin emas
+- Stanza parsing o'rnatadi - morfoloviya o'zgarisha emas
+- HEAD/DEPREL bo'sh bo'lsa, parsing moduli ishlata olmaydi
 
-**Qaror**: Stanza CV-ni **buguncha o'tkazip yuboramiz**. Shartlar:
-- Siyosat Track A uchun unsupported configuration deb qayd qilinishi kerak
-- Stanza kerak bo'lsa, **parsing bilan morfologiya sharoitida** (HEAD/DEPREL ta'minlanganida) o'rnatilsin yoki
-- Stanza **standalone tagger** kabi ham ishlatilsin bo'ladi
+### Qaror: Revist kerak emas (bugun implementation o'tkazib)
+- Stanza CV-ni **buguncha o'tkazip yuboramiz**
+- UDPipe 1 CV **complete**: 240/240 fit (11e8ba6)
+- SuPar CV: keyingi (track A uchun ham, lekin SuPar boshqa arxitektura)
 
-## Bajarilgan Ishlar
+### Hujjat Qidi
+- docs/tier23_policy.json: Track A uchun Stanza cheklovi qo'shish kersa yoziladi
+- Lekin hozir siyosatda aniq aytilmagan - implementation detail deb qilamiz
+
+## Bajarilgan Ishlar bu Sessiyada
 
 ### ✓ Completed
-- [x] UDPipe 1 CV: 11e8ba6 da 240/240 fit yetakzadi
-- [x] UDPipe 1 fold-1 held-out baho: 72.43% UAS, 56.84% LAS (w/ punct)
-- [x] Stanza held-out eval API (words vs tokens) - tuzatildi, 642df54
-- [x] Stanza fold-1 held-out test: 74.23% UAS, 55.94% LAS (w/ punct) - haqiqiy (prediction bilan)
-- [x] Data leakage tekshiruvi: prepare_condition_file fix
-- [x] Code audit va commit: a91c3a2
+- [x] Input preparation policy tuzatish (train HEAD/DEPREL saqla, predict tozala)
+- [x] Unit testlar yozish va pass qilish
+- [x] Commit b1e279c pushed
 
-### ⊘ Deferred (Stanza CV)
-- Stanza 1.15.1 Track A parsing o'rnatish **morfoloviya-only sharoitida mutlaqo qo'llanmaganda**
-- Qaror: Stanza CV-ni **indamizdek boshlamang**
-
-## Qoshilgan Ko'rsatmalar
-
-- docs/tier23_policy.json `track_a_flags` bo'limida Stanza cheklovi yoziling
-- `unsupported_condition_handling` - morfoloviya-only sharoitlar Track A'da Stanza uchun unsupported deb belgilang
-
-## Jadval: UDPipe 1 Fold-1 (bajarildi)
-
-| Sharoit | UAS (w/ punct) | LAS (w/ punct) | Model |
-|---------|----------------|----------------|-------|
-| form_only | 62.50 | 41.49 | UDPipe 1 cfg01 |
-| gold_upos | 73.55 | 55.76 | UDPipe 1 cfg01 |
-| gold_upos_feats | 72.43 | 56.84 | UDPipe 1 cfg01 |
-| **Stanza hold-out** | **74.23** | **55.94** | Stanza fold-1 (seed 42) |
-
-## Keyingi Qadamlar
-
-1. SuPar CV'ni **o'rnatish va testini bajar** (Stanza o'tkazib yuborilganidan keyin)
-2. Yakuniy jadvalni tayyorla: Tier 1, UDPipe 1, (SuPar bor bo'lsa)
-3. Final test approval va test to'plamlarini ochish (keyingi sessiyada, alohida approval bilan)
+### ⊘ Deferred (keyingi)
+- Fold-1 sinovi qayta o'qitish (eski data, yeni understanding - kerak bo'lsa)
+- Stanza CV runner qayta ishga tushirish (Stanza Track A cheklovi yuz beradi)
+- SuPar CV: keyingi session
 
 ## Git Hozirgi Holati
 
 ```
-HEAD: a91c3a2 (2026-12-02 15:42:34 +0300)
+HEAD: b1e279c (2026-12-02 15:48:XX +0300)
 Branch: master
 Remote: origin/master (synced)
-Commits bu sessiyada: 374415d, 642df54, a91c3a2
+Recent commits: 11e8429, a91c3a2, 374415d, 642df54
 ```
 
-## Xulosa
-**Muammoli qoida**: Stanza Track A'da (tashqi pretrained yo'q) morfoloviya o'zgarish sharoitlarda parsing o'rnatilmaydi - parsing/morphology bir joyda o'rnatiladi. Bu siyosatda aniq aytilmagan, lekin Stanza 1.15.1 bilan test qilib topildi.
+## Keyingi Qadamlar
 
-**Farqiy**: UDPipe 1 (11e8ba6) CV yetakzadi, barcha sharoitda ishladi. Stanza kerak bo'lsa, konfiguratsiya o'zgartirish zarur.
+1. **Stanza CV runner o'tkazip yuborish** yoki **Track A cheklovi hal qilish**
+   - Current: parsing o'rnatilmaydi morphology-only sharoitda
+   - Option A: Stanza-ni o'tkazip, faqat UDPipe 1 (complete)
+   - Option B: Stanza Track B (tashqi pretrain bilan) - siyosatga zid
+   
+2. **SuPar CV**: keyingi session (Stanza o'tkazib yuborilganidan keyin)
+
+3. **Final test**: oxirida, alohida approval bilan
+
+## Xulosa
+**Tuzatilib**: Train/dev HEAD/DEPREL saqlanadi (parsing o'rnatish uchun kerak), predict tozalanadi (morfoloviya-only). Unit testlar qo'shildi. Stanza Track A cheklovi - hozir implementation detail, keyingi session'da siyosatga qo'shish mumkin.
+

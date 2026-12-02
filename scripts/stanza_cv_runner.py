@@ -2,7 +2,7 @@
 """
 Stanza CV resumable runner (5-fold, search phase).
 Logs manifest, tracks completed fits, resumes from last checkpoint.
-Prepares condition files with HEAD/DEPREL cleared per policy.
+Prepares condition files: train/dev with gold HEAD/DEPREL (required for parsing o'rnatish).
 """
 
 import subprocess
@@ -68,7 +68,7 @@ def stanza_train_command(config_id, fold, condition, seed):
     """
     cfg = stanza_configs[config_id]
     
-    # Prepare train file: clear HEAD/DEPREL based on condition
+    # Prepare train file: preserve gold HEAD/DEPREL (required for parsing o'rnatish)
     source_train = f'data/splits/v4/fold{fold}_train.conllu'
     prepared_train = input_base / f'fold{fold}_{condition}_train.conllu'
     
@@ -77,7 +77,7 @@ def stanza_train_command(config_id, fold, condition, seed):
         log_message(f"  Preparing train input: {condition} -> {prepared_train}")
         prepare_condition_file(source_train, prepared_train, condition)
     
-    # Prepare valid file (same as train for consistency)
+    # Prepare valid file: preserve gold HEAD/DEPREL (for model selection)
     source_valid = f'data/splits/v4/fold{fold}_valid.conllu'
     prepared_valid = input_base / f'fold{fold}_{condition}_valid.conllu'
     
