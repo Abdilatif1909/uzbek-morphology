@@ -465,6 +465,24 @@ versiyasining uch komponentini beradi. Joriy muhitdagi ikkala qiymat va
 `pip freeze` [muhit qaydida](../results/tier23/udpipe1/cv_v2/env_freeze.txt).
 Avvalgi worker qiymati [log metama'lumotida](../logs/tier23/udpipe1/cv_v1_native/tier23-udpipe1-cv-v1-fold1-gold_upos_feats-cfg12-rep1.json).
 
+### C28. Stanza FEATS upstream backport
+
+Foydalanuvchi Stanza 1.15.1 piniga upstream
+[PR 1753](https://github.com/stanfordnlp/stanza/pull/1753) tuzatishini
+backport qilishni tanladi. Avval FEATS embedding hisoblangan, ammo model
+kirishiga uning o'rniga POS embedding qo'shilgan. CPU forward-pass
+tekshiruvida tuzatishdan oldin FEATS o'zgarishi logitlarni o'zgartirmadi;
+tuzatishdan keyin FEATS ham, UPOS ham arc va DEPREL logitlarini alohida
+o'zgartirdi. Tekshiruv sintetik, trening emas.
+
+Yuklangan diff SHA-256:
+`3ae824e7f7673ff30b0d2396293fdac651dda69c42557f9d162fc46199b8ab28`.
+Merge commit, sana, qo'llangan fayllar hashlari va qayta qo'llash tartibi
+[backport qaydida](stanza_1753_backport.md). Bu o'zgarish
+`tier23_policy.json`ni o'zgartirmaydi. Foydalanuvchi izohiga ko'ra,
+neyron RQ2dan voz kechish bu savolni yo'qotadi; boshqa kirish tasviriga
+o'tish esa kirish reprezentatsiyasini o'zgartiradi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

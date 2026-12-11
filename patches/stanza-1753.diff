@@ -1,0 +1,92 @@
+diff --git a/stanza/models/depparse/model.py b/stanza/models/depparse/model.py
+index 87d17b8b83..3e850621e3 100644
+--- a/stanza/models/depparse/model.py
++++ b/stanza/models/depparse/model.py
+@@ -197,7 +197,13 @@ def pack(x):
+                     feats_emb += self.ufeats_emb[i](ufeats[:, :, i])
+                 feats_emb = pack(feats_emb)
+ 
+-                inputs += [pos_emb]
++                if self.args.get('ufeats_embedding_fixed', False):
++                    inputs += [feats_emb]
++                else:
++                    # models trained before ufeats_embedding_fixed existed
++                    # used the pos embedding a second time in place of the
++                    # feats embedding, so they need the same input to work
++                    inputs += [pos_emb]
+ 
+         if self.args['char'] and self.args['char_emb_dim'] > 0:
+             if self.args.get('charlm', None):
+diff --git a/stanza/models/depparse/trainer.py b/stanza/models/depparse/trainer.py
+index a417b4a6d2..24c0744145 100644
+--- a/stanza/models/depparse/trainer.py
++++ b/stanza/models/depparse/trainer.py
+@@ -62,6 +62,9 @@ def __init__(self, args=None, vocab=None, pretrain=None, model=None,
+             # build model from scratch
+             self.args = args
+             self.vocab = vocab
++            # older models were trained with the pos embedding in place of the ufeats
++            # embedding, and the absence of this flag tells the model to do the same
++            self.args['ufeats_embedding_fixed'] = True
+ 
+             bert_model, bert_tokenizer = load_bert(self.args['bert_model'], enable_gradient_checkpointing=args['enable_gradient_checkpointing'])
+             peft_name = None
+diff --git a/stanza/models/parser.py b/stanza/models/parser.py
+index ffc88489b6..275ff3057e 100644
+--- a/stanza/models/parser.py
++++ b/stanza/models/parser.py
+@@ -110,6 +110,12 @@ def build_argparse():
+     parser.add_argument('--tag_emb_dim', type=int, default=50)
+     parser.add_argument('--no_upos', dest='use_upos', action='store_false', default=True, help="Don't use upos tags as part of the tag embedding")
+     parser.add_argument('--no_xpos', dest='use_xpos', action='store_false', default=True, help="Don't use xpos tags as part of the tag embedding")
++    # In graph parser experiments, the ufeats embedding made no
++    # measurable difference with a transformer (ru_syntagrus over 4
++    # seeds, plus de_gsd, en_ewt, fi_tdt, it_vit, ta_ttb, zh-hans_gsdsimp)
++    # and was worth about +0.05 LAS on cs_pdtc with no transformer or
++    # charlm (4 seeds).  It's left on since it costs nothing.  The full
++    # results are in the commit message from  git log -S ufeats_embedding_fixed
+     parser.add_argument('--no_ufeats', dest='use_ufeats', action='store_false', default=True, help="Don't use ufeats as part of the tag embedding")
+     parser.add_argument('--transformed_dim', type=int, default=125)
+     parser.add_argument('--num_layers', type=int, default=3)
+diff --git a/stanza/tests/depparse/test_parser.py b/stanza/tests/depparse/test_parser.py
+index ffc3bb2509..d957448ea6 100644
+--- a/stanza/tests/depparse/test_parser.py
++++ b/stanza/tests/depparse/test_parser.py
+@@ -10,9 +10,11 @@
+ import torch
+ 
+ from stanza.models.common import pretrain
++from stanza.models.depparse.data import DataLoader
+ from stanza.models.depparse.trainer import Trainer
+ from stanza.tests import TEST_WORKING_DIR
+ from stanza.tests.depparse.parser_training import run_training
++from stanza.utils.conll import CoNLL
+ 
+ pytestmark = [pytest.mark.pipeline, pytest.mark.travis]
+ 
+@@ -83,6 +85,25 @@ def test_train(self, tmp_path, wordvec_pretrain_file):
+         """
+         run_training(tmp_path, wordvec_pretrain_file, TRAIN_DATA, DEV_DATA)
+ 
++    def test_ufeats_embedding(self, tmp_path, wordvec_pretrain_file):
++        """
++        Check that a new model uses the ufeats embedding, and a model without ufeats_embedding_fixed does not
++        """
++        trainer = run_training(tmp_path, wordvec_pretrain_file, TRAIN_DATA, DEV_DATA)
++        assert trainer.args['ufeats_embedding_fixed']
++
++        pt = pretrain.Pretrain(wordvec_pretrain_file)
++        doc = CoNLL.conll2doc(input_str=TRAIN_DATA)
++        batch = DataLoader(doc, 5000, trainer.args, pt, vocab=trainer.vocab, evaluation=True)[0]
++
++        def ufeats_grad():
++            trainer.update(batch)
++            return sum(emb.weight.grad.abs().sum().item() for emb in trainer.model.ufeats_emb if emb.weight.grad is not None)
++
++        assert ufeats_grad() > 0.0
++        trainer.model.args['ufeats_embedding_fixed'] = False
++        assert ufeats_grad() == 0.0
++
+     def test_arc_embedding(self, tmp_path, wordvec_pretrain_file):
+         """
+         Simple test w/ and w/o arc embedding
