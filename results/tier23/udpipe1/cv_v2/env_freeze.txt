@@ -1,0 +1,17 @@
+Komanda: python -m pip show ufal.udpipe
+Name: ufal.udpipe
+Version: 1.4.0.1
+Summary: Bindings to UDPipe library
+Home-page: https://ufal.mff.cuni.cz/udpipe
+Author: Milan Straka
+Author-email: straka@ufal.mff.cuni.cz
+License: mpl-2.0
+Location: D:\Maqolar\uzbek-morphology\venv-udpipe\Lib\site-packages
+Requires:
+Required-by:
+
+Komanda: Version.current() major.minor.patch
+1.4.0
+
+Komanda: python -m pip freeze
+ufal.udpipe==1.4.0.1

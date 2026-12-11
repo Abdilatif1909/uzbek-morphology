@@ -451,6 +451,20 @@ o'zgarmaydi. `cv_v1` arxiv bo'lib qoladi; yangi natijalar alohida
 CPU parallel ishlar soni ko'pi bilan 6 ta. Bu qaror
 [muzlatilgan siyosat faylini](tier23_policy.json) o'zgartirmaydi.
 
+Izoh: ichki dev faqat early stopping va checkpoint tanlash uchun ishlatiladi.
+Konfiguratsiya muzlatilgan siyosatga muvofiq tashqi CV validation LAS
+bo'yicha tanlanadi. Tashqi held-out fold o'qitish va early stopping vaqtida
+o'qilmaydi; u faqat o'qitish tugagandan keyin baholash uchun ishlatiladi.
+UzUDT va UT final testlari ochilmaydi.
+
+UDPipe versiyalari: `cv_v1` paket qaydida `ufal.udpipe==1.4.0.1`, worker
+metama'lumotida esa `Version.current()` asosida `1.4.0` ko'rsatilgan.
+Foydalanuvchi izohiga ko'ra paket versiyasidagi oxirgi `.1` Python
+bog'lamasining build raqami; `Version.current()` esa ichki C++ kutubxonasi
+versiyasining uch komponentini beradi. Joriy muhitdagi ikkala qiymat va
+`pip freeze` [muhit qaydida](../results/tier23/udpipe1/cv_v2/env_freeze.txt).
+Avvalgi worker qiymati [log metama'lumotida](../logs/tier23/udpipe1/cv_v1_native/tier23-udpipe1-cv-v1-fold1-gold_upos_feats-cfg12-rep1.json).
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
