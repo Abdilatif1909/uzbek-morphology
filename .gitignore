@@ -34,6 +34,11 @@ results/**/*.bin
 results/_trials_*/
 results/_stanza_cv_*/
 results/_supar_*/
+/results/tier23/stanza/trial_inner_dev_20261202/*.conllu
 /results/tier23/udpipe1/cv_v2/*
 !/results/tier23/udpipe1/cv_v2/env_freeze.txt
+!/results/tier23/udpipe1/cv_v2/manifest.json
+!/results/tier23/udpipe1/cv_v2/fit_metrics.csv
+!/results/tier23/udpipe1/cv_v2/summary.json
+!/results/tier23/udpipe1/cv_v2/summary.md
 *.log

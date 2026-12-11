@@ -1,0 +1,2432 @@
+{
+  "run_id": "tier23-udpipe1-cv-v2",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "inner_manifest_sha256": "53b873dd44ecf08fb24663c4e172e37546eee5fd6383450c77e3ef0ebd7f8c25",
+  "planned_fit_count": 240,
+  "fit_count": 240,
+  "failed_fit_count": 0,
+  "sample_sd_ddof": 1,
+  "parallel_timing": {
+    "new_completed_fits": 12,
+    "workers": 6,
+    "wall_seconds": 83.60938369999349,
+    "includes": "training, preparation and validation"
+  },
+  "configuration_results": [
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3152,
+        "las_correct": 2074,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2304,
+        "nonpunct_las_correct": 1232,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5791988239617788,
+          "las": 0.3811098860712973
+        },
+        "without_punct": {
+          "uas": 0.5348189415041783,
+          "las": 0.28597957288765086
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5799459303498564,
+          "sd": 0.015029859537781501
+        },
+        "las": {
+          "mean": 0.3819055326550031,
+          "sd": 0.014547520804160637
+        },
+        "uas_without_punct": {
+          "mean": 0.5357798300920584,
+          "sd": 0.017840294185851188
+        },
+        "las_without_punct": {
+          "mean": 0.28690608429419323,
+          "sd": 0.016960810239881996
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3064,
+        "las_correct": 2003,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2219,
+        "nonpunct_las_correct": 1160,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5630282984196986,
+          "las": 0.36806321205439174
+        },
+        "without_punct": {
+          "uas": 0.5150882079851439,
+          "las": 0.2692664809656453
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5639180419322508,
+          "sd": 0.0176710398389652
+        },
+        "las": {
+          "mean": 0.3681821744853623,
+          "sd": 0.007619112921505189
+        },
+        "uas_without_punct": {
+          "mean": 0.5163143043280756,
+          "sd": 0.02190176308556915
+        },
+        "las_without_punct": {
+          "mean": 0.2694476152021263,
+          "sd": 0.011514248079885357
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3367,
+        "las_correct": 2239,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2500,
+        "nonpunct_las_correct": 1374,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6187063579566336,
+          "las": 0.4114296214626975
+        },
+        "without_punct": {
+          "uas": 0.5803156917363046,
+          "las": 0.318941504178273
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6196743567971381,
+          "sd": 0.02141304780907616
+        },
+        "las": {
+          "mean": 0.4125410991809887,
+          "sd": 0.022778103319477983
+        },
+        "uas_without_punct": {
+          "mean": 0.5813335686697152,
+          "sd": 0.020987761890246533
+        },
+        "las_without_punct": {
+          "mean": 0.3200786301342092,
+          "sd": 0.021868096625824122
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3309,
+        "las_correct": 2167,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2442,
+        "nonpunct_las_correct": 1302,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6080485115766262,
+          "las": 0.3981991914737229
+        },
+        "without_punct": {
+          "uas": 0.5668523676880223,
+          "las": 0.3022284122562674
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6086144162781975,
+          "sd": 0.013490111313951522
+        },
+        "las": {
+          "mean": 0.3989219000356119,
+          "sd": 0.014507369321858638
+        },
+        "uas_without_punct": {
+          "mean": 0.5673746234556876,
+          "sd": 0.016840732141176304
+        },
+        "las_without_punct": {
+          "mean": 0.30293495191466824,
+          "sd": 0.014944466755419487
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3138,
+        "las_correct": 2092,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2274,
+        "nonpunct_las_correct": 1229,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5766262403528115,
+          "las": 0.384417493568541
+        },
+        "without_punct": {
+          "uas": 0.5278551532033426,
+          "las": 0.2852831940575673
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5774636837792814,
+          "sd": 0.02195264358951062
+        },
+        "las": {
+          "mean": 0.3853339734852515,
+          "sd": 0.017486832528260183
+        },
+        "uas_without_punct": {
+          "mean": 0.5288375531181361,
+          "sd": 0.025345249609315862
+        },
+        "las_without_punct": {
+          "mean": 0.28634930125469366,
+          "sd": 0.01859473522349009
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3109,
+        "las_correct": 2050,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2254,
+        "nonpunct_las_correct": 1197,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5712973171628077,
+          "las": 0.3766997427416391
+        },
+        "without_punct": {
+          "uas": 0.5232126276694522,
+          "las": 0.27785515320334264
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5723881603767459,
+          "sd": 0.025055791909155755
+        },
+        "las": {
+          "mean": 0.3774853347773061,
+          "sd": 0.019021102587698457
+        },
+        "uas_without_punct": {
+          "mean": 0.5244843238891382,
+          "sd": 0.029368413207422863
+        },
+        "las_without_punct": {
+          "mean": 0.2787000057691147,
+          "sd": 0.02019415246518482
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3308,
+        "las_correct": 2250,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2443,
+        "nonpunct_las_correct": 1387,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6078647556045571,
+          "las": 0.41345093715545755
+        },
+        "without_punct": {
+          "uas": 0.5670844939647168,
+          "las": 0.32195914577530177
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6088989931865698,
+          "sd": 0.0190880035317288
+        },
+        "las": {
+          "mean": 0.41478964339279584,
+          "sd": 0.024522417626050275
+        },
+        "uas_without_punct": {
+          "mean": 0.5682104881790648,
+          "sd": 0.020095905142917626
+        },
+        "las_without_punct": {
+          "mean": 0.3234251604817272,
+          "sd": 0.025367908942463095
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3257,
+        "las_correct": 2163,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2399,
+        "nonpunct_las_correct": 1309,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5984932010290335,
+          "las": 0.3974641675854465
+        },
+        "without_punct": {
+          "uas": 0.5568709377901578,
+          "las": 0.30385329619312906
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5997909284143828,
+          "sd": 0.03282102293541953
+        },
+        "las": {
+          "mean": 0.3986912575510581,
+          "sd": 0.02450936737149559
+        },
+        "uas_without_punct": {
+          "mean": 0.5580850495113083,
+          "sd": 0.03493396400968313
+        },
+        "las_without_punct": {
+          "mean": 0.3049818723721223,
+          "sd": 0.024074384737477052
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3146,
+        "las_correct": 2060,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2297,
+        "nonpunct_las_correct": 1213,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5780962881293642,
+          "las": 0.37853730246233
+        },
+        "without_punct": {
+          "uas": 0.5331940575673166,
+          "las": 0.28156917363045497
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5791635755743986,
+          "sd": 0.021201822697443216
+        },
+        "las": {
+          "mean": 0.37923130534509303,
+          "sd": 0.013699264292527618
+        },
+        "uas_without_punct": {
+          "mean": 0.5344382255976787,
+          "sd": 0.022821119020810316
+        },
+        "las_without_punct": {
+          "mean": 0.2822366200067272,
+          "sd": 0.016656138999550013
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3099,
+        "las_correct": 2020,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2261,
+        "nonpunct_las_correct": 1185,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.5694597574421169,
+          "las": 0.3711870635795663
+        },
+        "without_punct": {
+          "uas": 0.5248375116063139,
+          "las": 0.27506963788300837
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.5706004308901707,
+          "sd": 0.024049245306289928
+        },
+        "las": {
+          "mean": 0.3718771789728864,
+          "sd": 0.014009531277738803
+        },
+        "uas_without_punct": {
+          "mean": 0.5261721999677293,
+          "sd": 0.02835096576504746
+        },
+        "las_without_punct": {
+          "mean": 0.27580564064917923,
+          "sd": 0.016158370895488116
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3285,
+        "las_correct": 2200,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2424,
+        "nonpunct_las_correct": 1340,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.603638368246968,
+          "las": 0.40426313855200297
+        },
+        "without_punct": {
+          "uas": 0.5626740947075209,
+          "las": 0.3110492107706592
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6051038368105307,
+          "sd": 0.0272410847814341
+        },
+        "las": {
+          "mean": 0.4054807348435591,
+          "sd": 0.023277060688928465
+        },
+        "uas_without_punct": {
+          "mean": 0.564217569311646,
+          "sd": 0.02719041759727365
+        },
+        "las_without_punct": {
+          "mean": 0.3122346541150249,
+          "sd": 0.02157256553539016
+        }
+      }
+    },
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3281,
+        "las_correct": 2161,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2420,
+        "nonpunct_las_correct": 1300,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6029033443586916,
+          "las": 0.39709665564130836
+        },
+        "without_punct": {
+          "uas": 0.5617455896007428,
+          "las": 0.30176415970287834
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6038658613799058,
+          "sd": 0.019813285001582824
+        },
+        "las": {
+          "mean": 0.3974085170631753,
+          "sd": 0.007863380969944255
+        },
+        "uas_without_punct": {
+          "mean": 0.5629230733239531,
+          "sd": 0.024953986684194303
+        },
+        "las_without_punct": {
+          "mean": 0.30207806993057806,
+          "sd": 0.008263087374093165
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3620,
+        "las_correct": 2714,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2744,
+        "nonpunct_las_correct": 1838,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6651966188901139,
+          "las": 0.49871370819551636
+        },
+        "without_punct": {
+          "uas": 0.6369545032497679,
+          "las": 0.4266480965645311
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6662027536468307,
+          "sd": 0.024946117963950368
+        },
+        "las": {
+          "mean": 0.49985803148229274,
+          "sd": 0.021211449878453803
+        },
+        "uas_without_punct": {
+          "mean": 0.6375593051714868,
+          "sd": 0.02394176118448842
+        },
+        "las_without_punct": {
+          "mean": 0.4274657889209313,
+          "sd": 0.016241719391089073
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3551,
+        "las_correct": 2651,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2682,
+        "nonpunct_las_correct": 1782,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6525174568173465,
+          "las": 0.48713708195516353
+        },
+        "without_punct": {
+          "uas": 0.6225626740947076,
+          "las": 0.4136490250696379
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6534747520963332,
+          "sd": 0.02241215711072237
+        },
+        "las": {
+          "mean": 0.48814492527285325,
+          "sd": 0.019638774698063455
+        },
+        "uas_without_punct": {
+          "mean": 0.6232902902567187,
+          "sd": 0.022978151796866544
+        },
+        "las_without_punct": {
+          "mean": 0.4144392109257776,
+          "sd": 0.017600156930400162
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3653,
+        "las_correct": 2755,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2753,
+        "nonpunct_las_correct": 1855,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.671260565968394,
+          "las": 0.5062477030503492
+        },
+        "without_punct": {
+          "uas": 0.6390436397400185,
+          "las": 0.43059424326833795
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6719427841204646,
+          "sd": 0.015696577300401887
+        },
+        "las": {
+          "mean": 0.5070507715999389,
+          "sd": 0.017769827005965202
+        },
+        "uas_without_punct": {
+          "mean": 0.639625581166322,
+          "sd": 0.016278275842836153
+        },
+        "las_without_punct": {
+          "mean": 0.4312854459752338,
+          "sd": 0.018975556347347055
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3648,
+        "las_correct": 2717,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2758,
+        "nonpunct_las_correct": 1827,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6703417861080485,
+          "las": 0.49926497611172366
+        },
+        "without_punct": {
+          "uas": 0.6402042711234912,
+          "las": 0.42409470752089135
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6713248113839294,
+          "sd": 0.020629751809773528
+        },
+        "las": {
+          "mean": 0.5005587203945118,
+          "sd": 0.02666944813460126
+        },
+        "uas_without_punct": {
+          "mean": 0.641018948623003,
+          "sd": 0.01980685448881834
+        },
+        "las_without_punct": {
+          "mean": 0.4252828043964681,
+          "sd": 0.026439504384729584
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3640,
+        "las_correct": 2709,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2763,
+        "nonpunct_las_correct": 1832,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6688717383314958,
+          "las": 0.4977949283351709
+        },
+        "without_punct": {
+          "uas": 0.6413649025069638,
+          "las": 0.42525533890436396
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6691944456461537,
+          "sd": 0.017224866197023087
+        },
+        "las": {
+          "mean": 0.4983398132654879,
+          "sd": 0.013265996882020698
+        },
+        "uas_without_punct": {
+          "mean": 0.6416492922159347,
+          "sd": 0.021252775132397792
+        },
+        "las_without_punct": {
+          "mean": 0.42583035378986267,
+          "sd": 0.01526440016894064
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3605,
+        "las_correct": 2652,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2746,
+        "nonpunct_las_correct": 1793,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6624402793090776,
+          "las": 0.48732083792723263
+        },
+        "without_punct": {
+          "uas": 0.6374187558031569,
+          "las": 0.41620241411327763
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.662534600003575,
+          "sd": 0.010360987680156196
+        },
+        "las": {
+          "mean": 0.48737591381319206,
+          "sd": 0.009915096120194911
+        },
+        "uas_without_punct": {
+          "mean": 0.6375179738771429,
+          "sd": 0.013487594314813096
+        },
+        "las_without_punct": {
+          "mean": 0.41625819433555217,
+          "sd": 0.006824720962583501
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3669,
+        "las_correct": 2778,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2777,
+        "nonpunct_las_correct": 1886,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6742006615214995,
+          "las": 0.5104740904079382
+        },
+        "without_punct": {
+          "uas": 0.6446146703806871,
+          "las": 0.43779015784586817
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6752348535964078,
+          "sd": 0.02468799190324973
+        },
+        "las": {
+          "mean": 0.5120349277071906,
+          "sd": 0.03056963700191671
+        },
+        "uas_without_punct": {
+          "mean": 0.6454863139175403,
+          "sd": 0.0256289185974124
+        },
+        "las_without_punct": {
+          "mean": 0.43935809992879815,
+          "sd": 0.02981974142229896
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3656,
+        "las_correct": 2743,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2752,
+        "nonpunct_las_correct": 1839,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6718118338846012,
+          "las": 0.5040426313855201
+        },
+        "without_punct": {
+          "uas": 0.6388115134633241,
+          "las": 0.4268802228412256
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6726159589278605,
+          "sd": 0.021100001259459378
+        },
+        "las": {
+          "mean": 0.5047919549891278,
+          "sd": 0.01417007756671809
+        },
+        "uas_without_punct": {
+          "mean": 0.6395262776204635,
+          "sd": 0.022656553578567783
+        },
+        "las_without_punct": {
+          "mean": 0.427531273090946,
+          "sd": 0.012666320021892587
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3575,
+        "las_correct": 2665,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2710,
+        "nonpunct_las_correct": 1800,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6569276001470048,
+          "las": 0.4897096655641308
+        },
+        "without_punct": {
+          "uas": 0.6290622098421541,
+          "las": 0.4178272980501393
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6580619414557398,
+          "sd": 0.025491733140634357
+        },
+        "las": {
+          "mean": 0.4913554752101545,
+          "sd": 0.030908554648483008
+        },
+        "uas_without_punct": {
+          "mean": 0.6300589723586436,
+          "sd": 0.02388920843202526
+        },
+        "las_without_punct": {
+          "mean": 0.41949826874214324,
+          "sd": 0.03019347991078473
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3568,
+        "las_correct": 2641,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2700,
+        "nonpunct_las_correct": 1773,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6556413083425211,
+          "las": 0.48529952223447265
+        },
+        "without_punct": {
+          "uas": 0.6267409470752089,
+          "las": 0.4115598885793872
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6565146444765555,
+          "sd": 0.02100300324352681
+        },
+        "las": {
+          "mean": 0.4863769479788106,
+          "sd": 0.02131402083136949
+        },
+        "uas_without_punct": {
+          "mean": 0.6275299078557743,
+          "sd": 0.02451827285003306
+        },
+        "las_without_punct": {
+          "mean": 0.4126461511294948,
+          "sd": 0.021649594930998495
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3659,
+        "las_correct": 2761,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2758,
+        "nonpunct_las_correct": 1860,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6723631018008085,
+          "las": 0.5073502388827636
+        },
+        "without_punct": {
+          "uas": 0.6402042711234912,
+          "las": 0.43175487465181056
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.67288474689965,
+          "sd": 0.014322826111132265
+        },
+        "las": {
+          "mean": 0.5079869491090235,
+          "sd": 0.013314141466915024
+        },
+        "uas_without_punct": {
+          "mean": 0.640559263724611,
+          "sd": 0.013527705979229364
+        },
+        "las_without_punct": {
+          "mean": 0.4322712244204929,
+          "sd": 0.009879807036815905
+        }
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3647,
+        "las_correct": 2705,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2747,
+        "nonpunct_las_correct": 1805,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6701580301359794,
+          "las": 0.4970599044468945
+        },
+        "without_punct": {
+          "uas": 0.6376508820798514,
+          "las": 0.4189879294336119
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6713178717895206,
+          "sd": 0.021535457657647857
+        },
+        "las": {
+          "mean": 0.4982681326380429,
+          "sd": 0.023437370971770226
+        },
+        "uas_without_punct": {
+          "mean": 0.638689912222442,
+          "sd": 0.01982026917436145
+        },
+        "las_without_punct": {
+          "mean": 0.4200298646071333,
+          "sd": 0.022982945804907617
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3706,
+        "las_correct": 2933,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2828,
+        "nonpunct_las_correct": 2055,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6809996324880558,
+          "las": 0.5389562660786476
+        },
+        "without_punct": {
+          "uas": 0.6564531104921077,
+          "las": 0.47701949860724235
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6816945174964826,
+          "sd": 0.022417943212000278
+        },
+        "las": {
+          "mean": 0.540054044526649,
+          "sd": 0.02491345613375754
+        },
+        "uas_without_punct": {
+          "mean": 0.6570466798852008,
+          "sd": 0.02448245998841369
+        },
+        "las_without_punct": {
+          "mean": 0.478108131750711,
+          "sd": 0.02708832378225247
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3641,
+        "las_correct": 2868,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2777,
+        "nonpunct_las_correct": 2004,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6690554943035648,
+          "las": 0.5270121278941565
+        },
+        "without_punct": {
+          "uas": 0.6446146703806871,
+          "las": 0.46518105849582175
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6695889904630237,
+          "sd": 0.014347179150235837
+        },
+        "las": {
+          "mean": 0.5275003965952749,
+          "sd": 0.018456159314515573
+        },
+        "uas_without_punct": {
+          "mean": 0.6451179069559153,
+          "sd": 0.01681520739882827
+        },
+        "las_without_punct": {
+          "mean": 0.465627926866876,
+          "sd": 0.020944750612360123
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3659,
+        "las_correct": 2940,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2779,
+        "nonpunct_las_correct": 2060,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6723631018008085,
+          "las": 0.5402425578831312
+        },
+        "without_punct": {
+          "uas": 0.6450789229340761,
+          "las": 0.47818012999071496
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6731983010774197,
+          "sd": 0.01678657870261922
+        },
+        "las": {
+          "mean": 0.5411920042480816,
+          "sd": 0.02026595349159179
+        },
+        "uas_without_punct": {
+          "mean": 0.6459047983632563,
+          "sd": 0.016687843859322534
+        },
+        "las_without_punct": {
+          "mean": 0.4791188059140465,
+          "sd": 0.020269584952303722
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3668,
+        "las_correct": 2932,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2784,
+        "nonpunct_las_correct": 2048,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6740169055494304,
+          "las": 0.5387725101065785
+        },
+        "without_punct": {
+          "uas": 0.6462395543175488,
+          "las": 0.4753946146703807
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.674891974663665,
+          "sd": 0.021249467418415446
+        },
+        "las": {
+          "mean": 0.5395884424197724,
+          "sd": 0.016916771800882992
+        },
+        "uas_without_punct": {
+          "mean": 0.6471528490219638,
+          "sd": 0.02289141005480049
+        },
+        "las_without_punct": {
+          "mean": 0.47619562739329874,
+          "sd": 0.018194531486293877
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3689,
+        "las_correct": 2965,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2802,
+        "nonpunct_las_correct": 2078,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6778757809628813,
+          "las": 0.5448364571848585
+        },
+        "without_punct": {
+          "uas": 0.6504178272980501,
+          "las": 0.48235840297121635
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.679045345860268,
+          "sd": 0.024106600295311843
+        },
+        "las": {
+          "mean": 0.546236526831938,
+          "sd": 0.02579024438302119
+        },
+        "uas_without_punct": {
+          "mean": 0.6514829991479381,
+          "sd": 0.023133402074128156
+        },
+        "las_without_punct": {
+          "mean": 0.48372236376754874,
+          "sd": 0.024564104177843712
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3713,
+        "las_correct": 2932,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2833,
+        "nonpunct_las_correct": 2052,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6822859242925395,
+          "las": 0.5387725101065785
+        },
+        "without_punct": {
+          "uas": 0.6576137418755803,
+          "las": 0.4763231197771588
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6827859069146357,
+          "sd": 0.015298464289975557
+        },
+        "las": {
+          "mean": 0.5389871242245985,
+          "sd": 0.00552426382262683
+        },
+        "uas_without_punct": {
+          "mean": 0.6579425591494347,
+          "sd": 0.01635494895029297
+        },
+        "las_without_punct": {
+          "mean": 0.47625234837606834,
+          "sd": 0.005046542402144729
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3673,
+        "las_correct": 2969,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2776,
+        "nonpunct_las_correct": 2072,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6749356854097758,
+          "las": 0.5455714810731349
+        },
+        "without_punct": {
+          "uas": 0.6443825441039925,
+          "las": 0.4809656453110492
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6757394373682591,
+          "sd": 0.01764175605423552
+        },
+        "las": {
+          "mean": 0.5461968264471702,
+          "sd": 0.014284950959637685
+        },
+        "uas_without_punct": {
+          "mean": 0.6453237989529877,
+          "sd": 0.02279267304260621
+        },
+        "las_without_punct": {
+          "mean": 0.4816850443333287,
+          "sd": 0.016221019524020976
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3735,
+        "las_correct": 2988,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2843,
+        "nonpunct_las_correct": 2096,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6863285556780595,
+          "las": 0.5490628445424476
+        },
+        "without_punct": {
+          "uas": 0.6599350046425255,
+          "las": 0.48653667595171773
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6867225358284713,
+          "sd": 0.01377991647025373
+        },
+        "las": {
+          "mean": 0.5495104282780668,
+          "sd": 0.00851817593828345
+        },
+        "uas_without_punct": {
+          "mean": 0.6603437285164788,
+          "sd": 0.017297574762340992
+        },
+        "las_without_punct": {
+          "mean": 0.48700795100393085,
+          "sd": 0.009022611563698218
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3664,
+        "las_correct": 2932,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2790,
+        "nonpunct_las_correct": 2058,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.673281881661154,
+          "las": 0.5387725101065785
+        },
+        "without_punct": {
+          "uas": 0.6476323119777159,
+          "las": 0.4777158774373259
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6743674974423247,
+          "sd": 0.022816247139341404
+        },
+        "las": {
+          "mean": 0.5398156323221716,
+          "sd": 0.019303740500084817
+        },
+        "uas_without_punct": {
+          "mean": 0.6485787295360198,
+          "sd": 0.023784449595525687
+        },
+        "las_without_punct": {
+          "mean": 0.47860224906875104,
+          "sd": 0.017633410866822366
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3687,
+        "las_correct": 2909,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2817,
+        "nonpunct_las_correct": 2039,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6775082690187431,
+          "las": 0.5345461227489894
+        },
+        "without_punct": {
+          "uas": 0.653899721448468,
+          "las": 0.47330547818012997
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6784343184726451,
+          "sd": 0.0189626665893669
+        },
+        "las": {
+          "mean": 0.5353416329700299,
+          "sd": 0.016745885534314216
+        },
+        "uas_without_punct": {
+          "mean": 0.6547431263742611,
+          "sd": 0.01848268383941079
+        },
+        "las_without_punct": {
+          "mean": 0.4739672485264838,
+          "sd": 0.013332820733587231
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3684,
+        "las_correct": 2961,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2803,
+        "nonpunct_las_correct": 2081,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6769570011025359,
+          "las": 0.5441014332965821
+        },
+        "without_punct": {
+          "uas": 0.6506499535747446,
+          "las": 0.4830547818012999
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6781849686507937,
+          "sd": 0.02911211867188469
+        },
+        "las": {
+          "mean": 0.5452770816770411,
+          "sd": 0.027497255127395818
+        },
+        "uas_without_punct": {
+          "mean": 0.6518579301213039,
+          "sd": 0.027735613929951667
+        },
+        "las_without_punct": {
+          "mean": 0.484155033901669,
+          "sd": 0.025954373144320312
+        }
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3693,
+        "las_correct": 2964,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2815,
+        "nonpunct_las_correct": 2086,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6786108048511577,
+          "las": 0.5446527012127894
+        },
+        "without_punct": {
+          "uas": 0.653435468895079,
+          "las": 0.4842154131847725
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6798865947515086,
+          "sd": 0.02393077582258055
+        },
+        "las": {
+          "mean": 0.5456177387095207,
+          "sd": 0.018187757735770978
+        },
+        "uas_without_punct": {
+          "mean": 0.6548954479865321,
+          "sd": 0.026984100314227162
+        },
+        "las_without_punct": {
+          "mean": 0.48522861798614597,
+          "sd": 0.019450698651734932
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg01",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3547,
+        "las_correct": 2594,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2694,
+        "nonpunct_las_correct": 1741,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6517824329290702,
+          "las": 0.4766629915472253
+        },
+        "without_punct": {
+          "uas": 0.6253481894150418,
+          "las": 0.4041318477251625
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6531181359958785,
+          "sd": 0.02516049903983479
+        },
+        "las": {
+          "mean": 0.4777129839777116,
+          "sd": 0.02027823129168814
+        },
+        "uas_without_punct": {
+          "mean": 0.6263904140207704,
+          "sd": 0.022452727771225693
+        },
+        "las_without_punct": {
+          "mean": 0.4048228581890757,
+          "sd": 0.012420901555924603
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg02",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3485,
+        "las_correct": 2524,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2645,
+        "nonpunct_las_correct": 1684,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6403895626607865,
+          "las": 0.46380007350238883
+        },
+        "without_punct": {
+          "uas": 0.6139740018570102,
+          "las": 0.39090064995357476
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6417522905010138,
+          "sd": 0.026732639950396368
+        },
+        "las": {
+          "mean": 0.46540018018138185,
+          "sd": 0.030779530913818905
+        },
+        "uas_without_punct": {
+          "mean": 0.6151942869933628,
+          "sd": 0.02547227349127229
+        },
+        "las_without_punct": {
+          "mean": 0.3924105509263988,
+          "sd": 0.026803541569014495
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3528,
+        "las_correct": 2616,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2663,
+        "nonpunct_las_correct": 1751,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6482910694597575,
+          "las": 0.4807056229327453
+        },
+        "without_punct": {
+          "uas": 0.6181522748375116,
+          "las": 0.4064531104921077
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6490707728117124,
+          "sd": 0.02221252550358024
+        },
+        "las": {
+          "mean": 0.48149626169577325,
+          "sd": 0.015272737895099192
+        },
+        "uas_without_punct": {
+          "mean": 0.618780875270034,
+          "sd": 0.024473509966226038
+        },
+        "las_without_punct": {
+          "mean": 0.4071070176570769,
+          "sd": 0.014035996954616709
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg04",
+      "configuration": {
+        "structured_interval": 0,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3512,
+        "las_correct": 2612,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2649,
+        "nonpunct_las_correct": 1749,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.645350973906652,
+          "las": 0.4799705990444689
+        },
+        "without_punct": {
+          "uas": 0.6149025069637883,
+          "las": 0.40598885793871864
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6462601449131208,
+          "sd": 0.026155941068890555
+        },
+        "las": {
+          "mean": 0.4811330474996964,
+          "sd": 0.023168034954764716
+        },
+        "uas_without_punct": {
+          "mean": 0.6154623816046483,
+          "sd": 0.02992243944981338
+        },
+        "las_without_punct": {
+          "mean": 0.40689015804489004,
+          "sd": 0.020295839832857543
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg05",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3531,
+        "las_correct": 2577,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2660,
+        "nonpunct_las_correct": 1706,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6488423373759648,
+          "las": 0.4735391400220507
+        },
+        "without_punct": {
+          "uas": 0.617455896007428,
+          "las": 0.3960074280408542
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6494468089575871,
+          "sd": 0.017566247355771968
+        },
+        "las": {
+          "mean": 0.4743182170211791,
+          "sd": 0.01679859468485681
+        },
+        "uas_without_punct": {
+          "mean": 0.6177900164634541,
+          "sd": 0.01767865080341623
+        },
+        "las_without_punct": {
+          "mean": 0.39658135968345837,
+          "sd": 0.012404264806434136
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg06",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3470,
+        "las_correct": 2554,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2621,
+        "nonpunct_las_correct": 1705,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6376332230797501,
+          "las": 0.4693127526644616
+        },
+        "without_punct": {
+          "uas": 0.6084029712163417,
+          "las": 0.3957753017641597
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6381751362713561,
+          "sd": 0.016978760616041925
+        },
+        "las": {
+          "mean": 0.4700103279841088,
+          "sd": 0.018241321946500664
+        },
+        "uas_without_punct": {
+          "mean": 0.6087067354791232,
+          "sd": 0.019567759226919303
+        },
+        "las_without_punct": {
+          "mean": 0.3962985187381129,
+          "sd": 0.014643841972123997
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3535,
+        "las_correct": 2622,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2685,
+        "nonpunct_las_correct": 1772,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.649577361264241,
+          "las": 0.48180815876515987
+        },
+        "without_punct": {
+          "uas": 0.6232590529247911,
+          "las": 0.4113277623026927
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6507370353782428,
+          "sd": 0.027514383854151548
+        },
+        "las": {
+          "mean": 0.4827279508971547,
+          "sd": 0.02063709737674631
+        },
+        "uas_without_punct": {
+          "mean": 0.6242759554781763,
+          "sd": 0.029443933436042194
+        },
+        "las_without_punct": {
+          "mean": 0.4120731330910133,
+          "sd": 0.01854235487183734
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3578,
+        "las_correct": 2631,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2719,
+        "nonpunct_las_correct": 1772,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6574788680632121,
+          "las": 0.4834619625137817
+        },
+        "without_punct": {
+          "uas": 0.6311513463324049,
+          "las": 0.4113277623026927
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6580836949594324,
+          "sd": 0.01714810737006112
+        },
+        "las": {
+          "mean": 0.48436080315064817,
+          "sd": 0.022574401073240796
+        },
+        "uas_without_punct": {
+          "mean": 0.6316288010743356,
+          "sd": 0.016910794209443004
+        },
+        "las_without_punct": {
+          "mean": 0.4121656312887659,
+          "sd": 0.021415610916492665
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg09",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3559,
+        "las_correct": 2595,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2709,
+        "nonpunct_las_correct": 1745,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6539875045938993,
+          "las": 0.4768467475192944
+        },
+        "without_punct": {
+          "uas": 0.6288300835654597,
+          "las": 0.4050603528319406
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6543015724812601,
+          "sd": 0.022990835891063904
+        },
+        "las": {
+          "mean": 0.4775713202082743,
+          "sd": 0.02267704175017771
+        },
+        "uas_without_punct": {
+          "mean": 0.6288573143869068,
+          "sd": 0.025186479799123713
+        },
+        "las_without_punct": {
+          "mean": 0.40566056763392594,
+          "sd": 0.018888415583552275
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg10",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.01,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3541,
+        "las_correct": 2586,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2694,
+        "nonpunct_las_correct": 1739,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6506798970966556,
+          "las": 0.47519294377067256
+        },
+        "without_punct": {
+          "uas": 0.6253481894150418,
+          "las": 0.4036675951717734
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6513867621307575,
+          "sd": 0.026348701178605643
+        },
+        "las": {
+          "mean": 0.47595808369922193,
+          "sd": 0.02409604824593163
+        },
+        "uas_without_punct": {
+          "mean": 0.6260112991948927,
+          "sd": 0.024892559269895642
+        },
+        "las_without_punct": {
+          "mean": 0.4044331918383125,
+          "sd": 0.01993264913157532
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3548,
+        "las_correct": 2655,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2679,
+        "nonpunct_las_correct": 1786,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6519661889011393,
+          "las": 0.48787210584343993
+        },
+        "without_punct": {
+          "uas": 0.621866295264624,
+          "las": 0.41457753017641596
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6530232590144217,
+          "sd": 0.029142531779945035
+        },
+        "las": {
+          "mean": 0.48901355334869623,
+          "sd": 0.025548456301108063
+        },
+        "uas_without_punct": {
+          "mean": 0.6227757248877175,
+          "sd": 0.034278760840692965
+        },
+        "las_without_punct": {
+          "mean": 0.41564268606006183,
+          "sd": 0.024541864639852442
+        }
+      }
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg12",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3563,
+        "las_correct": 2633,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2700,
+        "nonpunct_las_correct": 1770,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6547225284821757,
+          "las": 0.4838294744579199
+        },
+        "without_punct": {
+          "uas": 0.6267409470752089,
+          "las": 0.41086350974930363
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6557204801937584,
+          "sd": 0.01950882042537346
+        },
+        "las": {
+          "mean": 0.48506532611729325,
+          "sd": 0.02351775051348212
+        },
+        "uas_without_punct": {
+          "mean": 0.6275391001391648,
+          "sd": 0.019810950908115018
+        },
+        "las_without_punct": {
+          "mean": 0.4119891237211941,
+          "sd": 0.020048811973533164
+        }
+      }
+    }
+  ],
+  "selected_configurations": [
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3308,
+        "las_correct": 2250,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2443,
+        "nonpunct_las_correct": 1387,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6078647556045571,
+          "las": 0.41345093715545755
+        },
+        "without_punct": {
+          "uas": 0.5670844939647168,
+          "las": 0.32195914577530177
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6088989931865698,
+          "sd": 0.0190880035317288
+        },
+        "las": {
+          "mean": 0.41478964339279584,
+          "sd": 0.024522417626050275
+        },
+        "uas_without_punct": {
+          "mean": 0.5682104881790648,
+          "sd": 0.020095905142917626
+        },
+        "las_without_punct": {
+          "mean": 0.3234251604817272,
+          "sd": 0.025367908942463095
+        }
+      },
+      "status": "complete",
+      "mean_las_configuration_id": "cfg07",
+      "cv_v1_configuration_id": "cfg07",
+      "cv_v1_pooled_las": 0.4149209849320103,
+      "pooled_las_difference": -0.0014700477765527409
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg07",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3669,
+        "las_correct": 2778,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2777,
+        "nonpunct_las_correct": 1886,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6742006615214995,
+          "las": 0.5104740904079382
+        },
+        "without_punct": {
+          "uas": 0.6446146703806871,
+          "las": 0.43779015784586817
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6752348535964078,
+          "sd": 0.02468799190324973
+        },
+        "las": {
+          "mean": 0.5120349277071906,
+          "sd": 0.03056963700191671
+        },
+        "uas_without_punct": {
+          "mean": 0.6454863139175403,
+          "sd": 0.0256289185974124
+        },
+        "las_without_punct": {
+          "mean": 0.43935809992879815,
+          "sd": 0.02981974142229896
+        }
+      },
+      "status": "complete",
+      "mean_las_configuration_id": "cfg07",
+      "cv_v1_configuration_id": "cfg08",
+      "cv_v1_pooled_las": 0.513965453877251,
+      "pooled_las_difference": -0.0034913634693127804
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg08",
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3735,
+        "las_correct": 2988,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2843,
+        "nonpunct_las_correct": 2096,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6863285556780595,
+          "las": 0.5490628445424476
+        },
+        "without_punct": {
+          "uas": 0.6599350046425255,
+          "las": 0.48653667595171773
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6867225358284713,
+          "sd": 0.01377991647025373
+        },
+        "las": {
+          "mean": 0.5495104282780668,
+          "sd": 0.00851817593828345
+        },
+        "uas_without_punct": {
+          "mean": 0.6603437285164788,
+          "sd": 0.017297574762340992
+        },
+        "las_without_punct": {
+          "mean": 0.48700795100393085,
+          "sd": 0.009022611563698218
+        }
+      },
+      "status": "complete",
+      "mean_las_configuration_id": "cfg08",
+      "cv_v1_configuration_id": "cfg12",
+      "cv_v1_pooled_las": 0.5632120543917677,
+      "pooled_las_difference": -0.01414920984932011
+    },
+    {
+      "condition": "predicted_morphology",
+      "configuration_id": "cfg11",
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25
+      },
+      "pooled": {
+        "sentences": 483,
+        "tokens": 5442,
+        "punct_tokens": 1134,
+        "uas_correct": 3548,
+        "las_correct": 2655,
+        "nonpunct_tokens": 4308,
+        "nonpunct_uas_correct": 2679,
+        "nonpunct_las_correct": 1786,
+        "invalid_tree_count": 0,
+        "official_punctuation_included": {
+          "uas": 0.6519661889011393,
+          "las": 0.48787210584343993
+        },
+        "without_punct": {
+          "uas": 0.621866295264624,
+          "las": 0.41457753017641596
+        }
+      },
+      "fold_mean_sd": {
+        "uas": {
+          "mean": 0.6530232590144217,
+          "sd": 0.029142531779945035
+        },
+        "las": {
+          "mean": 0.48901355334869623,
+          "sd": 0.025548456301108063
+        },
+        "uas_without_punct": {
+          "mean": 0.6227757248877175,
+          "sd": 0.034278760840692965
+        },
+        "las_without_punct": {
+          "mean": 0.41564268606006183,
+          "sd": 0.024541864639852442
+        }
+      },
+      "status": "complete",
+      "mean_las_configuration_id": "cfg11",
+      "cv_v1_configuration_id": "cfg04",
+      "cv_v1_pooled_las": 0.5014700477765527,
+      "pooled_las_difference": -0.013597941933112756
+    }
+  ],
+  "final_test_access": false
+}

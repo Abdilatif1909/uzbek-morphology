@@ -1,0 +1,3617 @@
+{
+  "run_id": "tier23-udpipe1-cv-v2",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "inner_manifest_sha256": "53b873dd44ecf08fb24663c4e172e37546eee5fd6383450c77e3ef0ebd7f8c25",
+  "fits": {
+    "fold1-gold_upos_feats-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 2,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "error": "RuntimeError: Worker failed with exit code 1; see D:\\Maqolar\\uzbek-morphology\\results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg12-rep1\\attempt001\\train.log.\nTraceback (most recent call last):\n  File \"D:\\Maqolar\\uzbek-morphology\\src\\tier23_udpipe_v2_worker.py\", line 8, in <module>\n    from ufal.udpipe import Model, OutputFormat, ProcessingError, Trainer\nModuleNotFoundError: No module named 'ufal'\n"
+        },
+        {
+          "attempt": 2,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg12-rep1\\attempt002\\result.json",
+          "result_sha256": "ee2d5f5b9fca6b05763b07507544a336aa3b4dfe7e84517824aa8562e827054d"
+        }
+      ],
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg12-rep1\\attempt002\\result.json",
+      "result_sha256": "ee2d5f5b9fca6b05763b07507544a336aa3b4dfe7e84517824aa8562e827054d"
+    },
+    "fold1-form_only-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "a43e5e7e18dbcd2473d8f0b4b6f4986b14837cbf5b3c8c857fe9a25cd916c859"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "a43e5e7e18dbcd2473d8f0b4b6f4986b14837cbf5b3c8c857fe9a25cd916c859"
+    },
+    "fold1-form_only-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "9eb1bf52cfeea161e0250abed841dcb16ca67f9f45e9868137905464c32a8797"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "9eb1bf52cfeea161e0250abed841dcb16ca67f9f45e9868137905464c32a8797"
+    },
+    "fold1-form_only-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "a90668df7c78af2b437aef50a0facbe0cafebe5544290db832bb4c4dab6d7cd7"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "a90668df7c78af2b437aef50a0facbe0cafebe5544290db832bb4c4dab6d7cd7"
+    },
+    "fold1-form_only-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "afce2e25d071986d8026100026760f774538f1c43c7b0f20fad630333eb494c4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "afce2e25d071986d8026100026760f774538f1c43c7b0f20fad630333eb494c4"
+    },
+    "fold1-form_only-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "8a7c7a87f54cd4b49dae9c2a09a3e0f044653c006194d2b281984fd3e84fc0ef"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "8a7c7a87f54cd4b49dae9c2a09a3e0f044653c006194d2b281984fd3e84fc0ef"
+    },
+    "fold1-form_only-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "323bba993db5d2d21d084a78f65852675be01044d5b117796a913ef38d0f21a5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "323bba993db5d2d21d084a78f65852675be01044d5b117796a913ef38d0f21a5"
+    },
+    "fold1-form_only-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "4a1f4f6bfb45e95731795622d8867181982e6db90f9dda17ad98f15b20c63127"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "4a1f4f6bfb45e95731795622d8867181982e6db90f9dda17ad98f15b20c63127"
+    },
+    "fold1-form_only-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "5fe3143b2bd538e24bc50949ab5e206cde19d39c0ab53fc485fdca4597566cc5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "5fe3143b2bd538e24bc50949ab5e206cde19d39c0ab53fc485fdca4597566cc5"
+    },
+    "fold1-form_only-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "c246b10091a9bdcb4b2e1fa28118a06faf71775116c0fb130e926536c78f7861"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "c246b10091a9bdcb4b2e1fa28118a06faf71775116c0fb130e926536c78f7861"
+    },
+    "fold1-form_only-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "87c3a80b71b50195b189452e4bb9ce36a425782d1aa5c0d8498337b323579267"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "87c3a80b71b50195b189452e4bb9ce36a425782d1aa5c0d8498337b323579267"
+    },
+    "fold1-form_only-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "1209831c9e32659e485b23078c3917d8eb9518baf5a3a497dd4adcedd6ba0de4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "1209831c9e32659e485b23078c3917d8eb9518baf5a3a497dd4adcedd6ba0de4"
+    },
+    "fold1-form_only-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "d35bf69c97f02b6955d151f333e7cf4b2d9343edb454f7074bdd8edea98edbb4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "d35bf69c97f02b6955d151f333e7cf4b2d9343edb454f7074bdd8edea98edbb4"
+    },
+    "fold2-form_only-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "bc467295de4d95d53777472486c726d6446f17c62f5d5094afc8ed390eb7ac96"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "bc467295de4d95d53777472486c726d6446f17c62f5d5094afc8ed390eb7ac96"
+    },
+    "fold2-form_only-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "9fcc113323cb6cb24d701035bf7467fc4925cd7796cb7972cd1f21f557478d3c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "9fcc113323cb6cb24d701035bf7467fc4925cd7796cb7972cd1f21f557478d3c"
+    },
+    "fold2-form_only-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "deee2785de957de9657ca00a7ae713630f476ac4d371244ea903485769493f64"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "deee2785de957de9657ca00a7ae713630f476ac4d371244ea903485769493f64"
+    },
+    "fold2-form_only-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "202237c8078ddb4fae1e3aec6ffbc341210beff98374e4657790e02af2ae80e3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "202237c8078ddb4fae1e3aec6ffbc341210beff98374e4657790e02af2ae80e3"
+    },
+    "fold2-form_only-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "e97bce1117e62378c9e517312533b44afb23962263788973f4686b85431835ac"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "e97bce1117e62378c9e517312533b44afb23962263788973f4686b85431835ac"
+    },
+    "fold2-form_only-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "8737013af272ad8a3a662c64606436fffc54292cf2412443ae0698ae827e05e5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "8737013af272ad8a3a662c64606436fffc54292cf2412443ae0698ae827e05e5"
+    },
+    "fold2-form_only-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "e007545d3a1f5c7ca8c7c5c589dc2c4f4fa2aedd62515b822fcfa53b96df99bc"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "e007545d3a1f5c7ca8c7c5c589dc2c4f4fa2aedd62515b822fcfa53b96df99bc"
+    },
+    "fold2-form_only-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "c7bddc7bc19369bbcfa2e2941c6edecd08d60b405d23e2d49a90187d153f8189"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "c7bddc7bc19369bbcfa2e2941c6edecd08d60b405d23e2d49a90187d153f8189"
+    },
+    "fold2-form_only-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "2d18d1264a6cfb630bf403e554ef437dd73ca939a45232628ed6741ba3b71f3e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "2d18d1264a6cfb630bf403e554ef437dd73ca939a45232628ed6741ba3b71f3e"
+    },
+    "fold2-form_only-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "c063e2c03d4708c0d432f38272177ef99995514ad0306e40ad69ac7645abb360"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "c063e2c03d4708c0d432f38272177ef99995514ad0306e40ad69ac7645abb360"
+    },
+    "fold2-form_only-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "d59c19a0fb950330981cfdebd87d15aa74e20803ee5c2d6059b25d2a87bdd74c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "d59c19a0fb950330981cfdebd87d15aa74e20803ee5c2d6059b25d2a87bdd74c"
+    },
+    "fold2-form_only-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "8075069d31d6da26b1feb39795c89dd1f9a01857a8d22deffe7cdd94ddb5bfd8"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "8075069d31d6da26b1feb39795c89dd1f9a01857a8d22deffe7cdd94ddb5bfd8"
+    },
+    "fold3-form_only-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "d55e5c1465c5413953de0630b86c4dd8aab69723bf476714d4d8e89691820099"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "d55e5c1465c5413953de0630b86c4dd8aab69723bf476714d4d8e89691820099"
+    },
+    "fold3-form_only-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "8307581cc74d27f524036ed28be8ff1f6a69f14d7be6af973a6c051a141ef568"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "8307581cc74d27f524036ed28be8ff1f6a69f14d7be6af973a6c051a141ef568"
+    },
+    "fold3-form_only-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "dbb434d2e69815debe9823edefc34051fd7cfd8090b477c607c7efca1a04489c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "dbb434d2e69815debe9823edefc34051fd7cfd8090b477c607c7efca1a04489c"
+    },
+    "fold3-form_only-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "76a927c2cdb0a649434c2ac21b823c2b41b029a2a5ac02e108630dd03a6217f3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "76a927c2cdb0a649434c2ac21b823c2b41b029a2a5ac02e108630dd03a6217f3"
+    },
+    "fold3-form_only-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "64882d66362ecb399c021257f58042c6b53a43f732d24c54dd4d1a6e1fb44545"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "64882d66362ecb399c021257f58042c6b53a43f732d24c54dd4d1a6e1fb44545"
+    },
+    "fold3-form_only-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "205f8be5465dd88e29cb9f73ab7d518a8241960880b3545dfed747ffcddf0854"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "205f8be5465dd88e29cb9f73ab7d518a8241960880b3545dfed747ffcddf0854"
+    },
+    "fold3-form_only-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "25a4eb65ed0e8fd651d94a533ce8ff78e6ab4cd3a612809c8bbe1783447841a1"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "25a4eb65ed0e8fd651d94a533ce8ff78e6ab4cd3a612809c8bbe1783447841a1"
+    },
+    "fold3-form_only-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "578d594ee2a9f826f7b0bb76b379c5d240b36f803dd05025757fe14e1487d9b3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "578d594ee2a9f826f7b0bb76b379c5d240b36f803dd05025757fe14e1487d9b3"
+    },
+    "fold3-form_only-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "e6bf1e634440f97961740d1ab22ad9c175663f01d6ba85596887ecaebde1c009"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "e6bf1e634440f97961740d1ab22ad9c175663f01d6ba85596887ecaebde1c009"
+    },
+    "fold3-form_only-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "5df941e3b7ab8dc962aaf656c93b09654994b46de83e0c56fc8bf92ac2ae126f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "5df941e3b7ab8dc962aaf656c93b09654994b46de83e0c56fc8bf92ac2ae126f"
+    },
+    "fold3-form_only-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "b196a17cfc19c4be801a3b497a6e1791510123bf03f82f6a5bc0b2ec7162c8db"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "b196a17cfc19c4be801a3b497a6e1791510123bf03f82f6a5bc0b2ec7162c8db"
+    },
+    "fold3-form_only-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "cf56183ae86e5290671aa88c19d13b2b9ab1f57697952a2a57d44fc87237c5b9"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "cf56183ae86e5290671aa88c19d13b2b9ab1f57697952a2a57d44fc87237c5b9"
+    },
+    "fold4-form_only-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "83261bca24cf13a56f4da00e6400dcf4954407afa11b0fe9abd07abb98a94181"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "83261bca24cf13a56f4da00e6400dcf4954407afa11b0fe9abd07abb98a94181"
+    },
+    "fold4-form_only-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "b57a64df360dad20646af7543a03c2db70dd1def42f8fd404930a1910ff71b9c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "b57a64df360dad20646af7543a03c2db70dd1def42f8fd404930a1910ff71b9c"
+    },
+    "fold4-form_only-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "336cb30f5000b9776304224a2a534ea6f7ffe77feac620fa70f0bbe22d6e9d82"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "336cb30f5000b9776304224a2a534ea6f7ffe77feac620fa70f0bbe22d6e9d82"
+    },
+    "fold4-form_only-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "e59337600054cc2f811f16c808289f15c74aad8c2a04186a415893d438d99b68"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "e59337600054cc2f811f16c808289f15c74aad8c2a04186a415893d438d99b68"
+    },
+    "fold4-form_only-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "c642f859583b21a02678d543fe2e4d768e659225564453f73cc3d2c6762db249"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "c642f859583b21a02678d543fe2e4d768e659225564453f73cc3d2c6762db249"
+    },
+    "fold4-form_only-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "23767f64e31cb07e555e40304f1531dcf8b7de31a3ad3e0524946dd51997c25f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "23767f64e31cb07e555e40304f1531dcf8b7de31a3ad3e0524946dd51997c25f"
+    },
+    "fold4-form_only-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "255ad683cb61a3527f3b008839476afa235194f5a7a354646d9d3a1b300f8a1d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "255ad683cb61a3527f3b008839476afa235194f5a7a354646d9d3a1b300f8a1d"
+    },
+    "fold4-form_only-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "f27849e714f7af7d27bea8fc9309488cb69843842d3be6becafb94d3f94eb7e3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "f27849e714f7af7d27bea8fc9309488cb69843842d3be6becafb94d3f94eb7e3"
+    },
+    "fold4-form_only-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "25bbb488a36b4923bd8f4ea4d6a73178c49b0b15ae7aab69c3d4dfd4dc0af63e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "25bbb488a36b4923bd8f4ea4d6a73178c49b0b15ae7aab69c3d4dfd4dc0af63e"
+    },
+    "fold4-form_only-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "ccb58e888286092974a127203d02730556efe5e3d37c026b88eee59b679be9fa"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "ccb58e888286092974a127203d02730556efe5e3d37c026b88eee59b679be9fa"
+    },
+    "fold4-form_only-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "a9f6730264681d5b870a78ef8cb3c4124a84f0ac0e25bd2c261a477ba289482e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "a9f6730264681d5b870a78ef8cb3c4124a84f0ac0e25bd2c261a477ba289482e"
+    },
+    "fold4-form_only-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "eb2c908d96a544fa21baf4bf6480dadc06fa565b24581a1cc52e94045eb4ed45"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "eb2c908d96a544fa21baf4bf6480dadc06fa565b24581a1cc52e94045eb4ed45"
+    },
+    "fold5-form_only-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "51dd789d168efc4b4eaf1e60447a36276b89c51f7adbaa3b5dc05f8e113f42b3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "51dd789d168efc4b4eaf1e60447a36276b89c51f7adbaa3b5dc05f8e113f42b3"
+    },
+    "fold5-form_only-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "0c950b519ae71c49719c178ed14a75e5cb536f543d29ecd52551d921a90ca0ef"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "0c950b519ae71c49719c178ed14a75e5cb536f543d29ecd52551d921a90ca0ef"
+    },
+    "fold5-form_only-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "015ee396d43937aa8c45e62328aef9c819f10405eda09e57ac75ce3810b1e364"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "015ee396d43937aa8c45e62328aef9c819f10405eda09e57ac75ce3810b1e364"
+    },
+    "fold5-form_only-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "f9c6d84cf708805d00d4994b8deec27899d255346e7865861614c595c7e4b050"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "f9c6d84cf708805d00d4994b8deec27899d255346e7865861614c595c7e4b050"
+    },
+    "fold5-form_only-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "fbe8c0824661d4f2085e37235d3fd4e295004b96eff1213b8ce730acdc7da44d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "fbe8c0824661d4f2085e37235d3fd4e295004b96eff1213b8ce730acdc7da44d"
+    },
+    "fold5-form_only-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "568f750d06d99af629004a77c8520eeaede0202425592574426ce6a1113ae183"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "568f750d06d99af629004a77c8520eeaede0202425592574426ce6a1113ae183"
+    },
+    "fold5-form_only-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "4e04925d098e0b7974333a58fd446c087c7f6b9f45bf86d7d317884a17e0dcaa"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "4e04925d098e0b7974333a58fd446c087c7f6b9f45bf86d7d317884a17e0dcaa"
+    },
+    "fold5-form_only-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "fdb725291a5880c02e23bfe92f654767eb6589eb6570d8c47b66aabe28a2d83d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "fdb725291a5880c02e23bfe92f654767eb6589eb6570d8c47b66aabe28a2d83d"
+    },
+    "fold5-form_only-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "59641f77ba6c7abdada5d3f6b70e6d35b2a2ae975b6beaec01fcfd7fc07d6e7a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "59641f77ba6c7abdada5d3f6b70e6d35b2a2ae975b6beaec01fcfd7fc07d6e7a"
+    },
+    "fold5-form_only-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "e19a98fac89f9a6391989068198322b3bd86f174a6811a04411353b688d3208d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "e19a98fac89f9a6391989068198322b3bd86f174a6811a04411353b688d3208d"
+    },
+    "fold5-form_only-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "de310a23badb3d36b9d3cf0b7aec2f75590b120a9d431702a97eeb658990df51"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "de310a23badb3d36b9d3cf0b7aec2f75590b120a9d431702a97eeb658990df51"
+    },
+    "fold5-form_only-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "8a3d386ddefff297ca78e8c5f8cf7391db0a7d15870c11b1b72c2f800d90f9e5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "8a3d386ddefff297ca78e8c5f8cf7391db0a7d15870c11b1b72c2f800d90f9e5"
+    },
+    "fold1-gold_upos-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "7c298b65b582b2632f6431c7b65c862b29ce189144f3d424d50f6e594382193d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "7c298b65b582b2632f6431c7b65c862b29ce189144f3d424d50f6e594382193d"
+    },
+    "fold1-gold_upos-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "35a67d86b954d91ff00df94244eb4eba3e094cb644c4d4c09637d6577367193e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "35a67d86b954d91ff00df94244eb4eba3e094cb644c4d4c09637d6577367193e"
+    },
+    "fold1-gold_upos-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "6709933e6eb562a93a6fccb2061c421cc5a044f4537220f00d975a3f7804a342"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "6709933e6eb562a93a6fccb2061c421cc5a044f4537220f00d975a3f7804a342"
+    },
+    "fold1-gold_upos-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "177f300efdec0290c8eba740acf2d483356661854feb023de5906d3e423bd6e9"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "177f300efdec0290c8eba740acf2d483356661854feb023de5906d3e423bd6e9"
+    },
+    "fold1-gold_upos-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "ec3ca66618bde02baea4cbcdc1b215198b2698bd7c68cb9ffd5b95c3530f9d22"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "ec3ca66618bde02baea4cbcdc1b215198b2698bd7c68cb9ffd5b95c3530f9d22"
+    },
+    "fold1-gold_upos-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "86ec49024d4e08412aa511ced890a9ad3ddcac303c67b4e197d91e24025d3b4a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "86ec49024d4e08412aa511ced890a9ad3ddcac303c67b4e197d91e24025d3b4a"
+    },
+    "fold1-gold_upos-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "01aab88a6373924f6d308e50982aaeafb195076c13b7d98e85e0332b350eb7d7"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "01aab88a6373924f6d308e50982aaeafb195076c13b7d98e85e0332b350eb7d7"
+    },
+    "fold1-gold_upos-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "b6ddfcd12be238ca90f79123b84bd79beaf7fc3b3267a346d2b27fe7e98e3cff"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "b6ddfcd12be238ca90f79123b84bd79beaf7fc3b3267a346d2b27fe7e98e3cff"
+    },
+    "fold1-gold_upos-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "f1991c288507e4c0964f4ba51aea5872620ce7a40d6dffb9f6ed86ca126b2fb7"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "f1991c288507e4c0964f4ba51aea5872620ce7a40d6dffb9f6ed86ca126b2fb7"
+    },
+    "fold1-gold_upos-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "c1e62a2734c8846b5026bdf00666df4dfa717954ad4e6cb37f645980a4dc04c6"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "c1e62a2734c8846b5026bdf00666df4dfa717954ad4e6cb37f645980a4dc04c6"
+    },
+    "fold1-gold_upos-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "65e2e3bd9cee19c475f63111fa1be5001db42e3fb39a0cdc554370cf8e692de2"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "65e2e3bd9cee19c475f63111fa1be5001db42e3fb39a0cdc554370cf8e692de2"
+    },
+    "fold1-gold_upos-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "cfdcf84423a7d71252360e14b91f59f64ee40477179dd2a54df8d4f8dbc43557"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "cfdcf84423a7d71252360e14b91f59f64ee40477179dd2a54df8d4f8dbc43557"
+    },
+    "fold2-gold_upos-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "1bfb9444eb24f3635ea40481eefff804afefef8197672029b166d2cccee7f02e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "1bfb9444eb24f3635ea40481eefff804afefef8197672029b166d2cccee7f02e"
+    },
+    "fold2-gold_upos-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "f54ee23d33acfb43ec6946eb4ca5b37530020cb3507ee795562cd1892f4aa2cb"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "f54ee23d33acfb43ec6946eb4ca5b37530020cb3507ee795562cd1892f4aa2cb"
+    },
+    "fold2-gold_upos-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "83729005c5bfae8dc22603d581cf0d509df0353c00e22128fdcfae94fdda557e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "83729005c5bfae8dc22603d581cf0d509df0353c00e22128fdcfae94fdda557e"
+    },
+    "fold2-gold_upos-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "4557ab7172cb863e76c409d6374c2dffd8482d5f72ace54215170bdc490b52ce"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "4557ab7172cb863e76c409d6374c2dffd8482d5f72ace54215170bdc490b52ce"
+    },
+    "fold2-gold_upos-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "592e5567f1beb22ea46dff8cdded40a96b1d5255684015c1c51fdd24cc7e4a18"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "592e5567f1beb22ea46dff8cdded40a96b1d5255684015c1c51fdd24cc7e4a18"
+    },
+    "fold2-gold_upos-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "6bec49633e4a09b2faffb559a1619a2ace431484797576951406f90e88087e81"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "6bec49633e4a09b2faffb559a1619a2ace431484797576951406f90e88087e81"
+    },
+    "fold2-gold_upos-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "560cd42432d5af9b0ba146e79431ff7c641938e3f02574117e112a81cc6abf04"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "560cd42432d5af9b0ba146e79431ff7c641938e3f02574117e112a81cc6abf04"
+    },
+    "fold2-gold_upos-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "c17da1a5d75c94513b455ca011642e3a9467fa9e31949803c0c8aee5cacbdceb"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "c17da1a5d75c94513b455ca011642e3a9467fa9e31949803c0c8aee5cacbdceb"
+    },
+    "fold2-gold_upos-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "8aa62c7f552d4eb15b23107c4ae4bceb9e97a78096b306d66d5c8b150361e48d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "8aa62c7f552d4eb15b23107c4ae4bceb9e97a78096b306d66d5c8b150361e48d"
+    },
+    "fold2-gold_upos-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "3c2f34346cfb711f72d336638394f864bfe88877e50c9ed32c0e3924702d760a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "3c2f34346cfb711f72d336638394f864bfe88877e50c9ed32c0e3924702d760a"
+    },
+    "fold2-gold_upos-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "4631095a470bac8c7988cf8a3227f20bc1bc916b8264445ddf50356543a36f9c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "4631095a470bac8c7988cf8a3227f20bc1bc916b8264445ddf50356543a36f9c"
+    },
+    "fold2-gold_upos-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "15db387fb64d2b214793941997d179d27cab2c6c4920b423b37926b9e028f2b9"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "15db387fb64d2b214793941997d179d27cab2c6c4920b423b37926b9e028f2b9"
+    },
+    "fold3-gold_upos-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "a9f4251253da6d442f2fc059cf43b3e59bcc1ce384993e505b962fb386720a72"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "a9f4251253da6d442f2fc059cf43b3e59bcc1ce384993e505b962fb386720a72"
+    },
+    "fold3-gold_upos-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "e1be75cce0d3e873d39c66765bb2c88ff7f8c08d0850d9a5903d0e4a2486da4d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "e1be75cce0d3e873d39c66765bb2c88ff7f8c08d0850d9a5903d0e4a2486da4d"
+    },
+    "fold3-gold_upos-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "75a74e4a3292f6f746a9dc88ef68a57629f2d8c9e070d3f87f4f7e8f7b82fc2a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "75a74e4a3292f6f746a9dc88ef68a57629f2d8c9e070d3f87f4f7e8f7b82fc2a"
+    },
+    "fold3-gold_upos-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "55384a7467b66e6dbc3c31690fa965cc55aecd67c6999bb2dea9409362c80bb9"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "55384a7467b66e6dbc3c31690fa965cc55aecd67c6999bb2dea9409362c80bb9"
+    },
+    "fold3-gold_upos-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "d918de454ebc371155ea99a257a804e05b62e294a816565258a985dbb7725748"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "d918de454ebc371155ea99a257a804e05b62e294a816565258a985dbb7725748"
+    },
+    "fold3-gold_upos-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "682d601cdc6185b11fce2162df898ad6ea38bbc79e2f77d442fd959a2e795d3a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "682d601cdc6185b11fce2162df898ad6ea38bbc79e2f77d442fd959a2e795d3a"
+    },
+    "fold3-gold_upos-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "9f6f2d7cca1e75646532a4d34e1a1efe8e257d5a54e3314597f700d3ad90f4f5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "9f6f2d7cca1e75646532a4d34e1a1efe8e257d5a54e3314597f700d3ad90f4f5"
+    },
+    "fold3-gold_upos-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "4f163fb774d83fd9d8b88a907b1e0704e98dd1b727b4d5bf90425107a2cdd792"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "4f163fb774d83fd9d8b88a907b1e0704e98dd1b727b4d5bf90425107a2cdd792"
+    },
+    "fold3-gold_upos-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "5607860549fbd8c35018ad0597a541f05537961f85914de36423e29350c3419c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "5607860549fbd8c35018ad0597a541f05537961f85914de36423e29350c3419c"
+    },
+    "fold3-gold_upos-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "37fefeb2008f081dec6f44289b4143d95ed91dfea6e38cb07a301fc0dc8a417b"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "37fefeb2008f081dec6f44289b4143d95ed91dfea6e38cb07a301fc0dc8a417b"
+    },
+    "fold3-gold_upos-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "c9f308f306a4c31f555a760697c6ede4f32b6f02a32c370879267c0ccc114a68"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "c9f308f306a4c31f555a760697c6ede4f32b6f02a32c370879267c0ccc114a68"
+    },
+    "fold3-gold_upos-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "7a50115a11fce793ecfc5ff85f68d3afe177802a18a89c55e195311502633b59"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "7a50115a11fce793ecfc5ff85f68d3afe177802a18a89c55e195311502633b59"
+    },
+    "fold4-gold_upos-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "66d0d04187a38e3bb15ce21719f45563168d115c9b6c52a9c8bb0b0d16388202"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "66d0d04187a38e3bb15ce21719f45563168d115c9b6c52a9c8bb0b0d16388202"
+    },
+    "fold4-gold_upos-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "5da1ac2e581b64857fe088445b4757ab32a6e3164b575e9ec4295cbb6ff7e171"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "5da1ac2e581b64857fe088445b4757ab32a6e3164b575e9ec4295cbb6ff7e171"
+    },
+    "fold4-gold_upos-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "63b05a1fa5ae93f6abe80dbcfeb8692edae7db310b331dc8902b3de12fbada86"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "63b05a1fa5ae93f6abe80dbcfeb8692edae7db310b331dc8902b3de12fbada86"
+    },
+    "fold4-gold_upos-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "b0579bb7b1e2bcd87ca8331ffdf025d19c8512870d90d255fb1abb376d8494e4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "b0579bb7b1e2bcd87ca8331ffdf025d19c8512870d90d255fb1abb376d8494e4"
+    },
+    "fold4-gold_upos-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "a83f1fce1433ac099b783239b17f637c774e473ef655c61b0630b402856a9727"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "a83f1fce1433ac099b783239b17f637c774e473ef655c61b0630b402856a9727"
+    },
+    "fold4-gold_upos-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "a4fdcb4892ed27a2535c6e890f5e7357e1fe43fbcf82b3f3717e22ebf94cc614"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "a4fdcb4892ed27a2535c6e890f5e7357e1fe43fbcf82b3f3717e22ebf94cc614"
+    },
+    "fold4-gold_upos-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "150c66b2805b1b80eb7abd6662326319e807e18f3fce431c696495507649f803"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "150c66b2805b1b80eb7abd6662326319e807e18f3fce431c696495507649f803"
+    },
+    "fold4-gold_upos-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "47b96e5775bfbbb56ff1e41c0db751739d8979121b57c17da6f0ca903b760b26"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "47b96e5775bfbbb56ff1e41c0db751739d8979121b57c17da6f0ca903b760b26"
+    },
+    "fold4-gold_upos-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "433c28f5a5ae5d7f80862b201c681b2da3b8ae7f76e126df0708f321d9a939ca"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "433c28f5a5ae5d7f80862b201c681b2da3b8ae7f76e126df0708f321d9a939ca"
+    },
+    "fold4-gold_upos-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "10e44c55b8b89ca1ac8934782934a61fe21dd472258b370b52252366b9be4428"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "10e44c55b8b89ca1ac8934782934a61fe21dd472258b370b52252366b9be4428"
+    },
+    "fold4-gold_upos-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "1044df5cf4a673f3ce175138d2d3018ef0da7593d9f31de9ff4c2fb3f7fef1df"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "1044df5cf4a673f3ce175138d2d3018ef0da7593d9f31de9ff4c2fb3f7fef1df"
+    },
+    "fold4-gold_upos-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "caeb67bd80998eed50cc9ad9724b0a099966657f22b8e3a39fbe8c293d866416"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "caeb67bd80998eed50cc9ad9724b0a099966657f22b8e3a39fbe8c293d866416"
+    },
+    "fold5-gold_upos-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "933923f19d75b5f66771c9bbfc139657a43e24a8e0827d407fcd711d0c05e9e1"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "933923f19d75b5f66771c9bbfc139657a43e24a8e0827d407fcd711d0c05e9e1"
+    },
+    "fold5-gold_upos-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "5ba7acf2d40a15a422646ba8251cdd4129a3b92ccdd0237255fde80f2418c657"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "5ba7acf2d40a15a422646ba8251cdd4129a3b92ccdd0237255fde80f2418c657"
+    },
+    "fold5-gold_upos-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "aa3562ca082f02c2d848a4d9a28861f0ea509a7ad7d46fe1daf575cbf10c6ea0"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "aa3562ca082f02c2d848a4d9a28861f0ea509a7ad7d46fe1daf575cbf10c6ea0"
+    },
+    "fold5-gold_upos-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "daa0f35d92e971f9e09deee344af6a05626dbb3c5b95bf61b1b08a95f3aca963"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "daa0f35d92e971f9e09deee344af6a05626dbb3c5b95bf61b1b08a95f3aca963"
+    },
+    "fold5-gold_upos-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "fdecfae979151599ea3cbf3a9f820a8c2617b4cfd0408b4ff3d29604b9d2409b"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "fdecfae979151599ea3cbf3a9f820a8c2617b4cfd0408b4ff3d29604b9d2409b"
+    },
+    "fold5-gold_upos-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "d642f44c38c8ae8ae103c3ea2052afc17c23df44a671e7f89ad40d497a09f04a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "d642f44c38c8ae8ae103c3ea2052afc17c23df44a671e7f89ad40d497a09f04a"
+    },
+    "fold5-gold_upos-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "21c51be06c4f0d5d8063c3f9c1307a3c316988b1e55eb64e43f8fffbbc066860"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "21c51be06c4f0d5d8063c3f9c1307a3c316988b1e55eb64e43f8fffbbc066860"
+    },
+    "fold5-gold_upos-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "b333330c83f02c93cfb6d777154d73ae38577bf2f1037512bca4ca253f5232a0"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "b333330c83f02c93cfb6d777154d73ae38577bf2f1037512bca4ca253f5232a0"
+    },
+    "fold5-gold_upos-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "5a0ab9b03b9266549fafdf477235be2aa615b37e6dac9cbfb0a435a9a4740a07"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "5a0ab9b03b9266549fafdf477235be2aa615b37e6dac9cbfb0a435a9a4740a07"
+    },
+    "fold5-gold_upos-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "4f2386a5fcd12115fb8ad2225bc5a37184d6ab1e167a4a26ca8c4d78225988e5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "4f2386a5fcd12115fb8ad2225bc5a37184d6ab1e167a4a26ca8c4d78225988e5"
+    },
+    "fold5-gold_upos-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "e94e7db9b3c9d7c18fb3f9ad50531000d83434d71a6991874896151472b3c3ed"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "e94e7db9b3c9d7c18fb3f9ad50531000d83434d71a6991874896151472b3c3ed"
+    },
+    "fold5-gold_upos-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "b387e675fcff06d8bba06e2d0d93c4d520cb3dd8772b0468758e99258227f618"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "b387e675fcff06d8bba06e2d0d93c4d520cb3dd8772b0468758e99258227f618"
+    },
+    "fold1-gold_upos_feats-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "e7159e7be5f73d80bc0e5265a14831d6f563cf6e8e558232f272cb1ac0876643"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "e7159e7be5f73d80bc0e5265a14831d6f563cf6e8e558232f272cb1ac0876643"
+    },
+    "fold1-gold_upos_feats-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "f2d6c35e59e574880be9398769622950b5e71f394fcfe173c38dab451f1dbbb0"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "f2d6c35e59e574880be9398769622950b5e71f394fcfe173c38dab451f1dbbb0"
+    },
+    "fold1-gold_upos_feats-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "bd7f83800a1e4fa9e0a32f1bbd5698621b6f816db55d1c390d5bd19dda6da15d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "bd7f83800a1e4fa9e0a32f1bbd5698621b6f816db55d1c390d5bd19dda6da15d"
+    },
+    "fold1-gold_upos_feats-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "84633cd96014e17ee5493de941fc3da313a7661cde56281becdf60946687276a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "84633cd96014e17ee5493de941fc3da313a7661cde56281becdf60946687276a"
+    },
+    "fold1-gold_upos_feats-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "883d62fe8325fdbe8b9835b7109cf80a39a53b4a35e3801c47dbcfc86a830e96"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "883d62fe8325fdbe8b9835b7109cf80a39a53b4a35e3801c47dbcfc86a830e96"
+    },
+    "fold1-gold_upos_feats-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "bceacbe7f2334474bd0356fc90f0b237e1243ce18014d65f3a93ffe6207cfc76"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "bceacbe7f2334474bd0356fc90f0b237e1243ce18014d65f3a93ffe6207cfc76"
+    },
+    "fold1-gold_upos_feats-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "0b913371da9cc6069e770dbc651340c68d87de08e2407d1e03bcd84ddb112845"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "0b913371da9cc6069e770dbc651340c68d87de08e2407d1e03bcd84ddb112845"
+    },
+    "fold1-gold_upos_feats-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "fb07319ba393b5d5d93c10eae83d4fc927a23ef63a96f6f9f980e2d80f1ac6f3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "fb07319ba393b5d5d93c10eae83d4fc927a23ef63a96f6f9f980e2d80f1ac6f3"
+    },
+    "fold1-gold_upos_feats-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "2f102315bde9edaba17b1155520ae62d0d8f21f769f5d80d0d07690b296345f8"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "2f102315bde9edaba17b1155520ae62d0d8f21f769f5d80d0d07690b296345f8"
+    },
+    "fold1-gold_upos_feats-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "1d46c9a9d7a6ddf8d687c1386931443671328036fc5d4fc8a843f248d151c850"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "1d46c9a9d7a6ddf8d687c1386931443671328036fc5d4fc8a843f248d151c850"
+    },
+    "fold1-gold_upos_feats-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "6a74ac2f72200c05061ca04cd4f02e91a8570e054a1d934ebab1a8246de23283"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "6a74ac2f72200c05061ca04cd4f02e91a8570e054a1d934ebab1a8246de23283"
+    },
+    "fold2-gold_upos_feats-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "32d3cd3190fc6144356c8f7ee0ad58643fca8e39ebe747c01c724cc636d22325"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "32d3cd3190fc6144356c8f7ee0ad58643fca8e39ebe747c01c724cc636d22325"
+    },
+    "fold2-gold_upos_feats-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "9cae54830cdf81c225640f67749313684c59bdcc292697b0da7250ce92e89907"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "9cae54830cdf81c225640f67749313684c59bdcc292697b0da7250ce92e89907"
+    },
+    "fold2-gold_upos_feats-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "d8dfab4d719b23a7ea0f386876e9eb8a2ebd4e8454c623057f2a46fdae8a0a3c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "d8dfab4d719b23a7ea0f386876e9eb8a2ebd4e8454c623057f2a46fdae8a0a3c"
+    },
+    "fold2-gold_upos_feats-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "5b8507382b71c1e5e41a5c8db0861accaf867e199f29f5589e1ad09565d403b3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "5b8507382b71c1e5e41a5c8db0861accaf867e199f29f5589e1ad09565d403b3"
+    },
+    "fold2-gold_upos_feats-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "889e6fc97df41cfa08ac1c7b01f279c49c579c36903afa7f46d82d1facc399ef"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "889e6fc97df41cfa08ac1c7b01f279c49c579c36903afa7f46d82d1facc399ef"
+    },
+    "fold2-gold_upos_feats-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "87210ecffd9a3da8865bf1ac535632ebf018e089dd610705992647988e3f0793"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "87210ecffd9a3da8865bf1ac535632ebf018e089dd610705992647988e3f0793"
+    },
+    "fold2-gold_upos_feats-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "a48b7c91dbb5e1dd651fd63a959e8878fce47812c153e45b3c31d1831dbbb51e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "a48b7c91dbb5e1dd651fd63a959e8878fce47812c153e45b3c31d1831dbbb51e"
+    },
+    "fold2-gold_upos_feats-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "f1472f2ee5f1ccbcd994b982469a653d6bf6827022f9632ae367139bd93d07dc"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "f1472f2ee5f1ccbcd994b982469a653d6bf6827022f9632ae367139bd93d07dc"
+    },
+    "fold2-gold_upos_feats-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "a63b1220f931a5ee906aacf1e59df64c544527d57a0d94a37bbc7238fd96f0c7"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "a63b1220f931a5ee906aacf1e59df64c544527d57a0d94a37bbc7238fd96f0c7"
+    },
+    "fold2-gold_upos_feats-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "4cbf8f6a09accb1714cbbd554f5a0c258eefffe16394db9c6791a14ca431b2f4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "4cbf8f6a09accb1714cbbd554f5a0c258eefffe16394db9c6791a14ca431b2f4"
+    },
+    "fold2-gold_upos_feats-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "ad050ad595f5f17e0542868a6b01ea9ff1d4da075478af4c96f7d0cb733d765d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "ad050ad595f5f17e0542868a6b01ea9ff1d4da075478af4c96f7d0cb733d765d"
+    },
+    "fold2-gold_upos_feats-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "c58ae3f0630548f869a1787b00781f14a91a41c74e2cfc0845dd179268f8e16e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "c58ae3f0630548f869a1787b00781f14a91a41c74e2cfc0845dd179268f8e16e"
+    },
+    "fold3-gold_upos_feats-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "1d565d9348134798fd16b463f652639311b79f95878bf369b2ace8b9de0ee057"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "1d565d9348134798fd16b463f652639311b79f95878bf369b2ace8b9de0ee057"
+    },
+    "fold3-gold_upos_feats-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "94ad2ffd0a705c3f0fa6a39fe7a90a615fa61c07e5e6ced8d67b1ee6e12e04a0"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "94ad2ffd0a705c3f0fa6a39fe7a90a615fa61c07e5e6ced8d67b1ee6e12e04a0"
+    },
+    "fold3-gold_upos_feats-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "b6a5e5e31046f30b2cc4fab3bdf4c5a4cce22b4571d37436b6c38aaf941cf128"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "b6a5e5e31046f30b2cc4fab3bdf4c5a4cce22b4571d37436b6c38aaf941cf128"
+    },
+    "fold3-gold_upos_feats-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "5ed1c7649bca162c3edd2a902ef3b92e64e569309c4d78cfba1b1dba5d3f5f96"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "5ed1c7649bca162c3edd2a902ef3b92e64e569309c4d78cfba1b1dba5d3f5f96"
+    },
+    "fold3-gold_upos_feats-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "9edca71da2b99db5de664c7cae2e217e56c013cf3c5403f9b36e6ffd99854c87"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "9edca71da2b99db5de664c7cae2e217e56c013cf3c5403f9b36e6ffd99854c87"
+    },
+    "fold3-gold_upos_feats-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "73f3b628201efd98819eb32e5e8ed073bc273c7bb3fa00e5846262a16cb02c57"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "73f3b628201efd98819eb32e5e8ed073bc273c7bb3fa00e5846262a16cb02c57"
+    },
+    "fold3-gold_upos_feats-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "e92cb02093c2ced700be7fb98164bf686a5c37013d7ff028fbe1ab261e17f6c8"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "e92cb02093c2ced700be7fb98164bf686a5c37013d7ff028fbe1ab261e17f6c8"
+    },
+    "fold3-gold_upos_feats-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "8f9f0db7bf4de53dde1603f7c2240f03320d3efe80e7d9a6830969ff3538927f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "8f9f0db7bf4de53dde1603f7c2240f03320d3efe80e7d9a6830969ff3538927f"
+    },
+    "fold3-gold_upos_feats-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "23b2e183400d991693c687c61eb2c46426c705202a975fe90d88cc7a12d9915f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "23b2e183400d991693c687c61eb2c46426c705202a975fe90d88cc7a12d9915f"
+    },
+    "fold3-gold_upos_feats-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "2f1c9ca2694985e425830717deecb133d5dde2cedf1b8ac35c041915661c556e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "2f1c9ca2694985e425830717deecb133d5dde2cedf1b8ac35c041915661c556e"
+    },
+    "fold3-gold_upos_feats-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "ecc308d58b476832b65bedf9281dae4c4eb65809b9883f2b2346f56292285223"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "ecc308d58b476832b65bedf9281dae4c4eb65809b9883f2b2346f56292285223"
+    },
+    "fold3-gold_upos_feats-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "91b90b7be398cb245a37ac41229eea91cfa57acf219de4001dcc47edcd816c7b"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "91b90b7be398cb245a37ac41229eea91cfa57acf219de4001dcc47edcd816c7b"
+    },
+    "fold4-gold_upos_feats-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "63981e3652a77140427076f2a0c3105ccb94e8c2ca114b113a4c6f1e662d951e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "63981e3652a77140427076f2a0c3105ccb94e8c2ca114b113a4c6f1e662d951e"
+    },
+    "fold4-gold_upos_feats-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "7a4b648f8a208d8064eb25e14d94df197b8f2c551d0908484c4c5f0c81104ad0"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "7a4b648f8a208d8064eb25e14d94df197b8f2c551d0908484c4c5f0c81104ad0"
+    },
+    "fold4-gold_upos_feats-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "473def8873976f869b6b9a960d1e898fdc7c80cca2d180f214bac43f7b854b04"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "473def8873976f869b6b9a960d1e898fdc7c80cca2d180f214bac43f7b854b04"
+    },
+    "fold4-gold_upos_feats-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "a4e2ba3ea36a466b26ea878f55e634d54268eb6e9d501dbe828c74d86a9e8a42"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "a4e2ba3ea36a466b26ea878f55e634d54268eb6e9d501dbe828c74d86a9e8a42"
+    },
+    "fold4-gold_upos_feats-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "1695faebc654b4e86d48701e48393dafa781f1eb046e3c290cac0dd552d2c699"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "1695faebc654b4e86d48701e48393dafa781f1eb046e3c290cac0dd552d2c699"
+    },
+    "fold4-gold_upos_feats-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "c1a9d47c4a944129694202a656b2a4010e44be60ecf9dc6661f76b514e202900"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "c1a9d47c4a944129694202a656b2a4010e44be60ecf9dc6661f76b514e202900"
+    },
+    "fold4-gold_upos_feats-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "a62940cdeeb3ef8e7bdbe0969332efc6a1e14882f69bfb4c7f6f1a0b854d9d81"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "a62940cdeeb3ef8e7bdbe0969332efc6a1e14882f69bfb4c7f6f1a0b854d9d81"
+    },
+    "fold4-gold_upos_feats-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "0322285f3f1161850b18f0f16686f7a770732506709704e7ac85716ac502370b"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "0322285f3f1161850b18f0f16686f7a770732506709704e7ac85716ac502370b"
+    },
+    "fold4-gold_upos_feats-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "700c603f2fa4c604ad7f03ef8fcaeb2eb97cf35d9039d858a6c9a610cbb1ce3a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "700c603f2fa4c604ad7f03ef8fcaeb2eb97cf35d9039d858a6c9a610cbb1ce3a"
+    },
+    "fold4-gold_upos_feats-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "7ea05fe5677c2b33d31ed3db3f13c85ed8d42d48eb0a65d1acd77a919453edd2"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "7ea05fe5677c2b33d31ed3db3f13c85ed8d42d48eb0a65d1acd77a919453edd2"
+    },
+    "fold4-gold_upos_feats-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "72d574d879a2188a9a35eb1647d582b9188027550effdc96f6e63f26b8660d0a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "72d574d879a2188a9a35eb1647d582b9188027550effdc96f6e63f26b8660d0a"
+    },
+    "fold4-gold_upos_feats-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "86c027f0c25e1e71a937b38833308ed7638feda5fe1ab406f475196dad4de9ce"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "86c027f0c25e1e71a937b38833308ed7638feda5fe1ab406f475196dad4de9ce"
+    },
+    "fold5-gold_upos_feats-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "497d7432eb0757f20a85a73145d579bfb8c6dcb73637414ce18e233d43b3901a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "497d7432eb0757f20a85a73145d579bfb8c6dcb73637414ce18e233d43b3901a"
+    },
+    "fold5-gold_upos_feats-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "c7209739a083231803471f42bff3e4a5eaea94738a7fac62e4c5c8e5158bf4ed"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "c7209739a083231803471f42bff3e4a5eaea94738a7fac62e4c5c8e5158bf4ed"
+    },
+    "fold5-gold_upos_feats-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "5b29e86b8a2c7db76d46bb6f72c16edc47ea8502c651cea5cb231f2273fd83ba"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "5b29e86b8a2c7db76d46bb6f72c16edc47ea8502c651cea5cb231f2273fd83ba"
+    },
+    "fold5-gold_upos_feats-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "73721836f6482459b5143edb6d4c57c87937eee24e415de5bfca7d7dbbe2a109"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "73721836f6482459b5143edb6d4c57c87937eee24e415de5bfca7d7dbbe2a109"
+    },
+    "fold5-gold_upos_feats-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "21bc79019eae68edcf7fea0070bb9df76a7d445bfa934a436a48634840d4a736"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "21bc79019eae68edcf7fea0070bb9df76a7d445bfa934a436a48634840d4a736"
+    },
+    "fold5-gold_upos_feats-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "1d25306843c37f92d86125fde93d79b9b87ca17e9dfbc59dc056b0cc481eab7f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "1d25306843c37f92d86125fde93d79b9b87ca17e9dfbc59dc056b0cc481eab7f"
+    },
+    "fold5-gold_upos_feats-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "8c5f745c012a545f60751a74ce8cab795e2c256e6649448b88ed74974aa4a9df"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "8c5f745c012a545f60751a74ce8cab795e2c256e6649448b88ed74974aa4a9df"
+    },
+    "fold5-gold_upos_feats-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "366debf0970236cc05743741b0ddd3336cc5894206f061f0432d72446d60b5aa"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "366debf0970236cc05743741b0ddd3336cc5894206f061f0432d72446d60b5aa"
+    },
+    "fold5-gold_upos_feats-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "a26f0fc8b42d6ac33d78a13423597142c1231e3592f1982f6e1a602f8bcb5334"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "a26f0fc8b42d6ac33d78a13423597142c1231e3592f1982f6e1a602f8bcb5334"
+    },
+    "fold5-gold_upos_feats-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "45ff58e9798c6220ff84d01a4d048e0cc932d44d24dfc83803551adbf7a8046c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "45ff58e9798c6220ff84d01a4d048e0cc932d44d24dfc83803551adbf7a8046c"
+    },
+    "fold5-gold_upos_feats-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "89bc53c1092033a3e4830af7f83229a9a3ed6af82809796d8d9d695611f88512"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "89bc53c1092033a3e4830af7f83229a9a3ed6af82809796d8d9d695611f88512"
+    },
+    "fold5-gold_upos_feats-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "51d16ffc5c57aaad39acfffc003d1ddd6c805eae2ab77bfee575ab3da1c4c955"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "51d16ffc5c57aaad39acfffc003d1ddd6c805eae2ab77bfee575ab3da1c4c955"
+    },
+    "fold1-predicted_morphology-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "bc862f499fa8cd12cfb3abf71c11f8a852a04669f46e53fdca5a3844217b742e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "bc862f499fa8cd12cfb3abf71c11f8a852a04669f46e53fdca5a3844217b742e"
+    },
+    "fold1-predicted_morphology-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "782636c1cccea604941a738d6e300c8ea176783b80232b516dbc131aa76292df"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "782636c1cccea604941a738d6e300c8ea176783b80232b516dbc131aa76292df"
+    },
+    "fold1-predicted_morphology-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "d49e7b4e8defa66eb2ccc0c07a43e4003b0a8912b3650bc8c4260e2007c0ad5f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "d49e7b4e8defa66eb2ccc0c07a43e4003b0a8912b3650bc8c4260e2007c0ad5f"
+    },
+    "fold1-predicted_morphology-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "9ca03294eb6b2ebc6441a2f05e160cb0bdd758305ddbe0be7f8fa05070bc8494"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "9ca03294eb6b2ebc6441a2f05e160cb0bdd758305ddbe0be7f8fa05070bc8494"
+    },
+    "fold1-predicted_morphology-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "24f713e47f438a89cf0f61cdfa297df5bd4dcb72d3a52df05dbe4daa0e76ec9e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "24f713e47f438a89cf0f61cdfa297df5bd4dcb72d3a52df05dbe4daa0e76ec9e"
+    },
+    "fold1-predicted_morphology-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "24327541d649987f05d215912e59f46e624c4b12cb153b20d9348d8fe5cfe1c4"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "24327541d649987f05d215912e59f46e624c4b12cb153b20d9348d8fe5cfe1c4"
+    },
+    "fold1-predicted_morphology-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "58187c9ead3eaf47a5528eec59da39bf1d28088e0f17f1bf60245643a7d41881"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "58187c9ead3eaf47a5528eec59da39bf1d28088e0f17f1bf60245643a7d41881"
+    },
+    "fold1-predicted_morphology-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "c6bc2e41999c31c26efd839dff130733ab438b29cc3594ef03629b6869f55f35"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "c6bc2e41999c31c26efd839dff130733ab438b29cc3594ef03629b6869f55f35"
+    },
+    "fold1-predicted_morphology-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "5f63e650f9f17e4a42953c84ddb0daa4912f2efa429d72ce2135f4402cc80463"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "5f63e650f9f17e4a42953c84ddb0daa4912f2efa429d72ce2135f4402cc80463"
+    },
+    "fold1-predicted_morphology-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "2b2102e9062e06efcdd7cbb0f7b005182c7a892fd67ecef5e23c51f5b7cd4f60"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "2b2102e9062e06efcdd7cbb0f7b005182c7a892fd67ecef5e23c51f5b7cd4f60"
+    },
+    "fold1-predicted_morphology-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "606eddafa0ba059676b37a97bb92d272f00eca24ccc8035ae6ad26bbfe2b4cdb"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "606eddafa0ba059676b37a97bb92d272f00eca24ccc8035ae6ad26bbfe2b4cdb"
+    },
+    "fold1-predicted_morphology-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "c934d11ddaf71072e147c9bb228551f48bb6b790661f00c9e8076c087d34b691"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "c934d11ddaf71072e147c9bb228551f48bb6b790661f00c9e8076c087d34b691"
+    },
+    "fold2-predicted_morphology-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "3fc399ad478528cdf88fecafaf3c75f1a04fbdd4bc3317b216716e8d8d46d333"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "3fc399ad478528cdf88fecafaf3c75f1a04fbdd4bc3317b216716e8d8d46d333"
+    },
+    "fold2-predicted_morphology-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "73a32444eddb72402a0c2c8a756ce37ff6e3b1337c1af1f5b5d6405cf64fa09c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "73a32444eddb72402a0c2c8a756ce37ff6e3b1337c1af1f5b5d6405cf64fa09c"
+    },
+    "fold2-predicted_morphology-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "696862e7d0d9828ba47638e1b8a37b320fd323a75545f17ea9fb51b1a0911945"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "696862e7d0d9828ba47638e1b8a37b320fd323a75545f17ea9fb51b1a0911945"
+    },
+    "fold2-predicted_morphology-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "4ea107769fb1f5037ef3be5b332520056b173ed1b831f6eec599ed16df57223d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "4ea107769fb1f5037ef3be5b332520056b173ed1b831f6eec599ed16df57223d"
+    },
+    "fold2-predicted_morphology-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "bbf835abbe8a686db352016bdd6c5dcb359316c2c99914b600d48f86e1b49491"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "bbf835abbe8a686db352016bdd6c5dcb359316c2c99914b600d48f86e1b49491"
+    },
+    "fold2-predicted_morphology-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "a6c74fa13c70e80f78215028c623145f0231c8a78d65f9827f29a172757092b3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "a6c74fa13c70e80f78215028c623145f0231c8a78d65f9827f29a172757092b3"
+    },
+    "fold2-predicted_morphology-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "60bd7c08bf80358105ce21656c80b8ca78587e03151d5b7ca899c9036680656f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "60bd7c08bf80358105ce21656c80b8ca78587e03151d5b7ca899c9036680656f"
+    },
+    "fold2-predicted_morphology-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "ae4cdc6a5edbb485b5d4d1b586cdafd0ee9c053713b08899ebaa53236fe20111"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "ae4cdc6a5edbb485b5d4d1b586cdafd0ee9c053713b08899ebaa53236fe20111"
+    },
+    "fold2-predicted_morphology-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "29d9153b328ad906c45477c28790ee925f57d16704c9c9826c658a44945b69ac"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "29d9153b328ad906c45477c28790ee925f57d16704c9c9826c658a44945b69ac"
+    },
+    "fold2-predicted_morphology-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "6abb6feb846269a5344300ac4cbef67e7da1c00fa35d51d37b1e6c6c379100f3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "6abb6feb846269a5344300ac4cbef67e7da1c00fa35d51d37b1e6c6c379100f3"
+    },
+    "fold2-predicted_morphology-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "9a7458fd1d85aba6392aaf2921f056ca8a0efff4f7635416bbf7f282ee4dd8f2"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "9a7458fd1d85aba6392aaf2921f056ca8a0efff4f7635416bbf7f282ee4dd8f2"
+    },
+    "fold2-predicted_morphology-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "fe92e355977f891b29bceb7b40f967e89b8b1f5d52af3b9a8f82c4e5b9de0134"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "fe92e355977f891b29bceb7b40f967e89b8b1f5d52af3b9a8f82c4e5b9de0134"
+    },
+    "fold3-predicted_morphology-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "33392ff21839d4d401ba04a22aea72b0a268c0e48a5036071e09e47c57784a4d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "33392ff21839d4d401ba04a22aea72b0a268c0e48a5036071e09e47c57784a4d"
+    },
+    "fold3-predicted_morphology-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "c0a7dbbd4e83a610c8e3c5d1ec218b15f7065bf3de00c1c78d8653cd6a51b20f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "c0a7dbbd4e83a610c8e3c5d1ec218b15f7065bf3de00c1c78d8653cd6a51b20f"
+    },
+    "fold3-predicted_morphology-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "0481fc4f7877269b163ca613fcfd4ea4854262c7ec765f3fb1336b95f5c773ae"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "0481fc4f7877269b163ca613fcfd4ea4854262c7ec765f3fb1336b95f5c773ae"
+    },
+    "fold3-predicted_morphology-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "107164ef7313d5bcae4b7d201db5b2f1db04dd3d8647a54cdef05978631aaae2"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "107164ef7313d5bcae4b7d201db5b2f1db04dd3d8647a54cdef05978631aaae2"
+    },
+    "fold3-predicted_morphology-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "c3cdcf32d54b04108b4d451a71aa696643941cc612c29a27ec2bba2fb0d6c469"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "c3cdcf32d54b04108b4d451a71aa696643941cc612c29a27ec2bba2fb0d6c469"
+    },
+    "fold3-predicted_morphology-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "45aad94bd35853df51ed2675bcaa288c9f8b82aadd5e194d7ca3a2dd6f8d008d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "45aad94bd35853df51ed2675bcaa288c9f8b82aadd5e194d7ca3a2dd6f8d008d"
+    },
+    "fold3-predicted_morphology-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "cab581e2da691ae231fedf2927597374ba3dabb5c7c815e257097c0d0f0c6a16"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "cab581e2da691ae231fedf2927597374ba3dabb5c7c815e257097c0d0f0c6a16"
+    },
+    "fold3-predicted_morphology-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "db5c2174af0ab4023fbe03bf76304a7c8cb274ea7689f84957a915a66401c4a5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "db5c2174af0ab4023fbe03bf76304a7c8cb274ea7689f84957a915a66401c4a5"
+    },
+    "fold3-predicted_morphology-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "51e1edc2b0c0e79134e178561486a7564bb237d8e00dc421b0f69fd5a01b9c14"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "51e1edc2b0c0e79134e178561486a7564bb237d8e00dc421b0f69fd5a01b9c14"
+    },
+    "fold3-predicted_morphology-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "aa083f15c343a1e736503f69f4033e40e9574fb3785668b6ad706274f125659f"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "aa083f15c343a1e736503f69f4033e40e9574fb3785668b6ad706274f125659f"
+    },
+    "fold3-predicted_morphology-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "5986ea7099482d3aa2e6581842c5ea138c8e09b1ca7e6108870bc9db99728ed1"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "5986ea7099482d3aa2e6581842c5ea138c8e09b1ca7e6108870bc9db99728ed1"
+    },
+    "fold3-predicted_morphology-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "38b612922929c4a8b892e845a25d9f03b910583e04f3b49eb22d78da88fdb731"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "38b612922929c4a8b892e845a25d9f03b910583e04f3b49eb22d78da88fdb731"
+    },
+    "fold4-predicted_morphology-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "9e13b4d1e3941aa53e5948f3ba6eeb71d914ee54a22fd7a5493e7c118083ebd5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "9e13b4d1e3941aa53e5948f3ba6eeb71d914ee54a22fd7a5493e7c118083ebd5"
+    },
+    "fold4-predicted_morphology-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "524a4109629d9774357ae416d817d19ef1da317624c71ae71bc4c5ae3de512e6"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "524a4109629d9774357ae416d817d19ef1da317624c71ae71bc4c5ae3de512e6"
+    },
+    "fold4-predicted_morphology-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "2836aeadd5a7abc962d43eea21dba3ed1c7650f67783986fec9e01590f69dd80"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "2836aeadd5a7abc962d43eea21dba3ed1c7650f67783986fec9e01590f69dd80"
+    },
+    "fold4-predicted_morphology-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "5eceb09f65ac84e14562c8c8b36f1f3dd1a83650f80b56044dcb8ada5c2fa10c"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "5eceb09f65ac84e14562c8c8b36f1f3dd1a83650f80b56044dcb8ada5c2fa10c"
+    },
+    "fold4-predicted_morphology-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "e94fc9867782b46d8dc50afa689c015d9f9b3a5cdf32b830c6c0c41f41420aaa"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "e94fc9867782b46d8dc50afa689c015d9f9b3a5cdf32b830c6c0c41f41420aaa"
+    },
+    "fold4-predicted_morphology-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "a8b746cdc0f48aab785e192533f22c8290799253021449ecb8a2ca235dce611a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "a8b746cdc0f48aab785e192533f22c8290799253021449ecb8a2ca235dce611a"
+    },
+    "fold4-predicted_morphology-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "2b83037ec71461f5f02f0ceed2a0a2ac091de5b6566c576c4e1f782b3297afa5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "2b83037ec71461f5f02f0ceed2a0a2ac091de5b6566c576c4e1f782b3297afa5"
+    },
+    "fold4-predicted_morphology-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "09a958d654c5adf2df991356d50ccab1e6a5a66d4722a45cd6fe78058eb0637d"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "09a958d654c5adf2df991356d50ccab1e6a5a66d4722a45cd6fe78058eb0637d"
+    },
+    "fold4-predicted_morphology-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "6e9726a385b021cd424ae2ef29498bb40cc98450fb59d6636fae91db1f05bdaa"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "6e9726a385b021cd424ae2ef29498bb40cc98450fb59d6636fae91db1f05bdaa"
+    },
+    "fold4-predicted_morphology-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "dacfa7437c70e323cb6d5780df1a1fb909143c62ee0b104aca7cf4514a166a1a"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "dacfa7437c70e323cb6d5780df1a1fb909143c62ee0b104aca7cf4514a166a1a"
+    },
+    "fold4-predicted_morphology-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "e3cd58c99cd69c41121f02e0f0b1b4971ddad03fc08f3c986f0d1e92024dc0d9"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "e3cd58c99cd69c41121f02e0f0b1b4971ddad03fc08f3c986f0d1e92024dc0d9"
+    },
+    "fold4-predicted_morphology-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "3064377dbf912e11398d12d341d5257473c96c5234585aabcfeedc11bc3490e6"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "3064377dbf912e11398d12d341d5257473c96c5234585aabcfeedc11bc3490e6"
+    },
+    "fold5-predicted_morphology-cfg01-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+          "result_sha256": "99e592d2406d341ec90683050c0c8d363a6ce09f5120b146b55118bd5ed662c5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg01-rep1\\attempt001\\result.json",
+      "result_sha256": "99e592d2406d341ec90683050c0c8d363a6ce09f5120b146b55118bd5ed662c5"
+    },
+    "fold5-predicted_morphology-cfg02-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+          "result_sha256": "226d11673b515a6c854b7474c1d1eef59fc628dcdaf9540c43986bb5e7a35166"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg02-rep1\\attempt001\\result.json",
+      "result_sha256": "226d11673b515a6c854b7474c1d1eef59fc628dcdaf9540c43986bb5e7a35166"
+    },
+    "fold5-predicted_morphology-cfg03-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+          "result_sha256": "5718fb417eb9de98f64a24e03ed97bb0748f1ee26aef2ceb01e3fe0b7e5f91d5"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg03-rep1\\attempt001\\result.json",
+      "result_sha256": "5718fb417eb9de98f64a24e03ed97bb0748f1ee26aef2ceb01e3fe0b7e5f91d5"
+    },
+    "fold5-predicted_morphology-cfg04-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+          "result_sha256": "0f6abd4179cd94622abe6cd2b1ace57fcd0fe818b5aa7c1458f9d9ba71ef97e3"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg04-rep1\\attempt001\\result.json",
+      "result_sha256": "0f6abd4179cd94622abe6cd2b1ace57fcd0fe818b5aa7c1458f9d9ba71ef97e3"
+    },
+    "fold5-predicted_morphology-cfg05-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+          "result_sha256": "a64812f79f82aeb6d1a67f666ade812a2ef59bfcfac477dbeef633676c0eb451"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg05-rep1\\attempt001\\result.json",
+      "result_sha256": "a64812f79f82aeb6d1a67f666ade812a2ef59bfcfac477dbeef633676c0eb451"
+    },
+    "fold5-predicted_morphology-cfg06-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+          "result_sha256": "b42b2c1b974480a9ed7b3a779ed1d1ff341b00c5755594aea3ca5c7f2e2a4363"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg06-rep1\\attempt001\\result.json",
+      "result_sha256": "b42b2c1b974480a9ed7b3a779ed1d1ff341b00c5755594aea3ca5c7f2e2a4363"
+    },
+    "fold5-predicted_morphology-cfg07-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+          "result_sha256": "b1eccaf2b5df4476300710d78e659eab9d931785416b71815f065687ce630808"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg07-rep1\\attempt001\\result.json",
+      "result_sha256": "b1eccaf2b5df4476300710d78e659eab9d931785416b71815f065687ce630808"
+    },
+    "fold5-predicted_morphology-cfg08-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+          "result_sha256": "0945fd67cd0edeaef197fb00237621cea7af84e93c15c97a8d35df79db8e116e"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg08-rep1\\attempt001\\result.json",
+      "result_sha256": "0945fd67cd0edeaef197fb00237621cea7af84e93c15c97a8d35df79db8e116e"
+    },
+    "fold5-predicted_morphology-cfg09-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+          "result_sha256": "d1d1ffda8a4cc9fda2434be893329db8dde513246e2849a206990cd3cda55a68"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg09-rep1\\attempt001\\result.json",
+      "result_sha256": "d1d1ffda8a4cc9fda2434be893329db8dde513246e2849a206990cd3cda55a68"
+    },
+    "fold5-predicted_morphology-cfg10-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+          "result_sha256": "c09885e38d2c381c8ff0561d17d209315fe0b74c6288a558e9f29f1183d53618"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg10-rep1\\attempt001\\result.json",
+      "result_sha256": "c09885e38d2c381c8ff0561d17d209315fe0b74c6288a558e9f29f1183d53618"
+    },
+    "fold5-predicted_morphology-cfg11-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+          "result_sha256": "8fc13611b6092fad689b1b2d03c250c827d0fb7b2329bda9d5c1dca8a9c82374"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+      "result_sha256": "8fc13611b6092fad689b1b2d03c250c827d0fb7b2329bda9d5c1dca8a9c82374"
+    },
+    "fold5-predicted_morphology-cfg12-rep1": {
+      "status": "completed",
+      "attempts": 1,
+      "history": [
+        {
+          "attempt": 1,
+          "status": "completed",
+          "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+          "result_sha256": "d81fecd73cabcec70e53ccaa282558c4b3b566c6b80ead8bcd37e10d9b097693"
+        }
+      ],
+      "remaining_automatic_retries": 1,
+      "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg12-rep1\\attempt001\\result.json",
+      "result_sha256": "d81fecd73cabcec70e53ccaa282558c4b3b566c6b80ead8bcd37e10d9b097693"
+    }
+  },
+  "parallel_timing": {
+    "new_completed_fits": 12,
+    "workers": 6,
+    "wall_seconds": 83.60938369999349,
+    "includes": "training, preparation and validation"
+  }
+}
