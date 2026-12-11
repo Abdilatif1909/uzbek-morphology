@@ -1,0 +1,645 @@
+{
+  "run_id": "tier23-udpipe1-cv-v2-significance",
+  "scope": "V4 five-fold CV validation only; punctuation included",
+  "post_selection_exploratory": true,
+  "method": {
+    "confidence_interval": "paired sentence-level percentile bootstrap",
+    "p_value": "two-sided paired sentence-level randomization, plus-one correction",
+    "resamples": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "holm_family": "all 8 UAS and LAS p-values",
+    "direction": "to minus from"
+  },
+  "inputs": {
+    "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+    "v4_manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+    "cv_manifest_sha256": "a3d559ffad888f27fa5fb1e2ed694a6db360d5ae33af18c66ffbef9b2e824d24",
+    "cv_summary_sha256": "c00eb3b3cd1ffde7787c53ea46eb1c524896479f884e71d8cdf2f33c4971dff5",
+    "selected_fits": [
+      {
+        "fit_id": "fold1-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "4a1f4f6bfb45e95731795622d8867181982e6db90f9dda17ad98f15b20c63127",
+        "prediction_sha256": "0aaff670fe700611731a78e78bfac86dfcdc38e338a741e77cd652d6c524e446",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "e007545d3a1f5c7ca8c7c5c589dc2c4f4fa2aedd62515b822fcfa53b96df99bc",
+        "prediction_sha256": "c30543a89d43e8f1d6319a9047d8b0cc817c068810d3896bcc85bde414cd6916",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "25a4eb65ed0e8fd651d94a533ce8ff78e6ab4cd3a612809c8bbe1783447841a1",
+        "prediction_sha256": "9db4d9a2fd8d3ed15384e1a6e37e7763900fe8a3f4d1cbd2bbfc12afd63becf2",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "255ad683cb61a3527f3b008839476afa235194f5a7a354646d9d3a1b300f8a1d",
+        "prediction_sha256": "9a1f0d5650253af508109aa0cf73dfc9cf9bab6dbe91db7bf0f16b4f0b98aba4",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "4e04925d098e0b7974333a58fd446c087c7f6b9f45bf86d7d317884a17e0dcaa",
+        "prediction_sha256": "3f8b75bdaa09a22ef99fe0c558ba8664467d34257caf0597a3157f4c8ba9e345",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "01aab88a6373924f6d308e50982aaeafb195076c13b7d98e85e0332b350eb7d7",
+        "prediction_sha256": "ff13bc01243c4b4632fe064d9a8b1d8a0c99eda4494243d8f452d95564f18069",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "560cd42432d5af9b0ba146e79431ff7c641938e3f02574117e112a81cc6abf04",
+        "prediction_sha256": "014e543c9317130e488037f95eb870ea8385feefd0dffcf90182997685fc2489",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "9f6f2d7cca1e75646532a4d34e1a1efe8e257d5a54e3314597f700d3ad90f4f5",
+        "prediction_sha256": "4b915c7851db7ed38f427da3ca07c0946bca66e95cc59ff5c77e8083a2a09036",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "150c66b2805b1b80eb7abd6662326319e807e18f3fce431c696495507649f803",
+        "prediction_sha256": "81fa575b2474f93ab9103044379701c16f60a484305603d8101c537c107a385e",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "21c51be06c4f0d5d8063c3f9c1307a3c316988b1e55eb64e43f8fffbbc066860",
+        "prediction_sha256": "e8ecbbca56148813f5219d3087141c82f3e78dc943ae3c2b62449a0b891aaf77",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "fb07319ba393b5d5d93c10eae83d4fc927a23ef63a96f6f9f980e2d80f1ac6f3",
+        "prediction_sha256": "46362a5c33df4fe5ae0f3148b310a6141e7946eb4f611eb38480a0d67400baf9",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "f1472f2ee5f1ccbcd994b982469a653d6bf6827022f9632ae367139bd93d07dc",
+        "prediction_sha256": "f0cba39189eca9a1cff52b9827dc8d3c227feb61c389780323583b1e3d59b718",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "8f9f0db7bf4de53dde1603f7c2240f03320d3efe80e7d9a6830969ff3538927f",
+        "prediction_sha256": "2a0fccf6715bb0a8af7e876fa2d1b051cb71d1a37ccb5fe77e6bc72d77a48f2f",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "0322285f3f1161850b18f0f16686f7a770732506709704e7ac85716ac502370b",
+        "prediction_sha256": "4c708ea511aefd6be71f5a7051fa35e9ee3da0b0578e73f19065456b850b4bb9",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "366debf0970236cc05743741b0ddd3336cc5894206f061f0432d72446d60b5aa",
+        "prediction_sha256": "82404d53d1bb2ebf179bf8bef52ff137f30bc5165666b546333a12574372a1da",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "606eddafa0ba059676b37a97bb92d272f00eca24ccc8035ae6ad26bbfe2b4cdb",
+        "prediction_sha256": "319bf60e0eaf2c26e0f34a6a2153e6a1101568def33efcaca5a841dec6201f8a",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "9a7458fd1d85aba6392aaf2921f056ca8a0efff4f7635416bbf7f282ee4dd8f2",
+        "prediction_sha256": "ac543b8710126af1fc93a995e566053de740ba27e7fc0ce5c8d5b0176e84e235",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "5986ea7099482d3aa2e6581842c5ea138c8e09b1ca7e6108870bc9db99728ed1",
+        "prediction_sha256": "ef16af7c979923e6ed6d98727173d48fa4689645e6d74a1f420b34c372fb677d",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "e3cd58c99cd69c41121f02e0f0b1b4971ddad03fc08f3c986f0d1e92024dc0d9",
+        "prediction_sha256": "639a0df53bdfddeabdc72e541c86d7f000fa01c8020df4b2302b9ff40815d672",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "8fc13611b6092fad689b1b2d03c250c827d0fb7b2329bda9d5c1dca8a9c82374",
+        "prediction_sha256": "e7608aa69913f1e1f46bf23ca6adaa5531a9ed3055eda1343981c1ef7ea3dc1c",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      }
+    ]
+  },
+  "selected_configurations": {
+    "form_only": "cfg07",
+    "gold_upos": "cfg07",
+    "gold_upos_feats": "cfg08",
+    "predicted_morphology": "cfg11"
+  },
+  "comparisons": [
+    {
+      "from": "form_only",
+      "to": "gold_upos",
+      "metric": "UAS",
+      "difference": 0.0663359059169423,
+      "ci95_low": 0.04948953717098846,
+      "ci95_high": 0.08270538664972808,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "form_only",
+      "to": "gold_upos",
+      "metric": "LAS",
+      "difference": 0.0970231532524807,
+      "ci95_low": 0.08279064700815728,
+      "ci95_high": 0.11107034450539563,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "gold_upos",
+      "to": "gold_upos_feats",
+      "metric": "UAS",
+      "difference": 0.012127894156560088,
+      "ci95_low": 0.0,
+      "ci95_high": 0.02456755882029451,
+      "p_value": 0.057894210578942104,
+      "n_sentences": 483,
+      "p_holm": 0.057894210578942104
+    },
+    {
+      "from": "gold_upos",
+      "to": "gold_upos_feats",
+      "metric": "LAS",
+      "difference": 0.03858875413450937,
+      "ci95_low": 0.024739565437740516,
+      "ci95_high": 0.05241811090807192,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "form_only",
+      "to": "predicted_morphology",
+      "metric": "UAS",
+      "difference": 0.044101433296582136,
+      "ci95_low": 0.028303587524788173,
+      "ci95_high": 0.05958199254694342,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "form_only",
+      "to": "predicted_morphology",
+      "metric": "LAS",
+      "difference": 0.07442116868798236,
+      "ci95_low": 0.059919925212280505,
+      "ci95_high": 0.08886156331266323,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "predicted_morphology",
+      "to": "gold_upos_feats",
+      "metric": "UAS",
+      "difference": 0.03436236677692025,
+      "ci95_low": 0.019977517671787216,
+      "ci95_high": 0.04897071423880951,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    },
+    {
+      "from": "predicted_morphology",
+      "to": "gold_upos_feats",
+      "metric": "LAS",
+      "difference": 0.061190738699007714,
+      "ci95_low": 0.046877147074610846,
+      "ci95_high": 0.07624727530215447,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "p_holm": 0.0007999200079992001
+    }
+  ],
+  "deprel_las": {
+    "scope": "gold base DEPREL, punctuation included",
+    "ranking": "gold_upos_feats minus gold_upos LAS, descending",
+    "all_labels": [
+      {
+        "deprel": "obl",
+        "tokens": 506,
+        "gold_upos_correct": 154,
+        "gold_upos_feats_correct": 223,
+        "gold_upos_las": 0.30434782608695654,
+        "gold_upos_feats_las": 0.4407114624505929,
+        "difference": 0.13636363636363635
+      },
+      {
+        "deprel": "acl",
+        "tokens": 102,
+        "gold_upos_correct": 37,
+        "gold_upos_feats_correct": 49,
+        "gold_upos_las": 0.3627450980392157,
+        "gold_upos_feats_las": 0.4803921568627451,
+        "difference": 0.11764705882352941
+      },
+      {
+        "deprel": "ccomp",
+        "tokens": 68,
+        "gold_upos_correct": 28,
+        "gold_upos_feats_correct": 36,
+        "gold_upos_las": 0.4117647058823529,
+        "gold_upos_feats_las": 0.5294117647058824,
+        "difference": 0.11764705882352941
+      },
+      {
+        "deprel": "nmod",
+        "tokens": 372,
+        "gold_upos_correct": 104,
+        "gold_upos_feats_correct": 142,
+        "gold_upos_las": 0.27956989247311825,
+        "gold_upos_feats_las": 0.3817204301075269,
+        "difference": 0.10215053763440861
+      },
+      {
+        "deprel": "advcl",
+        "tokens": 317,
+        "gold_upos_correct": 131,
+        "gold_upos_feats_correct": 163,
+        "gold_upos_las": 0.41324921135646686,
+        "gold_upos_feats_las": 0.5141955835962145,
+        "difference": 0.10094637223974763
+      },
+      {
+        "deprel": "xcomp",
+        "tokens": 111,
+        "gold_upos_correct": 48,
+        "gold_upos_feats_correct": 57,
+        "gold_upos_las": 0.43243243243243246,
+        "gold_upos_feats_las": 0.5135135135135135,
+        "difference": 0.08108108108108109
+      },
+      {
+        "deprel": "obj",
+        "tokens": 296,
+        "gold_upos_correct": 106,
+        "gold_upos_feats_correct": 125,
+        "gold_upos_las": 0.3581081081081081,
+        "gold_upos_feats_las": 0.4222972972972973,
+        "difference": 0.06418918918918919
+      },
+      {
+        "deprel": "compound",
+        "tokens": 287,
+        "gold_upos_correct": 93,
+        "gold_upos_feats_correct": 108,
+        "gold_upos_las": 0.3240418118466899,
+        "gold_upos_feats_las": 0.37630662020905925,
+        "difference": 0.05226480836236934
+      },
+      {
+        "deprel": "vocative",
+        "tokens": 20,
+        "gold_upos_correct": 4,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.2,
+        "gold_upos_feats_las": 0.25,
+        "difference": 0.05
+      },
+      {
+        "deprel": "nsubj",
+        "tokens": 509,
+        "gold_upos_correct": 184,
+        "gold_upos_feats_correct": 209,
+        "gold_upos_las": 0.3614931237721022,
+        "gold_upos_feats_las": 0.4106090373280943,
+        "difference": 0.04911591355599214
+      },
+      {
+        "deprel": "discourse",
+        "tokens": 42,
+        "gold_upos_correct": 3,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.07142857142857142,
+        "gold_upos_feats_las": 0.11904761904761904,
+        "difference": 0.047619047619047616
+      },
+      {
+        "deprel": "appos",
+        "tokens": 27,
+        "gold_upos_correct": 7,
+        "gold_upos_feats_correct": 8,
+        "gold_upos_las": 0.25925925925925924,
+        "gold_upos_feats_las": 0.2962962962962963,
+        "difference": 0.037037037037037035
+      },
+      {
+        "deprel": "nummod",
+        "tokens": 94,
+        "gold_upos_correct": 62,
+        "gold_upos_feats_correct": 64,
+        "gold_upos_las": 0.6595744680851063,
+        "gold_upos_feats_las": 0.6808510638297872,
+        "difference": 0.02127659574468085
+      },
+      {
+        "deprel": "case",
+        "tokens": 69,
+        "gold_upos_correct": 48,
+        "gold_upos_feats_correct": 49,
+        "gold_upos_las": 0.6956521739130435,
+        "gold_upos_feats_las": 0.7101449275362319,
+        "difference": 0.014492753623188406
+      },
+      {
+        "deprel": "amod",
+        "tokens": 310,
+        "gold_upos_correct": 172,
+        "gold_upos_feats_correct": 175,
+        "gold_upos_las": 0.5548387096774193,
+        "gold_upos_feats_las": 0.5645161290322581,
+        "difference": 0.00967741935483871
+      },
+      {
+        "deprel": "csubj",
+        "tokens": 11,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "dep",
+        "tokens": 23,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "dislocated",
+        "tokens": 1,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "flat",
+        "tokens": 6,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "iobj",
+        "tokens": 2,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "mark",
+        "tokens": 27,
+        "gold_upos_correct": 5,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.18518518518518517,
+        "gold_upos_feats_las": 0.18518518518518517,
+        "difference": 0.0
+      },
+      {
+        "deprel": "orphan",
+        "tokens": 5,
+        "gold_upos_correct": 0,
+        "gold_upos_feats_correct": 0,
+        "gold_upos_las": 0.0,
+        "gold_upos_feats_las": 0.0,
+        "difference": 0.0
+      },
+      {
+        "deprel": "punct",
+        "tokens": 1134,
+        "gold_upos_correct": 892,
+        "gold_upos_feats_correct": 892,
+        "gold_upos_las": 0.7865961199294532,
+        "gold_upos_feats_las": 0.7865961199294532,
+        "difference": 0.0
+      },
+      {
+        "deprel": "root",
+        "tokens": 483,
+        "gold_upos_correct": 422,
+        "gold_upos_feats_correct": 419,
+        "gold_upos_las": 0.8737060041407867,
+        "gold_upos_feats_las": 0.8674948240165632,
+        "difference": -0.006211180124223602
+      },
+      {
+        "deprel": "conj",
+        "tokens": 134,
+        "gold_upos_correct": 19,
+        "gold_upos_feats_correct": 17,
+        "gold_upos_las": 0.1417910447761194,
+        "gold_upos_feats_las": 0.12686567164179105,
+        "difference": -0.014925373134328358
+      },
+      {
+        "deprel": "cc",
+        "tokens": 80,
+        "gold_upos_correct": 33,
+        "gold_upos_feats_correct": 31,
+        "gold_upos_las": 0.4125,
+        "gold_upos_feats_las": 0.3875,
+        "difference": -0.025
+      },
+      {
+        "deprel": "cop",
+        "tokens": 39,
+        "gold_upos_correct": 29,
+        "gold_upos_feats_correct": 28,
+        "gold_upos_las": 0.7435897435897436,
+        "gold_upos_feats_las": 0.717948717948718,
+        "difference": -0.02564102564102564
+      },
+      {
+        "deprel": "advmod",
+        "tokens": 168,
+        "gold_upos_correct": 78,
+        "gold_upos_feats_correct": 73,
+        "gold_upos_las": 0.4642857142857143,
+        "gold_upos_feats_las": 0.43452380952380953,
+        "difference": -0.02976190476190476
+      },
+      {
+        "deprel": "det",
+        "tokens": 124,
+        "gold_upos_correct": 98,
+        "gold_upos_feats_correct": 94,
+        "gold_upos_las": 0.7903225806451613,
+        "gold_upos_feats_las": 0.7580645161290323,
+        "difference": -0.03225806451612903
+      },
+      {
+        "deprel": "parataxis",
+        "tokens": 47,
+        "gold_upos_correct": 8,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.1702127659574468,
+        "gold_upos_feats_las": 0.10638297872340426,
+        "difference": -0.06382978723404255
+      },
+      {
+        "deprel": "aux",
+        "tokens": 20,
+        "gold_upos_correct": 10,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.5,
+        "gold_upos_feats_las": 0.25,
+        "difference": -0.25
+      },
+      {
+        "deprel": "fixed",
+        "tokens": 8,
+        "gold_upos_correct": 3,
+        "gold_upos_feats_correct": 1,
+        "gold_upos_las": 0.375,
+        "gold_upos_feats_las": 0.125,
+        "difference": -0.25
+      }
+    ],
+    "top_10": [
+      {
+        "deprel": "obl",
+        "tokens": 506,
+        "gold_upos_correct": 154,
+        "gold_upos_feats_correct": 223,
+        "gold_upos_las": 0.30434782608695654,
+        "gold_upos_feats_las": 0.4407114624505929,
+        "difference": 0.13636363636363635
+      },
+      {
+        "deprel": "acl",
+        "tokens": 102,
+        "gold_upos_correct": 37,
+        "gold_upos_feats_correct": 49,
+        "gold_upos_las": 0.3627450980392157,
+        "gold_upos_feats_las": 0.4803921568627451,
+        "difference": 0.11764705882352941
+      },
+      {
+        "deprel": "ccomp",
+        "tokens": 68,
+        "gold_upos_correct": 28,
+        "gold_upos_feats_correct": 36,
+        "gold_upos_las": 0.4117647058823529,
+        "gold_upos_feats_las": 0.5294117647058824,
+        "difference": 0.11764705882352941
+      },
+      {
+        "deprel": "nmod",
+        "tokens": 372,
+        "gold_upos_correct": 104,
+        "gold_upos_feats_correct": 142,
+        "gold_upos_las": 0.27956989247311825,
+        "gold_upos_feats_las": 0.3817204301075269,
+        "difference": 0.10215053763440861
+      },
+      {
+        "deprel": "advcl",
+        "tokens": 317,
+        "gold_upos_correct": 131,
+        "gold_upos_feats_correct": 163,
+        "gold_upos_las": 0.41324921135646686,
+        "gold_upos_feats_las": 0.5141955835962145,
+        "difference": 0.10094637223974763
+      },
+      {
+        "deprel": "xcomp",
+        "tokens": 111,
+        "gold_upos_correct": 48,
+        "gold_upos_feats_correct": 57,
+        "gold_upos_las": 0.43243243243243246,
+        "gold_upos_feats_las": 0.5135135135135135,
+        "difference": 0.08108108108108109
+      },
+      {
+        "deprel": "obj",
+        "tokens": 296,
+        "gold_upos_correct": 106,
+        "gold_upos_feats_correct": 125,
+        "gold_upos_las": 0.3581081081081081,
+        "gold_upos_feats_las": 0.4222972972972973,
+        "difference": 0.06418918918918919
+      },
+      {
+        "deprel": "compound",
+        "tokens": 287,
+        "gold_upos_correct": 93,
+        "gold_upos_feats_correct": 108,
+        "gold_upos_las": 0.3240418118466899,
+        "gold_upos_feats_las": 0.37630662020905925,
+        "difference": 0.05226480836236934
+      },
+      {
+        "deprel": "vocative",
+        "tokens": 20,
+        "gold_upos_correct": 4,
+        "gold_upos_feats_correct": 5,
+        "gold_upos_las": 0.2,
+        "gold_upos_feats_las": 0.25,
+        "difference": 0.05
+      },
+      {
+        "deprel": "nsubj",
+        "tokens": 509,
+        "gold_upos_correct": 184,
+        "gold_upos_feats_correct": 209,
+        "gold_upos_las": 0.3614931237721022,
+        "gold_upos_feats_las": 0.4106090373280943,
+        "difference": 0.04911591355599214
+      }
+    ]
+  },
+  "final_test_access": false
+}
