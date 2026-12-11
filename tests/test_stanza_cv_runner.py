@@ -98,6 +98,7 @@ def test_failed_attempt_is_not_skipped(monkeypatch, tmp_path):
     monkeypatch.setattr(cv, "OUTPUT", output)
     monkeypatch.setattr(cv, "ROOT", tmp_path)
     monkeypatch.setattr(cv, "prevent_sleep", lambda _: nullcontext())
+    monkeypatch.setattr(cv, "ensure_previous_parser_stopped", lambda _: None)
     calls = []
 
     def fake_fit(loader, inner, fold, condition, config, seed, fixed, attempt, resume, on_inputs):
@@ -121,6 +122,74 @@ def test_failed_attempt_is_not_skipped(monkeypatch, tmp_path):
     assert calls == ["attempt001", "attempt002"]
     assert [item["status"] for item in entry["history"]] == ["failed", "completed"]
     assert entry["status"] == "completed"
+
+
+def test_cv_seed_and_condition_order():
+    policy = {
+        "data": {"folds": 5},
+        "tools": {"stanza": {"grid": {
+            "hidden_dim": [200, 400], "dropout": [0.33, 0.5],
+            "max_steps_before_stop": [1000, 2000],
+        }}},
+    }
+    jobs = list(cv.cv_jobs(policy, {"search_seeds": [42, 43]}))
+    assert len(jobs) == 240
+    assert jobs[0] == (42, "gold_upos_feats", 1, 1)
+    assert jobs[39] == (42, "gold_upos_feats", 8, 5)
+    assert jobs[40] == (42, "gold_upos", 1, 1)
+    assert jobs[80] == (42, "form_only", 1, 1)
+    assert jobs[120] == (43, "gold_upos_feats", 1, 1)
+    assert jobs[-1] == (43, "form_only", 8, 5)
+
+
+@pytest.mark.parametrize(("failures", "expected_status", "attempts"), [
+    (1, "completed", 2),
+    (2, "failed", 2),
+])
+def test_cv_retries_once_and_preserves_history(
+        monkeypatch, tmp_path, failures, expected_status, attempts):
+    output = tmp_path / "output"
+    output.mkdir()
+    monkeypatch.setattr(cv, "OUTPUT", output)
+    monkeypatch.setattr(cv, "ROOT", tmp_path)
+    monkeypatch.setattr(cv, "prevent_sleep", lambda _: nullcontext())
+    monkeypatch.setattr(cv, "ensure_previous_parser_stopped", lambda _: None)
+    calls = []
+
+    def fake_fit(loader, inner, fold, condition, config, seed, fixed, attempt, resume, on_inputs):
+        calls.append(attempt.name)
+        if len(calls) <= failures:
+            raise cv.FitFailedError("simulated parser failure")
+        prediction = attempt / "heldout_prediction.conllu"
+        prediction.write_text("prediction", encoding="utf-8")
+        result = attempt / "result.json"
+        result.write_text(json.dumps({"prediction_sha256": cv.sha256(prediction)}), encoding="utf-8")
+        return result
+
+    monkeypatch.setattr(cv, "fit", fake_fit)
+    args = SimpleNamespace(fold=1, condition="gold_upos_feats", seed=42)
+    fit_id = "fold1-gold_upos_feats-cfg01-seed42"
+    cv.run_cv_fit(args, None, None, {}, {}, fit_id)
+    cv.run_cv_fit(args, None, None, {}, {}, fit_id)
+    entry = json.loads((output / "manifest.json").read_text(encoding="utf-8"))["fits"][fit_id]
+    assert entry["status"] == expected_status
+    assert entry["attempts"] == attempts
+    assert [item["status"] for item in entry["history"]] == (
+        ["failed"] * failures + (["completed"] if expected_status == "completed" else []))
+    assert calls == ["attempt001", "attempt002"]
+    if failures == 2:
+        next_args = SimpleNamespace(fold=2, condition="gold_upos_feats", seed=42)
+        next_id = "fold2-gold_upos_feats-cfg01-seed42"
+        cv.run_cv_fit(next_args, None, None, {}, {}, next_id)
+        manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest["fits"][next_id]["status"] == "completed"
+
+
+def test_cv_does_not_hide_integrity_errors(monkeypatch, tmp_path):
+    monkeypatch.setattr(cv, "OUTPUT", tmp_path)
+    monkeypatch.setattr(cv, "run_fit", lambda *args: (_ for _ in ()).throw(ValueError("SHA-256")))
+    with pytest.raises(ValueError, match="SHA-256"):
+        cv.run_cv_fit(None, None, None, None, None, "fit")
 
 
 @pytest.mark.parametrize(("seconds", "seeds", "fits"), [

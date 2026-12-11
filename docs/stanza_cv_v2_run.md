@@ -34,3 +34,15 @@ CV alohida `results/_stanza_cv_search_v2` papkasidan foydalanadi. Xarajat
 qaydi sinovning to'liq wall vaqtidan besh seed uchun hisoblanadi; muzlatilgan
 12 soatlik chegaraga ko'ra siyosatdagi seedlar tanlanadi. Natijalar, loglar,
 modellar va bashoratlar lokal bo'lib, yakuniy testlar o'qilmaydi.
+
+Tasdiqlangan qidiruv 240 fit va bitta worker bilan cheklangan: avval seed 42,
+keyin 43; har birida `gold_upos_feats`, `gold_upos`, `form_only` tartibi.
+Parser yoki bashorat xatosida bir marta avtomatik qayta uriniladi; ikki
+xatodan keyin fit `failed` qoladi va keyingi fit bajariladi. Hash yoki
+checkpoint nomuvofiqligi esa ishni to'xtatadi. Oldingi parser hali ishlab
+turgan bo'lsa, shu fitning yangi urinishi boshlanmaydi.
+
+Qidiruv tugamaguncha konfiguratsiya tanlanmaydi; runner tanlovni avtomatik
+bajarmaydi. Siyosatda tanlangan konfiguratsiya uchun qo'shimcha seedlar ham
+ko'rsatilgan; ular ushbu 240 fitlik ishga kirmaydi va avtomatik boshlanmaydi.
+Qayta ishga tushirish va holat buyrug'i [README_RUN.md](../README_RUN.md) da.

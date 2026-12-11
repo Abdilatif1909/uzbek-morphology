@@ -1,6 +1,7 @@
 """Stanza: ichki dev bilan alohida fit va xavfsiz qayta urinish."""
 
 import argparse
+import datetime
 import itertools
 import json
 import os
@@ -30,6 +31,7 @@ CV_OUTPUT = ROOT / "results" / "_stanza_cv_search_v2"
 STANZA_PYTHON = ROOT / "venv-stanza" / "Scripts" / "python.exe"
 INFO_SCRIPT = ROOT / "scripts" / "stanza_checkpoint_info.py"
 CONDITIONS = ("form_only", "gold_upos", "gold_upos_feats")
+CV_CONDITIONS = ("gold_upos_feats", "gold_upos", "form_only")
 IDENTITY = {
     "run_id": "tier23-stanza-trial-v2",
     "selection_use": False,
@@ -39,6 +41,10 @@ IDENTITY = {
     "model_sha256": patch.EXPECTED["model.py"],
     "trainer_sha256": patch.EXPECTED["trainer.py"],
 }
+
+
+class FitFailedError(RuntimeError):
+    """Parser yoki uning bashorati bilan bog'liq fit xatosi."""
 
 
 def check_inputs():
@@ -132,6 +138,8 @@ def train(command, log_path):
         start = time.monotonic()
         process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log,
                                    stderr=subprocess.STDOUT)
+        log.write(f"RUNNER parser_launcher_pid={process.pid}\n")
+        log.flush()
         try:
             while process.poll() is None:
                 peak = max(peak, gpu_memory())
@@ -143,7 +151,7 @@ def train(command, log_path):
             raise
         seconds = time.monotonic() - start
     if process.returncode:
-        raise subprocess.CalledProcessError(process.returncode, command)
+        raise FitFailedError(f"Trening xatosi ({process.returncode}); log: {log_path}")
     return {"training_seconds": seconds, "gpu_baseline_mib": baseline,
             "gpu_peak_sampled_mib": peak, "gpu_sample_interval_seconds": 2}
 
@@ -151,6 +159,25 @@ def train(command, log_path):
 def copy_exclusive(source, destination):
     with source.open("rb") as src, destination.open("xb") as dst:
         shutil.copyfileobj(src, dst)
+
+
+def ensure_previous_parser_stopped(attempt):
+    command = (
+        "$ErrorActionPreference = 'Stop'; "
+        "$p = @(Get-CimInstance Win32_Process -Filter \"Name = 'python.exe'\" | "
+        "Where-Object { $_.CommandLine -and "
+        "$_.CommandLine.Contains('stanza.models.parser') -and "
+        "$_.CommandLine.Contains($env:STANZA_PREVIOUS_ATTEMPT) }); "
+        "if ($p.Count -gt 0) { $p.ProcessId; exit 1 }"
+    )
+    env = dict(os.environ, STANZA_PREVIOUS_ATTEMPT=str(attempt))
+    result = subprocess.run(
+        ["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
+        cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8",
+    )
+    if result.returncode:
+        raise RuntimeError(
+            f"Oldingi parser holatini tekshirish muvaffaqiyatsiz: {result.stdout} {result.stderr}")
 
 
 @contextmanager
@@ -228,12 +255,18 @@ def fit(loader, inner, fold, condition, config, seed, fixed, attempt, resume_inf
         "--device", "cpu", "--no_pretrain", "--no_bert_model",
     ]
     with (attempt / "predict.log").open("x", encoding="utf-8", newline="\n") as log:
-        subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True,
-                       env=dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1"))
+        completed = subprocess.run(
+            command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=False,
+            env=dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1"))
+    if completed.returncode:
+        raise FitFailedError(f"Bashorat xatosi ({completed.returncode}); log: {attempt / 'predict.log'}")
     fit_id = f"fold{fold}-{condition}-cfg{config['index']:02d}-seed{seed}"
-    report = run_evaluation(gold, native, attempt / "heldout_prediction.conllu", run_id=fit_id)
+    try:
+        report = run_evaluation(gold, native, attempt / "heldout_prediction.conllu", run_id=fit_id)
+    except ValueError as exc:
+        raise FitFailedError(f"Bashoratni baholash xatosi: {exc}") from exc
     if report["invalid_tree_count"]:
-        raise ValueError("Held-out bashoratda noto'g'ri daraxt mavjud.")
+        raise FitFailedError("Held-out bashoratda noto'g'ri daraxt mavjud.")
     result = {
         "fit_id": fit_id, "fold": fold, "condition": condition, "seed": seed,
         "selection_use": IDENTITY["selection_use"],
@@ -269,25 +302,64 @@ def main():
         OUTPUT = CV_OUTPUT
         IDENTITY = {**IDENTITY, "run_id": "tier23-stanza-cv-v2", "selection_use": True}
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    with run_lock():
+    with run_lock(), prevent_sleep(True):
         if args.full_cv:
             budget = cv_budget(policy)
+            if budget["search_seeds"] != [42, 43] or budget["planned_fit_count"] != 240:
+                raise ValueError("Tasdiqlangan CV faqat seed 42, 43 va 240 fit uchun.")
             path = OUTPUT / "budget.json"
             if path.exists():
                 if json.loads(path.read_text(encoding="utf-8")) != budget:
                     raise ValueError("Mavjud Stanza CV xarajat qaydi mos emas.")
             else:
                 write_json_exclusive(path, budget)
-            for condition, config_index, fold, seed in itertools.product(
-                    CONDITIONS, range(1, 9), range(1, 6), budget["search_seeds"]):
+            print(f"CV_START utc={datetime.datetime.now(datetime.timezone.utc).isoformat()} "
+                  f"pid={os.getpid()} fits={budget['planned_fit_count']}", flush=True)
+            for seed, condition, config_index, fold in cv_jobs(policy, budget):
                 job = argparse.Namespace(fold=fold, condition=condition, seed=seed)
                 config = {**configurations(policy)[config_index - 1], "index": config_index}
                 fit_id = f"fold{fold}-{condition}-cfg{config_index:02d}-seed{seed}"
-                run_fit(job, loader, inner, config, fixed, fit_id)
+                run_cv_fit(job, loader, inner, config, fixed, fit_id)
+            manifest = json.loads((OUTPUT / "manifest.json").read_text(encoding="utf-8"))
+            failed = [key for key, entry in manifest["fits"].items() if entry["status"] == "failed"]
+            if failed:
+                raise RuntimeError(f"CV tugadi, ammo {len(failed)} fit failed: {', '.join(failed)}")
+            print("CV fitlari tugadi; konfiguratsiya tanlovi alohida bajariladi.", flush=True)
         else:
             config = {**configurations(policy)[args.config - 1], "index": args.config}
             fit_id = f"fold{args.fold}-{args.condition}-cfg{args.config:02d}-seed{args.seed}"
             run_fit(args, loader, inner, config, fixed, fit_id)
+
+
+def cv_jobs(policy, budget):
+    return itertools.product(
+        budget["search_seeds"], CV_CONDITIONS,
+        range(1, len(configurations(policy)) + 1), range(1, policy["data"]["folds"] + 1))
+
+
+def run_cv_fit(args, loader, inner, config, fixed, fit_id):
+    manifest_path = OUTPUT / "manifest.json"
+    while True:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        entry = manifest.get("fits", {}).get(fit_id, {})
+        failures = sum(item["status"] == "failed" for item in entry.get("history", []))
+        if failures >= 2 and entry.get("status") != "completed":
+            print(f"Ikki marta xato qilgan fit o'tkazildi: {fit_id}", flush=True)
+            return
+        try:
+            run_fit(args, loader, inner, config, fixed, fit_id)
+            return
+        except FitFailedError as exc:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            entry = manifest["fits"][fit_id]
+            if entry.get("checkpoint_error"):
+                raise RuntimeError(
+                    f"Checkpoint tekshiruvi muvaffaqiyatsiz: {entry['checkpoint_error']}") from exc
+            failures = sum(item["status"] == "failed" for item in entry["history"])
+            print(f"Fit xatosi: {fit_id}; xatolar={failures}; {exc}", flush=True)
+            if failures >= 2:
+                return
+            print(f"Fit qayta uriniladi: {fit_id}", flush=True)
 
 
 def cv_budget(policy):
@@ -342,6 +414,9 @@ def run_fit(args, loader, inner, config, fixed, fit_id):
             raise ValueError("Tugallangan fit bashorati SHA-256 mos emas.")
         print(f"Fit allaqachon tugagan: {result}")
         return
+    if previous:
+        old_attempt = OUTPUT / "fits" / fit_id / f"attempt{previous['attempts']:03d}"
+        ensure_previous_parser_stopped(old_attempt)
     entry = _start_attempt(previous)
     attempt = OUTPUT / "fits" / fit_id / f"attempt{entry['attempts']:03d}"
     manifest["fits"][fit_id] = entry
@@ -350,7 +425,6 @@ def run_fit(args, loader, inner, config, fixed, fit_id):
         attempt.mkdir(parents=True, exist_ok=False)
         resume = None
         if previous:
-            old_attempt = OUTPUT / "fits" / fit_id / f"attempt{previous['attempts']:03d}"
             resume = prepare_resume(old_attempt, previous, attempt)
         entry["resume_info"] = resume
         _write_manifest(manifest_path, manifest)

@@ -118,6 +118,20 @@ Raw, normalized, V3 sample va split CoNLL-U ni qo'lda tahrir qilmang.
 Ular commit, hash va setup buyruqlari orqali qayta yaratiladi. Raw
 treebanklar va V3 korpus litsenziya/attribution shartlari saqlanishi kerak.
 
+## Stanza CVni qayta davom ettirish
+
+Kompyuter qayta yuklangach, loyiha ildizidagi mustaqil PowerShell oynasida
+quyidagi bitta buyruq CVni yangi loglar bilan davom ettiradi:
+
+```powershell
+Start-Process -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','--full-cv' -RedirectStandardOutput ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
+```
+
+Holatni tekshirish: `.\scripts\stanza_status.ps1`. Lock faol bo'lmasa,
+manifestdagi `running` fit `interrupted` deb ko'rsatiladi. Taxminiy tugash
+vaqti tugallangan fitlar o'rtachasiga, ular bo'lmasa alohida sinov vaqtiga
+asoslanadi va ish tezligi o'zgarishi sababli aniq emas.
+
 ## 4. Tahdid nazorati
 
 Gitga credential, private manzil, API token, model checkpoint, xom HF shard
