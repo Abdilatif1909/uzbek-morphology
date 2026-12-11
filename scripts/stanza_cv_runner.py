@@ -1,217 +1,395 @@
-#!/usr/bin/env python3
-"""
-Stanza CV resumable runner (5-fold, search phase).
-Logs manifest, tracks completed fits, resumes from last checkpoint.
-Prepares condition files: train/dev with gold HEAD/DEPREL (required for parsing o'rnatish).
-"""
+"""Stanza: ichki dev bilan alohida fit va xavfsiz qayta urinish."""
 
+import argparse
+import itertools
+import json
+import os
+import shutil
 import subprocess
 import sys
-import os
-import json
 import time
+from contextlib import contextmanager
 from pathlib import Path
-from datetime import datetime
 
-# Add src to path for tier23_common import
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from tier23_common import prepare_condition_file
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
-# Directories
-checkpoint_base = Path('results/_trials_2026_12_02/stanza')
-input_base = checkpoint_base / 'train_inputs'
-manifest_file = checkpoint_base / 'stanza_cv_manifest.json'
-log_file = checkpoint_base / 'stanza_cv_run.log'
+import apply_stanza_1753 as patch
+from evaluation import OFFICIAL_EVALUATOR_PATH, OFFICIAL_EVALUATOR_SHA256
+from make_inner_splits import OUTPUT as INNER, POLICY_PATH, POLICY_SHA256, sha256
+from tier23_common import prepare_condition_file, prepare_predict_input, run_evaluation, write_json_exclusive
+from tier23_udpipe_cv_v2 import (
+    INNER_MANIFEST_SHA256, _start_attempt, _write_manifest, prevent_sleep, verify_partition,
+)
+from v4_data import V4DataLoader
 
-# Seed and configuration constraints
-search_seeds = [42, 43]  # Policy: 2 seeds for search (exceeds 12-hour threshold)
-conditions = ['form_only', 'gold_upos', 'gold_upos_feats', 'predicted_morphology']
-folds = [1, 2, 3, 4, 5]
 
-# Stanza grid (from policy)
-stanza_configs = [
-    {'hidden_dim': 200, 'dropout': 0.33, 'max_steps_before_stop': 1000},
-    {'hidden_dim': 200, 'dropout': 0.33, 'max_steps_before_stop': 2000},
-    {'hidden_dim': 200, 'dropout': 0.5, 'max_steps_before_stop': 1000},
-    {'hidden_dim': 200, 'dropout': 0.5, 'max_steps_before_stop': 2000},
-    {'hidden_dim': 400, 'dropout': 0.33, 'max_steps_before_stop': 1000},
-    {'hidden_dim': 400, 'dropout': 0.33, 'max_steps_before_stop': 2000},
-    {'hidden_dim': 400, 'dropout': 0.5, 'max_steps_before_stop': 1000},
-    {'hidden_dim': 400, 'dropout': 0.5, 'max_steps_before_stop': 2000},
-]
+OUTPUT = ROOT / "results" / "_stanza_cv_trial_v2"
+TRIAL_OUTPUT = OUTPUT
+CV_OUTPUT = ROOT / "results" / "_stanza_cv_search_v2"
+STANZA_PYTHON = ROOT / "venv-stanza" / "Scripts" / "python.exe"
+INFO_SCRIPT = ROOT / "scripts" / "stanza_checkpoint_info.py"
+CONDITIONS = ("form_only", "gold_upos", "gold_upos_feats")
+IDENTITY = {
+    "run_id": "tier23-stanza-trial-v2",
+    "selection_use": False,
+    "policy_sha256": POLICY_SHA256,
+    "inner_manifest_sha256": INNER_MANIFEST_SHA256,
+    "patch_sha256": patch.PATCH_SHA256,
+    "model_sha256": patch.EXPECTED["model.py"],
+    "trainer_sha256": patch.EXPECTED["trainer.py"],
+}
 
-def load_manifest():
-    """Load completed fits from manifest."""
-    if manifest_file.exists():
-        with open(manifest_file) as f:
-            return json.load(f)
-    return {'started_at': datetime.now().isoformat(), 'fits': {}, 'completed_count': 0}
 
-def save_manifest(manifest):
-    """Save manifest."""
-    manifest['last_updated'] = datetime.now().isoformat()
-    with open(manifest_file, 'w') as f:
-        json.dump(manifest, f, indent=2)
+def check_inputs():
+    if sha256(POLICY_PATH) != POLICY_SHA256:
+        raise ValueError("Muzlatilgan siyosat SHA-256 mos emas.")
+    policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
+    loader = V4DataLoader()
+    if sha256(loader.manifest_path) != policy["data"]["manifest_sha256"]:
+        raise ValueError("V4 manifest SHA-256 mos emas.")
+    if sha256(INNER / "manifest.json") != INNER_MANIFEST_SHA256:
+        raise ValueError("Ichki dev manifest SHA-256 mos emas.")
+    if sha256(OFFICIAL_EVALUATOR_PATH) != OFFICIAL_EVALUATOR_SHA256:
+        raise ValueError("Evaluator SHA-256 mos emas.")
+    if patch.sha256(patch.PATCH) != patch.PATCH_SHA256:
+        raise ValueError("Stanza patch SHA-256 mos emas.")
+    direct = ROOT / patch.SITE / "stanza-1.15.1.dist-info" / "direct_url.json"
+    if json.loads(direct.read_text(encoding="utf-8"))["vcs_info"]["commit_id"] != patch.COMMIT:
+        raise ValueError("Stanza commit pini mos emas.")
+    if {key: patch.sha256(ROOT / path) for key, path in patch.FILES.items()} != patch.EXPECTED:
+        raise ValueError("Stanza backport fayllari SHA-256 mos emas.")
+    if not STANZA_PYTHON.is_file():
+        raise FileNotFoundError(STANZA_PYTHON)
+    if tuple(policy["input_conditions"]["required"]) != CONDITIONS:
+        raise ValueError("Majburiy sharoitlar siyosatga mos emas.")
+    inner = json.loads((INNER / "manifest.json").read_text(encoding="utf-8"))
+    if (inner["policy_sha256"] != POLICY_SHA256
+            or inner["v4_manifest_sha256"] != policy["data"]["manifest_sha256"]):
+        raise ValueError("Ichki dev manifest manbalari mos emas.")
+    for number, fold in enumerate(inner["folds"], 1):
+        source = f"fold{number}_train.conllu"
+        outer = loader.manifest["files"][source]
+        if fold["fold"] != number or fold["source"] != source or fold["source_sha256"] != outer["sha256"]:
+            raise ValueError(f"Fold {number} manbasi mos emas.")
+        if sha256(loader.split_dir / source) != outer["sha256"]:
+            raise ValueError(f"Fold {number} train SHA-256 mos emas.")
+        for name in ("train", "dev"):
+            part = fold[name]
+            if sha256(INNER / part["filename"]) != part["sha256"]:
+                raise ValueError(f"Fold {number} ichki {name} SHA-256 mos emas.")
+        verify_partition(fold["train"]["sent_ids"], fold["dev"]["sent_ids"],
+                         outer["sent_ids"], loader.manifest["train_grouping_pairs"])
+    return policy, loader, inner
 
-def log_message(msg):
-    """Log to console and file."""
-    timestamp = datetime.now().isoformat()
-    full_msg = f"[{timestamp}] {msg}"
-    print(full_msg)
-    with open(log_file, 'a') as f:
-        f.write(full_msg + '\n')
 
-def stanza_train_command(config_id, fold, condition, seed):
-    """
-    Generate Stanza training command.
-    Prepares condition-specific train file (HEAD/DEPREL cleared per condition).
-    """
-    cfg = stanza_configs[config_id]
-    
-    # Prepare train file: preserve gold HEAD/DEPREL (required for parsing o'rnatish)
-    source_train = f'data/splits/v4/fold{fold}_train.conllu'
-    prepared_train = input_base / f'fold{fold}_{condition}_train.conllu'
-    
-    # Only prepare once per fold+condition; reuse if exists
-    if not prepared_train.exists():
-        log_message(f"  Preparing train input: {condition} -> {prepared_train}")
-        prepare_condition_file(source_train, prepared_train, condition)
-    
-    # Prepare valid file: preserve gold HEAD/DEPREL (for model selection)
-    source_valid = f'data/splits/v4/fold{fold}_valid.conllu'
-    prepared_valid = input_base / f'fold{fold}_{condition}_valid.conllu'
-    
-    if not prepared_valid.exists():
-        log_message(f"  Preparing valid input: {condition} -> {prepared_valid}")
-        prepare_condition_file(source_valid, prepared_valid, condition)
-    
-    save_name = f'cv_fold{fold}_{condition}_s{seed}_cfg{config_id}'
-    
-    cmd = [
-        sys.executable, '-m', 'stanza.models.parser',
-        '--mode', 'train',
-        '--train_file', str(prepared_train),
-        '--eval_file', str(prepared_valid),
-        '--lang', 'uz',
-        '--save_dir', str(checkpoint_base),
-        '--save_name', save_name,
-        '--hidden_dim', str(cfg['hidden_dim']),
-        '--dropout', str(cfg['dropout']),
-        '--max_steps_before_stop', str(cfg['max_steps_before_stop']),
-        '--eval_interval', '100',
-        '--max_steps', '50000',
-        '--batch_size', '5000',
-        '--seed', str(seed),
-        '--no_pretrain',
-        '--no_bert_model',
-        '--cuda'
+def configurations(policy):
+    grid = policy["tools"]["stanza"]["grid"]
+    keys = ("hidden_dim", "dropout", "max_steps_before_stop")
+    return [dict(zip(keys, values)) for values in itertools.product(*(grid[key] for key in keys))]
+
+
+def training_command(train, dev, attempt, config, seed, fixed):
+    return [
+        str(STANZA_PYTHON), "-u", "-m", "stanza.models.parser",
+        "--mode", "train", "--train_file", str(train), "--eval_file", str(dev),
+        "--lang", "uz", "--save_dir", str(attempt), "--save_name", "model.pt",
+        "--hidden_dim", str(config["hidden_dim"]), "--dropout", str(config["dropout"]),
+        "--max_steps_before_stop", str(config["max_steps_before_stop"]),
+        "--eval_interval", str(fixed["eval_interval"]), "--max_steps", str(fixed["max_steps"]),
+        "--batch_size", str(fixed["batch_size"]), "--seed", str(seed),
+        "--no_pretrain", "--no_bert_model", "--device", "cuda",
     ]
-    
-    return cmd, save_name
 
-# Initialize
-log_message(f"[STANZA CV RUNNER]")
-log_message(f"Checkpoint base: {checkpoint_base}")
-log_message(f"Input base: {input_base}")
-log_message(f"Manifest: {manifest_file}")
-log_message(f"Log: {log_file}")
-log_message(f"Policy: search seeds [42, 43], {len(stanza_configs)} configs, {len(conditions)} conditions, {len(folds)} folds")
-log_message(f"Total runtime estimate: ~{len(stanza_configs) * len(conditions) * len(folds) * len(search_seeds) * 20 / 60:.1f} hours (single worker, 20 min/fit)")
 
-# Create directories
-checkpoint_base.mkdir(parents=True, exist_ok=True)
-input_base.mkdir(parents=True, exist_ok=True)
+def model_info(model, checkpoint=None):
+    command = [str(STANZA_PYTHON), "-B", str(INFO_SCRIPT), "--model", str(model)]
+    if checkpoint is not None:
+        command.extend(["--checkpoint", str(checkpoint)])
+    result = subprocess.run(command, cwd=ROOT, check=True, capture_output=True,
+                            text=True, encoding="utf-8")
+    return json.loads(result.stdout)
 
-manifest = load_manifest()
-log_message(f"Manifest loaded: {manifest['completed_count']} completed fits")
 
-# Generate run list
-total_fits = len(stanza_configs) * len(conditions) * len(folds) * len(search_seeds)
-run_list = []
+def gpu_memory():
+    result = subprocess.run(
+        ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    )
+    values = result.stdout.strip().splitlines()
+    if len(values) != 1:
+        raise RuntimeError(f"Bitta GPU kutilgan, topildi: {values}")
+    return int(values[0].strip())
 
-for cfg_id in range(len(stanza_configs)):
-    for condition in conditions:
-        for fold in folds:
-            for seed in search_seeds:
-                fit_id = f"cfg{cfg_id}_fold{fold}_{condition}_s{seed}"
-                if fit_id not in manifest['fits']:
-                    run_list.append((cfg_id, fold, condition, seed, fit_id))
 
-log_message(f"Total fits in grid: {total_fits}")
-log_message(f"Completed: {manifest['completed_count']}")
-log_message(f"Remaining: {len(run_list)}")
+def train(command, log_path):
+    env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
+    baseline = gpu_memory()
+    peak = baseline
+    with log_path.open("x", encoding="utf-8", newline="\n") as log:
+        log.write("COMMAND " + json.dumps(command, ensure_ascii=False) + "\n")
+        log.flush()
+        start = time.monotonic()
+        process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=log,
+                                   stderr=subprocess.STDOUT)
+        try:
+            while process.poll() is None:
+                peak = max(peak, gpu_memory())
+                time.sleep(2)
+            peak = max(peak, gpu_memory())
+        except BaseException:
+            process.terminate()
+            process.wait()
+            raise
+        seconds = time.monotonic() - start
+    if process.returncode:
+        raise subprocess.CalledProcessError(process.returncode, command)
+    return {"training_seconds": seconds, "gpu_baseline_mib": baseline,
+            "gpu_peak_sampled_mib": peak, "gpu_sample_interval_seconds": 2}
 
-if not run_list:
-    log_message("All fits completed!")
-    sys.exit(0)
 
-log_message(f"\n[STARTING CV RUN]")
-log_message(f"First remaining fit: {run_list[0][4]}")
-log_message(f"Total runtime estimate: ~{len(run_list) * 20 / 60:.1f} hours")
+def copy_exclusive(source, destination):
+    with source.open("rb") as src, destination.open("xb") as dst:
+        shutil.copyfileobj(src, dst)
 
-# Run fits sequentially
-for i, (cfg_id, fold, condition, seed, fit_id) in enumerate(run_list, 1):
-    log_message(f"\n[FIT {i}/{len(run_list)}] {fit_id}")
-    
-    cmd, save_name = stanza_train_command(cfg_id, fold, condition, seed)
-    
-    log_message(f"Command: {' '.join(cmd)}")
-    
-    start_time = time.time()
-    
-    # Activate venv-stanza before running
-    # (Note: subprocess inherits PATH, but venv activate sets it)
-    env = os.environ.copy()
-    env['VIRTUAL_ENV'] = str(Path('venv-stanza').resolve())
-    env['PATH'] = str(Path('venv-stanza/Scripts').resolve()) + ';' + env.get('PATH', '')
-    
-    try:
-        # Capture both stdout and stderr for logging
-        # Note: We use capture_output=False to let subprocess write directly to log
-        # Actually, to ensure log flush, we'll capture and write ourselves
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=3600,
-            env=env,
-            cwd=Path.cwd()  # Ensure working directory
-        )
-        elapsed = time.time() - start_time
-        
-        # Log any output from subprocess
-        if result.stdout:
-            log_message(f"  stdout (last 500 chars): {result.stdout[-500:]}")
-        
-        if result.returncode == 0:
-            log_message(f"  Status: SUCCESS (elapsed {elapsed/60:.1f} min)")
-            manifest['fits'][fit_id] = {
-                'status': 'completed',
-                'elapsed_min': elapsed / 60,
-                'timestamp': datetime.now().isoformat()
-            }
-            manifest['completed_count'] += 1
+
+@contextmanager
+def run_lock():
+    import msvcrt
+
+    with (OUTPUT / "run.lock").open("a+b") as stream:
+        if stream.seek(0, os.SEEK_END) == 0:
+            stream.write(b"\0")
+            stream.flush()
+        stream.seek(0)
+        try:
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as exc:
+            raise RuntimeError("Boshqa Stanza runner ishlayapti.") from exc
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def prepare_resume(previous, entry, attempt):
+    checkpoint = previous / "model_checkpoint.pt"
+    model = previous / "model.pt"
+    if not checkpoint.exists() and not model.exists():
+        return None
+    if not checkpoint.is_file() or not model.is_file():
+        raise ValueError("Oldingi urinishda model/checkpoint jufti to'liq emas.")
+    inputs = {name: sha256(previous / f"{name}.conllu") for name in ("train", "dev")}
+    if inputs != entry.get("input_sha256"):
+        raise ValueError("Oldingi urinish kirishlari SHA-256 mos emas.")
+    info = model_info(model, checkpoint)
+    old = entry.get("checkpoint_info")
+    if old is not None and old != info:
+        raise ValueError("Oldingi checkpoint yoki model SHA-256 mos emas.")
+    copy_exclusive(model, attempt / "model.pt")
+    copy_exclusive(checkpoint, attempt / "model_checkpoint.pt")
+    if model_info(attempt / "model.pt", attempt / "model_checkpoint.pt") != info:
+        raise ValueError("Nusxalangan checkpoint SHA-256 mos emas.")
+    return {"checkpoint_info": info, "input_sha256": inputs}
+
+
+def fit(loader, inner, fold, condition, config, seed, fixed, attempt, resume_info=None,
+        on_inputs=None):
+    if condition not in CONDITIONS:
+        raise ValueError(f"Qo'llab-quvvatlanmagan sharoit: {condition}")
+    fit_started = time.monotonic()
+    partition = inner["folds"][fold - 1]
+    train_path, dev_path = attempt / "train.conllu", attempt / "dev.conllu"
+    prepare_condition_file(INNER / partition["train"]["filename"], train_path, condition)
+    prepare_condition_file(INNER / partition["dev"]["filename"], dev_path, condition)
+    input_hashes = {"train": sha256(train_path), "dev": sha256(dev_path)}
+    if resume_info is not None and input_hashes != resume_info["input_sha256"]:
+        raise ValueError("Qayta tayyorlangan kirishlar oldingi urinishga mos emas.")
+    if on_inputs is not None:
+        on_inputs(input_hashes)
+    command = training_command(train_path, dev_path, attempt, config, seed, fixed)
+    timing = train(command, attempt / "train.log")
+    info = model_info(attempt / "model.pt")
+    with (attempt / "train.log").open("a", encoding="utf-8", newline="\n") as log:
+        log.write("\nCHECKED_MODEL " + json.dumps(info, allow_nan=False) + "\n")
+
+    gold_name = f"fold{fold}_valid.conllu"
+    gold = loader.split_dir / gold_name
+    if sha256(gold) != loader.manifest["files"][gold_name]["sha256"]:
+        raise ValueError("Tashqi validation SHA-256 mos emas.")
+    predict_input = attempt / "heldout_input.conllu"
+    prepare_predict_input(gold, predict_input, condition)
+    native = attempt / "heldout_native.conllu"
+    command = [
+        str(STANZA_PYTHON), "-u", "-m", "stanza.models.parser", "--mode", "predict",
+        "--eval_file", str(predict_input), "--output_file", str(native), "--no_gold_labels",
+        "--save_dir", str(attempt), "--save_name", "model.pt", "--lang", "uz",
+        "--device", "cpu", "--no_pretrain", "--no_bert_model",
+    ]
+    with (attempt / "predict.log").open("x", encoding="utf-8", newline="\n") as log:
+        subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True,
+                       env=dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1"))
+    fit_id = f"fold{fold}-{condition}-cfg{config['index']:02d}-seed{seed}"
+    report = run_evaluation(gold, native, attempt / "heldout_prediction.conllu", run_id=fit_id)
+    if report["invalid_tree_count"]:
+        raise ValueError("Held-out bashoratda noto'g'ri daraxt mavjud.")
+    result = {
+        "fit_id": fit_id, "fold": fold, "condition": condition, "seed": seed,
+        "selection_use": IDENTITY["selection_use"],
+        "configuration": config, "timing": timing, "model": info["model"],
+        "resumed_from": resume_info,
+        "train_sha256": sha256(train_path), "dev_sha256": sha256(dev_path),
+        "outer_validation_sha256": sha256(gold),
+        "prediction_sha256": sha256(attempt / "heldout_prediction.conllu"),
+        "fit_wall_seconds": time.monotonic() - fit_started,
+        "evaluation": report,
+    }
+    return write_json_exclusive(attempt / "result.json", result)
+
+
+def main():
+    global OUTPUT, IDENTITY
+
+    parser = argparse.ArgumentParser(description="Bitta Stanza CV fitini bajarish.")
+    parser.add_argument("--full-cv", action="store_true")
+    parser.add_argument("--fold", type=int, choices=range(1, 6))
+    parser.add_argument("--condition", choices=CONDITIONS)
+    parser.add_argument("--config", type=int, choices=range(1, 9))
+    parser.add_argument("--seed", type=int, choices=(42, 43, 44, 45, 46))
+    args = parser.parse_args()
+    selectors = (args.fold, args.condition, args.config, args.seed)
+    if args.full_cv and any(value is not None for value in selectors):
+        parser.error("--full-cv bilan alohida fit parametrlari berilmaydi.")
+    if not args.full_cv and any(value is None for value in selectors):
+        parser.error("Bitta fit uchun --fold, --condition, --config, --seed kerak.")
+    policy, loader, inner = check_inputs()
+    fixed = policy["tools"]["stanza"]["fixed_settings"]
+    if args.full_cv:
+        OUTPUT = CV_OUTPUT
+        IDENTITY = {**IDENTITY, "run_id": "tier23-stanza-cv-v2", "selection_use": True}
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with run_lock():
+        if args.full_cv:
+            budget = cv_budget(policy)
+            path = OUTPUT / "budget.json"
+            if path.exists():
+                if json.loads(path.read_text(encoding="utf-8")) != budget:
+                    raise ValueError("Mavjud Stanza CV xarajat qaydi mos emas.")
+            else:
+                write_json_exclusive(path, budget)
+            for condition, config_index, fold, seed in itertools.product(
+                    CONDITIONS, range(1, 9), range(1, 6), budget["search_seeds"]):
+                job = argparse.Namespace(fold=fold, condition=condition, seed=seed)
+                config = {**configurations(policy)[config_index - 1], "index": config_index}
+                fit_id = f"fold{fold}-{condition}-cfg{config_index:02d}-seed{seed}"
+                run_fit(job, loader, inner, config, fixed, fit_id)
         else:
-            log_message(f"  Status: FAILED (exit code {result.returncode})")
-            log_message(f"  stderr (last 500 chars): {result.stderr[-500:] if result.stderr else 'none'}")
-            manifest['fits'][fit_id] = {
-                'status': 'failed',
-                'error': result.stderr[:200] if result.stderr else 'unknown'
-            }
-        
-        save_manifest(manifest)
-        
-    except subprocess.TimeoutExpired:
-        log_message(f"  Status: TIMEOUT (1 hour)")
-        manifest['fits'][fit_id] = {'status': 'timeout'}
-        save_manifest(manifest)
-        break
-    except Exception as e:
-        log_message(f"  Status: ERROR ({e})")
-        manifest['fits'][fit_id] = {'status': 'error', 'error': str(e)}
-        save_manifest(manifest)
-        break
+            config = {**configurations(policy)[args.config - 1], "index": args.config}
+            fit_id = f"fold{args.fold}-{args.condition}-cfg{args.config:02d}-seed{args.seed}"
+            run_fit(args, loader, inner, config, fixed, fit_id)
 
-log_message(f"\n[RUN COMPLETE]")
-log_message(f"Completed: {manifest['completed_count']}/{total_fits}")
-log_message(f"To resume, re-run this script.")
+
+def cv_budget(policy):
+    manifest = json.loads((TRIAL_OUTPUT / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("selection_use") is not False:
+        raise ValueError("Sinov manifestida selection_use=False bo'lishi kerak.")
+    entry = manifest["fits"]["fold1-gold_upos_feats-cfg01-seed42"]
+    if entry["status"] != "completed":
+        raise ValueError("CVdan avval tasdiqlangan sinov fiti tugashi kerak.")
+    result_path = ROOT / entry["result"]
+    if sha256(result_path) != entry["result_sha256"]:
+        raise ValueError("Sinov natijasi SHA-256 mos emas.")
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    if result["selection_use"] is not False:
+        raise ValueError("Sinov natijasini CV tanlovida ishlatib bo'lmaydi.")
+    count_per_seed = len(configurations(policy)) * len(CONDITIONS) * policy["data"]["folds"]
+    threshold = policy["search_budget"]["threshold_hours"]
+    five_seed_count = len(policy["search_budget"]["at_or_below_threshold"]["search_seeds"])
+    estimate = result["fit_wall_seconds"] * count_per_seed * five_seed_count / 3600
+    branch = "at_or_below_threshold" if estimate <= threshold else "above_threshold"
+    seeds = policy["search_budget"][branch]["search_seeds"]
+    return {
+        "policy_sha256": POLICY_SHA256,
+        "trial_result": entry["result"],
+        "trial_result_sha256": entry["result_sha256"],
+        "trial_selection_use": False,
+        "training_wall_seconds": result["timing"]["training_seconds"],
+        "fit_wall_seconds": result["fit_wall_seconds"],
+        "five_seed_estimated_wall_hours": estimate,
+        "threshold_hours": threshold,
+        "branch": branch,
+        "search_seeds": seeds,
+        "planned_fit_count": count_per_seed * len(seeds),
+    }
+
+
+def run_fit(args, loader, inner, config, fixed, fit_id):
+    manifest_path = OUTPUT / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {
+        **IDENTITY, "fits": {},
+    }
+    if any(manifest.get(key) != value for key, value in IDENTITY.items()):
+        raise ValueError("Mavjud Stanza manifest identifikatori mos emas.")
+    previous = manifest["fits"].get(fit_id, {})
+    if previous.get("status") == "completed":
+        result = ROOT / previous["result"]
+        if sha256(result) != previous["result_sha256"]:
+            raise ValueError("Tugallangan fit natijasi SHA-256 mos emas.")
+        stored = json.loads(result.read_text(encoding="utf-8"))
+        prediction = result.parent / "heldout_prediction.conllu"
+        if sha256(prediction) != stored["prediction_sha256"]:
+            raise ValueError("Tugallangan fit bashorati SHA-256 mos emas.")
+        print(f"Fit allaqachon tugagan: {result}")
+        return
+    entry = _start_attempt(previous)
+    attempt = OUTPUT / "fits" / fit_id / f"attempt{entry['attempts']:03d}"
+    manifest["fits"][fit_id] = entry
+    _write_manifest(manifest_path, manifest)
+    try:
+        attempt.mkdir(parents=True, exist_ok=False)
+        resume = None
+        if previous:
+            old_attempt = OUTPUT / "fits" / fit_id / f"attempt{previous['attempts']:03d}"
+            resume = prepare_resume(old_attempt, previous, attempt)
+        entry["resume_info"] = resume
+        _write_manifest(manifest_path, manifest)
+
+        def record_inputs(hashes):
+            entry["input_sha256"] = hashes
+            entry["history"][-1]["input_sha256"] = hashes
+            _write_manifest(manifest_path, manifest)
+
+        with prevent_sleep(True):
+            result = fit(loader, inner, args.fold, args.condition, config, args.seed,
+                         fixed, attempt, resume, record_inputs)
+    except Exception as exc:
+        entry["status"] = "failed"
+        entry["error"] = f"{type(exc).__name__}: {exc}"
+        entry["history"][-1].update(status="failed", error=entry["error"])
+        checkpoint, model = attempt / "model_checkpoint.pt", attempt / "model.pt"
+        if checkpoint.is_file() and model.is_file():
+            try:
+                entry["checkpoint_info"] = model_info(model, checkpoint)
+                entry["history"][-1]["checkpoint_info"] = entry["checkpoint_info"]
+            except (subprocess.CalledProcessError, ValueError, json.JSONDecodeError) as inspect_error:
+                entry["checkpoint_error"] = f"{type(inspect_error).__name__}: {inspect_error}"
+                entry["history"][-1]["checkpoint_error"] = entry["checkpoint_error"]
+        _write_manifest(manifest_path, manifest)
+        raise
+    entry["status"] = "completed"
+    entry["result"] = str(result.relative_to(ROOT))
+    entry["result_sha256"] = sha256(result)
+    checkpoint = attempt / "model_checkpoint.pt"
+    if checkpoint.is_file():
+        entry["checkpoint_sha256"] = sha256(checkpoint)
+    entry["history"][-1].update(
+        status="completed", result=entry["result"], result_sha256=entry["result_sha256"],
+        checkpoint_sha256=entry.get("checkpoint_sha256"),
+    )
+    _write_manifest(manifest_path, manifest)
+    print(f"Fit tugadi: {result}")
+
+
+if __name__ == "__main__":
+    main()

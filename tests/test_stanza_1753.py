@@ -16,12 +16,27 @@ def test_stanza_features_change_scores():
     )
 
 
-def probe():
+def test_stanza_checkpoint_restores_training_state(tmp_path):
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    subprocess.run(
+        [str(STANZA_PYTHON), "-B", str(Path(__file__).resolve()),
+         "--checkpoint-probe", str(tmp_path)],
+        cwd=ROOT, env=env, check=True,
+    )
+    subprocess.run(
+        [str(STANZA_PYTHON), "-B", str(ROOT / "scripts" / "stanza_checkpoint_info.py"),
+         "--model", str(tmp_path / "model.pt"),
+         "--checkpoint", str(tmp_path / "model_checkpoint.pt")],
+        cwd=ROOT, env=env, check=True,
+    )
+
+
+def probe(checkpoint_dir=None):
     import random
     import torch
     from stanza.models.parser import parse_args
     from stanza.models.depparse.data import DataLoader
-    from stanza.models.depparse.trainer import GraphTrainer, unpack_batch
+    from stanza.models.depparse.trainer import GraphTrainer, Trainer, unpack_batch
     from stanza.utils.conll import CoNLL
 
     random.seed(42)
@@ -49,7 +64,7 @@ def probe():
         "ADJ", "AUX", "Case=Acc|Number=Plur", "Tense=Pres|VerbForm=Inf"))
     vocab = DataLoader(vocab_doc, 100, args, None, evaluation=False).vocab
     trainer = GraphTrainer(args=args, vocab=vocab, device=torch.device("cpu"),
-                           build_optimizer=False)
+                           build_optimizer=checkpoint_dir is not None)
     assert trainer.args["ufeats_embedding_fixed"] is True
     assert trainer.args["use_ufeats"] is True
     model = trainer.model.eval()
@@ -85,7 +100,25 @@ def probe():
         old_base, old_feats = map(scores, (base_batch, feats_batch))
         assert all(torch.equal(a, b) for a, b in zip(old_base, old_feats))
         print("legacy_feats_equal=True")
+    if checkpoint_dir is not None:
+        model.args["ufeats_embedding_fixed"] = True
+        trainer.global_step = 100
+        trainer.last_best_step = 100
+        trainer.dev_score_history = [0.2]
+        checkpoint_dir = Path(checkpoint_dir)
+        trainer.save(str(checkpoint_dir / "model.pt"))
+        trainer.save(str(checkpoint_dir / "model_checkpoint.pt"), save_optimizer=True)
+        restored = Trainer.load(str(checkpoint_dir / "model_checkpoint.pt"),
+                                pretrain=None, device=torch.device("cpu"))
+        assert restored.global_step == 100
+        assert restored.last_best_step == 100
+        assert restored.dev_score_history == [0.2]
+        assert restored.args["ufeats_embedding_fixed"] is True
+        assert restored.optimizer
+        print("checkpoint_state_restored=True")
 
 
 if __name__ == "__main__" and sys.argv[1:] == ["--probe"]:
     probe()
+elif __name__ == "__main__" and sys.argv[1:2] == ["--checkpoint-probe"]:
+    probe(sys.argv[2])
