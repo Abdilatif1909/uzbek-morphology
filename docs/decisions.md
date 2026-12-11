@@ -429,7 +429,8 @@ guruhlar tanlanadi. Aniq son imkonsiz bo'lsa, skript xato bilan to'xtaydi.
 Gap IDlari va fayllar hashlarini
 [ichki dev manifesti](../data/splits/v4_internal_dev/manifest.json) qayd etadi.
 
-UDPipe 1 qayta o'qitilmaydi. Unda tashqi fold validation fayli
+O'sha qaror vaqtida UDPipe 1 qayta o'qitilmasligi belgilangan edi.
+Unda tashqi fold validation fayli
 `Trainer.train`ga validation sifatida uzatilgan va `early_stopping=1`
 qo'llangan; xuddi shu tashqi fold bashoratlari CV bahosi va
 konfiguratsiya tanlashda ishlatilgan. Shu bois UDPipe bahosi ichki dev
@@ -437,6 +438,18 @@ bilan checkpoint tanlaydigan Stanza/SuPar protokolidan farq qiladi:
 UDPipe uchun tashqi fold early stoppingdan mustaqil held-out emas.
 Dalil: [worker](../src/tier23_worker.py),
 [CV orchestration](../src/tier23_cv.py).
+
+### C27. UDPipe 1 CV'ni ichki dev bilan qayta bajarish
+
+2026-12-02 da foydalanuvchi UDPipe 1 tashqi validationni early stopping
+uchun ishlatganini metodologik kamchilik deb belgiladi va C26 dagi UDPipe'ni
+qayta o'qitmaslik qarorini o'zgartirdi. UDPipe 1 CV aynan C26 ichki
+train/dev bo'linishi bilan qayta bajariladi; tashqi fold faqat bashorat va
+CV konfiguratsiya tanlovi uchun ishlatiladi. Grid va tanlash qoidasi
+o'zgarmaydi. `cv_v1` arxiv bo'lib qoladi; yangi natijalar alohida
+`results/tier23/udpipe1/cv_v2/` papkasiga yoziladi.
+CPU parallel ishlar soni ko'pi bilan 6 ta. Bu qaror
+[muzlatilgan siyosat faylini](tier23_policy.json) o'zgartirmaydi.
 
 ## Ochiq qarorlar
 
