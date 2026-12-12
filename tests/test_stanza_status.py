@@ -15,12 +15,16 @@ def test_status_distinguishes_active_and_interrupted(tmp_path):
     results.mkdir()
     result = tmp_path / "result.json"
     result.write_text(json.dumps({"fit_wall_seconds": 60}), encoding="utf-8")
+    unknown = tmp_path / "unknown.json"
+    unknown.write_text(json.dumps({"fit_wall_seconds": None}), encoding="utf-8")
     (results / "budget.json").write_text(json.dumps({
-        "planned_fit_count": 4, "fit_wall_seconds": 100,
+        "planned_fit_count": 5, "fit_wall_seconds": 100,
     }), encoding="utf-8")
     (results / "manifest.json").write_text(json.dumps({"fits": {
-        "done": {"status": "completed", "result": os.path.relpath(result, ROOT)},
+        "done": {"status": "completed", "result": str(result)},
+        "unknown": {"status": "completed", "result": str(unknown)},
         "broken": {"status": "failed"},
+        "stopped": {"status": "interrupted"},
         "current": {"status": "running"},
     }}), encoding="utf-8")
 
@@ -32,7 +36,7 @@ def test_status_distinguishes_active_and_interrupted(tmp_path):
         ).stdout
 
     inactive = status()
-    assert "completed=1 failed=1 running=0 interrupted=1 jami=4 oxirgi=current" in inactive
+    assert "completed=2 failed=1 running=0 interrupted=2 jami=5 oxirgi=current" in inactive
     assert "jarayon ishlamayapti" in inactive
 
     with (results / "run.lock").open("w+b") as lock:
@@ -45,6 +49,6 @@ def test_status_distinguishes_active_and_interrupted(tmp_path):
         finally:
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
-    assert "completed=1 failed=1 running=1 interrupted=0 jami=4 oxirgi=current" in active
+    assert "completed=2 failed=1 running=1 interrupted=1 jami=5 oxirgi=current" in active
     assert "tugallangan fitlar o'rtachasi" in active
     assert "jarayon ishlamayapti" not in active

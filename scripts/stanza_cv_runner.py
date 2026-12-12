@@ -201,6 +201,8 @@ def run_lock():
 
 
 def prepare_resume(previous, entry, attempt):
+    if entry.get("restart_from_scratch"):
+        return None
     checkpoint = previous / "model_checkpoint.pt"
     model = previous / "model.pt"
     if not checkpoint.exists() and not model.exists():
@@ -275,6 +277,7 @@ def fit(loader, inner, fold, condition, config, seed, fixed, attempt, resume_inf
         "train_sha256": sha256(train_path), "dev_sha256": sha256(dev_path),
         "outer_validation_sha256": sha256(gold),
         "prediction_sha256": sha256(attempt / "heldout_prediction.conllu"),
+        "root_label_mismatch_tokens": report["root_label_mismatch_tokens"],
         "fit_wall_seconds": time.monotonic() - fit_started,
         "evaluation": report,
     }

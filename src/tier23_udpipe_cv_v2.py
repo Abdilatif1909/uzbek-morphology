@@ -247,6 +247,7 @@ def _fit(loader, inner, fold_number, condition, config_index, attempt_dir):
         "inner_dev_sha256": partition["dev"]["sha256"],
         "outer_validation_sha256": expected_hash,
         "prediction_sha256": sha256(prediction),
+        "root_label_mismatch_tokens": evaluation["root_label_mismatch_tokens"],
         "metrics": _summary_metrics(evaluation),
         "evaluation": evaluation,
     }

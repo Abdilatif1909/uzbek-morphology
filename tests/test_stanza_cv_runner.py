@@ -92,6 +92,17 @@ def test_resume_copies_verified_checkpoint_and_rejects_changed_hash(monkeypatch,
     assert not list(another.iterdir())
 
 
+def test_restart_from_scratch_ignores_partial_attempt(tmp_path):
+    old, new = tmp_path / "old", tmp_path / "new"
+    old.mkdir()
+    new.mkdir()
+    (old / "model.pt").write_bytes(b"partial")
+    entry = {"restart_from_scratch": True, "input_sha256": {}}
+    assert cv.prepare_resume(old, entry, new) is None
+    assert not list(new.iterdir())
+    assert (old / "model.pt").read_bytes() == b"partial"
+
+
 def test_failed_attempt_is_not_skipped(monkeypatch, tmp_path):
     output = tmp_path / "output"
     output.mkdir()

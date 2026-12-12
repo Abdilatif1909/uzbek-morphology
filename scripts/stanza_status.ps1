@@ -37,12 +37,13 @@ if (Test-Path -LiteralPath $lockPath) {
 $completed = @($entries | Where-Object { $_.Value.status -eq 'completed' })
 $failed = @($entries | Where-Object { $_.Value.status -eq 'failed' })
 $recordedRunning = @($entries | Where-Object { $_.Value.status -eq 'running' })
+$recordedInterrupted = @($entries | Where-Object { $_.Value.status -eq 'interrupted' })
 $running = 0
-$interrupted = 0
+$interrupted = $recordedInterrupted.Count
 if ($active) {
     $running = $recordedRunning.Count
 } else {
-    $interrupted = $recordedRunning.Count
+    $interrupted += $recordedRunning.Count
 }
 $last = 'topilmadi'
 if ($recordedRunning.Count -gt 0) {
@@ -56,8 +57,11 @@ $source = 'hisoblanmadi'
 if ($active) {
     $durations = @()
     foreach ($item in $completed) {
-        $resultPath = Join-Path $repo $item.Value.result
+        $resultPath = [System.IO.Path]::Combine($repo, [string]$item.Value.result)
         $result = Get-Content -LiteralPath $resultPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($null -eq $result.fit_wall_seconds) {
+            continue
+        }
         if ($result.fit_wall_seconds -le 0) {
             throw "Fit vaqti noto'g'ri: $resultPath"
         }

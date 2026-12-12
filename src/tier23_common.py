@@ -6,7 +6,6 @@ from conllu import parse
 
 from evaluation import _read_sentences, evaluate_files
 from normalize_apostrophes import normalize
-from tier1_baselines import Prediction, validate_tree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,36 +115,70 @@ def merge_predictions(gold_path, native_prediction_path, output_path):
     return output_path
 
 
-def validate_predictions(gold_path, system_path):
+def inspect_predictions(gold_path, system_path):
     sentences = _read_sentences(gold_path)
     system = _read_sentences(system_path)
     if len(sentences) != len(system):
         raise ValueError("Sentence count differs after prediction merge.")
     invalid = []
+    root_label_mismatch_tokens = 0
     for gold_sentence, system_sentence in zip(sentences, system):
-        prediction = Prediction(
-            sent_id=system_sentence.sent_id,
-            heads=tuple(token.head for token in system_sentence.tokens),
-            deprels=tuple(token.deprel for token in system_sentence.tokens),
-        )
-        errors = validate_tree(gold_sentence, prediction)
+        errors = []
+        tokens = system_sentence.tokens
+        if gold_sentence.sent_id != system_sentence.sent_id:
+            errors.append("sent_id mismatch")
+        if len(tokens) != len(gold_sentence.tokens):
+            errors.append("token count mismatch")
+        roots = sum(token.head == 0 for token in tokens)
+        if roots != 1:
+            errors.append(f"expected one root, found {roots}")
+        for token in tokens:
+            root_label = token.deprel.split(":", 1)[0] == "root"
+            if (token.head == 0 and token.deprel != "root") or (token.head != 0 and root_label):
+                root_label_mismatch_tokens += 1
+            visited = set()
+            current = token.id
+            while current:
+                if current in visited:
+                    errors.append(f"cycle from token {token.id}")
+                    break
+                if not 1 <= current <= len(tokens):
+                    errors.append(f"head chain from token {token.id} leaves sentence")
+                    break
+                visited.add(current)
+                current = tokens[current - 1].head
         if errors:
             invalid.append({
                 "sent_id": gold_sentence.sent_id,
                 "errors": errors,
             })
-    return invalid
+    return invalid, root_label_mismatch_tokens
+
+
+def validate_predictions(gold_path, system_path):
+    return inspect_predictions(gold_path, system_path)[0]
+
+
+def evaluate_saved_predictions(gold_path, system_path, *, run_id):
+    """C29: tuzilma xatolari qat'iy, root yorlig'i nomuvofiqligi faqat sanaladi.
+
+    Bashoratga hech qanday post-processing qo'llanmaydi.
+    """
+    invalid, mismatches = inspect_predictions(gold_path, system_path)
+    if invalid:
+        # Rasmiy evaluator bunday daraxtda UDError beradi; aniq xato bilan to'xtaymiz.
+        raise ValueError(f"Invalid prediction trees: {invalid}")
+    report = evaluate_files(gold_path, system_path, run_id=run_id)
+    report["invalid_tree_count"] = 0
+    report["invalid_trees"] = []
+    report["root_label_mismatch_tokens"] = mismatches
+    return report
 
 
 def run_evaluation(gold_path, native_prediction_path, system_output_path,
                    *, run_id):
     merge_predictions(gold_path, native_prediction_path, system_output_path)
-    invalid = validate_predictions(gold_path, system_output_path)
-    report = evaluate_files(
-        gold_path, system_output_path, run_id=run_id)
-    report["invalid_tree_count"] = len(invalid)
-    report["invalid_trees"] = invalid
-    return report
+    return evaluate_saved_predictions(gold_path, system_output_path, run_id=run_id)
 
 
 def write_json_exclusive(path, payload):

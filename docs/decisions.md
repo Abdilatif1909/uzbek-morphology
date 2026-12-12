@@ -483,6 +483,39 @@ Merge commit, sana, qo'llangan fayllar hashlari va qayta qo'llash tartibi
 neyron RQ2dan voz kechish bu savolni yo'qotadi; boshqa kirish tasviriga
 o'tish esa kirish reprezentatsiyasini o'zgartiradi.
 
+### C29. Ildiz bo'lmagan tokendagi `root` DEPREL — yorliq xatosi
+
+2026-12-12 da foydalanuvchi qaror qildi: HEAD=0 bo'lmagan tokendagi `root`
+DEPREL (yoki HEAD=0 tokendagi `root` bo'lmagan DEPREL) daraxt xatosi emas,
+yorliq xatosi. Stanza HEAD'ni (MST) va DEPREL'ni alohida tanlaydi, shuning
+uchun bunday holat tuzilmasi to'g'ri daraxtda ham uchraydi. Bashoratga hech
+qanday post-processing qo'llanmaydi; rasmiy evaluator bu tokenni LAS'da
+xato deb hisoblaydi.
+
+Tier 2/3 baholash yo'lida (`src/tier23_common.py`, `inspect_predictions`)
+qat'iy tekshiruvlar fitni yiqitadi: sent_id va token soni gold bilan mos,
+har gapda aynan bitta HEAD=0, HEAD gap ichida, sikl yo'q. Yumshoq tekshiruv
+yiqitmaydi: yuqoridagi ikki yorliq holati `root_label_mismatch_tokens`
+sifatida `result.json` ga yoziladi. Tier 1 validatori
+(`src/tier1_baselines.py`, `validate_tree`) o'zgarmadi.
+
+Rasmiy `conll18_ud_eval.py` (SHA-256 `589506a8…`) sintetik misolni va
+fold 3 dagi s590 gapini xatosiz baholadi. Stanza CV v2 dagi uch failed fit
+(`fold3-gold_upos_feats-cfg05-seed42`, `fold1-gold_upos-cfg01-seed42`,
+`fold3-gold_upos-cfg01-seed42`) qayta o'qitilmasdan saqlangan bashoratlardan
+qayta baholandi (`scripts/stanza_c29_reevaluate.py`); manifest tarixida eski
+xatolar qoldi, yangi yozuv: "re-evaluated under C29, no retraining".
+Ikkala urinish bashorati baytma-bayt teng; kanonik urinish sifatida
+uzilmagan treningli `attempt001` olindi, chunki `attempt002` checkpointdan
+davom ettirilib early stoppingdan keyin ham qo'shimcha qadam o'qigan.
+Bashorat hashlari qayta baholashdan keyin o'zgarmadi.
+
+Hisobot ([JSON](../results/tier23/c29_root_label_mismatch.json),
+[Markdown](../results/tier23/c29_root_label_mismatch.md)): Stanza CV v2 dagi
+45 tugallangan fitdan 3 tasida jami 3 token; UDPipe 1 `cv_v2` dagi 240 fitda
+0 token. Bu qaror `tier23_policy.json` ni o'zgartirmaydi; test to'plamlari
+ochilmadi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

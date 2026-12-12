@@ -1,0 +1,63 @@
+{
+  "decision": "C29",
+  "note": "Faqat hisobot; post-processing yo'q.",
+  "runs": {
+    "stanza_cv_v2": {
+      "manifest": "results\\_stanza_cv_search_v2\\manifest.json",
+      "manifest_sha256": "6becc85ba04569e9e60e708fff5656d75899d1529382af43d3cceb53a738f86c",
+      "completed_fits": 45,
+      "invalid_tree_fits": 0,
+      "fits_with_mismatch": 3,
+      "root_label_mismatch_tokens_total": 3,
+      "mismatch_tokens_by_condition": {
+        "gold_upos": 2,
+        "gold_upos_feats": 1
+      },
+      "fits_with_mismatch_by_condition": {
+        "gold_upos": 2,
+        "gold_upos_feats": 1
+      },
+      "fits": [
+        {
+          "fit_id": "fold3-gold_upos_feats-cfg05-seed42",
+          "condition": "gold_upos_feats",
+          "invalid_tree_count": 0,
+          "root_label_mismatch_tokens": 1
+        },
+        {
+          "fit_id": "fold1-gold_upos-cfg01-seed42",
+          "condition": "gold_upos",
+          "invalid_tree_count": 0,
+          "root_label_mismatch_tokens": 1
+        },
+        {
+          "fit_id": "fold3-gold_upos-cfg01-seed42",
+          "condition": "gold_upos",
+          "invalid_tree_count": 0,
+          "root_label_mismatch_tokens": 1
+        }
+      ]
+    },
+    "udpipe1_cv_v2": {
+      "manifest": "results\\tier23\\udpipe1\\cv_v2\\manifest.json",
+      "manifest_sha256": "a3d559ffad888f27fa5fb1e2ed694a6db360d5ae33af18c66ffbef9b2e824d24",
+      "completed_fits": 240,
+      "invalid_tree_fits": 0,
+      "fits_with_mismatch": 0,
+      "root_label_mismatch_tokens_total": 0,
+      "mismatch_tokens_by_condition": {
+        "form_only": 0,
+        "gold_upos": 0,
+        "gold_upos_feats": 0,
+        "predicted_morphology": 0
+      },
+      "fits_with_mismatch_by_condition": {
+        "form_only": 0,
+        "gold_upos": 0,
+        "gold_upos_feats": 0,
+        "predicted_morphology": 0
+      },
+      "fits": []
+    }
+  }
+}
