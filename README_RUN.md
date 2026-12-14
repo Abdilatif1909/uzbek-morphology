@@ -121,10 +121,42 @@ treebanklar va V3 korpus litsenziya/attribution shartlari saqlanishi kerak.
 ## Stanza CVni qayta davom ettirish
 
 Kompyuter qayta yuklangach, loyiha ildizidagi mustaqil PowerShell oynasida
-quyidagi bitta buyruq CVni yangi loglar bilan davom ettiradi:
+avval uzilgan fitlarni noldan boshlashga belgilang, so'ng bitta buyruq CVni
+yangi loglar bilan davom ettiradi:
 
 ```powershell
-Start-Process -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','--full-cv' -RedirectStandardOutput ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
+.\venv\Scripts\python.exe -B .\scripts\stanza_prepare_restart.py
+Start-Process -NoNewWindow -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','--full-cv' -RedirectStandardOutput ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
+```
+
+`-NoNewWindow` majburiy: usiz runner alohida, bo'sh ko'rinadigan konsol
+oynasida ochiladi va u yopilsa CV to'xtaydi. Runner shu PowerShell oynasida
+ishlaydi; oynani yopmang. `stanza_prepare_restart.py` `run.lock` band bo'lsa
+(boshqa runner ishlayotgan bo'lsa) 3 kodi bilan chiqadi; u holda runnerni
+ishga tushirmang. Uzilgan fitlar checkpointdan emas, har doim noldan
+boshlanadi; qisman urinish papkalari o'chirilmaydi.
+
+Ikki runner bir vaqtda ishlay olmaydi: runner butun ish davomida `run.lock`
+ni eksklyuziv ushlaydi, ikkinchisi darhol "Boshqa Stanza runner ishlayapti"
+xatosi bilan to'xtaydi.
+
+### Watchdog
+
+`scripts\stanza_watchdog.ps1` `run.lock` bo'sh, runner jarayoni yo'q va
+tugallanmagan fitlar qolgan bo'lsa, yuqoridagi tartibni bajarib CVni
+"Ilmiy hisob — yopmang" sarlavhali ko'rinadigan oynada qayta ishga
+tushiradi. Har tekshiruv `results\_stanza_cv_search_v2\watchdog.log` ga
+yoziladi. Oxirgi qayta ishga tushirishdan beri completed soni oshmasa,
+qayta ishga tushirishlar ketma-ket hisoblanadi; 3 tadan ko'p kerak bo'lsa,
+watchdog to'xtaydi va logga `OGOHLANTIRISH` yozadi. Sababni tekshirgach,
+`.\scripts\stanza_watchdog.ps1 -Reset` bilan qayta yoqiladi.
+
+Task Scheduler vazifasi (tizimga kirishda va har 10 daqiqada, faqat
+foydalanuvchi tizimda bo'lganda):
+
+```powershell
+.\scripts\register_stanza_watchdog.ps1              # ro'yxatdan o'tkazish
+Unregister-ScheduledTask -TaskName 'StanzaCvWatchdog' -Confirm:$false  # o'chirish
 ```
 
 Holatni tekshirish: `.\scripts\stanza_status.ps1`. Lock faol bo'lmasa,
