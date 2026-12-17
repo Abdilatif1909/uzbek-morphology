@@ -241,3 +241,30 @@ def test_cv_budget_uses_five_seed_estimate_and_excludes_trial(
     assert budget["search_seeds"] == seeds
     assert budget["planned_fit_count"] == fits
     assert budget["trial_selection_use"] is False
+
+
+def test_selected_seed_plan_uses_committed_selection(tmp_path):
+    policy = json.loads(cv.POLICY_PATH.read_text(encoding="utf-8"))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}", encoding="utf-8")
+    grid = cv.configurations(policy)
+    rows = [{"condition": condition, "configuration_id": "cfg03", "configuration": grid[2],
+             "fit_wall_seconds_mean": 100.0} for condition in cv.CONDITIONS]
+    summary = cv.ROOT / "results" / "_pytest_selection_summary.json"
+    payload = {"policy_sha256": cv.POLICY_SHA256, "run_id": "tier23-stanza-cv-v2",
+               "inputs": {"cv_manifest_sha256": cv.sha256(manifest)}, "fit_count": 240,
+               "failed_fit_count": 0, "budget_branch": "above_threshold",
+               "selected_configurations": rows}
+    summary.write_text(json.dumps(payload), encoding="utf-8")
+    try:
+        plan = cv.selected_seed_plan(policy, summary, manifest)
+        assert plan["seeds"] == [44, 45, 46]
+        assert plan["planned_fit_count"] == 45
+        assert plan["selected_configurations"] == {c: 3 for c in cv.CONDITIONS}
+        jobs = cv.selected_seed_jobs(plan)
+        assert len(jobs) == 45 and jobs[0] == (44, "gold_upos_feats", 3, 1)
+        manifest.write_text('{"changed": true}', encoding="utf-8")
+        with pytest.raises(ValueError, match="CV manifestiga mos emas"):
+            cv.selected_seed_plan(policy, summary, manifest)
+    finally:
+        summary.unlink()

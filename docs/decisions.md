@@ -516,6 +516,38 @@ Hisobot ([JSON](../results/tier23/c29_root_label_mismatch.json),
 0 token. Bu qaror `tier23_policy.json` ni o'zgartirmaydi; test to'plamlari
 ochilmadi.
 
+### C30. Stanza CV tanlovi va yakuniy baho: siyosat talqini
+
+2026-12-17 da foydalanuvchi tasdiqladi. Bu yangi qaror emas, balki
+[muzlatilgan siyosatni](tier23_policy.json) Stanza CV v2 ga qo'llash
+talqini; siyosat fayli o'zgarmaydi.
+
+- `above_threshold` tarmog'ida `selection.objective` ("Mean of the five
+  per-seed pooled validation LAS values; within each seed, pool correct
+  tokens over five folds") qidiruv seedlari [42, 43] bo'yicha qo'llandi.
+  Har seedda token soni bir xil (5442), shuning uchun seedlar o'rtachasi
+  ikki seedni birga pool qilish bilan aynan teng.
+- `tie_break` dagi "less complex configuration" Stanza uchun kichikroq
+  `hidden_dim` deb talqin qilindi, so'ng parametr qiymatlari bo'yicha
+  leksikografik tartib. Tenglik bo'lmagani uchun amalda ishlatilmadi.
+- Uchala sharoitda cfg03 (`hidden_dim`=200, `dropout`=0.5,
+  `max_steps_before_stop`=1000) tanlandi
+  ([xulosa](../results/tier23/stanza/cv_v2/summary.md)).
+  `gold_upos_feats` da ikkinchi o'rindagi cfg04 dan farq 0.01 pp.
+- Tanlangan cfg'ning yakuniy CV bahosi siyosatdagi
+  `selected_configuration_seeds` [42, 43, 44, 45, 46] bo'yicha: seed 42 va
+  43 fitlari qayta ishlatiladi, 44–46 uchun 3 sharoit × 5 fold × 3 seed =
+  45 fit qo'shiladi. Ular alohida papka va run_id bilan, xuddi shu
+  policy/patch/model/trainer/inner_manifest identifikatori, ichki dev,
+  C29 validatori va runner bilan bajariladi; `selection_use=false`.
+- Ahamiyatlilik testlari 5 seed tugagach B usulida: gap darajasida
+  seedlar bo'yicha to'g'ri tokenlar yig'indisi (gap — juftlash birligi).
+  UDPipe deterministik bo'lgani uchun (C24, C25: bir xil sozlamada
+  bashoratlar aynan teng) uning yagona takrori seedlar soniga mos
+  ko'paytiriladi. RQ2 interaksiyasi (gold_upos → gold_upos_feats LAS
+  hissasi Stanza va UDPipe'da teng-mi) gap darajasida farqlar farqi
+  testi bilan baholanadi. Test to'plamlari ochilmaydi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.

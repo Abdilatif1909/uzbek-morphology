@@ -159,6 +159,20 @@ foydalanuvchi tizimda bo'lganda):
 Unregister-ScheduledTask -TaskName 'StanzaCvWatchdog' -Confirm:$false  # o'chirish
 ```
 
+### Tanlangan cfg uchun qo'shimcha seedlar (C30)
+
+Tanlov xulosasi (`results\tier23\stanza\cv_v2\summary.json`) tayyor
+bo'lgach, siyosatdagi `selected_configuration_seeds` bo'yicha 44–46
+seedlari (45 fit) alohida papkada bajariladi:
+`results\_stanza_cv_selected_seeds`, run_id
+`tier23-stanza-selected-seeds-v2`. Runner rejimi `--selected-seeds`;
+resume va watchdog yuqoridagidek, faqat papka va rejim boshqa:
+
+```powershell
+.\scripts\register_stanza_watchdog.ps1 -ResultsRoot .\results\_stanza_cv_selected_seeds -RunnerMode selected-seeds
+.\scripts\stanza_status.ps1 -ResultsRoot .\results\_stanza_cv_selected_seeds
+```
+
 Holatni tekshirish: `.\scripts\stanza_status.ps1`. Lock faol bo'lmasa,
 manifestdagi `running` fit `interrupted` deb ko'rsatiladi. Taxminiy tugash
 vaqti tugallangan fitlar o'rtachasiga, ular bo'lmasa alohida sinov vaqtiga

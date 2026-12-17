@@ -134,3 +134,11 @@ def test_watchdog_stops_when_cv_is_finished(tmp_path):
     watchdog(results)
     assert "TUGAGAN" in log_lines(results)[-1]
     assert not (results / "watchdog_state.json").exists()
+
+
+def test_watchdog_starts_new_run_without_manifest(tmp_path):
+    results = tmp_path / "new-run"
+    watchdog(results, "-RunnerMode", "selected-seeds")
+    lines = log_lines(results)
+    assert "BOSHLANMAGAN" in lines[-2]
+    assert "NOLAUNCH" in lines[-1] and "1/3" in lines[-1]

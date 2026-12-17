@@ -28,6 +28,9 @@ from v4_data import V4DataLoader
 OUTPUT = ROOT / "results" / "_stanza_cv_trial_v2"
 TRIAL_OUTPUT = OUTPUT
 CV_OUTPUT = ROOT / "results" / "_stanza_cv_search_v2"
+SELECTED_OUTPUT = ROOT / "results" / "_stanza_cv_selected_seeds"
+SELECTION_SUMMARY = ROOT / "results" / "tier23" / "stanza" / "cv_v2" / "summary.json"
+SELECTED_RUN_ID = "tier23-stanza-selected-seeds-v2"
 STANZA_PYTHON = ROOT / "venv-stanza" / "Scripts" / "python.exe"
 INFO_SCRIPT = ROOT / "scripts" / "stanza_checkpoint_info.py"
 CONDITIONS = ("form_only", "gold_upos", "gold_upos_feats")
@@ -289,21 +292,29 @@ def main():
 
     parser = argparse.ArgumentParser(description="Bitta Stanza CV fitini bajarish.")
     parser.add_argument("--full-cv", action="store_true")
+    parser.add_argument("--selected-seeds", action="store_true",
+                        help="C30: tanlangan cfg uchun qo'shimcha seedlar (44-46).")
     parser.add_argument("--fold", type=int, choices=range(1, 6))
     parser.add_argument("--condition", choices=CONDITIONS)
     parser.add_argument("--config", type=int, choices=range(1, 9))
     parser.add_argument("--seed", type=int, choices=(42, 43, 44, 45, 46))
     args = parser.parse_args()
     selectors = (args.fold, args.condition, args.config, args.seed)
-    if args.full_cv and any(value is not None for value in selectors):
-        parser.error("--full-cv bilan alohida fit parametrlari berilmaydi.")
-    if not args.full_cv and any(value is None for value in selectors):
+    batch = args.full_cv or args.selected_seeds
+    if args.full_cv and args.selected_seeds:
+        parser.error("--full-cv va --selected-seeds birga berilmaydi.")
+    if batch and any(value is not None for value in selectors):
+        parser.error("--full-cv/--selected-seeds bilan alohida fit parametrlari berilmaydi.")
+    if not batch and any(value is None for value in selectors):
         parser.error("Bitta fit uchun --fold, --condition, --config, --seed kerak.")
     policy, loader, inner = check_inputs()
     fixed = policy["tools"]["stanza"]["fixed_settings"]
     if args.full_cv:
         OUTPUT = CV_OUTPUT
         IDENTITY = {**IDENTITY, "run_id": "tier23-stanza-cv-v2", "selection_use": True}
+    if args.selected_seeds:
+        OUTPUT = SELECTED_OUTPUT
+        IDENTITY = {**IDENTITY, "run_id": SELECTED_RUN_ID, "selection_use": False}
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with run_lock(), prevent_sleep(True):
         if args.full_cv:
@@ -328,10 +339,74 @@ def main():
             if failed:
                 raise RuntimeError(f"CV tugadi, ammo {len(failed)} fit failed: {', '.join(failed)}")
             print("CV fitlari tugadi; konfiguratsiya tanlovi alohida bajariladi.", flush=True)
+        elif args.selected_seeds:
+            plan = selected_seed_plan(policy)
+            path = OUTPUT / "budget.json"
+            if path.exists():
+                if json.loads(path.read_text(encoding="utf-8")) != plan:
+                    raise ValueError("Mavjud qo'shimcha seed rejasi mos emas.")
+            else:
+                write_json_exclusive(path, plan)
+            print(f"SELECTED_SEEDS_START utc={datetime.datetime.now(datetime.timezone.utc).isoformat()} "
+                  f"pid={os.getpid()} fits={plan['planned_fit_count']}", flush=True)
+            for seed, condition, config_index, fold in selected_seed_jobs(plan):
+                job = argparse.Namespace(fold=fold, condition=condition, seed=seed)
+                config = {**configurations(policy)[config_index - 1], "index": config_index}
+                fit_id = f"fold{fold}-{condition}-cfg{config_index:02d}-seed{seed}"
+                run_cv_fit(job, loader, inner, config, fixed, fit_id)
+            manifest = json.loads((OUTPUT / "manifest.json").read_text(encoding="utf-8"))
+            failed = [key for key, entry in manifest["fits"].items() if entry["status"] == "failed"]
+            if failed:
+                raise RuntimeError(f"Qo'shimcha seedlar tugadi, ammo {len(failed)} fit failed: {', '.join(failed)}")
+            print("Qo'shimcha seed fitlari tugadi; yakuniy baho alohida hisoblanadi.", flush=True)
         else:
             config = {**configurations(policy)[args.config - 1], "index": args.config}
             fit_id = f"fold{args.fold}-{args.condition}-cfg{args.config:02d}-seed{args.seed}"
             run_fit(args, loader, inner, config, fixed, fit_id)
+
+
+def selected_seed_plan(policy, summary_path=None, cv_manifest_path=None):
+    """C30: tanlangan cfg va siyosatdagi qo'shimcha seedlar rejasi."""
+    summary_path = summary_path or SELECTION_SUMMARY
+    cv_manifest_path = cv_manifest_path or CV_OUTPUT / "manifest.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if summary["policy_sha256"] != POLICY_SHA256 or summary["run_id"] != "tier23-stanza-cv-v2":
+        raise ValueError("Tanlov xulosasi siyosat yoki run_id bilan mos emas.")
+    if summary["inputs"]["cv_manifest_sha256"] != sha256(cv_manifest_path):
+        raise ValueError("Tanlov xulosasi joriy CV manifestiga mos emas.")
+    if summary["fit_count"] != 240 or summary["failed_fit_count"] != 0:
+        raise ValueError("Tanlov to'liq CV asosida qilinmagan.")
+    branch = policy["search_budget"][summary["budget_branch"]]
+    seeds = [seed for seed in branch["selected_configuration_seeds"]
+             if seed not in branch["search_seeds"]]
+    selected = {row["condition"]: int(row["configuration_id"].removeprefix("cfg"))
+                for row in summary["selected_configurations"]}
+    if set(selected) != set(CONDITIONS) or not seeds:
+        raise ValueError("Tanlangan sharoitlar yoki qo'shimcha seedlar mos emas.")
+    for condition, index in selected.items():
+        expected = {**configurations(policy)[index - 1]}
+        row = next(r for r in summary["selected_configurations"] if r["condition"] == condition)
+        if row["configuration"] != expected:
+            raise ValueError(f"Tanlangan cfg parametrlari grid bilan mos emas: {condition}")
+    walls = [row["fit_wall_seconds_mean"] for row in summary["selected_configurations"]]
+    return {
+        "policy_sha256": POLICY_SHA256,
+        "decision": "C30",
+        "selection_summary": str(summary_path.relative_to(ROOT)),
+        "selection_summary_sha256": sha256(summary_path),
+        "source_cv_manifest_sha256": summary["inputs"]["cv_manifest_sha256"],
+        "selected_configurations": selected,
+        "seeds": seeds,
+        "folds": policy["data"]["folds"],
+        "fit_wall_seconds": sum(walls) / len(walls),
+        "planned_fit_count": len(seeds) * len(selected) * policy["data"]["folds"],
+    }
+
+
+def selected_seed_jobs(plan):
+    return [(seed, condition, plan["selected_configurations"][condition], fold)
+            for seed in plan["seeds"] for condition in CV_CONDITIONS
+            for fold in range(1, plan["folds"] + 1)]
 
 
 def cv_jobs(policy, budget):

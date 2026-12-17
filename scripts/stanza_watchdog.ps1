@@ -13,14 +13,19 @@ Qoidalar:
 #>
 param(
     [string]$ResultsRoot = (Join-Path $PSScriptRoot '..\results\_stanza_cv_search_v2'),
+    [ValidateSet('full-cv', 'selected-seeds')][string]$RunnerMode = 'full-cv',
     [int]$MaxConsecutiveRestarts = 3,
-    [string]$RunnerPattern = '*stanza_cv_runner.py*--full-cv*',
+    # Har qanday Stanza runner: GPU'da ikki runner bir vaqtda ishlamasin.
+    [string]$RunnerPattern = '*stanza_cv_runner.py*',
     [switch]$NoLaunch,
     [switch]$Reset
 )
 
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (-not (Test-Path -LiteralPath $ResultsRoot)) {
+    New-Item -ItemType Directory -Path $ResultsRoot | Out-Null
+}
 $ResultsRoot = (Resolve-Path $ResultsRoot).Path
 $logPath = Join-Path $ResultsRoot 'watchdog.log'
 $statePath = Join-Path $ResultsRoot 'watchdog_state.json'
@@ -77,11 +82,16 @@ if ($code -eq 3) {
     Write-WatchdogLog 'OK: tayyorlash paytida lock band bo''ldi; runner ishlayapti.'
     exit 0
 }
-if ($code -ne 0) {
+if ($code -eq 4) {
+    # Run hali boshlanmagan: manifest va budget.json runner birinchi ishga tushganda yoziladi.
+    Write-WatchdogLog 'BOSHLANMAGAN: manifest/budget.json yo''q; birinchi ishga tushirish.'
+    $summary = [pscustomobject]@{ completed = 0; final_failed = 0; remaining = 1; marked = @() }
+} elseif ($code -ne 0) {
     Write-WatchdogLog "XATO: stanza_prepare_restart.py chiqish kodi $code; $output"
     exit 1
+} else {
+    $summary = ($output | Select-Object -Last 1) | ConvertFrom-Json
 }
-$summary = ($output | Select-Object -Last 1) | ConvertFrom-Json
 if ($summary.marked.Count -gt 0) {
     Write-WatchdogLog ('Noldan boshlanadigan fitlar: {0}' -f ($summary.marked -join ', '))
 }
@@ -113,10 +123,10 @@ if ($NoLaunch) {
 $inner = @'
 $Host.UI.RawUI.WindowTitle = 'Ilmiy hisob — yopmang'
 Set-Location -LiteralPath '__REPO__'
-Write-Host "Stanza CV runner (watchdog, README_RUN.md usuli). Bu oynani YOPMANG. Holat: .\scripts\stanza_status.ps1"
-Start-Process -NoNewWindow -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','--full-cv' -RedirectStandardOutput ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('.\results\_stanza_cv_search_v2\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
+Write-Host "Stanza CV runner __MODE__ (watchdog, README_RUN.md usuli). Bu oynani YOPMANG. Holat: .\scripts\stanza_status.ps1 -ResultsRoot '__RESULTS__'"
+Start-Process -NoNewWindow -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','__MODE__' -RedirectStandardOutput ('__RESULTS__\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('__RESULTS__\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
 '@
-$inner = $inner.Replace('__REPO__', $repo.Replace("'", "''"))
+$inner = $inner.Replace('__REPO__', $repo.Replace("'", "''")).Replace('__MODE__', "--$RunnerMode").Replace('__RESULTS__', $ResultsRoot.Replace("'", "''"))
 $encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($inner))
 # WMI orqali: oyna Task Scheduler vazifasi jarayon daraxtidan tashqarida qoladi.
 $created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
