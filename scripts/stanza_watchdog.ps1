@@ -1,6 +1,6 @@
 ﻿<#
-Stanza CV watchdog: runner to'xtagan bo'lsa, CV'ni README_RUN.md usulida qayta
-ishga tushiradi. Task Scheduler har 10 daqiqada va tizimga kirishda chaqiradi.
+Stanza CV watchdog: runner to'xtagan bo'lsa, CV'ni README_RUN.md usulida (oynasiz
+alohida runner + faqat log oynasi) qayta ishga tushiradi. Task Scheduler har 10 daqiqada va tizimga kirishda chaqiradi.
 
 Qoidalar:
 - run.lock band bo'lsa yoki runner jarayoni bo'lsa, hech narsa qilinmaydi.
@@ -119,23 +119,13 @@ if ($NoLaunch) {
     exit 0
 }
 
-# README_RUN.md usuli: alohida ko'rinadigan oyna, -NoNewWindow bilan runner.
-$inner = @'
-$Host.UI.RawUI.WindowTitle = 'Ilmiy hisob — yopmang'
-Set-Location -LiteralPath '__REPO__'
-Write-Host "Stanza CV runner __MODE__ (watchdog, README_RUN.md usuli). Bu oynani YOPMANG. Holat: .\scripts\stanza_status.ps1 -ResultsRoot '__RESULTS__'"
-Start-Process -NoNewWindow -FilePath (Resolve-Path .\venv\Scripts\python.exe) -WorkingDirectory (Get-Location).Path -ArgumentList '-B','-u','.\scripts\stanza_cv_runner.py','__MODE__' -RedirectStandardOutput ('__RESULTS__\restart-{0}-{1}.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff')) -RedirectStandardError ('__RESULTS__\restart-{0}-{1}.err.log' -f $PID,[DateTime]::Now.ToString('yyyyMMdd-HHmmssfff'))
-'@
-$inner = $inner.Replace('__REPO__', $repo.Replace("'", "''")).Replace('__MODE__', "--$RunnerMode").Replace('__RESULTS__', $ResultsRoot.Replace("'", "''"))
-$encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($inner))
-# WMI orqali: oyna Task Scheduler vazifasi jarayon daraxtidan tashqarida qoladi.
-$created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
-    CommandLine = "powershell.exe -NoProfile -NoExit -ExecutionPolicy Bypass -EncodedCommand $encoded"
-    CurrentDirectory = $repo
-}
-if ($created.ReturnValue -ne 0) {
-    Write-WatchdogLog "XATO: oyna ochilmadi, Win32_Process.Create kodi $($created.ReturnValue)."
+# README_RUN.md usuli: runner oynasiz alohida jarayon (Win32_Process), log oynasi alohida.
+$launcher = Join-Path $repo 'scripts\stanza_launch_detached.ps1'
+try {
+    $launched = (& $launcher -ResultsRoot $ResultsRoot -RunnerMode $RunnerMode | Select-Object -Last 1) | ConvertFrom-Json
+} catch {
+    Write-WatchdogLog "XATO: runner ishga tushmadi: $($_.Exception.Message)"
     exit 1
 }
 Save-State $state
-Write-WatchdogLog ('QAYTA ISHGA TUSHIRILDI: oyna PID {0}; ketma-ket {1}/{2}; completed={3}; qolgan={4}.' -f $created.ProcessId, $state.consecutive_restarts, $MaxConsecutiveRestarts, $summary.completed, $summary.remaining)
+Write-WatchdogLog ('QAYTA ISHGA TUSHIRILDI: runner PID {0} (cmd {1}), log oynasi PID {2}; ketma-ket {3}/{4}; completed={5}; qolgan={6}; log={7}.' -f $launched.runner_pid, $launched.cmd_pid, $launched.log_window_pid, $state.consecutive_restarts, $MaxConsecutiveRestarts, $summary.completed, $summary.remaining, $launched.log)
