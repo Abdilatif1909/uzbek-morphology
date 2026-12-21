@@ -1,2 +1,11 @@
 patches/stanza-1753.diff -text
 results/** -text
+# Hashi repoda qayd etilgan, CRLF ishchi nusxa bo'yicha hisoblangan fayllar:
+# autocrlf=false yoki Linux klonida ham SHA-256 o'zgarmasligi uchun.
+docs/tier1_policy.json eol=crlf
+docs/tier23_policy.json eol=crlf
+data/raw/UD_Uzbek-UzUDT.placeholder.txt eol=crlf
+src/evaluation.py eol=crlf
+src/tier1_baselines.py eol=crlf
+src/tier1_cv_followup.py eol=crlf
+src/v4_data.py eol=crlf
