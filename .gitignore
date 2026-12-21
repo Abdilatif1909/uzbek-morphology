@@ -44,3 +44,4 @@ results/_supar_*/
 !/results/tier23/udpipe1/cv_v2/significance.json
 !/results/tier23/udpipe1/cv_v2/significance.md
 *.log
+results/_final_c33/

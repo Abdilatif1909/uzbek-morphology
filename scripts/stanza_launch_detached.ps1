@@ -9,7 +9,7 @@ Ishga tushirishdan oldin stanza_prepare_restart.py chaqirilgan bo'lishi kerak
 #>
 param(
     [string]$ResultsRoot = (Join-Path $PSScriptRoot '..\results\_stanza_cv_search_v2'),
-    [ValidateSet('full-cv', 'selected-seeds')][string]$RunnerMode = 'full-cv',
+    [ValidateSet('full-cv', 'selected-seeds', 'final-c33')][string]$RunnerMode = 'full-cv',
     [switch]$NoLogWindow
 )
 
@@ -27,7 +27,10 @@ New-Item -ItemType File -Path $log, $err | Out-Null
 
 # conhost --headless: oynasiz konsol; runner va uning bolalari shu konsolni meros qiladi.
 $conhost = Join-Path $env:SystemRoot 'System32\conhost.exe'
-$runnerCommand = '"{0}" --headless cmd.exe /d /s /c ""{1}" -B -u scripts\stanza_cv_runner.py --{2} 1>>"{3}" 2>>"{4}""' -f $conhost, $python, $RunnerMode, $log, $err
+# final-c33: C33 yakuniy o'qitish skripti (argumentsiz); qolganlari CV runner rejimlari.
+if ($RunnerMode -eq 'final-c33') { $script = 'scripts\final_train_c33.py'; $scriptArgs = '' }
+else { $script = 'scripts\stanza_cv_runner.py'; $scriptArgs = "--$RunnerMode" }
+$runnerCommand = '"{0}" --headless cmd.exe /d /s /c ""{1}" -B -u {2} {3} 1>>"{4}" 2>>"{5}""' -f $conhost, $python, $script, $scriptArgs, $log, $err
 $created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
     CommandLine = $runnerCommand; CurrentDirectory = $repo
 }
@@ -49,7 +52,7 @@ for ($i = 0; $i -lt 50 -and -not $runnerPid; $i++) {
         }
     } while ($added)
     $child = $all | Where-Object { $tree.ContainsKey([int]$_.ProcessId) -and $_.Name -eq 'python.exe' -and
-        $_.CommandLine -like '*stanza_cv_runner.py*' } | Select-Object -First 1
+        $_.CommandLine -like "*$(Split-Path $script -Leaf)*" } | Select-Object -First 1
     if ($child) { $runnerPid = [int]$child.ProcessId }
 }
 
