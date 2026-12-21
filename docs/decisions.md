@@ -741,6 +741,24 @@ bir marta bajariladi. Siyosat fayli o'zgarmaydi.
    sensitivity va UT registr tekshiruvi Holm'dan tashqarida. UT asosiy
    natijasi `lower()` kirish bilan, asl registr — robustlik tekshiruvi.
 
+### C34. Test ochilgandan keyingi tadqiqiy (post-hoc) tahlil
+
+2026-12-21 da foydalanuvchi qaror qildi. C33 2-bosqichi (commit `dfd8ec5`)
+bajarilib, test natijalari ochilgandan keyingi tahlil tadqiqiy (exploratory)
+hisoblanadi:
+
+- Yangi o'qitish, tuning va model tanlash yo'q; faqat C33 da saqlangan
+  bashoratlar (`results/tier23/final_test/predictions/`, gitignored) va gold
+  fayllar ishlatiladi.
+- Natijalar maqolada post-hoc deb belgilanadi; ular C33 natijalari yoki
+  Holm oilalarini o'zgartirmaydi.
+- Birinchi tahlil: UT'da UDPipe gold_upos_feats LAS pasayishi — (UPOS, FEATS)
+  imzosi va FEATS kalit=qiymat juftliklari UzUDT train'da uchragan/uchramagan
+  tokenlar bo'yicha (UT va UzUDT test), Stanza bilan birga; bootstrap CI,
+  p yo'q. Shuningdek UDPipe 1 va Stanza'da FEATS kodlanishi va UDPipe'da
+  registr ta'siri manba kodidan tekshiriladi. Natijalar:
+  `results/tier23/posthoc_c34/`.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
