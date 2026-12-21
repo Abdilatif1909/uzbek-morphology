@@ -579,6 +579,42 @@ o'zgarmaydi.
 - Gap va sent_id tartibi ikki parserda aynan bir xil bo'lishi tekshiriladi.
   Test to'plamlari ochilmaydi.
 
+### C32. Tier 2/3 CV DEPREL tahlili: qamrov
+
+2026-12-21 da foydalanuvchi tasdiqladi. Faqat tavsifiy tahlil; siyosat
+fayli o'zgarmaydi, test to'plamlari ochilmaydi.
+
+- Ma'lumot: V4 besh fold validation (CV), gold DEPREL asosiy yorlig'i
+  (subtype'siz, CoNLL 2018 LAS ta'rifidagidek), PUNCT kiritilgan. Har yorliq
+  uchun LAS va UAS (shu yorliqli gold tokenlar ustida).
+- O'tishlar:
+  - Stanza cfg03: form_only → gold_upos va gold_upos → gold_upos_feats;
+    har gapda seed 42–46 yig'indisi (C31 dagidek);
+  - UDPipe 1 cv_v2: gold_upos (cfg07) → gold_upos_feats (cfg08), ×5;
+  - Tier 1 `stat` (run `tier1-v4-b6490ec03be4-seed42-fix1`):
+    gold_upos → gold_upos_feats, saqlangan fold breakdown'laridan faqat
+    tavsifiy taqqoslash uchun (CI yo'q).
+- Statistika: har yorliq uchun farq va gap darajasida paired percentile
+  bootstrap 95% CI (`paired_bootstrap_ci`, 10 000 takror, seed 42); qayta
+  tanlash shu yorliqli kamida bitta gold tokeni bor gaplar ustida.
+  Taqqoslashlar soni ko'p bo'lgani uchun p qiymat va Holm hisoblanmaydi;
+  hisobotda shunday deb yoziladi.
+- Gold'da 30 tokendan kam yorliqlar asosiy jadvalga kirmaydi; ular token
+  soni bilan alohida "kam namunali" ro'yxatda beriladi.
+- Yorliq chalkashligi: bashorat asosiy yorlig'i gold'dan farq qiladigan
+  tokenlar (head hisobga olinmaydi), (gold → bashorat) juftliklari soni
+  gold_upos va gold_upos_feats da; FEATS qo'shilganda |o'zgarish| bo'yicha
+  top-10, Stanza va UDPipe uchun alohida (Stanza 5 seed yig'indisi,
+  UDPipe ×5).
+- Tier 1 post-hoc noaniqligi: avvalgi top-10 jadval (commit `98cd11c`,
+  `tier1_extended_analysis_…-fix1.json`, SHA-256 `e533446a…`)
+  `gold_upos_feats − form_only` umumiy farqi edi. Har yorliq uchun u
+  UPOS hissasi (gold_upos − form_only) va FEATS hissasiga
+  (gold_upos_feats − gold_upos) ajratib ko'rsatiladi.
+- Tekshiruv: tokenlardan qayta hisoblangan yorliq sanoqlari har fitning
+  rasmiy evaluator `deprel_base` breakdown'iga teng bo'lishi shart.
+- Natija: `results/tier23/deprel_c32/`.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
