@@ -1,0 +1,1653 @@
+{
+  "run_id": "tier23-posthoc-c34-feats-coverage",
+  "decision": "C34",
+  "post_hoc": true,
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "inputs": {
+    "final_test_json_sha256": "d9fbb97adb3db5443283635f53ff3c01c858a3cdd727ce92d414517294ee63fe",
+    "final_test_commit": "dfd8ec5",
+    "train": {
+      "name": "final_train.conllu",
+      "sha256": "4cd2a55203669d289b9ca428104aa09e7fff5398e506664f4fae611c325db737",
+      "sentences": 435
+    },
+    "full_train": {
+      "name": "uzudt_train.conllu",
+      "sha256": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878"
+    },
+    "gold": {
+      "ut_500": {
+        "name": "ut_test.conllu",
+        "sha256": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0"
+      },
+      "uzudt_197": {
+        "name": "uzudt_test.conllu",
+        "sha256": "2bd7d5f200d3ba38bbe258c156093f002e16c59031e1e292c80be26c6bd96a76"
+      }
+    }
+  },
+  "inventory": {
+    "signatures": 243,
+    "pairs": 54,
+    "keys": 17,
+    "feats_strings": 204
+  },
+  "method": {
+    "resamples": 10000,
+    "rng": "numpy.random.default_rng(42)",
+    "unit": "sentences containing at least one group token",
+    "stanza": "sum over seeds 42-46",
+    "udpipe": "gold_upos cfg07, gold_upos_feats cfg08",
+    "las": "head and base deprel correct"
+  },
+  "overall_check": [
+    {
+      "dataset": "ut_500",
+      "system": "stanza gold_upos",
+      "recomputed": 0.4369983136593592,
+      "final_test_json": 0.4369983136593592
+    },
+    {
+      "dataset": "ut_500",
+      "system": "stanza gold_upos_feats",
+      "recomputed": 0.44748735244519394,
+      "final_test_json": 0.44748735244519394
+    },
+    {
+      "dataset": "ut_500",
+      "system": "udpipe gold_upos",
+      "recomputed": 0.38650927487352443,
+      "final_test_json": 0.38650927487352443
+    },
+    {
+      "dataset": "ut_500",
+      "system": "udpipe gold_upos_feats",
+      "recomputed": 0.3504215851602024,
+      "final_test_json": 0.3504215851602024
+    },
+    {
+      "dataset": "uzudt_197",
+      "system": "stanza gold_upos",
+      "recomputed": 0.5285984848484848,
+      "final_test_json": 0.5285984848484848
+    },
+    {
+      "dataset": "uzudt_197",
+      "system": "stanza gold_upos_feats",
+      "recomputed": 0.5511363636363636,
+      "final_test_json": 0.5511363636363636
+    },
+    {
+      "dataset": "uzudt_197",
+      "system": "udpipe gold_upos",
+      "recomputed": 0.46922348484848486,
+      "final_test_json": 0.46922348484848486
+    },
+    {
+      "dataset": "uzudt_197",
+      "system": "udpipe gold_upos_feats",
+      "recomputed": 0.5,
+      "final_test_json": 0.5
+    }
+  ],
+  "rows": [
+    {
+      "dataset": "ut_500",
+      "kind": "signature",
+      "group": "seen",
+      "tokens": 4697,
+      "sentences": 500,
+      "stanza_gold_upos_las": 0.4250372578241431,
+      "stanza_gold_upos_ci95": [
+        0.4078333354768064,
+        0.4424065122865448
+      ],
+      "stanza_gold_upos_feats_las": 0.42729401745795187,
+      "stanza_gold_upos_feats_ci95": [
+        0.41040280999783446,
+        0.444091420952968
+      ],
+      "stanza_feats_minus_upos": 0.002256759633808814,
+      "stanza_feats_minus_upos_ci95": [
+        -0.005073082698082697,
+        0.009588116975893478
+      ],
+      "udpipe_gold_upos_las": 0.40153289333617204,
+      "udpipe_gold_upos_ci95": [
+        0.3837208686048977,
+        0.4198459359901269
+      ],
+      "udpipe_gold_upos_feats_las": 0.36682989142005534,
+      "udpipe_gold_upos_feats_ci95": [
+        0.35025467586422593,
+        0.3834975283523162
+      ],
+      "udpipe_feats_minus_upos": -0.03470300191611667,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.0476806604023176,
+        -0.021502745514960297
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "signature",
+      "group": "unseen",
+      "tokens": 1233,
+      "sentences": 467,
+      "stanza_gold_upos_las": 0.48256285482562855,
+      "stanza_gold_upos_ci95": [
+        0.4545882650001578,
+        0.5108271510136043
+      ],
+      "stanza_gold_upos_feats_las": 0.5244120032441201,
+      "stanza_gold_upos_feats_ci95": [
+        0.4969217057114157,
+        0.5528168259848509
+      ],
+      "stanza_feats_minus_upos": 0.04184914841849149,
+      "stanza_feats_minus_upos_ci95": [
+        0.026780877527021685,
+        0.057119218693071
+      ],
+      "udpipe_gold_upos_las": 0.32927818329278186,
+      "udpipe_gold_upos_ci95": [
+        0.3015595095334749,
+        0.35765279970899233
+      ],
+      "udpipe_gold_upos_feats_las": 0.28791565287915655,
+      "udpipe_gold_upos_feats_ci95": [
+        0.2627324171382377,
+        0.31406401073529855
+      ],
+      "udpipe_feats_minus_upos": -0.0413625304136253,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.06699328498368583,
+        -0.015611826697892286
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Abbr",
+        "unseen_key"
+      ],
+      "tokens": 20,
+      "sentences": 18,
+      "stanza_gold_upos_las": 0.17,
+      "stanza_gold_upos_ci95": [
+        0.06923076923076923,
+        0.29
+      ],
+      "stanza_gold_upos_feats_las": 0.22,
+      "stanza_gold_upos_feats_ci95": [
+        0.09,
+        0.3778333333333325
+      ],
+      "stanza_feats_minus_upos": 0.05,
+      "stanza_feats_minus_upos_ci95": [
+        -0.05555555555555555,
+        0.16363636363636364
+      ],
+      "udpipe_gold_upos_las": 0.15,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "udpipe_gold_upos_feats_las": 0.0,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_feats_minus_upos": -0.15,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.3333333333333333,
+        0.0
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Aspect",
+        "seen"
+      ],
+      "tokens": 42,
+      "sentences": 40,
+      "stanza_gold_upos_las": 0.7761904761904762,
+      "stanza_gold_upos_ci95": [
+        0.6260869565217392,
+        0.925
+      ],
+      "stanza_gold_upos_feats_las": 0.780952380952381,
+      "stanza_gold_upos_feats_ci95": [
+        0.6304347826086957,
+        0.925
+      ],
+      "stanza_feats_minus_upos": 0.004761904761904762,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.015
+      ],
+      "udpipe_gold_upos_las": 0.7380952380952381,
+      "udpipe_gold_upos_ci95": [
+        0.5869565217391305,
+        0.9
+      ],
+      "udpipe_gold_upos_feats_las": 0.7380952380952381,
+      "udpipe_gold_upos_feats_ci95": [
+        0.5869565217391305,
+        0.9
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.07142857142857142,
+        0.07142857142857142
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Case",
+        "seen"
+      ],
+      "tokens": 2634,
+      "sentences": 500,
+      "stanza_gold_upos_las": 0.33363705391040244,
+      "stanza_gold_upos_ci95": [
+        0.3152528121723118,
+        0.3525820287553594
+      ],
+      "stanza_gold_upos_feats_las": 0.35201214882308274,
+      "stanza_gold_upos_feats_ci95": [
+        0.33410869905379653,
+        0.37001534339582975
+      ],
+      "stanza_feats_minus_upos": 0.018375094912680336,
+      "stanza_feats_minus_upos_ci95": [
+        0.00697109168695301,
+        0.02984081759293434
+      ],
+      "udpipe_gold_upos_las": 0.2331055429005315,
+      "udpipe_gold_upos_ci95": [
+        0.2151752872886801,
+        0.2515339790199197
+      ],
+      "udpipe_gold_upos_feats_las": 0.18792710706150342,
+      "udpipe_gold_upos_feats_ci95": [
+        0.17222409332835115,
+        0.2047033185348994
+      ],
+      "udpipe_feats_minus_upos": -0.04517843583902809,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.063622184787334,
+        -0.026717413655448913
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Degree",
+        "unseen_key"
+      ],
+      "tokens": 5,
+      "sentences": 5,
+      "stanza_gold_upos_las": 0.28,
+      "stanza_gold_upos_ci95": [
+        0.0,
+        0.68
+      ],
+      "stanza_gold_upos_feats_las": 0.6,
+      "stanza_gold_upos_feats_ci95": [
+        0.24,
+        0.88
+      ],
+      "stanza_feats_minus_upos": 0.32,
+      "stanza_feats_minus_upos_ci95": [
+        0.08,
+        0.56
+      ],
+      "udpipe_gold_upos_las": 0.6,
+      "udpipe_gold_upos_ci95": [
+        0.2,
+        1.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.6,
+      "udpipe_gold_upos_feats_ci95": [
+        0.2,
+        1.0
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "ExtPos",
+        "unseen_value"
+      ],
+      "tokens": 1,
+      "sentences": 1,
+      "stanza_gold_upos_las": 0.0,
+      "stanza_gold_upos_ci95": [
+        0.0,
+        0.0
+      ],
+      "stanza_gold_upos_feats_las": 0.0,
+      "stanza_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "stanza_feats_minus_upos": 0.0,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_gold_upos_las": 0.0,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.0,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Foreign",
+        "unseen_key"
+      ],
+      "tokens": 12,
+      "sentences": 7,
+      "stanza_gold_upos_las": 0.08333333333333333,
+      "stanza_gold_upos_ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "stanza_gold_upos_feats_las": 0.18333333333333332,
+      "stanza_gold_upos_feats_ci95": [
+        0.0375,
+        0.4444444444444444
+      ],
+      "stanza_feats_minus_upos": 0.1,
+      "stanza_feats_minus_upos_ci95": [
+        -0.03636363636363636,
+        0.2909090909090909
+      ],
+      "udpipe_gold_upos_las": 0.08333333333333333,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "udpipe_gold_upos_feats_las": 0.08333333333333333,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.3333333333333333
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Mood",
+        "seen"
+      ],
+      "tokens": 475,
+      "sentences": 419,
+      "stanza_gold_upos_las": 0.6707368421052632,
+      "stanza_gold_upos_ci95": [
+        0.6224021834005895,
+        0.7188959660297239
+      ],
+      "stanza_gold_upos_feats_las": 0.6631578947368421,
+      "stanza_gold_upos_feats_ci95": [
+        0.614693129390249,
+        0.7127435549836864
+      ],
+      "stanza_feats_minus_upos": -0.007578947368421052,
+      "stanza_feats_minus_upos_ci95": [
+        -0.02044110716320166,
+        0.0042643923240938165
+      ],
+      "udpipe_gold_upos_las": 0.6442105263157895,
+      "udpipe_gold_upos_ci95": [
+        0.5950413223140496,
+        0.6921397379912664
+      ],
+      "udpipe_gold_upos_feats_las": 0.6673684210526316,
+      "udpipe_gold_upos_feats_ci95": [
+        0.6179523736782252,
+        0.7173459175123359
+      ],
+      "udpipe_feats_minus_upos": 0.023157894736842106,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.002066115702479339,
+        0.04791700708061002
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "NumType",
+        "seen"
+      ],
+      "tokens": 204,
+      "sentences": 136,
+      "stanza_gold_upos_las": 0.3656862745098039,
+      "stanza_gold_upos_ci95": [
+        0.301506795059039,
+        0.4336737379162191
+      ],
+      "stanza_gold_upos_feats_las": 0.42254901960784313,
+      "stanza_gold_upos_feats_ci95": [
+        0.3502486348744085,
+        0.4980815217391304
+      ],
+      "stanza_feats_minus_upos": 0.056862745098039215,
+      "stanza_feats_minus_upos_ci95": [
+        0.016,
+        0.09952164448173428
+      ],
+      "udpipe_gold_upos_las": 0.37745098039215685,
+      "udpipe_gold_upos_ci95": [
+        0.30356920753375977,
+        0.45410628019323673
+      ],
+      "udpipe_gold_upos_feats_las": 0.3382352941176471,
+      "udpipe_gold_upos_feats_ci95": [
+        0.2639593908629442,
+        0.4178421273912129
+      ],
+      "udpipe_feats_minus_upos": -0.0392156862745098,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.08808671136848521,
+        0.00510204081632653
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "NumType",
+        "unseen_value"
+      ],
+      "tokens": 7,
+      "sentences": 6,
+      "stanza_gold_upos_las": 0.2857142857142857,
+      "stanza_gold_upos_ci95": [
+        0.05,
+        0.6
+      ],
+      "stanza_gold_upos_feats_las": 0.4,
+      "stanza_gold_upos_feats_ci95": [
+        0.1,
+        0.8
+      ],
+      "stanza_feats_minus_upos": 0.11428571428571428,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.3142857142857143
+      ],
+      "udpipe_gold_upos_las": 0.42857142857142855,
+      "udpipe_gold_upos_ci95": [
+        0.1111111111111111,
+        0.8333333333333334
+      ],
+      "udpipe_gold_upos_feats_las": 0.0,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_feats_minus_upos": -0.42857142857142855,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.8333333333333334,
+        -0.1111111111111111
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Number",
+        "seen"
+      ],
+      "tokens": 2697,
+      "sentences": 500,
+      "stanza_gold_upos_las": 0.3474972191323693,
+      "stanza_gold_upos_ci95": [
+        0.3289421306166142,
+        0.36705278027055815
+      ],
+      "stanza_gold_upos_feats_las": 0.36507230255839823,
+      "stanza_gold_upos_feats_ci95": [
+        0.34722897475856473,
+        0.3834040275071248
+      ],
+      "stanza_feats_minus_upos": 0.017575083426028922,
+      "stanza_feats_minus_upos_ci95": [
+        0.006441579405705062,
+        0.028888128520465142
+      ],
+      "udpipe_gold_upos_las": 0.24879495736002966,
+      "udpipe_gold_upos_ci95": [
+        0.23051746230712736,
+        0.2679590789913901
+      ],
+      "udpipe_gold_upos_feats_las": 0.20244716351501668,
+      "udpipe_gold_upos_feats_ci95": [
+        0.18613270625106568,
+        0.21986094891302224
+      ],
+      "udpipe_feats_minus_upos": -0.046347793845012975,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.06429906542056074,
+        -0.02820503048780488
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Person",
+        "seen"
+      ],
+      "tokens": 551,
+      "sentences": 391,
+      "stanza_gold_upos_las": 0.5858439201451906,
+      "stanza_gold_upos_ci95": [
+        0.5422376737911134,
+        0.6304697431144067
+      ],
+      "stanza_gold_upos_feats_las": 0.5894736842105263,
+      "stanza_gold_upos_feats_ci95": [
+        0.5453868316086197,
+        0.6341914156461841
+      ],
+      "stanza_feats_minus_upos": 0.003629764065335753,
+      "stanza_feats_minus_upos_ci95": [
+        -0.011191841677492638,
+        0.01885432288215394
+      ],
+      "udpipe_gold_upos_las": 0.5607985480943739,
+      "udpipe_gold_upos_ci95": [
+        0.5161870503597122,
+        0.6044362292051756
+      ],
+      "udpipe_gold_upos_feats_las": 0.5607985480943739,
+      "udpipe_gold_upos_feats_ci95": [
+        0.5161290322580645,
+        0.6070763500931099
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.028419182948490232,
+        0.028038695789142056
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Polarity",
+        "seen"
+      ],
+      "tokens": 56,
+      "sentences": 54,
+      "stanza_gold_upos_las": 0.44285714285714284,
+      "stanza_gold_upos_ci95": [
+        0.31785714285714284,
+        0.5709090909090909
+      ],
+      "stanza_gold_upos_feats_las": 0.45357142857142857,
+      "stanza_gold_upos_feats_ci95": [
+        0.32727272727272727,
+        0.5821428571428572
+      ],
+      "stanza_feats_minus_upos": 0.010714285714285714,
+      "stanza_feats_minus_upos_ci95": [
+        -0.039285714285714285,
+        0.06181818181818182
+      ],
+      "udpipe_gold_upos_las": 0.42857142857142855,
+      "udpipe_gold_upos_ci95": [
+        0.2982456140350877,
+        0.5636363636363636
+      ],
+      "udpipe_gold_upos_feats_las": 0.4107142857142857,
+      "udpipe_gold_upos_feats_ci95": [
+        0.2807017543859649,
+        0.5454545454545454
+      ],
+      "udpipe_feats_minus_upos": -0.017857142857142856,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.09259259259259259,
+        0.05454545454545454
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Poss",
+        "seen"
+      ],
+      "tokens": 230,
+      "sentences": 188,
+      "stanza_gold_upos_las": 0.5408695652173913,
+      "stanza_gold_upos_ci95": [
+        0.47911060606060607,
+        0.6017393202961837
+      ],
+      "stanza_gold_upos_feats_las": 0.5660869565217391,
+      "stanza_gold_upos_feats_ci95": [
+        0.5083683028329647,
+        0.6247888888888888
+      ],
+      "stanza_feats_minus_upos": 0.025217391304347827,
+      "stanza_feats_minus_upos_ci95": [
+        -0.010762983086169362,
+        0.06076033011766017
+      ],
+      "udpipe_gold_upos_las": 0.28695652173913044,
+      "udpipe_gold_upos_ci95": [
+        0.2314401458010033,
+        0.3448275862068966
+      ],
+      "udpipe_gold_upos_feats_las": 0.08695652173913043,
+      "udpipe_gold_upos_feats_ci95": [
+        0.05263157894736842,
+        0.12556053811659193
+      ],
+      "udpipe_feats_minus_upos": -0.2,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.26147625703823285,
+        -0.1391304347826087
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "PronType",
+        "seen"
+      ],
+      "tokens": 284,
+      "sentences": 217,
+      "stanza_gold_upos_las": 0.5507042253521127,
+      "stanza_gold_upos_ci95": [
+        0.4966770869595488,
+        0.6044117647058823
+      ],
+      "stanza_gold_upos_feats_las": 0.5485915492957747,
+      "stanza_gold_upos_feats_ci95": [
+        0.49690721649484537,
+        0.6013990973565441
+      ],
+      "stanza_feats_minus_upos": -0.002112676056338028,
+      "stanza_feats_minus_upos_ci95": [
+        -0.03210726753411615,
+        0.02704626334519573
+      ],
+      "udpipe_gold_upos_las": 0.44366197183098594,
+      "udpipe_gold_upos_ci95": [
+        0.3841047605336405,
+        0.5034722222222222
+      ],
+      "udpipe_gold_upos_feats_las": 0.45774647887323944,
+      "udpipe_gold_upos_feats_ci95": [
+        0.4020979020979021,
+        0.514708605664488
+      ],
+      "udpipe_feats_minus_upos": 0.014084507042253521,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.03508912056499075,
+        0.06271809146662895
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Reflex",
+        "seen"
+      ],
+      "tokens": 4,
+      "sentences": 4,
+      "stanza_gold_upos_las": 0.25,
+      "stanza_gold_upos_ci95": [
+        0.0,
+        0.75
+      ],
+      "stanza_gold_upos_feats_las": 0.2,
+      "stanza_gold_upos_feats_ci95": [
+        0.0,
+        0.6
+      ],
+      "stanza_feats_minus_upos": -0.05,
+      "stanza_feats_minus_upos_ci95": [
+        -0.15,
+        0.0
+      ],
+      "udpipe_gold_upos_las": 0.25,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.75
+      ],
+      "udpipe_gold_upos_feats_las": 0.0,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_feats_minus_upos": -0.25,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.75,
+        0.0
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Tense",
+        "seen"
+      ],
+      "tokens": 515,
+      "sentences": 450,
+      "stanza_gold_upos_las": 0.6625242718446602,
+      "stanza_gold_upos_ci95": [
+        0.617759515702429,
+        0.7069306930693069
+      ],
+      "stanza_gold_upos_feats_las": 0.6551456310679612,
+      "stanza_gold_upos_feats_ci95": [
+        0.6099808061420345,
+        0.7006035951811791
+      ],
+      "stanza_feats_minus_upos": -0.007378640776699029,
+      "stanza_feats_minus_upos_ci95": [
+        -0.02095284327323162,
+        0.005511811023622047
+      ],
+      "udpipe_gold_upos_las": 0.6427184466019418,
+      "udpipe_gold_upos_ci95": [
+        0.5965909090909091,
+        0.6888486755936329
+      ],
+      "udpipe_gold_upos_feats_las": 0.6524271844660194,
+      "udpipe_gold_upos_feats_ci95": [
+        0.6046065259117083,
+        0.7001972386587771
+      ],
+      "udpipe_feats_minus_upos": 0.009708737864077669,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.015873015873015872,
+        0.03543307086614173
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "VerbForm",
+        "seen"
+      ],
+      "tokens": 926,
+      "sentences": 469,
+      "stanza_gold_upos_las": 0.46825053995680344,
+      "stanza_gold_upos_ci95": [
+        0.43457045415864787,
+        0.504658863304972
+      ],
+      "stanza_gold_upos_feats_las": 0.47494600431965445,
+      "stanza_gold_upos_feats_ci95": [
+        0.44133594347864735,
+        0.510695285151472
+      ],
+      "stanza_feats_minus_upos": 0.006695464362850972,
+      "stanza_feats_minus_upos_ci95": [
+        -0.005790729518147146,
+        0.018984583181522678
+      ],
+      "udpipe_gold_upos_las": 0.43088552915766737,
+      "udpipe_gold_upos_ci95": [
+        0.39718537753275174,
+        0.46586028233880655
+      ],
+      "udpipe_gold_upos_feats_las": 0.4060475161987041,
+      "udpipe_gold_upos_feats_ci95": [
+        0.3734564699554326,
+        0.4404494382022472
+      ],
+      "udpipe_feats_minus_upos": -0.024838012958963283,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.047472734688964825,
+        -0.0022445432299855613
+      ]
+    },
+    {
+      "dataset": "ut_500",
+      "kind": "feature",
+      "group": [
+        "Voice",
+        "seen"
+      ],
+      "tokens": 99,
+      "sentences": 88,
+      "stanza_gold_upos_las": 0.7434343434343434,
+      "stanza_gold_upos_ci95": [
+        0.6632626208378087,
+        0.822680412371134
+      ],
+      "stanza_gold_upos_feats_las": 0.7434343434343434,
+      "stanza_gold_upos_feats_ci95": [
+        0.6634566326530612,
+        0.8252631578947368
+      ],
+      "stanza_feats_minus_upos": 0.0,
+      "stanza_feats_minus_upos_ci95": [
+        -0.024528301886792454,
+        0.027083333333333334
+      ],
+      "udpipe_gold_upos_las": 0.6161616161616161,
+      "udpipe_gold_upos_ci95": [
+        0.5196078431372549,
+        0.7171717171717171
+      ],
+      "udpipe_gold_upos_feats_las": 0.5959595959595959,
+      "udpipe_gold_upos_feats_ci95": [
+        0.5,
+        0.6947368421052632
+      ],
+      "udpipe_feats_minus_upos": -0.020202020202020204,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.09,
+        0.049031741409434886
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "signature",
+      "group": "seen",
+      "tokens": 1976,
+      "sentences": 197,
+      "stanza_gold_upos_las": 0.5316801619433198,
+      "stanza_gold_upos_ci95": [
+        0.5045050570246897,
+        0.5595413097540757
+      ],
+      "stanza_gold_upos_feats_las": 0.5516194331983806,
+      "stanza_gold_upos_feats_ci95": [
+        0.5229824853228963,
+        0.5804141305384531
+      ],
+      "stanza_feats_minus_upos": 0.019939271255060727,
+      "stanza_feats_minus_upos_ci95": [
+        0.008966157086950425,
+        0.030858247476340136
+      ],
+      "udpipe_gold_upos_las": 0.4726720647773279,
+      "udpipe_gold_upos_ci95": [
+        0.44779098564405356,
+        0.49793174767321613
+      ],
+      "udpipe_gold_upos_feats_las": 0.5040485829959515,
+      "udpipe_gold_upos_feats_ci95": [
+        0.47704979907507183,
+        0.5322918685400517
+      ],
+      "udpipe_feats_minus_upos": 0.03137651821862348,
+      "udpipe_feats_minus_upos_ci95": [
+        0.012170077128430242,
+        0.051636231265046205
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "signature",
+      "group": "unseen",
+      "tokens": 136,
+      "sentences": 80,
+      "stanza_gold_upos_las": 0.4838235294117647,
+      "stanza_gold_upos_ci95": [
+        0.4,
+        0.5737704918032787
+      ],
+      "stanza_gold_upos_feats_las": 0.5441176470588235,
+      "stanza_gold_upos_feats_ci95": [
+        0.45174706246134816,
+        0.6409448818897637
+      ],
+      "stanza_feats_minus_upos": 0.060294117647058824,
+      "stanza_feats_minus_upos_ci95": [
+        0.021705426356589147,
+        0.0985925139880378
+      ],
+      "udpipe_gold_upos_las": 0.41911764705882354,
+      "udpipe_gold_upos_ci95": [
+        0.33576511991657976,
+        0.508478229105786
+      ],
+      "udpipe_gold_upos_feats_las": 0.4411764705882353,
+      "udpipe_gold_upos_feats_ci95": [
+        0.35896946564885496,
+        0.5294117647058824
+      ],
+      "udpipe_feats_minus_upos": 0.022058823529411766,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.03546099290780142,
+        0.0847457627118644
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Aspect",
+        "seen"
+      ],
+      "tokens": 72,
+      "sentences": 58,
+      "stanza_gold_upos_las": 0.6083333333333333,
+      "stanza_gold_upos_ci95": [
+        0.507037430059811,
+        0.7111111111111111
+      ],
+      "stanza_gold_upos_feats_las": 0.7,
+      "stanza_gold_upos_feats_ci95": [
+        0.6083333333333333,
+        0.7913043478260869
+      ],
+      "stanza_feats_minus_upos": 0.09166666666666666,
+      "stanza_feats_minus_upos_ci95": [
+        0.02318840579710145,
+        0.1657142857142857
+      ],
+      "udpipe_gold_upos_las": 0.6805555555555556,
+      "udpipe_gold_upos_ci95": [
+        0.5769230769230769,
+        0.7808219178082192
+      ],
+      "udpipe_gold_upos_feats_las": 0.6944444444444444,
+      "udpipe_gold_upos_feats_ci95": [
+        0.582089552238806,
+        0.803030303030303
+      ],
+      "udpipe_feats_minus_upos": 0.013888888888888888,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.06578947368421052,
+        0.1
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Case",
+        "seen"
+      ],
+      "tokens": 711,
+      "sentences": 187,
+      "stanza_gold_upos_las": 0.389873417721519,
+      "stanza_gold_upos_ci95": [
+        0.3552444503171247,
+        0.4251412832929782
+      ],
+      "stanza_gold_upos_feats_las": 0.4382559774964838,
+      "stanza_gold_upos_feats_ci95": [
+        0.4026171975195015,
+        0.4751074337927228
+      ],
+      "stanza_feats_minus_upos": 0.04838255977496484,
+      "stanza_feats_minus_upos_ci95": [
+        0.0246151832460733,
+        0.07169325542779095
+      ],
+      "udpipe_gold_upos_las": 0.2559774964838256,
+      "udpipe_gold_upos_ci95": [
+        0.22440304137343206,
+        0.28798842257597684
+      ],
+      "udpipe_gold_upos_feats_las": 0.35864978902953587,
+      "udpipe_gold_upos_feats_ci95": [
+        0.32239540116656923,
+        0.3959834986735991
+      ],
+      "udpipe_feats_minus_upos": 0.10267229254571027,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0646018979338293,
+        0.14228214446772952
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Evident",
+        "seen"
+      ],
+      "tokens": 23,
+      "sentences": 22,
+      "stanza_gold_upos_las": 0.9391304347826087,
+      "stanza_gold_upos_ci95": [
+        0.8347826086956521,
+        1.0
+      ],
+      "stanza_gold_upos_feats_las": 0.9478260869565217,
+      "stanza_gold_upos_feats_ci95": [
+        0.8521739130434782,
+        1.0
+      ],
+      "stanza_feats_minus_upos": 0.008695652173913044,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.02727272727272727
+      ],
+      "udpipe_gold_upos_las": 0.8695652173913043,
+      "udpipe_gold_upos_ci95": [
+        0.7272727272727273,
+        1.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.9565217391304348,
+      "udpipe_gold_upos_feats_ci95": [
+        0.8636363636363636,
+        1.0
+      ],
+      "udpipe_feats_minus_upos": 0.08695652173913043,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.22727272727272727
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Evident",
+        "unseen_value"
+      ],
+      "tokens": 2,
+      "sentences": 2,
+      "stanza_gold_upos_las": 0.0,
+      "stanza_gold_upos_ci95": [
+        0.0,
+        0.0
+      ],
+      "stanza_gold_upos_feats_las": 0.2,
+      "stanza_gold_upos_feats_ci95": [
+        0.2,
+        0.2
+      ],
+      "stanza_feats_minus_upos": 0.2,
+      "stanza_feats_minus_upos_ci95": [
+        0.2,
+        0.2
+      ],
+      "udpipe_gold_upos_las": 0.0,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.0,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.0
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Mood",
+        "seen"
+      ],
+      "tokens": 95,
+      "sentences": 80,
+      "stanza_gold_upos_las": 0.6063157894736843,
+      "stanza_gold_upos_ci95": [
+        0.506518270120259,
+        0.7149494002998499
+      ],
+      "stanza_gold_upos_feats_las": 0.6463157894736842,
+      "stanza_gold_upos_feats_ci95": [
+        0.5504472477064221,
+        0.7460716443155733
+      ],
+      "stanza_feats_minus_upos": 0.04,
+      "stanza_feats_minus_upos_ci95": [
+        0.010752688172043012,
+        0.07254901960784314
+      ],
+      "udpipe_gold_upos_las": 0.6421052631578947,
+      "udpipe_gold_upos_ci95": [
+        0.5377358490566038,
+        0.7528089887640449
+      ],
+      "udpipe_gold_upos_feats_las": 0.5894736842105263,
+      "udpipe_gold_upos_feats_ci95": [
+        0.48514101410141014,
+        0.7021276595744681
+      ],
+      "udpipe_feats_minus_upos": -0.05263157894736842,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.10112359550561797,
+        -0.010752688172043012
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "NumType",
+        "seen"
+      ],
+      "tokens": 14,
+      "sentences": 9,
+      "stanza_gold_upos_las": 0.7428571428571429,
+      "stanza_gold_upos_ci95": [
+        0.5230769230769231,
+        0.9166666666666666
+      ],
+      "stanza_gold_upos_feats_las": 0.7714285714285715,
+      "stanza_gold_upos_feats_ci95": [
+        0.5166666666666667,
+        0.93
+      ],
+      "stanza_feats_minus_upos": 0.02857142857142857,
+      "stanza_feats_minus_upos_ci95": [
+        -0.12727272727272726,
+        0.1411764705882353
+      ],
+      "udpipe_gold_upos_las": 0.5714285714285714,
+      "udpipe_gold_upos_ci95": [
+        0.16666666666666666,
+        0.8666666666666667
+      ],
+      "udpipe_gold_upos_feats_las": 0.6428571428571429,
+      "udpipe_gold_upos_feats_ci95": [
+        0.3,
+        0.8666666666666667
+      ],
+      "udpipe_feats_minus_upos": 0.07142857142857142,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.17647058823529413,
+        0.42857142857142855
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Number",
+        "seen"
+      ],
+      "tokens": 251,
+      "sentences": 132,
+      "stanza_gold_upos_las": 0.4932270916334661,
+      "stanza_gold_upos_ci95": [
+        0.42656795945552817,
+        0.5644637937819756
+      ],
+      "stanza_gold_upos_feats_las": 0.50199203187251,
+      "stanza_gold_upos_feats_ci95": [
+        0.43534018426647764,
+        0.5726543209876542
+      ],
+      "stanza_feats_minus_upos": 0.008764940239043825,
+      "stanza_feats_minus_upos_ci95": [
+        -0.01804072398190045,
+        0.03474584451279367
+      ],
+      "udpipe_gold_upos_las": 0.398406374501992,
+      "udpipe_gold_upos_ci95": [
+        0.3333333333333333,
+        0.4658132530120482
+      ],
+      "udpipe_gold_upos_feats_las": 0.4541832669322709,
+      "udpipe_gold_upos_feats_ci95": [
+        0.3884885168788047,
+        0.5238095238095238
+      ],
+      "udpipe_feats_minus_upos": 0.055776892430278883,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.11304757998359305
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Number[psor]",
+        "seen"
+      ],
+      "tokens": 135,
+      "sentences": 91,
+      "stanza_gold_upos_las": 0.38222222222222224,
+      "stanza_gold_upos_ci95": [
+        0.30579710144927535,
+        0.45967802118440054
+      ],
+      "stanza_gold_upos_feats_las": 0.47703703703703704,
+      "stanza_gold_upos_feats_ci95": [
+        0.4,
+        0.5537313432835821
+      ],
+      "stanza_feats_minus_upos": 0.09481481481481481,
+      "stanza_feats_minus_upos_ci95": [
+        0.03759163533834586,
+        0.15342465753424658
+      ],
+      "udpipe_gold_upos_las": 0.21481481481481482,
+      "udpipe_gold_upos_ci95": [
+        0.14705882352941177,
+        0.2827586206896552
+      ],
+      "udpipe_gold_upos_feats_las": 0.34074074074074073,
+      "udpipe_gold_upos_feats_ci95": [
+        0.26086191059399877,
+        0.4230769230769231
+      ],
+      "udpipe_feats_minus_upos": 0.1259259259259259,
+      "udpipe_feats_minus_upos_ci95": [
+        0.02097902097902098,
+        0.23622047244094488
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Person",
+        "seen"
+      ],
+      "tokens": 140,
+      "sentences": 98,
+      "stanza_gold_upos_las": 0.58,
+      "stanza_gold_upos_ci95": [
+        0.4973675438596491,
+        0.6633111257472895
+      ],
+      "stanza_gold_upos_feats_las": 0.62,
+      "stanza_gold_upos_feats_ci95": [
+        0.5379831595829991,
+        0.7022222222222222
+      ],
+      "stanza_feats_minus_upos": 0.04,
+      "stanza_feats_minus_upos_ci95": [
+        0.00821917808219178,
+        0.07368607689436353
+      ],
+      "udpipe_gold_upos_las": 0.55,
+      "udpipe_gold_upos_ci95": [
+        0.4714285714285714,
+        0.631578947368421
+      ],
+      "udpipe_gold_upos_feats_las": 0.55,
+      "udpipe_gold_upos_feats_ci95": [
+        0.4598441507200631,
+        0.6412213740458015
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.06993006993006994,
+        0.06756756756756757
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Person[psor]",
+        "seen"
+      ],
+      "tokens": 147,
+      "sentences": 95,
+      "stanza_gold_upos_las": 0.3727891156462585,
+      "stanza_gold_upos_ci95": [
+        0.2980132450331126,
+        0.45135135135135135
+      ],
+      "stanza_gold_upos_feats_las": 0.4448979591836735,
+      "stanza_gold_upos_feats_ci95": [
+        0.370321272885789,
+        0.5235294117647059
+      ],
+      "stanza_feats_minus_upos": 0.07210884353741497,
+      "stanza_feats_minus_upos_ci95": [
+        0.01643835616438356,
+        0.128
+      ],
+      "udpipe_gold_upos_las": 0.2108843537414966,
+      "udpipe_gold_upos_ci95": [
+        0.1476456289795216,
+        0.2765957446808511
+      ],
+      "udpipe_gold_upos_feats_las": 0.3197278911564626,
+      "udpipe_gold_upos_feats_ci95": [
+        0.24666666666666667,
+        0.39849624060150374
+      ],
+      "udpipe_feats_minus_upos": 0.10884353741496598,
+      "udpipe_feats_minus_upos_ci95": [
+        0.012341915085817527,
+        0.21232876712328766
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Polarity",
+        "seen"
+      ],
+      "tokens": 21,
+      "sentences": 16,
+      "stanza_gold_upos_las": 0.19047619047619047,
+      "stanza_gold_upos_ci95": [
+        0.047619047619047616,
+        0.3391304347826087
+      ],
+      "stanza_gold_upos_feats_las": 0.2571428571428571,
+      "stanza_gold_upos_feats_ci95": [
+        0.08,
+        0.43
+      ],
+      "stanza_feats_minus_upos": 0.06666666666666667,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.1391304347826087
+      ],
+      "udpipe_gold_upos_las": 0.19047619047619047,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.36363636363636365
+      ],
+      "udpipe_gold_upos_feats_las": 0.19047619047619047,
+      "udpipe_gold_upos_feats_ci95": [
+        0.05,
+        0.35
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.11538461538461539,
+        0.15
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Poss",
+        "seen"
+      ],
+      "tokens": 3,
+      "sentences": 3,
+      "stanza_gold_upos_las": 0.6,
+      "stanza_gold_upos_ci95": [
+        0.2,
+        1.0
+      ],
+      "stanza_gold_upos_feats_las": 0.6,
+      "stanza_gold_upos_feats_ci95": [
+        0.0,
+        1.0
+      ],
+      "stanza_feats_minus_upos": 0.0,
+      "stanza_feats_minus_upos_ci95": [
+        -0.2,
+        0.2
+      ],
+      "udpipe_gold_upos_las": 0.3333333333333333,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        1.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.3333333333333333,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        1.0
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "PronType",
+        "seen"
+      ],
+      "tokens": 158,
+      "sentences": 104,
+      "stanza_gold_upos_las": 0.579746835443038,
+      "stanza_gold_upos_ci95": [
+        0.5074074074074074,
+        0.6530612244897959
+      ],
+      "stanza_gold_upos_feats_las": 0.6025316455696202,
+      "stanza_gold_upos_feats_ci95": [
+        0.5278481012658228,
+        0.677500702247191
+      ],
+      "stanza_feats_minus_upos": 0.02278481012658228,
+      "stanza_feats_minus_upos_ci95": [
+        -0.017808873571241602,
+        0.06424242424242424
+      ],
+      "udpipe_gold_upos_las": 0.47468354430379744,
+      "udpipe_gold_upos_ci95": [
+        0.3902439024390244,
+        0.562509356287425
+      ],
+      "udpipe_gold_upos_feats_las": 0.5253164556962026,
+      "udpipe_gold_upos_feats_ci95": [
+        0.43870967741935485,
+        0.6114649681528662
+      ],
+      "udpipe_feats_minus_upos": 0.05063291139240506,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.024242424242424242,
+        0.12413905792201936
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Reflex",
+        "seen"
+      ],
+      "tokens": 4,
+      "sentences": 4,
+      "stanza_gold_upos_las": 1.0,
+      "stanza_gold_upos_ci95": [
+        1.0,
+        1.0
+      ],
+      "stanza_gold_upos_feats_las": 0.6,
+      "stanza_gold_upos_feats_ci95": [
+        0.2,
+        1.0
+      ],
+      "stanza_feats_minus_upos": -0.4,
+      "stanza_feats_minus_upos_ci95": [
+        -0.8,
+        0.0
+      ],
+      "udpipe_gold_upos_las": 0.5,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        1.0
+      ],
+      "udpipe_gold_upos_feats_las": 0.75,
+      "udpipe_gold_upos_feats_ci95": [
+        0.25,
+        1.0
+      ],
+      "udpipe_feats_minus_upos": 0.25,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.75
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Tense",
+        "seen"
+      ],
+      "tokens": 129,
+      "sentences": 93,
+      "stanza_gold_upos_las": 0.6372093023255814,
+      "stanza_gold_upos_ci95": [
+        0.5582089552238806,
+        0.7181102362204724
+      ],
+      "stanza_gold_upos_feats_las": 0.689922480620155,
+      "stanza_gold_upos_feats_ci95": [
+        0.6086330935251798,
+        0.7714339019189765
+      ],
+      "stanza_feats_minus_upos": 0.05271317829457364,
+      "stanza_feats_minus_upos_ci95": [
+        0.0234375,
+        0.08397106934376802
+      ],
+      "udpipe_gold_upos_las": 0.5813953488372093,
+      "udpipe_gold_upos_ci95": [
+        0.5,
+        0.6666666666666666
+      ],
+      "udpipe_gold_upos_feats_las": 0.627906976744186,
+      "udpipe_gold_upos_feats_ci95": [
+        0.5426356589147286,
+        0.7166703539823008
+      ],
+      "udpipe_feats_minus_upos": 0.046511627906976744,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.008001612903225805,
+        0.10236220472440945
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "VerbForm",
+        "seen"
+      ],
+      "tokens": 233,
+      "sentences": 125,
+      "stanza_gold_upos_las": 0.4609442060085837,
+      "stanza_gold_upos_ci95": [
+        0.4007746818780167,
+        0.5244024651070491
+      ],
+      "stanza_gold_upos_feats_las": 0.5587982832618026,
+      "stanza_gold_upos_feats_ci95": [
+        0.4954317667800474,
+        0.6241079125615764
+      ],
+      "stanza_feats_minus_upos": 0.09785407725321889,
+      "stanza_feats_minus_upos_ci95": [
+        0.06666666666666667,
+        0.13077004219409283
+      ],
+      "udpipe_gold_upos_las": 0.47639484978540775,
+      "udpipe_gold_upos_ci95": [
+        0.41228070175438597,
+        0.5450005924170617
+      ],
+      "udpipe_gold_upos_feats_las": 0.5107296137339056,
+      "udpipe_gold_upos_feats_ci95": [
+        0.4369699603979523,
+        0.5891133309759546
+      ],
+      "udpipe_feats_minus_upos": 0.034334763948497854,
+      "udpipe_feats_minus_upos_ci95": [
+        -0.015210576727716018,
+        0.0847457627118644
+      ]
+    },
+    {
+      "dataset": "uzudt_197",
+      "kind": "feature",
+      "group": [
+        "Voice",
+        "seen"
+      ],
+      "tokens": 6,
+      "sentences": 6,
+      "stanza_gold_upos_las": 0.5666666666666667,
+      "stanza_gold_upos_ci95": [
+        0.23333333333333334,
+        0.9
+      ],
+      "stanza_gold_upos_feats_las": 0.6666666666666666,
+      "stanza_gold_upos_feats_ci95": [
+        0.3333333333333333,
+        1.0
+      ],
+      "stanza_feats_minus_upos": 0.1,
+      "stanza_feats_minus_upos_ci95": [
+        0.0,
+        0.23333333333333334
+      ],
+      "udpipe_gold_upos_las": 0.3333333333333333,
+      "udpipe_gold_upos_ci95": [
+        0.0,
+        0.6666666666666666
+      ],
+      "udpipe_gold_upos_feats_las": 0.3333333333333333,
+      "udpipe_gold_upos_feats_ci95": [
+        0.0,
+        0.6666666666666666
+      ],
+      "udpipe_feats_minus_upos": 0.0,
+      "udpipe_feats_minus_upos_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "signature_counts_full_train": {
+    "ut_500": {
+      "seen": 4701,
+      "unseen": 1229
+    },
+    "uzudt_197": {
+      "seen": 1978,
+      "unseen": 134
+    }
+  }
+}
