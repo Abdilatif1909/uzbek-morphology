@@ -1,0 +1,2090 @@
+{
+  "run_id": "tier23-deprel-c32",
+  "decision": "C32",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "scope": "V4 five-fold CV validation only; gold base DEPREL; punctuation included",
+  "descriptive_only": true,
+  "no_p_values_or_holm": "Too many comparisons; only differences and bootstrap CIs are reported.",
+  "post_selection_exploratory": true,
+  "method": {
+    "confidence_interval": "paired sentence-level percentile bootstrap over sentences containing the gold label",
+    "resamples": 10000,
+    "seed": 42,
+    "min_gold_tokens": 30,
+    "stanza": "cfg03; per-sentence sum over seeds [42, 43, 44, 45, 46]",
+    "udpipe": "cv_v2 selected cfg, single replicate x5",
+    "tier1": "tier1-v4-b6490ec03be4-seed42-fix1 stat, descriptive only, no CI",
+    "confusion": "tokens whose predicted base DEPREL differs from gold (head ignored)"
+  },
+  "inputs": {
+    "stanza_final_summary": {
+      "selection_summary_sha256": "b8e37d23ac3c7def34df93cfc102064ea05368dfff752480ef0179d85b53f910",
+      "search_manifest_sha256": "22613629f0ee195e5bf66228a2849a46e92509d0e2bcff630940ad4191a0b41c",
+      "selected_manifest_sha256": "fd67774fe587d208d80632bb8174fefdea0969da77032a591098eaa4eca26ff8",
+      "selected_budget_sha256": "a02c32dcd3c76c1dab0739d6ed666194c269675b6e576fa82820a54ce41ed414",
+      "v4_manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb"
+    },
+    "udpipe": {
+      "summary_sha256": "c00eb3b3cd1ffde7787c53ea46eb1c524896479f884e71d8cdf2f33c4971dff5",
+      "manifest_sha256": "a3d559ffad888f27fa5fb1e2ed694a6db360d5ae33af18c66ffbef9b2e824d24",
+      "selected": {
+        "gold_upos": "cfg07",
+        "gold_upos_feats": "cfg08"
+      }
+    },
+    "tier1_stat_sha256": {
+      "form_only": {
+        "commit": "d83f801",
+        "sha256": "607ac964fa84d7b71392b14db1186ad8707e488119ba884e3f7932a6c01d3367",
+        "current_file_sha256": "4cf84cce26f83262053aaf127d8ab397dc670df76cde35a74b58f04f951540aa",
+        "current_cv_validation_identical": true
+      },
+      "gold_upos": {
+        "commit": "d83f801",
+        "sha256": "4097055bb61f539d98c8ab8bb3a4c709febd242de902b8c6e99ac91a0d90ad28",
+        "current_file_sha256": "733c2e462328b94332d488cbdd58dfeb0f502e87c2d18ab6f308a23efc341f4c",
+        "current_cv_validation_identical": true
+      },
+      "gold_upos_feats": {
+        "commit": "d83f801",
+        "sha256": "b9deb7c2b57e6aa3e4b7c9700e6791805631a77bc026623c034764e8e37148bb",
+        "current_file_sha256": "32433ed2740023a4e5a4eb7969248a4691f4ee51cb3a7bd43b313af1dc705b3a",
+        "current_cv_validation_identical": true
+      }
+    },
+    "tier1_old_table": {
+      "commit": "98cd11c",
+      "path": "results/baselines/tier1_extended_analysis_tier1-v4-b6490ec03be4-seed42-fix1.json",
+      "sha256": "e533446a545a0841d8907d335cf0f7f1d41a954e6d33e8f88ca7f72ccfa94e2c"
+    }
+  },
+  "verification": {
+    "fits_checked": 85,
+    "recomputed_counts_equal_official_breakdowns": true,
+    "gold_sentences": 483,
+    "gold_tokens": 5442
+  },
+  "transitions": [
+    {
+      "system": "stanza",
+      "from": "form_only",
+      "to": "gold_upos",
+      "title": "Stanza: form_only -> gold_upos (UPOS hissasi)",
+      "rows": [
+        {
+          "deprel": "det",
+          "gold_tokens": 124,
+          "gold_sentences": 105,
+          "las": {
+            "from": 0.39838709677419354,
+            "to": 0.7274193548387097,
+            "difference": 0.32903225806451614,
+            "ci95_low": 0.2532258064516129,
+            "ci95_high": 0.40327868852459015,
+            "n_sentences": 105
+          },
+          "uas": {
+            "from": 0.7419354838709677,
+            "to": 0.7774193548387097,
+            "difference": 0.035483870967741936,
+            "ci95_low": -0.02,
+            "ci95_high": 0.09000409836065566,
+            "n_sentences": 105
+          }
+        },
+        {
+          "deprel": "advmod",
+          "gold_tokens": 168,
+          "gold_sentences": 139,
+          "las": {
+            "from": 0.0988095238095238,
+            "to": 0.4119047619047619,
+            "difference": 0.3130952380952381,
+            "ci95_low": 0.25465116279069766,
+            "ci95_high": 0.3727810650887574,
+            "n_sentences": 139
+          },
+          "uas": {
+            "from": 0.6214285714285714,
+            "to": 0.5988095238095238,
+            "difference": -0.02261904761904762,
+            "ci95_low": -0.07738095238095238,
+            "ci95_high": 0.028753472222222173,
+            "n_sentences": 139
+          }
+        },
+        {
+          "deprel": "nummod",
+          "gold_tokens": 94,
+          "gold_sentences": 77,
+          "las": {
+            "from": 0.22340425531914893,
+            "to": 0.5170212765957447,
+            "difference": 0.2936170212765957,
+            "ci95_low": 0.21372326203208558,
+            "ci95_high": 0.37362637362637363,
+            "n_sentences": 77
+          },
+          "uas": {
+            "from": 0.7212765957446808,
+            "to": 0.7957446808510639,
+            "difference": 0.07446808510638298,
+            "ci95_low": 0.024489795918367346,
+            "ci95_high": 0.12666666666666668,
+            "n_sentences": 77
+          }
+        },
+        {
+          "deprel": "cop",
+          "gold_tokens": 39,
+          "gold_sentences": 38,
+          "las": {
+            "from": 0.4358974358974359,
+            "to": 0.7128205128205128,
+            "difference": 0.27692307692307694,
+            "ci95_low": 0.15789473684210525,
+            "ci95_high": 0.40930232558139534,
+            "n_sentences": 38
+          },
+          "uas": {
+            "from": 0.5487179487179488,
+            "to": 0.8051282051282052,
+            "difference": 0.2564102564102564,
+            "ci95_low": 0.12105263157894737,
+            "ci95_high": 0.3902439024390244,
+            "n_sentences": 38
+          }
+        },
+        {
+          "deprel": "amod",
+          "gold_tokens": 310,
+          "gold_sentences": 206,
+          "las": {
+            "from": 0.2658064516129032,
+            "to": 0.5303225806451612,
+            "difference": 0.2645161290322581,
+            "ci95_low": 0.2117226138232245,
+            "ci95_high": 0.3161720886374352,
+            "n_sentences": 206
+          },
+          "uas": {
+            "from": 0.6329032258064516,
+            "to": 0.7161290322580646,
+            "difference": 0.0832258064516129,
+            "ci95_low": 0.0460513157894737,
+            "ci95_high": 0.1209624604393194,
+            "n_sentences": 206
+          }
+        },
+        {
+          "deprel": "case",
+          "gold_tokens": 69,
+          "gold_sentences": 65,
+          "las": {
+            "from": 0.4289855072463768,
+            "to": 0.6115942028985507,
+            "difference": 0.1826086956521739,
+            "ci95_low": 0.09705882352941177,
+            "ci95_high": 0.2714285714285714,
+            "n_sentences": 65
+          },
+          "uas": {
+            "from": 0.5333333333333333,
+            "to": 0.7217391304347827,
+            "difference": 0.18840579710144928,
+            "ci95_low": 0.10149253731343283,
+            "ci95_high": 0.2771545842217482,
+            "n_sentences": 65
+          }
+        },
+        {
+          "deprel": "acl",
+          "gold_tokens": 102,
+          "gold_sentences": 89,
+          "las": {
+            "from": 0.1627450980392157,
+            "to": 0.3352941176470588,
+            "difference": 0.17254901960784313,
+            "ci95_low": 0.10692732865519564,
+            "ci95_high": 0.2383838383838384,
+            "n_sentences": 89
+          },
+          "uas": {
+            "from": 0.4372549019607843,
+            "to": 0.5196078431372549,
+            "difference": 0.08235294117647059,
+            "ci95_low": 0.014141414141414142,
+            "ci95_high": 0.14757508393067775,
+            "n_sentences": 89
+          }
+        },
+        {
+          "deprel": "obj",
+          "gold_tokens": 296,
+          "gold_sentences": 226,
+          "las": {
+            "from": 0.36824324324324326,
+            "to": 0.4945945945945946,
+            "difference": 0.12635135135135134,
+            "ci95_low": 0.0862990080302315,
+            "ci95_high": 0.16666666666666666,
+            "n_sentences": 226
+          },
+          "uas": {
+            "from": 0.6587837837837838,
+            "to": 0.7385135135135135,
+            "difference": 0.07972972972972973,
+            "ci95_low": 0.044289001564516324,
+            "ci95_high": 0.1153590181149908,
+            "n_sentences": 226
+          }
+        },
+        {
+          "deprel": "obl",
+          "gold_tokens": 506,
+          "gold_sentences": 310,
+          "las": {
+            "from": 0.3276679841897233,
+            "to": 0.45375494071146244,
+            "difference": 0.12608695652173912,
+            "ci95_low": 0.09677386704975839,
+            "ci95_high": 0.15582419521837348,
+            "n_sentences": 310
+          },
+          "uas": {
+            "from": 0.6090909090909091,
+            "to": 0.6604743083003952,
+            "difference": 0.05138339920948617,
+            "ci95_low": 0.024241202346041067,
+            "ci95_high": 0.07863914122541633,
+            "n_sentences": 310
+          }
+        },
+        {
+          "deprel": "nsubj",
+          "gold_tokens": 509,
+          "gold_sentences": 414,
+          "las": {
+            "from": 0.319056974459725,
+            "to": 0.4275049115913556,
+            "difference": 0.10844793713163065,
+            "ci95_low": 0.08152424212980956,
+            "ci95_high": 0.13548387096774195,
+            "n_sentences": 414
+          },
+          "uas": {
+            "from": 0.5390962671905698,
+            "to": 0.6129666011787819,
+            "difference": 0.07387033398821218,
+            "ci95_low": 0.04557275279948579,
+            "ci95_high": 0.10230020283975658,
+            "n_sentences": 414
+          }
+        },
+        {
+          "deprel": "ccomp",
+          "gold_tokens": 68,
+          "gold_sentences": 61,
+          "las": {
+            "from": 0.4323529411764706,
+            "to": 0.538235294117647,
+            "difference": 0.10588235294117647,
+            "ci95_low": 0.04788417069581672,
+            "ci95_high": 0.1676494307400379,
+            "n_sentences": 61
+          },
+          "uas": {
+            "from": 0.6529411764705882,
+            "to": 0.7264705882352941,
+            "difference": 0.07352941176470588,
+            "ci95_low": 0.0,
+            "ci95_high": 0.1523809523809524,
+            "n_sentences": 61
+          }
+        },
+        {
+          "deprel": "cc",
+          "gold_tokens": 80,
+          "gold_sentences": 74,
+          "las": {
+            "from": 0.3375,
+            "to": 0.44,
+            "difference": 0.1025,
+            "ci95_low": 0.042666666666666665,
+            "ci95_high": 0.17142857142857143,
+            "n_sentences": 74
+          },
+          "uas": {
+            "from": 0.4875,
+            "to": 0.5375,
+            "difference": 0.05,
+            "ci95_low": -0.005335135135135119,
+            "ci95_high": 0.10933333333333334,
+            "n_sentences": 74
+          }
+        },
+        {
+          "deprel": "nmod",
+          "gold_tokens": 372,
+          "gold_sentences": 235,
+          "las": {
+            "from": 0.2629032258064516,
+            "to": 0.3602150537634409,
+            "difference": 0.09731182795698924,
+            "ci95_low": 0.06557354468680848,
+            "ci95_high": 0.1311475409836066,
+            "n_sentences": 235
+          },
+          "uas": {
+            "from": 0.646774193548387,
+            "to": 0.6881720430107527,
+            "difference": 0.04139784946236559,
+            "ci95_low": 0.005232292488918576,
+            "ci95_high": 0.0764401882165816,
+            "n_sentences": 235
+          }
+        },
+        {
+          "deprel": "discourse",
+          "gold_tokens": 42,
+          "gold_sentences": 35,
+          "las": {
+            "from": 0.09047619047619047,
+            "to": 0.18095238095238095,
+            "difference": 0.09047619047619047,
+            "ci95_low": 0.014634146341463415,
+            "ci95_high": 0.17674418604651163,
+            "n_sentences": 35
+          },
+          "uas": {
+            "from": 0.4666666666666667,
+            "to": 0.5571428571428572,
+            "difference": 0.09047619047619047,
+            "ci95_low": -0.02,
+            "ci95_high": 0.20952380952380953,
+            "n_sentences": 35
+          }
+        },
+        {
+          "deprel": "advcl",
+          "gold_tokens": 317,
+          "gold_sentences": 213,
+          "las": {
+            "from": 0.3192429022082019,
+            "to": 0.4063091482649842,
+            "difference": 0.08706624605678233,
+            "ci95_low": 0.05061431032361268,
+            "ci95_high": 0.12411733934827468,
+            "n_sentences": 213
+          },
+          "uas": {
+            "from": 0.632807570977918,
+            "to": 0.6738170347003155,
+            "difference": 0.04100946372239748,
+            "ci95_low": 0.010256410256410256,
+            "ci95_high": 0.07266881028938907,
+            "n_sentences": 213
+          }
+        },
+        {
+          "deprel": "conj",
+          "gold_tokens": 134,
+          "gold_sentences": 90,
+          "las": {
+            "from": 0.07164179104477612,
+            "to": 0.13134328358208955,
+            "difference": 0.05970149253731343,
+            "ci95_low": 0.023809523809523808,
+            "ci95_high": 0.10078771653543306,
+            "n_sentences": 90
+          },
+          "uas": {
+            "from": 0.08059701492537313,
+            "to": 0.14029850746268657,
+            "difference": 0.05970149253731343,
+            "ci95_low": 0.024,
+            "ci95_high": 0.10081334408385406,
+            "n_sentences": 90
+          }
+        },
+        {
+          "deprel": "parataxis",
+          "gold_tokens": 47,
+          "gold_sentences": 43,
+          "las": {
+            "from": 0.0851063829787234,
+            "to": 0.14042553191489363,
+            "difference": 0.05531914893617021,
+            "ci95_low": 0.008,
+            "ci95_high": 0.11112403100775174,
+            "n_sentences": 43
+          },
+          "uas": {
+            "from": 0.4425531914893617,
+            "to": 0.46382978723404256,
+            "difference": 0.02127659574468085,
+            "ci95_low": -0.0653061224489796,
+            "ci95_high": 0.1111111111111111,
+            "n_sentences": 43
+          }
+        },
+        {
+          "deprel": "xcomp",
+          "gold_tokens": 111,
+          "gold_sentences": 104,
+          "las": {
+            "from": 0.34774774774774775,
+            "to": 0.3783783783783784,
+            "difference": 0.03063063063063063,
+            "ci95_low": -0.033027921818907055,
+            "ci95_high": 0.09642857142857143,
+            "n_sentences": 104
+          },
+          "uas": {
+            "from": 0.9045045045045045,
+            "to": 0.9171171171171171,
+            "difference": 0.012612612612612612,
+            "ci95_low": -0.02608695652173913,
+            "ci95_high": 0.05405405405405406,
+            "n_sentences": 104
+          }
+        },
+        {
+          "deprel": "punct",
+          "gold_tokens": 1134,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.7590828924162257,
+            "to": 0.7878306878306879,
+            "difference": 0.028747795414462082,
+            "ci95_low": 0.015159672875343607,
+            "ci95_high": 0.04234885911660037,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.7597883597883598,
+            "to": 0.7880070546737213,
+            "difference": 0.02821869488536155,
+            "ci95_low": 0.014692325507691558,
+            "ci95_high": 0.041782869589085656,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "root",
+          "gold_tokens": 483,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.8679089026915114,
+            "to": 0.8906832298136645,
+            "difference": 0.022774327122153208,
+            "ci95_low": 0.007039337474120083,
+            "ci95_high": 0.038923395445134575,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.8679089026915114,
+            "to": 0.8906832298136645,
+            "difference": 0.022774327122153208,
+            "ci95_low": 0.007039337474120083,
+            "ci95_high": 0.038923395445134575,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "compound",
+          "gold_tokens": 287,
+          "gold_sentences": 202,
+          "las": {
+            "from": 0.3121951219512195,
+            "to": 0.3177700348432056,
+            "difference": 0.005574912891986063,
+            "ci95_low": -0.03436554424956486,
+            "ci95_high": 0.04467372230752358,
+            "n_sentences": 202
+          },
+          "uas": {
+            "from": 0.797212543554007,
+            "to": 0.8090592334494774,
+            "difference": 0.011846689895470384,
+            "ci95_low": -0.0203511961722488,
+            "ci95_high": 0.04350948800572859,
+            "n_sentences": 202
+          }
+        }
+      ]
+    },
+    {
+      "system": "stanza",
+      "from": "gold_upos",
+      "to": "gold_upos_feats",
+      "title": "Stanza: gold_upos -> gold_upos_feats (FEATS hissasi)",
+      "rows": [
+        {
+          "deprel": "xcomp",
+          "gold_tokens": 111,
+          "gold_sentences": 104,
+          "las": {
+            "from": 0.3783783783783784,
+            "to": 0.4828828828828829,
+            "difference": 0.1045045045045045,
+            "ci95_low": 0.032757836990595625,
+            "ci95_high": 0.1752212389380531,
+            "n_sentences": 104
+          },
+          "uas": {
+            "from": 0.9171171171171171,
+            "to": 0.9171171171171171,
+            "difference": 0.0,
+            "ci95_low": -0.02909090909090909,
+            "ci95_high": 0.029357798165137616,
+            "n_sentences": 104
+          }
+        },
+        {
+          "deprel": "nummod",
+          "gold_tokens": 94,
+          "gold_sentences": 77,
+          "las": {
+            "from": 0.5170212765957447,
+            "to": 0.6191489361702127,
+            "difference": 0.10212765957446808,
+            "ci95_low": 0.04772727272727273,
+            "ci95_high": 0.15757575757575756,
+            "n_sentences": 77
+          },
+          "uas": {
+            "from": 0.7957446808510639,
+            "to": 0.774468085106383,
+            "difference": -0.02127659574468085,
+            "ci95_low": -0.04285714285714286,
+            "ci95_high": -0.002105263157894737,
+            "n_sentences": 77
+          }
+        },
+        {
+          "deprel": "acl",
+          "gold_tokens": 102,
+          "gold_sentences": 89,
+          "las": {
+            "from": 0.3352941176470588,
+            "to": 0.4019607843137255,
+            "difference": 0.06666666666666667,
+            "ci95_low": 0.014,
+            "ci95_high": 0.12,
+            "n_sentences": 89
+          },
+          "uas": {
+            "from": 0.5196078431372549,
+            "to": 0.5058823529411764,
+            "difference": -0.013725490196078431,
+            "ci95_low": -0.06037735849056604,
+            "ci95_high": 0.03243794815223379,
+            "n_sentences": 89
+          }
+        },
+        {
+          "deprel": "obj",
+          "gold_tokens": 296,
+          "gold_sentences": 226,
+          "las": {
+            "from": 0.4945945945945946,
+            "to": 0.5608108108108109,
+            "difference": 0.06621621621621622,
+            "ci95_low": 0.034265255292652556,
+            "ci95_high": 0.09868983253588509,
+            "n_sentences": 226
+          },
+          "uas": {
+            "from": 0.7385135135135135,
+            "to": 0.7648648648648648,
+            "difference": 0.026351351351351353,
+            "ci95_low": 0.0,
+            "ci95_high": 0.05276872964169381,
+            "n_sentences": 226
+          }
+        },
+        {
+          "deprel": "advcl",
+          "gold_tokens": 317,
+          "gold_sentences": 213,
+          "las": {
+            "from": 0.4063091482649842,
+            "to": 0.47192429022082016,
+            "difference": 0.06561514195583597,
+            "ci95_low": 0.02670807453416149,
+            "ci95_high": 0.10454649708090072,
+            "n_sentences": 213
+          },
+          "uas": {
+            "from": 0.6738170347003155,
+            "to": 0.6782334384858044,
+            "difference": 0.004416403785488959,
+            "ci95_low": -0.023565002790232263,
+            "ci95_high": 0.031086063583927275,
+            "n_sentences": 213
+          }
+        },
+        {
+          "deprel": "obl",
+          "gold_tokens": 506,
+          "gold_sentences": 310,
+          "las": {
+            "from": 0.45375494071146244,
+            "to": 0.5079051383399209,
+            "difference": 0.0541501976284585,
+            "ci95_low": 0.02528653697591124,
+            "ci95_high": 0.08365023047798954,
+            "n_sentences": 310
+          },
+          "uas": {
+            "from": 0.6604743083003952,
+            "to": 0.6841897233201581,
+            "difference": 0.023715415019762844,
+            "ci95_low": 0.0007999600798403197,
+            "ci95_high": 0.04669452417479091,
+            "n_sentences": 310
+          }
+        },
+        {
+          "deprel": "nmod",
+          "gold_tokens": 372,
+          "gold_sentences": 235,
+          "las": {
+            "from": 0.3602150537634409,
+            "to": 0.40913978494623654,
+            "difference": 0.0489247311827957,
+            "ci95_low": 0.018652630192324583,
+            "ci95_high": 0.07903764209379889,
+            "n_sentences": 235
+          },
+          "uas": {
+            "from": 0.6881720430107527,
+            "to": 0.7215053763440861,
+            "difference": 0.03333333333333333,
+            "ci95_low": 0.0032688734328752914,
+            "ci95_high": 0.06475247745074768,
+            "n_sentences": 235
+          }
+        },
+        {
+          "deprel": "cop",
+          "gold_tokens": 39,
+          "gold_sentences": 38,
+          "las": {
+            "from": 0.7128205128205128,
+            "to": 0.7487179487179487,
+            "difference": 0.035897435897435895,
+            "ci95_low": -0.037209302325581395,
+            "ci95_high": 0.12631578947368421,
+            "n_sentences": 38
+          },
+          "uas": {
+            "from": 0.8051282051282052,
+            "to": 0.9025641025641026,
+            "difference": 0.09743589743589744,
+            "ci95_low": 0.03076923076923077,
+            "ci95_high": 0.17894736842105263,
+            "n_sentences": 38
+          }
+        },
+        {
+          "deprel": "compound",
+          "gold_tokens": 287,
+          "gold_sentences": 202,
+          "las": {
+            "from": 0.3177700348432056,
+            "to": 0.3519163763066202,
+            "difference": 0.03414634146341464,
+            "ci95_low": 0.0028875690643479206,
+            "ci95_high": 0.06666666666666667,
+            "n_sentences": 202
+          },
+          "uas": {
+            "from": 0.8090592334494774,
+            "to": 0.8236933797909408,
+            "difference": 0.014634146341463415,
+            "ci95_low": -0.004082331562762086,
+            "ci95_high": 0.034387121650279524,
+            "n_sentences": 202
+          }
+        },
+        {
+          "deprel": "nsubj",
+          "gold_tokens": 509,
+          "gold_sentences": 414,
+          "las": {
+            "from": 0.4275049115913556,
+            "to": 0.4534381139489195,
+            "difference": 0.02593320235756385,
+            "ci95_low": 0.0035926354462389974,
+            "ci95_high": 0.04862745098039216,
+            "n_sentences": 414
+          },
+          "uas": {
+            "from": 0.6129666011787819,
+            "to": 0.6153241650294695,
+            "difference": 0.002357563850687623,
+            "ci95_low": -0.018935023310023308,
+            "ci95_high": 0.02290136680445342,
+            "n_sentences": 414
+          }
+        },
+        {
+          "deprel": "parataxis",
+          "gold_tokens": 47,
+          "gold_sentences": 43,
+          "las": {
+            "from": 0.14042553191489363,
+            "to": 0.16595744680851063,
+            "difference": 0.02553191489361702,
+            "ci95_low": -0.034782608695652174,
+            "ci95_high": 0.09130434782608696,
+            "n_sentences": 43
+          },
+          "uas": {
+            "from": 0.46382978723404256,
+            "to": 0.4808510638297872,
+            "difference": 0.01702127659574468,
+            "ci95_low": -0.054564796905222264,
+            "ci95_high": 0.09019607843137255,
+            "n_sentences": 43
+          }
+        },
+        {
+          "deprel": "discourse",
+          "gold_tokens": 42,
+          "gold_sentences": 35,
+          "las": {
+            "from": 0.18095238095238095,
+            "to": 0.2,
+            "difference": 0.01904761904761905,
+            "ci95_low": -0.035,
+            "ci95_high": 0.07111111111111111,
+            "n_sentences": 35
+          },
+          "uas": {
+            "from": 0.5571428571428572,
+            "to": 0.6047619047619047,
+            "difference": 0.047619047619047616,
+            "ci95_low": -0.02,
+            "ci95_high": 0.11739130434782609,
+            "n_sentences": 35
+          }
+        },
+        {
+          "deprel": "amod",
+          "gold_tokens": 310,
+          "gold_sentences": 206,
+          "las": {
+            "from": 0.5303225806451612,
+            "to": 0.5470967741935484,
+            "difference": 0.016774193548387096,
+            "ci95_low": -0.00974105292102034,
+            "ci95_high": 0.042345834982292704,
+            "n_sentences": 206
+          },
+          "uas": {
+            "from": 0.7161290322580646,
+            "to": 0.7470967741935484,
+            "difference": 0.03096774193548387,
+            "ci95_low": 0.004681884057971018,
+            "ci95_high": 0.05769262295081967,
+            "n_sentences": 206
+          }
+        },
+        {
+          "deprel": "advmod",
+          "gold_tokens": 168,
+          "gold_sentences": 139,
+          "las": {
+            "from": 0.4119047619047619,
+            "to": 0.42857142857142855,
+            "difference": 0.016666666666666666,
+            "ci95_low": -0.02409742417947652,
+            "ci95_high": 0.05732092795065876,
+            "n_sentences": 139
+          },
+          "uas": {
+            "from": 0.5988095238095238,
+            "to": 0.6095238095238096,
+            "difference": 0.010714285714285714,
+            "ci95_low": -0.02414054336468127,
+            "ci95_high": 0.046987951807228916,
+            "n_sentences": 139
+          }
+        },
+        {
+          "deprel": "ccomp",
+          "gold_tokens": 68,
+          "gold_sentences": 61,
+          "las": {
+            "from": 0.538235294117647,
+            "to": 0.5529411764705883,
+            "difference": 0.014705882352941176,
+            "ci95_low": -0.030985915492957747,
+            "ci95_high": 0.061971830985915494,
+            "n_sentences": 61
+          },
+          "uas": {
+            "from": 0.7264705882352941,
+            "to": 0.7441176470588236,
+            "difference": 0.01764705882352941,
+            "ci95_low": -0.024242424242424242,
+            "ci95_high": 0.06388888888888888,
+            "n_sentences": 61
+          }
+        },
+        {
+          "deprel": "cc",
+          "gold_tokens": 80,
+          "gold_sentences": 74,
+          "las": {
+            "from": 0.44,
+            "to": 0.45,
+            "difference": 0.01,
+            "ci95_low": -0.031578947368421054,
+            "ci95_high": 0.05060240963855422,
+            "n_sentences": 74
+          },
+          "uas": {
+            "from": 0.5375,
+            "to": 0.535,
+            "difference": -0.0025,
+            "ci95_low": -0.05194805194805195,
+            "ci95_high": 0.043373493975903614,
+            "n_sentences": 74
+          }
+        },
+        {
+          "deprel": "root",
+          "gold_tokens": 483,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.8906832298136645,
+            "to": 0.8989648033126294,
+            "difference": 0.008281573498964804,
+            "ci95_low": -0.002070393374741201,
+            "ci95_high": 0.01904761904761905,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.8906832298136645,
+            "to": 0.8989648033126294,
+            "difference": 0.008281573498964804,
+            "ci95_low": -0.002070393374741201,
+            "ci95_high": 0.01904761904761905,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "punct",
+          "gold_tokens": 1134,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.7878306878306879,
+            "to": 0.7876543209876543,
+            "difference": -0.0001763668430335097,
+            "ci95_low": -0.00989208633093525,
+            "ci95_high": 0.010137476839754857,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.7880070546737213,
+            "to": 0.7880070546737213,
+            "difference": 0.0,
+            "ci95_low": -0.0098074384101329,
+            "ci95_high": 0.010407664505395655,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "det",
+          "gold_tokens": 124,
+          "gold_sentences": 105,
+          "las": {
+            "from": 0.7274193548387097,
+            "to": 0.7209677419354839,
+            "difference": -0.0064516129032258064,
+            "ci95_low": -0.035114503816793895,
+            "ci95_high": 0.019516193522590906,
+            "n_sentences": 105
+          },
+          "uas": {
+            "from": 0.7774193548387097,
+            "to": 0.7677419354838709,
+            "difference": -0.00967741935483871,
+            "ci95_low": -0.03692436974789916,
+            "ci95_high": 0.014634146341463415,
+            "n_sentences": 105
+          }
+        },
+        {
+          "deprel": "case",
+          "gold_tokens": 69,
+          "gold_sentences": 65,
+          "las": {
+            "from": 0.6115942028985507,
+            "to": 0.591304347826087,
+            "difference": -0.020289855072463767,
+            "ci95_low": -0.08,
+            "ci95_high": 0.03823529411764706,
+            "n_sentences": 65
+          },
+          "uas": {
+            "from": 0.7217391304347827,
+            "to": 0.7014492753623188,
+            "difference": -0.020289855072463767,
+            "ci95_low": -0.08,
+            "ci95_high": 0.037142857142857144,
+            "n_sentences": 65
+          }
+        },
+        {
+          "deprel": "conj",
+          "gold_tokens": 134,
+          "gold_sentences": 90,
+          "las": {
+            "from": 0.13134328358208955,
+            "to": 0.1044776119402985,
+            "difference": -0.026865671641791045,
+            "ci95_low": -0.0625976985302495,
+            "ci95_high": 0.005635814889335987,
+            "n_sentences": 90
+          },
+          "uas": {
+            "from": 0.14029850746268657,
+            "to": 0.11194029850746269,
+            "difference": -0.028358208955223882,
+            "ci95_low": -0.06443036219424261,
+            "ci95_high": 0.004411764705882353,
+            "n_sentences": 90
+          }
+        }
+      ]
+    },
+    {
+      "system": "udpipe",
+      "from": "gold_upos",
+      "to": "gold_upos_feats",
+      "title": "UDPipe 1: gold_upos -> gold_upos_feats (FEATS hissasi)",
+      "rows": [
+        {
+          "deprel": "obl",
+          "gold_tokens": 506,
+          "gold_sentences": 310,
+          "las": {
+            "from": 0.30434782608695654,
+            "to": 0.4407114624505929,
+            "difference": 0.13636363636363635,
+            "ci95_low": 0.08577395662564127,
+            "ci95_high": 0.18787878787878787,
+            "n_sentences": 310
+          },
+          "uas": {
+            "from": 0.5928853754940712,
+            "to": 0.6403162055335968,
+            "difference": 0.04743083003952569,
+            "ci95_low": 0.0,
+            "ci95_high": 0.09475855197479253,
+            "n_sentences": 310
+          }
+        },
+        {
+          "deprel": "acl",
+          "gold_tokens": 102,
+          "gold_sentences": 89,
+          "las": {
+            "from": 0.3627450980392157,
+            "to": 0.4803921568627451,
+            "difference": 0.11764705882352941,
+            "ci95_low": 0.00980392156862745,
+            "ci95_high": 0.22641509433962265,
+            "n_sentences": 89
+          },
+          "uas": {
+            "from": 0.45098039215686275,
+            "to": 0.5784313725490197,
+            "difference": 0.12745098039215685,
+            "ci95_low": 0.0196078431372549,
+            "ci95_high": 0.23711340206185566,
+            "n_sentences": 89
+          }
+        },
+        {
+          "deprel": "ccomp",
+          "gold_tokens": 68,
+          "gold_sentences": 61,
+          "las": {
+            "from": 0.4117647058823529,
+            "to": 0.5294117647058824,
+            "difference": 0.11764705882352941,
+            "ci95_low": 0.03125,
+            "ci95_high": 0.2054794520547945,
+            "n_sentences": 61
+          },
+          "uas": {
+            "from": 0.6470588235294118,
+            "to": 0.6176470588235294,
+            "difference": -0.029411764705882353,
+            "ci95_low": -0.1323529411764706,
+            "ci95_high": 0.07042253521126761,
+            "n_sentences": 61
+          }
+        },
+        {
+          "deprel": "nmod",
+          "gold_tokens": 372,
+          "gold_sentences": 235,
+          "las": {
+            "from": 0.27956989247311825,
+            "to": 0.3817204301075269,
+            "difference": 0.10215053763440861,
+            "ci95_low": 0.04383302048803868,
+            "ci95_high": 0.16137741441958306,
+            "n_sentences": 235
+          },
+          "uas": {
+            "from": 0.543010752688172,
+            "to": 0.6317204301075269,
+            "difference": 0.08870967741935484,
+            "ci95_low": 0.034298534925704775,
+            "ci95_high": 0.1457312604690117,
+            "n_sentences": 235
+          }
+        },
+        {
+          "deprel": "advcl",
+          "gold_tokens": 317,
+          "gold_sentences": 213,
+          "las": {
+            "from": 0.41324921135646686,
+            "to": 0.5141955835962145,
+            "difference": 0.10094637223974763,
+            "ci95_low": 0.04075049147229161,
+            "ci95_high": 0.1597660959729925,
+            "n_sentences": 213
+          },
+          "uas": {
+            "from": 0.5993690851735016,
+            "to": 0.6309148264984227,
+            "difference": 0.031545741324921134,
+            "ci95_low": -0.02040816326530612,
+            "ci95_high": 0.0825404106596767,
+            "n_sentences": 213
+          }
+        },
+        {
+          "deprel": "xcomp",
+          "gold_tokens": 111,
+          "gold_sentences": 104,
+          "las": {
+            "from": 0.43243243243243246,
+            "to": 0.5135135135135135,
+            "difference": 0.08108108108108109,
+            "ci95_low": -0.03508771929824561,
+            "ci95_high": 0.1926605504587156,
+            "n_sentences": 104
+          },
+          "uas": {
+            "from": 0.9009009009009009,
+            "to": 0.8918918918918919,
+            "difference": -0.009009009009009009,
+            "ci95_low": -0.07272727272727272,
+            "ci95_high": 0.05405405405405406,
+            "n_sentences": 104
+          }
+        },
+        {
+          "deprel": "obj",
+          "gold_tokens": 296,
+          "gold_sentences": 226,
+          "las": {
+            "from": 0.3581081081081081,
+            "to": 0.4222972972972973,
+            "difference": 0.06418918918918919,
+            "ci95_low": -0.003448574155828657,
+            "ci95_high": 0.13240418118466898,
+            "n_sentences": 226
+          },
+          "uas": {
+            "from": 0.6824324324324325,
+            "to": 0.6959459459459459,
+            "difference": 0.013513513513513514,
+            "ci95_low": -0.03793513957307058,
+            "ci95_high": 0.06315789473684211,
+            "n_sentences": 226
+          }
+        },
+        {
+          "deprel": "compound",
+          "gold_tokens": 287,
+          "gold_sentences": 202,
+          "las": {
+            "from": 0.3240418118466899,
+            "to": 0.37630662020905925,
+            "difference": 0.05226480836236934,
+            "ci95_low": -0.010169491525423728,
+            "ci95_high": 0.11524163568773234,
+            "n_sentences": 202
+          },
+          "uas": {
+            "from": 0.7804878048780488,
+            "to": 0.7874564459930313,
+            "difference": 0.006968641114982578,
+            "ci95_low": -0.04778156996587031,
+            "ci95_high": 0.06204379562043796,
+            "n_sentences": 202
+          }
+        },
+        {
+          "deprel": "nsubj",
+          "gold_tokens": 509,
+          "gold_sentences": 414,
+          "las": {
+            "from": 0.3614931237721022,
+            "to": 0.4106090373280943,
+            "difference": 0.04911591355599214,
+            "ci95_low": 0.007647818662151712,
+            "ci95_high": 0.09240372321878267,
+            "n_sentences": 414
+          },
+          "uas": {
+            "from": 0.5717092337917485,
+            "to": 0.5658153241650294,
+            "difference": -0.005893909626719057,
+            "ci95_low": -0.046464646464646465,
+            "ci95_high": 0.03571606077818799,
+            "n_sentences": 414
+          }
+        },
+        {
+          "deprel": "discourse",
+          "gold_tokens": 42,
+          "gold_sentences": 35,
+          "las": {
+            "from": 0.07142857142857142,
+            "to": 0.11904761904761904,
+            "difference": 0.047619047619047616,
+            "ci95_low": -0.046511627906976744,
+            "ci95_high": 0.14293154761904653,
+            "n_sentences": 35
+          },
+          "uas": {
+            "from": 0.42857142857142855,
+            "to": 0.5476190476190477,
+            "difference": 0.11904761904761904,
+            "ci95_low": -0.025,
+            "ci95_high": 0.275,
+            "n_sentences": 35
+          }
+        },
+        {
+          "deprel": "nummod",
+          "gold_tokens": 94,
+          "gold_sentences": 77,
+          "las": {
+            "from": 0.6595744680851063,
+            "to": 0.6808510638297872,
+            "difference": 0.02127659574468085,
+            "ci95_low": -0.056179775280898875,
+            "ci95_high": 0.1,
+            "n_sentences": 77
+          },
+          "uas": {
+            "from": 0.7978723404255319,
+            "to": 0.8297872340425532,
+            "difference": 0.031914893617021274,
+            "ci95_low": -0.02127659574468085,
+            "ci95_high": 0.09090909090909091,
+            "n_sentences": 77
+          }
+        },
+        {
+          "deprel": "case",
+          "gold_tokens": 69,
+          "gold_sentences": 65,
+          "las": {
+            "from": 0.6956521739130435,
+            "to": 0.7101449275362319,
+            "difference": 0.014492753623188406,
+            "ci95_low": -0.07142857142857142,
+            "ci95_high": 0.10144927536231885,
+            "n_sentences": 65
+          },
+          "uas": {
+            "from": 0.7246376811594203,
+            "to": 0.7101449275362319,
+            "difference": -0.014492753623188406,
+            "ci95_low": -0.08955223880597014,
+            "ci95_high": 0.058823529411764705,
+            "n_sentences": 65
+          }
+        },
+        {
+          "deprel": "amod",
+          "gold_tokens": 310,
+          "gold_sentences": 206,
+          "las": {
+            "from": 0.5548387096774193,
+            "to": 0.5645161290322581,
+            "difference": 0.00967741935483871,
+            "ci95_low": -0.030587061706673312,
+            "ci95_high": 0.05136986301369863,
+            "n_sentences": 206
+          },
+          "uas": {
+            "from": 0.7548387096774194,
+            "to": 0.7225806451612903,
+            "difference": -0.03225806451612903,
+            "ci95_low": -0.07886435331230283,
+            "ci95_high": 0.013559322033898305,
+            "n_sentences": 206
+          }
+        },
+        {
+          "deprel": "punct",
+          "gold_tokens": 1134,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.7865961199294532,
+            "to": 0.7865961199294532,
+            "difference": 0.0,
+            "ci95_low": -0.019909600203717848,
+            "ci95_high": 0.020248267431443763,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.7865961199294532,
+            "to": 0.7865961199294532,
+            "difference": 0.0,
+            "ci95_low": -0.019909600203717848,
+            "ci95_high": 0.020248267431443763,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "root",
+          "gold_tokens": 483,
+          "gold_sentences": 483,
+          "las": {
+            "from": 0.8737060041407867,
+            "to": 0.8674948240165632,
+            "difference": -0.006211180124223602,
+            "ci95_low": -0.022774327122153208,
+            "ci95_high": 0.012422360248447204,
+            "n_sentences": 483
+          },
+          "uas": {
+            "from": 0.8737060041407867,
+            "to": 0.8674948240165632,
+            "difference": -0.006211180124223602,
+            "ci95_low": -0.022774327122153208,
+            "ci95_high": 0.012422360248447204,
+            "n_sentences": 483
+          }
+        },
+        {
+          "deprel": "conj",
+          "gold_tokens": 134,
+          "gold_sentences": 90,
+          "las": {
+            "from": 0.1417910447761194,
+            "to": 0.12686567164179105,
+            "difference": -0.014925373134328358,
+            "ci95_low": -0.05785123966942149,
+            "ci95_high": 0.025215425153112016,
+            "n_sentences": 90
+          },
+          "uas": {
+            "from": 0.1417910447761194,
+            "to": 0.12686567164179105,
+            "difference": -0.014925373134328358,
+            "ci95_low": -0.05785123966942149,
+            "ci95_high": 0.025215425153112016,
+            "n_sentences": 90
+          }
+        },
+        {
+          "deprel": "cc",
+          "gold_tokens": 80,
+          "gold_sentences": 74,
+          "las": {
+            "from": 0.4125,
+            "to": 0.3875,
+            "difference": -0.025,
+            "ci95_low": -0.10126582278481013,
+            "ci95_high": 0.05128205128205128,
+            "n_sentences": 74
+          },
+          "uas": {
+            "from": 0.475,
+            "to": 0.45,
+            "difference": -0.025,
+            "ci95_low": -0.10588235294117647,
+            "ci95_high": 0.0625,
+            "n_sentences": 74
+          }
+        },
+        {
+          "deprel": "cop",
+          "gold_tokens": 39,
+          "gold_sentences": 38,
+          "las": {
+            "from": 0.7435897435897436,
+            "to": 0.717948717948718,
+            "difference": -0.02564102564102564,
+            "ci95_low": -0.13157894736842105,
+            "ci95_high": 0.07894736842105263,
+            "n_sentences": 38
+          },
+          "uas": {
+            "from": 0.7948717948717948,
+            "to": 0.7435897435897436,
+            "difference": -0.05128205128205128,
+            "ci95_low": -0.15789473684210525,
+            "ci95_high": 0.05,
+            "n_sentences": 38
+          }
+        },
+        {
+          "deprel": "advmod",
+          "gold_tokens": 168,
+          "gold_sentences": 139,
+          "las": {
+            "from": 0.4642857142857143,
+            "to": 0.43452380952380953,
+            "difference": -0.02976190476190476,
+            "ci95_low": -0.10674157303370786,
+            "ci95_high": 0.048484848484848485,
+            "n_sentences": 139
+          },
+          "uas": {
+            "from": 0.6190476190476191,
+            "to": 0.6011904761904762,
+            "difference": -0.017857142857142856,
+            "ci95_low": -0.09411764705882353,
+            "ci95_high": 0.05952380952380952,
+            "n_sentences": 139
+          }
+        },
+        {
+          "deprel": "det",
+          "gold_tokens": 124,
+          "gold_sentences": 105,
+          "las": {
+            "from": 0.7903225806451613,
+            "to": 0.7580645161290323,
+            "difference": -0.03225806451612903,
+            "ci95_low": -0.10569105691056911,
+            "ci95_high": 0.04065040650406504,
+            "n_sentences": 105
+          },
+          "uas": {
+            "from": 0.8064516129032258,
+            "to": 0.7983870967741935,
+            "difference": -0.008064516129032258,
+            "ci95_low": -0.07142857142857142,
+            "ci95_high": 0.05263157894736842,
+            "n_sentences": 105
+          }
+        },
+        {
+          "deprel": "parataxis",
+          "gold_tokens": 47,
+          "gold_sentences": 43,
+          "las": {
+            "from": 0.1702127659574468,
+            "to": 0.10638297872340426,
+            "difference": -0.06382978723404255,
+            "ci95_low": -0.17777777777777778,
+            "ci95_high": 0.043478260869565216,
+            "n_sentences": 43
+          },
+          "uas": {
+            "from": 0.3617021276595745,
+            "to": 0.40425531914893614,
+            "difference": 0.0425531914893617,
+            "ci95_low": -0.08888888888888889,
+            "ci95_high": 0.17391304347826086,
+            "n_sentences": 43
+          }
+        }
+      ]
+    }
+  ],
+  "feats_comparison": [
+    {
+      "deprel": "punct",
+      "tokens": 1134,
+      "stanza": {
+        "las": -0.0001763668430335097,
+        "uas": 0.0
+      },
+      "udpipe": {
+        "las": 0.0,
+        "uas": 0.0
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "nsubj",
+      "tokens": 509,
+      "stanza": {
+        "las": 0.02593320235756385,
+        "uas": 0.002357563850687623
+      },
+      "udpipe": {
+        "las": 0.04911591355599214,
+        "uas": -0.005893909626719057
+      },
+      "tier1": {
+        "las": 0.13163064833005894,
+        "uas": -0.011787819253438081
+      }
+    },
+    {
+      "deprel": "obl",
+      "tokens": 506,
+      "stanza": {
+        "las": 0.0541501976284585,
+        "uas": 0.023715415019762844
+      },
+      "udpipe": {
+        "las": 0.13636363636363635,
+        "uas": 0.04743083003952569
+      },
+      "tier1": {
+        "las": -0.06126482213438739,
+        "uas": -0.007905138339920958
+      }
+    },
+    {
+      "deprel": "root",
+      "tokens": 483,
+      "stanza": {
+        "las": 0.008281573498964804,
+        "uas": 0.008281573498964804
+      },
+      "udpipe": {
+        "las": -0.006211180124223602,
+        "uas": -0.006211180124223602
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "nmod",
+      "tokens": 372,
+      "stanza": {
+        "las": 0.0489247311827957,
+        "uas": 0.03333333333333333
+      },
+      "udpipe": {
+        "las": 0.10215053763440861,
+        "uas": 0.08870967741935484
+      },
+      "tier1": {
+        "las": 0.13978494623655913,
+        "uas": -0.010752688172043001
+      }
+    },
+    {
+      "deprel": "advcl",
+      "tokens": 317,
+      "stanza": {
+        "las": 0.06561514195583597,
+        "uas": 0.004416403785488959
+      },
+      "udpipe": {
+        "las": 0.10094637223974763,
+        "uas": 0.031545741324921134
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.003154574132492094
+      }
+    },
+    {
+      "deprel": "amod",
+      "tokens": 310,
+      "stanza": {
+        "las": 0.016774193548387096,
+        "uas": 0.03096774193548387
+      },
+      "udpipe": {
+        "las": 0.00967741935483871,
+        "uas": -0.03225806451612903
+      },
+      "tier1": {
+        "las": -0.025806451612903236,
+        "uas": -0.032258064516129004
+      }
+    },
+    {
+      "deprel": "obj",
+      "tokens": 296,
+      "stanza": {
+        "las": 0.06621621621621622,
+        "uas": 0.026351351351351353
+      },
+      "udpipe": {
+        "las": 0.06418918918918919,
+        "uas": 0.013513513513513514
+      },
+      "tier1": {
+        "las": 0.22297297297297297,
+        "uas": -0.013513513513513487
+      }
+    },
+    {
+      "deprel": "compound",
+      "tokens": 287,
+      "stanza": {
+        "las": 0.03414634146341464,
+        "uas": 0.014634146341463415
+      },
+      "udpipe": {
+        "las": 0.05226480836236934,
+        "uas": 0.006968641114982578
+      },
+      "tier1": {
+        "las": 0.059233449477351915,
+        "uas": -0.010452961672473893
+      }
+    },
+    {
+      "deprel": "advmod",
+      "tokens": 168,
+      "stanza": {
+        "las": 0.016666666666666666,
+        "uas": 0.010714285714285714
+      },
+      "udpipe": {
+        "las": -0.02976190476190476,
+        "uas": -0.017857142857142856
+      },
+      "tier1": {
+        "las": 0.01785714285714285,
+        "uas": 0.029761904761904823
+      }
+    },
+    {
+      "deprel": "conj",
+      "tokens": 134,
+      "stanza": {
+        "las": -0.026865671641791045,
+        "uas": -0.028358208955223882
+      },
+      "udpipe": {
+        "las": -0.014925373134328358,
+        "uas": -0.014925373134328358
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.014925373134328358
+      }
+    },
+    {
+      "deprel": "det",
+      "tokens": 124,
+      "stanza": {
+        "las": -0.0064516129032258064,
+        "uas": -0.00967741935483871
+      },
+      "udpipe": {
+        "las": -0.03225806451612903,
+        "uas": -0.008064516129032258
+      },
+      "tier1": {
+        "las": 0.3870967741935484,
+        "uas": 0.008064516129032251
+      }
+    },
+    {
+      "deprel": "xcomp",
+      "tokens": 111,
+      "stanza": {
+        "las": 0.1045045045045045,
+        "uas": 0.0
+      },
+      "udpipe": {
+        "las": 0.08108108108108109,
+        "uas": -0.009009009009009009
+      },
+      "tier1": {
+        "las": 0.2972972972972973,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "acl",
+      "tokens": 102,
+      "stanza": {
+        "las": 0.06666666666666667,
+        "uas": -0.013725490196078431
+      },
+      "udpipe": {
+        "las": 0.11764705882352941,
+        "uas": 0.12745098039215685
+      },
+      "tier1": {
+        "las": 0.24509803921568626,
+        "uas": -0.019607843137254943
+      }
+    },
+    {
+      "deprel": "nummod",
+      "tokens": 94,
+      "stanza": {
+        "las": 0.10212765957446808,
+        "uas": -0.02127659574468085
+      },
+      "udpipe": {
+        "las": 0.02127659574468085,
+        "uas": 0.031914893617021274
+      },
+      "tier1": {
+        "las": -0.05319148936170215,
+        "uas": -0.04255319148936165
+      }
+    },
+    {
+      "deprel": "cc",
+      "tokens": 80,
+      "stanza": {
+        "las": 0.01,
+        "uas": -0.0025
+      },
+      "udpipe": {
+        "las": -0.025,
+        "uas": -0.025
+      },
+      "tier1": {
+        "las": -0.012500000000000011,
+        "uas": -0.025000000000000022
+      }
+    },
+    {
+      "deprel": "case",
+      "tokens": 69,
+      "stanza": {
+        "las": -0.020289855072463767,
+        "uas": -0.020289855072463767
+      },
+      "udpipe": {
+        "las": 0.014492753623188406,
+        "uas": -0.014492753623188406
+      },
+      "tier1": {
+        "las": -0.07246376811594203,
+        "uas": -0.07246376811594203
+      }
+    },
+    {
+      "deprel": "ccomp",
+      "tokens": 68,
+      "stanza": {
+        "las": 0.014705882352941176,
+        "uas": 0.01764705882352941
+      },
+      "udpipe": {
+        "las": 0.11764705882352941,
+        "uas": -0.029411764705882353
+      },
+      "tier1": {
+        "las": 0.11764705882352941,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "parataxis",
+      "tokens": 47,
+      "stanza": {
+        "las": 0.02553191489361702,
+        "uas": 0.01702127659574468
+      },
+      "udpipe": {
+        "las": -0.06382978723404255,
+        "uas": 0.0425531914893617
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "discourse",
+      "tokens": 42,
+      "stanza": {
+        "las": 0.01904761904761905,
+        "uas": 0.047619047619047616
+      },
+      "udpipe": {
+        "las": 0.047619047619047616,
+        "uas": 0.11904761904761904
+      },
+      "tier1": {
+        "las": 0.0,
+        "uas": 0.0
+      }
+    },
+    {
+      "deprel": "cop",
+      "tokens": 39,
+      "stanza": {
+        "las": 0.035897435897435895,
+        "uas": 0.09743589743589744
+      },
+      "udpipe": {
+        "las": -0.02564102564102564,
+        "uas": -0.05128205128205128
+      },
+      "tier1": {
+        "las": -0.02564102564102564,
+        "uas": 0.0
+      }
+    }
+  ],
+  "confusions": {
+    "stanza": [
+      {
+        "gold": "advcl",
+        "predicted": "xcomp",
+        "gold_upos": 211,
+        "gold_upos_feats": 108,
+        "change": -103
+      },
+      {
+        "gold": "xcomp",
+        "predicted": "advcl",
+        "gold_upos": 179,
+        "gold_upos_feats": 111,
+        "change": -68
+      },
+      {
+        "gold": "obl",
+        "predicted": "nsubj",
+        "gold_upos": 240,
+        "gold_upos_feats": 174,
+        "change": -66
+      },
+      {
+        "gold": "nsubj",
+        "predicted": "obl",
+        "gold_upos": 289,
+        "gold_upos_feats": 233,
+        "change": -56
+      },
+      {
+        "gold": "obj",
+        "predicted": "nmod",
+        "gold_upos": 127,
+        "gold_upos_feats": 78,
+        "change": -49
+      },
+      {
+        "gold": "nummod",
+        "predicted": "compound",
+        "gold_upos": 98,
+        "gold_upos_feats": 51,
+        "change": -47
+      },
+      {
+        "gold": "obj",
+        "predicted": "obl",
+        "gold_upos": 173,
+        "gold_upos_feats": 128,
+        "change": -45
+      },
+      {
+        "gold": "nmod",
+        "predicted": "obj",
+        "gold_upos": 81,
+        "gold_upos_feats": 39,
+        "change": -42
+      },
+      {
+        "gold": "nsubj",
+        "predicted": "amod",
+        "gold_upos": 87,
+        "gold_upos_feats": 125,
+        "change": 38
+      },
+      {
+        "gold": "compound",
+        "predicted": "obl",
+        "gold_upos": 158,
+        "gold_upos_feats": 125,
+        "change": -33
+      }
+    ],
+    "udpipe": [
+      {
+        "gold": "obl",
+        "predicted": "obj",
+        "gold_upos": 475,
+        "gold_upos_feats": 220,
+        "change": -255
+      },
+      {
+        "gold": "nsubj",
+        "predicted": "obj",
+        "gold_upos": 285,
+        "gold_upos_feats": 115,
+        "change": -170
+      },
+      {
+        "gold": "advcl",
+        "predicted": "xcomp",
+        "gold_upos": 190,
+        "gold_upos_feats": 50,
+        "change": -140
+      },
+      {
+        "gold": "obj",
+        "predicted": "obl",
+        "gold_upos": 370,
+        "gold_upos_feats": 260,
+        "change": -110
+      },
+      {
+        "gold": "obl",
+        "predicted": "nmod",
+        "gold_upos": 305,
+        "gold_upos_feats": 200,
+        "change": -105
+      },
+      {
+        "gold": "nmod",
+        "predicted": "nsubj",
+        "gold_upos": 290,
+        "gold_upos_feats": 205,
+        "change": -85
+      },
+      {
+        "gold": "obl",
+        "predicted": "amod",
+        "gold_upos": 60,
+        "gold_upos_feats": 130,
+        "change": 70
+      },
+      {
+        "gold": "amod",
+        "predicted": "nmod",
+        "gold_upos": 165,
+        "gold_upos_feats": 100,
+        "change": -65
+      },
+      {
+        "gold": "nsubj",
+        "predicted": "obl",
+        "gold_upos": 340,
+        "gold_upos_feats": 275,
+        "change": -65
+      },
+      {
+        "gold": "obj",
+        "predicted": "nmod",
+        "gold_upos": 130,
+        "gold_upos_feats": 65,
+        "change": -65
+      }
+    ]
+  },
+  "tier1_attribution": [
+    {
+      "deprel": "det",
+      "tokens": 124,
+      "tier1_form_las": 0.5483870967741935,
+      "tier1_gold_upos_las": 0.3790322580645161,
+      "tier1_gold_upos_feats_las": 0.7661290322580645,
+      "tier1_total_pp_old_table": 21.7741935483871,
+      "tier1_upos_contribution_pp": -16.935483870967737,
+      "tier1_feats_contribution_pp": 38.70967741935484,
+      "stanza_upos_contribution_pp": 32.903225806451616,
+      "stanza_feats_contribution_pp": -0.6451612903225823,
+      "udpipe_feats_contribution_pp": -3.2258064516129004
+    },
+    {
+      "deprel": "amod",
+      "tokens": 310,
+      "tier1_form_las": 0.25161290322580643,
+      "tier1_gold_upos_las": 0.4612903225806452,
+      "tier1_gold_upos_feats_las": 0.43548387096774194,
+      "tier1_total_pp_old_table": 18.38709677419355,
+      "tier1_upos_contribution_pp": 20.967741935483875,
+      "tier1_feats_contribution_pp": -2.580645161290324,
+      "stanza_upos_contribution_pp": 26.4516129032258,
+      "stanza_feats_contribution_pp": 1.6774193548387162,
+      "udpipe_feats_contribution_pp": 0.967741935483879
+    },
+    {
+      "deprel": "xcomp",
+      "tokens": 111,
+      "tier1_form_las": 0.12612612612612611,
+      "tier1_gold_upos_las": 0.0,
+      "tier1_gold_upos_feats_las": 0.2972972972972973,
+      "tier1_total_pp_old_table": 17.117117117117118,
+      "tier1_upos_contribution_pp": -12.612612612612612,
+      "tier1_feats_contribution_pp": 29.72972972972973,
+      "stanza_upos_contribution_pp": 3.063063063063065,
+      "stanza_feats_contribution_pp": 10.450450450450449,
+      "udpipe_feats_contribution_pp": 8.108108108108103
+    },
+    {
+      "deprel": "advcl",
+      "tokens": 317,
+      "tier1_form_las": 0.2113564668769716,
+      "tier1_gold_upos_las": 0.3785488958990536,
+      "tier1_gold_upos_feats_las": 0.3785488958990536,
+      "tier1_total_pp_old_table": 16.7192429022082,
+      "tier1_upos_contribution_pp": 16.7192429022082,
+      "tier1_feats_contribution_pp": 0.0,
+      "stanza_upos_contribution_pp": 8.70662460567823,
+      "stanza_feats_contribution_pp": 6.561514195583595,
+      "udpipe_feats_contribution_pp": 10.094637223974768
+    },
+    {
+      "deprel": "nsubj",
+      "tokens": 509,
+      "tier1_form_las": 0.060903732809430254,
+      "tier1_gold_upos_las": 0.047151277013752456,
+      "tier1_gold_upos_feats_las": 0.1787819253438114,
+      "tier1_total_pp_old_table": 11.787819253438114,
+      "tier1_upos_contribution_pp": -1.3752455795677798,
+      "tier1_feats_contribution_pp": 13.163064833005894,
+      "stanza_upos_contribution_pp": 10.844793713163064,
+      "stanza_feats_contribution_pp": 2.5933202357563854,
+      "udpipe_feats_contribution_pp": 4.91159135559921
+    },
+    {
+      "deprel": "advmod",
+      "tokens": 168,
+      "tier1_form_las": 0.22023809523809523,
+      "tier1_gold_upos_las": 0.31547619047619047,
+      "tier1_gold_upos_feats_las": 0.3333333333333333,
+      "tier1_total_pp_old_table": 11.309523809523808,
+      "tier1_upos_contribution_pp": 9.523809523809524,
+      "tier1_feats_contribution_pp": 1.785714285714285,
+      "stanza_upos_contribution_pp": 31.30952380952381,
+      "stanza_feats_contribution_pp": 1.6666666666666663,
+      "udpipe_feats_contribution_pp": -2.9761904761904767
+    },
+    {
+      "deprel": "obj",
+      "tokens": 296,
+      "tier1_form_las": 0.12162162162162163,
+      "tier1_gold_upos_las": 0.0,
+      "tier1_gold_upos_feats_las": 0.22297297297297297,
+      "tier1_total_pp_old_table": 10.135135135135135,
+      "tier1_upos_contribution_pp": -12.162162162162163,
+      "tier1_feats_contribution_pp": 22.2972972972973,
+      "stanza_upos_contribution_pp": 12.635135135135133,
+      "stanza_feats_contribution_pp": 6.621621621621626,
+      "udpipe_feats_contribution_pp": 6.41891891891892
+    },
+    {
+      "deprel": "obl",
+      "tokens": 506,
+      "tier1_form_las": 0.10474308300395258,
+      "tier1_gold_upos_las": 0.2648221343873518,
+      "tier1_gold_upos_feats_las": 0.20355731225296442,
+      "tier1_total_pp_old_table": 9.881422924901184,
+      "tier1_upos_contribution_pp": 16.007905138339922,
+      "tier1_feats_contribution_pp": -6.126482213438739,
+      "stanza_upos_contribution_pp": 12.608695652173912,
+      "stanza_feats_contribution_pp": 5.415019762845846,
+      "udpipe_feats_contribution_pp": 13.636363636363635
+    },
+    {
+      "deprel": "acl",
+      "tokens": 102,
+      "tier1_form_las": 0.16666666666666666,
+      "tier1_gold_upos_las": 0.0,
+      "tier1_gold_upos_feats_las": 0.24509803921568626,
+      "tier1_total_pp_old_table": 7.8431372549019605,
+      "tier1_upos_contribution_pp": -16.666666666666664,
+      "tier1_feats_contribution_pp": 24.509803921568626,
+      "stanza_upos_contribution_pp": 17.25490196078431,
+      "stanza_feats_contribution_pp": 6.6666666666666705,
+      "udpipe_feats_contribution_pp": 11.764705882352944
+    },
+    {
+      "deprel": "nummod",
+      "tokens": 94,
+      "tier1_form_las": 0.6595744680851063,
+      "tier1_gold_upos_las": 0.7659574468085106,
+      "tier1_gold_upos_feats_las": 0.7127659574468085,
+      "tier1_total_pp_old_table": 5.319148936170215,
+      "tier1_upos_contribution_pp": 10.63829787234043,
+      "tier1_feats_contribution_pp": -5.319148936170215,
+      "stanza_upos_contribution_pp": 29.361702127659576,
+      "stanza_feats_contribution_pp": 10.212765957446802,
+      "udpipe_feats_contribution_pp": 2.127659574468088
+    }
+  ],
+  "low_sample_labels": [
+    {
+      "deprel": "appos",
+      "tokens": 27,
+      "sentences": 23
+    },
+    {
+      "deprel": "mark",
+      "tokens": 27,
+      "sentences": 26
+    },
+    {
+      "deprel": "dep",
+      "tokens": 23,
+      "sentences": 5
+    },
+    {
+      "deprel": "aux",
+      "tokens": 20,
+      "sentences": 20
+    },
+    {
+      "deprel": "vocative",
+      "tokens": 20,
+      "sentences": 20
+    },
+    {
+      "deprel": "csubj",
+      "tokens": 11,
+      "sentences": 11
+    },
+    {
+      "deprel": "fixed",
+      "tokens": 8,
+      "sentences": 7
+    },
+    {
+      "deprel": "flat",
+      "tokens": 6,
+      "sentences": 4
+    },
+    {
+      "deprel": "orphan",
+      "tokens": 5,
+      "sentences": 4
+    },
+    {
+      "deprel": "iobj",
+      "tokens": 2,
+      "sentences": 2
+    },
+    {
+      "deprel": "dislocated",
+      "tokens": 1,
+      "sentences": 1
+    }
+  ],
+  "final_test_access": false
+}
