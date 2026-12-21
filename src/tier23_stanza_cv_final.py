@@ -273,7 +273,8 @@ def write_reports(summary, results, roots):
     _atomic_text(OUTPUT / "summary.md", "\n".join(lines))
 
 
-def main():
+def main(write=True):
+    """Tekshiradi va xulosani yozadi; write=False bo'lsa faqat tekshirilgan natijalarni qaytaradi."""
     if sha256(POLICY_PATH) != POLICY_SHA256:
         raise ValueError("Muzlatilgan siyosat SHA-256 mos emas.")
     policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))
@@ -362,6 +363,10 @@ def main():
         "results": rows,
         "final_test_access": False,
     }
+    context = {"results": results, "seeds": seeds, "selected_cfg": selected_cfg,
+               "summary": summary, "v4_manifest": v4_manifest}
+    if not write:
+        return context
     write_reports(summary, results, roots)
     print(json.dumps({
         row["condition"]: {

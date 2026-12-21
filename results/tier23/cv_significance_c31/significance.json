@@ -1,0 +1,408 @@
+{
+  "run_id": "tier23-cv-significance-c31",
+  "decision": "C31",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "scope": "V4 five-fold CV validation only; punctuation included",
+  "post_selection_exploratory": true,
+  "method": {
+    "confidence_interval": "paired sentence-level percentile bootstrap",
+    "p_value": "two-sided paired sentence-level randomization, plus-one correction",
+    "functions": "src/evaluation.py paired_bootstrap_ci, paired_randomization_test",
+    "resamples": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "holm_family": "12 p-values: 6 comparisons x LAS and UAS (punctuation included)",
+    "stanza": "cfg03; per-sentence sum over seeds [42, 43, 44, 45, 46]",
+    "udpipe": "cv_v2 selected cfg, single replicate x5",
+    "denominator": "5 x tokens on both sides",
+    "interaction": "a = S_feats + U_upos, b = S_upos + U_feats",
+    "without_punct": "descriptive point differences only"
+  },
+  "inputs": {
+    "stanza_final_summary_sha256": "25c735857098bc833bd829c0c38b38bd99035487dde5d1c89dfc4d436eb96b71",
+    "udpipe_manifest_sha256": "a3d559ffad888f27fa5fb1e2ed694a6db360d5ae33af18c66ffbef9b2e824d24",
+    "udpipe_summary_sha256": "c00eb3b3cd1ffde7787c53ea46eb1c524896479f884e71d8cdf2f33c4971dff5",
+    "v4_manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+    "udpipe_selected_fits": [
+      {
+        "fit_id": "fold1-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "4a1f4f6bfb45e95731795622d8867181982e6db90f9dda17ad98f15b20c63127",
+        "prediction_sha256": "0aaff670fe700611731a78e78bfac86dfcdc38e338a741e77cd652d6c524e446",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "e007545d3a1f5c7ca8c7c5c589dc2c4f4fa2aedd62515b822fcfa53b96df99bc",
+        "prediction_sha256": "c30543a89d43e8f1d6319a9047d8b0cc817c068810d3896bcc85bde414cd6916",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "25a4eb65ed0e8fd651d94a533ce8ff78e6ab4cd3a612809c8bbe1783447841a1",
+        "prediction_sha256": "9db4d9a2fd8d3ed15384e1a6e37e7763900fe8a3f4d1cbd2bbfc12afd63becf2",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "255ad683cb61a3527f3b008839476afa235194f5a7a354646d9d3a1b300f8a1d",
+        "prediction_sha256": "9a1f0d5650253af508109aa0cf73dfc9cf9bab6dbe91db7bf0f16b4f0b98aba4",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-form_only-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-form_only-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "4e04925d098e0b7974333a58fd446c087c7f6b9f45bf86d7d317884a17e0dcaa",
+        "prediction_sha256": "3f8b75bdaa09a22ef99fe0c558ba8664467d34257caf0597a3157f4c8ba9e345",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "01aab88a6373924f6d308e50982aaeafb195076c13b7d98e85e0332b350eb7d7",
+        "prediction_sha256": "ff13bc01243c4b4632fe064d9a8b1d8a0c99eda4494243d8f452d95564f18069",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "560cd42432d5af9b0ba146e79431ff7c641938e3f02574117e112a81cc6abf04",
+        "prediction_sha256": "014e543c9317130e488037f95eb870ea8385feefd0dffcf90182997685fc2489",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "9f6f2d7cca1e75646532a4d34e1a1efe8e257d5a54e3314597f700d3ad90f4f5",
+        "prediction_sha256": "4b915c7851db7ed38f427da3ca07c0946bca66e95cc59ff5c77e8083a2a09036",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "150c66b2805b1b80eb7abd6662326319e807e18f3fce431c696495507649f803",
+        "prediction_sha256": "81fa575b2474f93ab9103044379701c16f60a484305603d8101c537c107a385e",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-gold_upos-cfg07-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos-cfg07-rep1\\attempt001\\result.json",
+        "result_sha256": "21c51be06c4f0d5d8063c3f9c1307a3c316988b1e55eb64e43f8fffbbc066860",
+        "prediction_sha256": "e8ecbbca56148813f5219d3087141c82f3e78dc943ae3c2b62449a0b891aaf77",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "fb07319ba393b5d5d93c10eae83d4fc927a23ef63a96f6f9f980e2d80f1ac6f3",
+        "prediction_sha256": "46362a5c33df4fe5ae0f3148b310a6141e7946eb4f611eb38480a0d67400baf9",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "f1472f2ee5f1ccbcd994b982469a653d6bf6827022f9632ae367139bd93d07dc",
+        "prediction_sha256": "f0cba39189eca9a1cff52b9827dc8d3c227feb61c389780323583b1e3d59b718",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "8f9f0db7bf4de53dde1603f7c2240f03320d3efe80e7d9a6830969ff3538927f",
+        "prediction_sha256": "2a0fccf6715bb0a8af7e876fa2d1b051cb71d1a37ccb5fe77e6bc72d77a48f2f",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "0322285f3f1161850b18f0f16686f7a770732506709704e7ac85716ac502370b",
+        "prediction_sha256": "4c708ea511aefd6be71f5a7051fa35e9ee3da0b0578e73f19065456b850b4bb9",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-gold_upos_feats-cfg08-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-gold_upos_feats-cfg08-rep1\\attempt001\\result.json",
+        "result_sha256": "366debf0970236cc05743741b0ddd3336cc5894206f061f0432d72446d60b5aa",
+        "prediction_sha256": "82404d53d1bb2ebf179bf8bef52ff137f30bc5165666b546333a12574372a1da",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      },
+      {
+        "fit_id": "fold1-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold1-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "606eddafa0ba059676b37a97bb92d272f00eca24ccc8035ae6ad26bbfe2b4cdb",
+        "prediction_sha256": "319bf60e0eaf2c26e0f34a6a2153e6a1101568def33efcaca5a841dec6201f8a",
+        "outer_validation_sha256": "74297a5180f133c58a13c2a7876b10317dd1345a3e964a460a149c8d5747d849"
+      },
+      {
+        "fit_id": "fold2-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold2-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "9a7458fd1d85aba6392aaf2921f056ca8a0efff4f7635416bbf7f282ee4dd8f2",
+        "prediction_sha256": "ac543b8710126af1fc93a995e566053de740ba27e7fc0ce5c8d5b0176e84e235",
+        "outer_validation_sha256": "4c9076dffb090297260094ccb6f64c19d5111f6cf6dfc852e4ca6da39a68547e"
+      },
+      {
+        "fit_id": "fold3-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold3-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "5986ea7099482d3aa2e6581842c5ea138c8e09b1ca7e6108870bc9db99728ed1",
+        "prediction_sha256": "ef16af7c979923e6ed6d98727173d48fa4689645e6d74a1f420b34c372fb677d",
+        "outer_validation_sha256": "fb8dfad95ea6ed03d5808afab9da0b41433182ffa6b948353b0c650aff50ea23"
+      },
+      {
+        "fit_id": "fold4-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold4-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "e3cd58c99cd69c41121f02e0f0b1b4971ddad03fc08f3c986f0d1e92024dc0d9",
+        "prediction_sha256": "639a0df53bdfddeabdc72e541c86d7f000fa01c8020df4b2302b9ff40815d672",
+        "outer_validation_sha256": "d4cbebd1e8ed6ecfa492976940ed8c348254f0ddc9070dc3f495b81d57d629e0"
+      },
+      {
+        "fit_id": "fold5-predicted_morphology-cfg11-rep1",
+        "result": "results\\tier23\\udpipe1\\cv_v2\\fits\\fold5-predicted_morphology-cfg11-rep1\\attempt001\\result.json",
+        "result_sha256": "8fc13611b6092fad689b1b2d03c250c827d0fb7b2329bda9d5c1dca8a9c82374",
+        "prediction_sha256": "e7608aa69913f1e1f46bf23ca6adaa5531a9ed3055eda1343981c1ef7ea3dc1c",
+        "outer_validation_sha256": "08ccc0e2bdeee759fb60205ef210eefd1b35339e4861e4b8e3d42c6b16144a87"
+      }
+    ]
+  },
+  "udpipe_selected_configurations": {
+    "form_only": "cfg07",
+    "gold_upos": "cfg07",
+    "gold_upos_feats": "cfg08"
+  },
+  "order_check": {
+    "sentences": 483,
+    "tokens": 5442,
+    "identical_sent_id_order": true
+  },
+  "comparisons": [
+    {
+      "comparison": "stanza_form_to_upos",
+      "label": "Stanza: gold_upos - form_only",
+      "metric": "LAS",
+      "difference": 0.10110253583241455,
+      "ci95_low": 0.0918106260408025,
+      "ci95_high": 0.1106661175016362,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.5364571848585079,
+      "b": 0.43535464902609333,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "stanza_form_to_upos",
+      "label": "Stanza: gold_upos - form_only",
+      "metric": "UAS",
+      "difference": 0.04902609334803381,
+      "ci95_low": 0.039728357844578344,
+      "ci95_high": 0.058454351547497826,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.7082690187431091,
+      "b": 0.6592429253950753,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "stanza_upos_to_feats",
+      "label": "Stanza: gold_upos_feats - gold_upos",
+      "metric": "LAS",
+      "difference": 0.027600147004777656,
+      "ci95_low": 0.020192081763510658,
+      "ci95_high": 0.03495007021884974,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.5640573318632855,
+      "b": 0.5364571848585079,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "stanza_upos_to_feats",
+      "label": "Stanza: gold_upos_feats - gold_upos",
+      "metric": "UAS",
+      "difference": 0.009812568908489526,
+      "ci95_low": 0.0031691202692979556,
+      "ci95_high": 0.016414515187799895,
+      "p_value": 0.0031996800319968005,
+      "n_sentences": 483,
+      "a": 0.7180815876515987,
+      "b": 0.7082690187431091,
+      "p_holm": 0.012798720127987202
+    },
+    {
+      "comparison": "form_only_stanza_vs_udpipe",
+      "label": "form_only: Stanza - UDPipe",
+      "metric": "LAS",
+      "difference": 0.021903711870635795,
+      "ci95_low": 0.008208369492359651,
+      "ci95_high": 0.03535530382439725,
+      "p_value": 0.0023997600239976003,
+      "n_sentences": 483,
+      "a": 0.43535464902609333,
+      "b": 0.41345093715545755,
+      "p_holm": 0.011998800119988001
+    },
+    {
+      "comparison": "form_only_stanza_vs_udpipe",
+      "label": "form_only: Stanza - UDPipe",
+      "metric": "UAS",
+      "difference": 0.051378169790518194,
+      "ci95_low": 0.03709529813680471,
+      "ci95_high": 0.0652031412350253,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.6592429253950753,
+      "b": 0.6078647556045571,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "gold_upos_stanza_vs_udpipe",
+      "label": "gold_upos: Stanza - UDPipe",
+      "metric": "LAS",
+      "difference": 0.025983094450569642,
+      "ci95_low": 0.012432329962661016,
+      "ci95_high": 0.03994085141152369,
+      "p_value": 0.00029997000299970003,
+      "n_sentences": 483,
+      "a": 0.5364571848585079,
+      "b": 0.5104740904079382,
+      "p_holm": 0.0017998200179982003
+    },
+    {
+      "comparison": "gold_upos_stanza_vs_udpipe",
+      "label": "gold_upos: Stanza - UDPipe",
+      "metric": "UAS",
+      "difference": 0.0340683572216097,
+      "ci95_low": 0.021296086965426606,
+      "ci95_high": 0.0471421054805526,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.7082690187431091,
+      "b": 0.6742006615214995,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "gold_upos_feats_stanza_vs_udpipe",
+      "label": "gold_upos_feats: Stanza - UDPipe",
+      "metric": "LAS",
+      "difference": 0.014994487320837926,
+      "ci95_low": 0.0010256463190262426,
+      "ci95_high": 0.02911705200375035,
+      "p_value": 0.0342965703429657,
+      "n_sentences": 483,
+      "a": 0.5640573318632855,
+      "b": 0.5490628445424476,
+      "p_holm": 0.1028897110288971
+    },
+    {
+      "comparison": "gold_upos_feats_stanza_vs_udpipe",
+      "label": "gold_upos_feats: Stanza - UDPipe",
+      "metric": "UAS",
+      "difference": 0.03175303197353914,
+      "ci95_low": 0.01884693570122166,
+      "ci95_high": 0.04454796285055712,
+      "p_value": 9.999000099990002e-05,
+      "n_sentences": 483,
+      "a": 0.7180815876515987,
+      "b": 0.6863285556780595,
+      "p_holm": 0.0011998800119988001
+    },
+    {
+      "comparison": "rq2_interaction",
+      "label": "(Stanza feats-upos) - (UDPipe feats-upos)",
+      "metric": "LAS",
+      "difference": -0.010988607129731716,
+      "ci95_low": -0.02648556772010456,
+      "ci95_high": 0.0043160333052665876,
+      "p_value": 0.1658834116588341,
+      "n_sentences": 483,
+      "p_holm": 0.3317668233176682
+    },
+    {
+      "comparison": "rq2_interaction",
+      "label": "(Stanza feats-upos) - (UDPipe feats-upos)",
+      "metric": "UAS",
+      "difference": -0.0023153252480705624,
+      "ci95_low": -0.01684700735512661,
+      "ci95_high": 0.012295778172895915,
+      "p_value": 0.7558244175582441,
+      "n_sentences": 483,
+      "p_holm": 0.7558244175582441
+    }
+  ],
+  "descriptive_without_punct": [
+    {
+      "comparison": "stanza_form_to_upos",
+      "label": "Stanza: gold_upos - form_only",
+      "metric": "LAS without PUNCT",
+      "difference": 0.12014856081708447
+    },
+    {
+      "comparison": "stanza_form_to_upos",
+      "label": "Stanza: gold_upos - form_only",
+      "metric": "UAS without PUNCT",
+      "difference": 0.054503249767873796
+    },
+    {
+      "comparison": "stanza_upos_to_feats",
+      "label": "Stanza: gold_upos_feats - gold_upos",
+      "metric": "LAS without PUNCT",
+      "difference": 0.03491179201485611
+    },
+    {
+      "comparison": "stanza_upos_to_feats",
+      "label": "Stanza: gold_upos_feats - gold_upos",
+      "metric": "UAS without PUNCT",
+      "difference": 0.012395543175487411
+    },
+    {
+      "comparison": "form_only_stanza_vs_udpipe",
+      "label": "form_only: Stanza - UDPipe",
+      "metric": "LAS without PUNCT",
+      "difference": 0.028180129990714953
+    },
+    {
+      "comparison": "form_only_stanza_vs_udpipe",
+      "label": "form_only: Stanza - UDPipe",
+      "metric": "UAS without PUNCT",
+      "difference": 0.06569173630454961
+    },
+    {
+      "comparison": "gold_upos_stanza_vs_udpipe",
+      "label": "gold_upos: Stanza - UDPipe",
+      "metric": "LAS without PUNCT",
+      "difference": 0.03249767873723303
+    },
+    {
+      "comparison": "gold_upos_stanza_vs_udpipe",
+      "label": "gold_upos: Stanza - UDPipe",
+      "metric": "UAS without PUNCT",
+      "difference": 0.04266480965645314
+    },
+    {
+      "comparison": "gold_upos_feats_stanza_vs_udpipe",
+      "label": "gold_upos_feats: Stanza - UDPipe",
+      "metric": "LAS without PUNCT",
+      "difference": 0.018662952646239572
+    },
+    {
+      "comparison": "gold_upos_feats_stanza_vs_udpipe",
+      "label": "gold_upos_feats: Stanza - UDPipe",
+      "metric": "UAS without PUNCT",
+      "difference": 0.03974001857010212
+    },
+    {
+      "comparison": "rq2_interaction",
+      "label": "(Stanza feats-upos) - (UDPipe feats-upos)",
+      "metric": "LAS without PUNCT",
+      "difference": -0.013834726090993454
+    },
+    {
+      "comparison": "rq2_interaction",
+      "label": "(Stanza feats-upos) - (UDPipe feats-upos)",
+      "metric": "UAS without PUNCT",
+      "difference": -0.0029247910863507975
+    }
+  ],
+  "final_test_access": false
+}
