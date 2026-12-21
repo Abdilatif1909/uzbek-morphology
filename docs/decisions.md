@@ -615,6 +615,132 @@ fayli o'zgarmaydi, test to'plamlari ochilmaydi.
   rasmiy evaluator `deprel_base` breakdown'iga teng bo'lishi shart.
 - Natija: `results/tier23/deprel_c32/`.
 
+### C33. Tier 2/3 yakuniy test rejasi
+
+2026-12-21 da foydalanuvchi rejani tasdiqladi. Bajarish ikki bosqichda:
+1-bosqich — ichki dev va yakuniy modellarni o'qitish (test fayllari
+ochilmaydi, ularga bashorat qilinmaydi); 2-bosqich — test bashorati va
+baholash. [Siyosatdagi](tier23_policy.json) `final_test.enabled=false` va
+`requires_separate_written_user_approval=true`: 2-bosqich faqat
+foydalanuvchining alohida yozma tasdig'idan keyin, bitta skript bilan,
+bir marta bajariladi. Siyosat fayli o'zgarmaydi.
+
+**1. Yakuniy modellarni o'qitish**
+
+- To'liq train: `data/splits/v4/uzudt_train.conllu` (483 gap, 5442 token;
+  besh fold validation birlashmasi bilan aynan bir xil gaplar).
+- Ichki dev: C26 tartibi to'liq train'ga qo'llanadi — 10% gap
+  ((483 + 5) // 10 = 48 gap), V4 `train_grouping_pairs` tranzitiv
+  guruhlari bo'linmaydi, seed 42 bilan aralashtirish, aniq songa mos guruhlar.
+  Natija alohida manifestga yoziladi (masalan,
+  `data/splits/v4_internal_dev_final/manifest.json`); ichki dev faqat
+  early stopping/checkpoint uchun. Buning uchun `src/make_inner_splits.py`
+  ga to'liq train rejimi qo'shilishi kerak (hali yozilmagan).
+- Preprocessing siyosatdagidek: `NFC → R1/R2 apostrof → lower()` faqat
+  model kirishida; FORM saqlanadi. Sharoitlar: form_only, gold_upos,
+  gold_upos_feats (oracle).
+- Stanza 1.15.1 + C28 backport, Track A (`--no_pretrain --no_bert_model`),
+  test yo'li berilmaydi: uchala sharoitda cfg03 (hidden_dim=200,
+  dropout=0.5, max_steps_before_stop=1000), seed 42–46 — 3 × 5 = 15 model.
+  Natijalar ansambl qilinmaydi: har seed modeli alohida bashorat qiladi;
+  asosiy ko'rsatkich — seedlar bo'yicha corpus LAS/UAS o'rtachasi ± SD
+  (ddof=1); juftlangan testlarda har gap uchun 5 seed to'g'ri tokenlari
+  yig'indisi (C31 dagidek).
+- UDPipe 1 (1.4.0.1, CPU, C27 dagidek ichki dev bilan): form_only cfg07,
+  gold_upos cfg07, gold_upos_feats cfg08, predicted_morphology cfg11 —
+  4 model, deterministik, bitta takror; juftlangan testlarda ×5.
+  predicted_morphology faqat tavsifiy.
+- Taxminiy vaqt (reja, o'lchanmagan): Stanza tanlangan cfg fit o'rtachasi
+  1296 s (`results/_stanza_cv_selected_seeds/budget.json`) × 15 ≈ 5,4 soat
+  GPU (to'liq train CV fold train'dan ~25% katta, shuning uchun ko'proq
+  bo'lishi mumkin); UDPipe 4 fit CPU.
+- O'qitish tugab, model va bashorat yo'llari hamda hashlari manifestga
+  yozilgunga qadar test fayllari ochilmaydi.
+
+**2. Test to'plamlari va ko'rinishlar**
+
+- UzUDT test, 197 gap (V4 asosiy; `s117`, `s129`, `s130`, `s132` V4 da
+  allaqachon chiqarilgan).
+- UzUDT test sensitivity, 195 gap (`s110`, `s131` chiqarilgan; C18) —
+  shu bashoratdan, qayta o'qitishsiz.
+- UT test, 500 gap.
+- Har dataset uchun bitta bashorat yig'imi (har model bir marta); test
+  natijasi bilan hech qanday tanlov, tuning yoki qayta o'qitish yo'q.
+
+**3. Metrikalar**
+
+- Asosiy: rasmiy CoNLL 2018 LAS (PUNCT bilan, evaluator SHA-256
+  `589506a8…`). Qo'shimcha: UAS, PUNCTsiz LAS/UAS.
+- Har model uchun `invalid_tree_count` va C29 `root_label_mismatch_tokens`.
+
+**4. Juftlangan testlar (C31 dagidek)**
+
+- Har dataset (UzUDT-197, UT-500) uchun alohida: C31 dagi 6 taqqoslash
+  (Stanza form→upos, Stanza upos→feats, uch sharoitda Stanza − UDPipe,
+  RQ2 interaksiyasi) × LAS/UAS; paired randomization va paired bootstrap
+  95% CI, 10 000 takror, seed 42, `src/evaluation.py` funksiyalari.
+- Holm: UzUDT-197 va UT-500 uchun alohida, har birida 12 p qiymatdan
+  iborat bitta oila.
+- Holm'dan tashqarida, faqat tavsifiy: UzUDT-195 sensitivity, PUNCTsiz
+  metrikalar, UT registr tekshiruvi, UDPipe predicted_morphology
+  (bootstrap 95% CI bor, p/Holm yo'q).
+
+**5. UT registr robustlik tekshiruvi (PROJECT_STATE, annotation_plan)**
+
+- Xuddi shu (lower bilan o'qitilgan) modellar UT'da ikki kirish bilan
+  bashorat qiladi: (a) UT asosiy natijasi — `lower()` qilingan kirish
+  (o'qitishga mos); (b) robustlik tekshiruvi — UT asl registri (`lower()`
+  qilinmagan, NFC va apostrof normalizatsiyasi saqlanadi).
+- Farq (a) − (b) LAS/UAS, paired bootstrap 95% CI, faqat tavsifiy;
+  Holm oilasiga kirmaydi; qayta o'qitish yo'q.
+
+**6. Tier 1 test natijalarini qayta ishlatish**
+
+- Tier 1 (`tier1-v4-b6490ec03be4-seed42-fix1`, commit `d83f801`) final
+  hisobotlari qayta ishga tushirilmaydi. Ulardagi saqlangan `sentence_scores`
+  (`uzudt_test_all`, `uzudt_test_without_flagged`, `ut_test_all`) hash bilan
+  tekshirilib, faqat tavsifiy jadval va Tier 2/3 bilan tavsifiy farq
+  (bootstrap CI, p yo'q) uchun ishlatiladi.
+
+**7. Bajarish tartibi va himoya**
+
+- 1-bosqich: ichki dev manifesti (commit) → 15 Stanza va 4 UDPipe modelini
+  o'qitish → model, checkpoint va kirish fayllari SHA-256 manifestga
+  yoziladi. Test fayllari ochilmaydi.
+- 2-bosqich (alohida yozma tasdiqdan keyin): test bashorati va baholash
+  bitta skript bilan, bir marta; modellar manifestdagi hashlar bilan
+  tekshiriladi, test fayllari SHA-256 V4 manifest bilan tekshiriladi.
+- Xato bilan to'xtasa (C22 tajribasi), natijalar ko'rilmaydi va qayta
+  ishga tushirish uchun yana yozma tasdiq olinadi.
+- Natijalar: `results/tier23/final_test/` (bashoratlar, hisobot, JSON).
+
+**8. Qarorlar (2026-12-21, foydalanuvchi)**
+
+1. `runs_per_dataset: 1` — har datasetda bitta baholash bosqichi. Stanza:
+   cfg03, seed 42–46, 15 model; natija seedlar o'rtachasi ± SD, juftlangan
+   testlarda 5 seed yig'indisi.
+2. SuPar bu maqolaga kirmaydi va keyin test uchun qo'shilmaydi.
+   Siyosatdagi `input_conditions.unsupported_condition_handling`
+   ("Record unsupported conditions with evidence; do not relabel another
+   condition as equivalent") bo'yicha dalil: siyosatda pinlangan commit
+   `bebdd350e034c517cd5b71185e056503290164fa` (supar 1.1.4) da
+   [supar/cmds/dep/biaffine.py](https://raw.githubusercontent.com/yzhangcs/parser/bebdd350e034c517cd5b71185e056503290164fa/supar/cmds/dep/biaffine.py)
+   `--feat` tanlovlari `['tag', 'char', 'elmo', 'bert']`;
+   [supar/models/dep/biaffine/parser.py](https://raw.githubusercontent.com/yzhangcs/parser/bebdd350e034c517cd5b71185e056503290164fa/supar/models/dep/biaffine/parser.py)
+   dagi `build()` faqat
+   `CoNLL(FORM=(WORD, TEXT, CHAR, ELMO, BERT), CPOS=TAG, HEAD=ARC, DEPREL=REL)`
+   ni bog'laydi — FEATS ustuniga hech qanday kirish maydoni bog'lanmaydi
+   (tekshirilgan sana: 2026-12-21). Shuning uchun gold_upos_feats sharoiti
+   qo'llab-quvvatlanmaydi va SuPar RQ2 ga javob bera olmaydi. Boshqa
+   sharoit unga ekvivalent deb qayta nomlanmaydi. Tekshirilmagan:
+   repozitoriydagi boshqa parser turlari (masalan, CRF2o) va
+   `supar/utils/transform.py` dagi bazaviy `Transform`.
+3. UDPipe predicted_morphology (cfg11) yakuniy testga faqat tavsifiy
+   kiradi: bootstrap CI bor, Holm'ga kirmaydi.
+4. Holm: har dataset (UzUDT-197, UT-500) uchun alohida 12 p. UzUDT-195
+   sensitivity va UT registr tekshiruvi Holm'dan tashqarida. UT asosiy
+   natijasi `lower()` kirish bilan, asl registr — robustlik tekshiruvi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
