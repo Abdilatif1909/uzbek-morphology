@@ -27,6 +27,7 @@ from tier23_udpipe_cv_v2 import OUTPUT as UDPIPE_DIR, _load_manifest
 
 OUTPUT = ROOT / "results" / "tier23" / "deprel_c32"
 FOLDS = range(1, 6)
+UDPIPE_SELECTED = {"form_only": "cfg07", "gold_upos": "cfg07", "gold_upos_feats": "cfg08"}
 MIN_TOKENS = 30
 RESAMPLES = 10_000
 SEED = 42
@@ -122,14 +123,14 @@ def stanza_counts(context, gold_by_fold):
     return counts, confusions
 
 
-def udpipe_counts(v4_manifest, gold_by_fold, factor):
+def udpipe_counts(v4_manifest, gold_by_fold, factor, conditions=("gold_upos", "gold_upos_feats")):
     summary_path, manifest_path = UDPIPE_DIR / "summary.json", UDPIPE_DIR / "manifest.json"
     selected = udpipe_sig.select_configurations(json.loads(summary_path.read_text(encoding="utf-8")))
     manifest = _load_manifest(manifest_path)
     _, _, sources = udpipe_sig.load_selected_scores(manifest, selected, v4_manifest)
     by_id = {source["fit_id"]: source for source in sources}
     counts, confusions, used = {}, {}, {}
-    for condition in ("gold_upos", "gold_upos_feats"):
+    for condition in conditions:
         cfg = selected[condition]["configuration_id"]
         used[condition] = cfg
         merged, confusion = [], Counter()
@@ -148,7 +149,7 @@ def udpipe_counts(v4_manifest, gold_by_fold, factor):
             merged.extend(fold_rows)
             confusion.update({pair: count * factor for pair, count in conf.items()})
         counts[condition], confusions[condition] = merged, confusion
-    if used != {"gold_upos": "cfg07", "gold_upos_feats": "cfg08"}:
+    if used != {c: UDPIPE_SELECTED[c] for c in conditions}:
         raise ValueError(f"UDPipe tanlangan cfg C32 dagiga mos emas: {used}")
     inputs = {"summary_sha256": sha256(summary_path), "manifest_sha256": sha256(manifest_path),
               "selected": used}
