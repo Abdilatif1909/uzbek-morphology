@@ -548,6 +548,37 @@ talqini; siyosat fayli o'zgarmaydi.
   hissasi Stanza va UDPipe'da teng-mi) gap darajasida farqlar farqi
   testi bilan baholanadi. Test to'plamlari ochilmaydi.
 
+### C31. Tier 2/3 CV ahamiyatlilik testlari: taqqoslashlar va Holm oilasi
+
+2026-12-21 da foydalanuvchi tasdiqladi. [Muzlatilgan siyosat](tier23_policy.json)
+ahamiyatlilik testlari, taqqoslashlar oilasi va ko'p taqqoslash tuzatishini
+belgilamaydi; bu qaror C30 dagi B usulini aniqlashtiradi, siyosat fayli
+o'zgarmaydi.
+
+- Birlik: V4 fold validation gaplari (5 fold birlashtirilgan), juftlangan.
+  Gap qiymati — to'g'ri tokenlar soni (LAS yoki UAS, punktuatsiya bilan).
+- Stanza: tanlangan cfg03, har gap uchun seed 42–46 bo'yicha to'g'ri
+  tokenlar yig'indisi. UDPipe 1: cv_v2 da tanlangan cfg (form_only cfg07,
+  gold_upos cfg07, gold_upos_feats cfg08), yagona takror qiymati ×5.
+  `predicted_morphology` kirmaydi.
+- Taqqoslashlar va farq yo'nalishi:
+  1. Stanza: gold_upos − form_only;
+  2. Stanza: gold_upos_feats − gold_upos;
+  3. form_only: Stanza − UDPipe;
+  4. gold_upos: Stanza − UDPipe;
+  5. gold_upos_feats: Stanza − UDPipe;
+  6. RQ2 interaksiyasi: dᵢ = (S_feats − S_upos) − (U_feats − U_upos).
+     Mavjud juftlangan funksiyalar a = S_feats + U_upos,
+     b = S_upos + U_feats bilan ishlatiladi (a − b = dᵢ).
+- Usul: Tier 1 va UDPipe testlari bilan bir xil `paired_randomization_test`
+  va `paired_bootstrap_ci` (`src/evaluation.py`), 10 000 takror, seed 42,
+  95% CI.
+- Holm: 6 taqqoslash × LAS va UAS (punktuatsiya bilan) = 12 ta p qiymatdan
+  iborat bitta oila. UDPipe cv_v2 ning avvalgi 8 p'lik oilasi qayta
+  tuzatilmaydi. PUNCTsiz LAS/UAS faqat tavsifiy ko'rsatiladi.
+- Gap va sent_id tartibi ikki parserda aynan bir xil bo'lishi tekshiriladi.
+  Test to'plamlari ochilmaydi.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
