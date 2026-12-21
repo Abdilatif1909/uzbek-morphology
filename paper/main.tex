@@ -1,14 +1,15 @@
 % Maqola skeleti (ACM acmart, acmsmall). Jadvallar paper/make_tables.py bilan
 % saqlangan natija JSON'laridan yaratiladi; raqamlarni matnga qo'lda kiritmang.
-% Diqqat: ACM TALLIP'ning amaldagi muallif ko'rsatmalari (abstract hajmi, kalit
-% so'zlar, CCS concepts, review rejimi) hali tekshirilmagan (docs/journal_check.md,
-% 0-bosqich bajarilmagan). Quyidagi sozlamalar umumiy acmart standartidir.
+% TALLIP talablari: docs/journal_check.md (2026-12-21). acmart v2.22 hujjati TALLIP
+% uchun `acmsmall` formatini va \acmJournal{TALLIP} kalitini ko'rsatadi [A].
+% `review` (qator raqamlari) va `anonymous` parametrlari mavjud; TALLIP review rejimi
+% (single/double-blind) topilmadi [T] -- tasdiqlangach `anonymous` qo'shilishi mumkin.
 \documentclass[acmsmall,screen,review]{acmart}
 
 \usepackage{booktabs}
 
 \setcopyright{none}            % TODO: jurnal qabul qilgandan keyin ACM ko'rsatmasi bo'yicha
-\acmJournal{TALLIP}            % TODO: TALLIP ko'rsatmasi bilan tekshirish
+\acmJournal{TALLIP}            % acmart v2.22 da TALLIP kaliti mavjud [A]
 \acmYear{2027}                 % TODO
 \acmVolume{1}\acmNumber{1}\acmArticle{1}\acmMonth{1}  % TODO: nashriyot to'ldiradi
 \acmDOI{}                      % TODO
@@ -24,10 +25,15 @@
   \country{TODO}}
 
 \begin{abstract}
-TODO: abstract (natijalar yakunlangach; hajmi TALLIP ko'rsatmasidan olinadi).
+TODO: abstract, 150--200 words; short complete sentences stating objectives,
+results and conclusions; no first person, display mathematics or citations
+(TALLIP author guidelines; docs/journal_check.md [Q]).
 \end{abstract}
 
-% TODO: CCS concepts (https://dl.acm.org/ccs) va kalit so'zlar -- tekshirilgandan keyin.
+% TODO: CCS concepts (https://dl.acm.org/ccs) -- ACM umumiy qoidasi: 2 sahifadan
+% uzun maqolalar uchun majburiy [Q]. Kalit so'zlar ("Additional Keywords and
+% Phrases"): umumiy atamalar (computer, system, automatic) va xususiy qisqartmalarsiz [Q];
+% aniq soni topilmadi [T].
 % \begin{CCSXML} ... \end{CCSXML}
 % \ccsdesc[500]{...}
 \keywords{TODO}
@@ -48,6 +54,10 @@ TODO: abstract (natijalar yakunlangach; hajmi TALLIP ko'rsatmasidan olinadi).
 % Universal Dependencies \cite{de-marneffe-etal-2021-universal};
 % o'zbek UD treebanklari \cite{akhundjanova-talamo-2025-universal,ud-uzbek-uzudt};
 % parserlar \cite{straka-strakova-2017-tokenizing,qi-etal-2020-stanza,dozat-manning-2016-biaffine}.
+% morfologik boy tillar va belgi darajasidagi modellar \cite{tsarfaty-etal-2010-statistical,
+% ballesteros-etal-2015-improved,vania-etal-2018-character};
+% o'zbek NLP \cite{matlatipov-aripov-2026-uzudt,salaev-2024-uzmorphanalyser,
+% sharipov-etal-2023-uzbektagger,sharipov-etal-2022-tagged}.
 
 % =====================================================================
 \section{Uzbek Morphology and Parsing Challenges}
@@ -58,45 +68,195 @@ TODO: abstract (natijalar yakunlangach; hajmi TALLIP ko'rsatmasidan olinadi).
 % =====================================================================
 \section{Data}
 \label{sec:data}
-We use two Universal Dependencies treebanks for Uzbek: UzUDT \cite{ud-uzbek-uzudt}
-and UT \cite{akhundjanova-talamo-2025-universal}, UD release 2.19 (Table~\ref{tab:data}).
-% TODO: V4 bo'linishi (leakage auditi, 5 fold, seed 42), UzUDT test'dan chiqarilgan
-% gaplar, sensitivity uchun s110/s131 (C18), apostrof normalizatsiyasi (C3).
+% Faktlar: docs/decisions.md (C3, C5, C13--C19), data/splits/v4/manifest.json
+% (SHA-256 37fa6bbb...), results/case_domain_audit.md, docs/split_protocol.md.
+We use the two Uzbek treebanks of Universal Dependencies (UD)
+\cite{de-marneffe-etal-2021-universal} from release 2.19: UzUDT
+\cite{ud-uzbek-uzudt,matlatipov-aripov-2026-uzudt} and UT
+\cite{akhundjanova-talamo-2025-universal} (Table~\ref{tab:data}). Both are distributed
+under CC BY-SA 4.0. According to the treebank metadata, UzUDT consists of fiction and
+academic text (genre \texttt{fiction academic}), and UT of 250 news and 250 fiction
+sentences (genre \texttt{news fiction}). All UzUDT training data come from the UzUDT
+train file; UT has only a test file and is used for evaluation only. The raw treebank
+files are not modified; all derived files are produced by scripts from pinned treebank
+revisions and recorded with SHA-256 hashes in a split manifest.
+
+\paragraph{Leakage audit and excluded sentences.}
+Before any model was trained, the UzUDT train and test files and the UT test file were
+compared for overlapping sentences. Sentence similarity was computed after apostrophe
+normalization (see below), whitespace collapsing and case folding, as the Jaccard
+similarity of character 3-gram sets (threshold $0.85$); sentences contained in another
+sentence were checked in a separate containment audit. Four UzUDT test sentences were
+removed from the evaluation set, while their training counterparts were kept in
+training: \texttt{s132} (identical to train \texttt{s443} after apostrophe
+normalization), \texttt{s130} (near pair of \texttt{s442}, Jaccard $0.882$),
+\texttt{s129} (contained in \texttt{s441}) and \texttt{s117} (contained in
+\texttt{s439}). The resulting split (V4) has 483 training sentences (5,442 tokens),
+197 UzUDT test sentences (2,112 tokens) and 500 UT test sentences (5,930 tokens). After
+these exclusions, the exact and near-duplicate overlaps recorded in the manifest
+between train and UzUDT test, train and UT, and UzUDT test and UT are all empty.
+One remaining test sentence (\texttt{s110}) forms a near pair with train
+\texttt{s438} (Jaccard $0.703$) and is flagged rather than removed; together with the
+additionally flagged \texttt{s131}, it defines a pre-specified 195-sentence sensitivity
+view of the UzUDT test set, computed from the same predictions without retraining.
+
+\paragraph{Cross-validation folds.}
+The 483 training sentences were divided into five folds with seed 42. Training
+sentences with character 3-gram Jaccard similarity $\geq 0.6$, or where one whole
+sentence of at least four FORM tokens is contained in another, were grouped into
+transitive connected components and kept in the same fold. This produced one grouped
+pair (\texttt{s563}/\texttt{s566}) and 482 groups. The folds contain 97, 97, 97, 96 and
+96 validation sentences, with no cross-fold matches under the same criteria.
+
+\paragraph{Internal development sets.}
+Within each outer fold, and for the final models within the full training set, 10\% of
+the training sentences (nearest integer, ties rounded up) were held out as an internal
+development set with seed 42, without splitting the grouped components. The internal
+development set is used only for early stopping and checkpoint selection; outer fold
+validation data are read only after training, for prediction and configuration
+selection. For the final models, this yields 435 training sentences and 48 development
+sentences.
+
+\paragraph{Normalization and casing.}
+Model input forms are normalized in the order: Unicode NFC,
+apostrophe normalization, and lower-casing. Apostrophe normalization maps an
+apostrophe-like character after \emph{o/g/O/G} to U+02BB and after any other Latin
+letter (word-internally or word-finally) to U+02BC; other cases are left unchanged and
+flagged. Lower-casing was chosen because capitalized forms are rare in the UzUDT
+training data: 0.09\% of FORM tokens contain an uppercase letter and no sentence
+starts with an uppercase letter, compared with 15.56\% and 98.4\% in UT. The original
+FORM is preserved in all gold and output files and is used for evaluation. As a
+robustness check, the same lower-cased models are also applied to UT with its original
+casing (NFC and apostrophe normalization only).
 
 \input{tables/data}
 
 % =====================================================================
 \section{Experimental Setup}
 \label{sec:setup}
+% Faktlar: docs/tier23_policy.json (SHA-256 bee6be2c..., 2026-11-20 da muzlatilgan),
+% docs/decisions.md (C23--C33), results/tier23/*/cv_v2/summary.md,
+% results/tier23/posthoc_c34/source_evidence.md, src/tier23_common.py.
+All parser settings, hyperparameter grids, input conditions, the model selection rule
+and the final-test procedure were fixed in a written experimental policy before
+cross-validation started. Decisions taken after the freeze that refine its application
+(internal development sets, the significance-test family, the final-test plan) are
+logged with dates in the project repository. The test sets were not accessed during
+cross-validation or model selection.
 
 \subsection{Input conditions}
-% Faktlar: docs/tier23_policy.json (SHA-256 bee6be2c...), docs/decisions.md.
-Three gold-input conditions are compared: form only, gold UPOS, and gold UPOS+FEATS.
-Model input forms are normalized (NFC, apostrophe normalization, lower-casing); gold
-FORM is kept for evaluation. UDPipe~1 with predicted morphology is reported descriptively.
-% TODO: SuPar chiqarilgani (C33, 8.2-band: FEATS kirish sifatida qo'llab-quvvatlanmaydi).
+Three input conditions are compared, all with gold tokenization:
+\begin{itemize}
+\item \textbf{form only}: normalized word forms; UPOS and FEATS are removed;
+\item \textbf{gold UPOS}: normalized forms and gold UPOS; FEATS are removed;
+\item \textbf{gold UPOS+FEATS}: normalized forms, gold UPOS and gold FEATS.
+\end{itemize}
+LEMMA and XPOS are removed in all conditions, and HEAD and DEPREL are removed from
+prediction inputs. The gold UPOS and gold UPOS+FEATS conditions are oracle
+conditions. In addition, UDPipe~1 is run with \textbf{predicted morphology}: its own
+tagger is trained on the same training data only, and the parser receives the
+predicted UPOS and FEATS. This condition is reported descriptively and is not part of
+the significance tests.
 
 \subsection{Parsers}
-Stanza 1.15.1 \cite{qi-etal-2020-stanza} with a backported FEATS-embedding fix (C28),
-trained without pretrained word vectors or a transformer encoder; and UDPipe~1
-(\texttt{ufal.udpipe} 1.4.0.1) \cite{straka-strakova-2017-tokenizing}, whose tagger uses
-MorphoDiTa \cite{strakova-etal-2014-open}.
-% TODO: FEATS kodlanishi farqi (results/tier23/posthoc_c34/source_evidence.md):
-% UDPipe -- butun FEATS satri bitta embedding; Stanza -- har kalit alohida embedding.
+\paragraph{UDPipe 1.}
+We use the \texttt{ufal.udpipe} Python package 1.4.0.1 (library version 1.4.0)
+\cite{straka-strakova-2017-tokenizing} with the \texttt{morphodita\_parsito} method,
+on CPU. The tagger used for predicted morphology is based on MorphoDiTa \cite{strakova-etal-2014-open}. Fixed settings were
+10 iterations, a hidden layer of 200, batch size 10, final learning rate 0.001 and
+early stopping. In the form-only condition the UPOS and FEATS embeddings are disabled,
+and in the gold-UPOS condition the FEATS embedding is disabled. Training the same
+configuration twice gave identical predictions, so one run per fit is used and no seed
+is involved.
 
-\subsection{Model selection and final evaluation}
-% Faktlar: C26 (ichki dev), C30 (tanlov), C33 (yakuniy reja).
-Configurations were selected by five-fold cross-validation on UzUDT train
-(Table~\ref{tab:cv}). Final models were trained once on the full training data with a
-48-sentence internal development set used only for early stopping (Stanza: five seeds),
-and evaluated once on each test set.
+\paragraph{Stanza.}
+We use Stanza 1.15.1 \cite{qi-etal-2020-stanza} (commit \texttt{53d604d}), whose dependency parser follows
+\cite{dozat-manning-2016-biaffine}, trained
+without pretrained word vectors and without a transformer encoder
+(\texttt{--no\_pretrain --no\_bert\_model}). Fixed settings were an evaluation interval
+of 100 steps, at most 50,000 steps and batch size 5000. In version 1.15.1 the dependency
+parser computes a FEATS embedding but adds the UPOS embedding to the input in its
+place. We therefore backported the upstream fix (Stanza pull request 1753) to the
+pinned version; in a synthetic CPU forward-pass check, changing FEATS did not change
+the arc and label scores before the fix, and did change them after it. All Stanza
+results in this paper use the patched version.
+
+\paragraph{Encoding of FEATS.}
+The two parsers represent FEATS differently (verified in the source code of the
+pinned versions; see the Data and Code Availability statement). UDPipe~1 treats the whole FEATS string of a token
+(e.g.\ \texttt{Case=Nom|Number=Sing}) as a single value with one embedding of
+dimension 20; a string not seen in training receives the unknown-value vector, which is
+zero with the minimum count of 1 used here. The final gold-UPOS+FEATS model has 204
+FEATS strings (including the empty value \texttt{\_}) in its vocabulary. Stanza splits FEATS into feature--value pairs, looks
+up a separate embedding table for each feature (dimension 50), and sums the
+embeddings; an unseen value of a known feature maps to an unknown index, and features
+not seen in training are ignored. The final Stanza model has 17 features in its
+vocabulary.
+
+\paragraph{Excluded parser.}
+The policy also listed SuPar 1.1.4 (biaffine dependency parser). In the pinned version
+(commit \texttt{bebdd35}), the input feature options of the dependency parser are
+\texttt{tag}, \texttt{char}, \texttt{elmo} and \texttt{bert}, and no input field is
+bound to the FEATS column. Following the policy rule that unsupported conditions are
+recorded rather than replaced by another condition, SuPar is not included in this
+paper.
+
+\subsection{Model selection}
+Hyperparameters were selected by five-fold cross-validation on the training data,
+independently for each parser and input condition. The grids are:
+UDPipe~1, structured interval $\in\{0,8,10\}$, learning rate $\in\{0.01,0.03\}$ and
+L2 $\in\{0.25,0.55\}$ (12 configurations); Stanza, hidden dimension
+$\in\{200,400\}$, dropout $\in\{0.33,0.5\}$ and \texttt{max\_steps\_before\_stop}
+$\in\{1000,2000\}$ (8 configurations). The selection criterion is pooled validation LAS
+over the five folds (for Stanza, averaged over seeds); ties are broken by the less
+complex configuration and then lexicographically. Because the estimated cost of the
+full Stanza search exceeded the 12-hour threshold set in the policy, the search used
+seeds 42 and 43 (240 fits); the selected configuration was then also trained with seeds
+44--46 (45 further fits) to obtain a five-seed cross-validation estimate. UDPipe~1
+cross-validation comprised 240 fits (12 configurations, four conditions, five folds).
+All fits completed; three Stanza fits that had first been rejected because of a
+\texttt{root} label on a non-root token were re-evaluated from their saved predictions
+under the rule in Section~\ref{sec:eval}, without retraining. The selected configurations are hidden dimension 200, dropout 0.5 and
+\texttt{max\_steps\_before\_stop} 1000 for Stanza in all three conditions; for
+UDPipe~1, structured interval 8 and learning rate 0.03 with L2 0.25 (form only, gold
+UPOS) or 0.55 (gold UPOS+FEATS), and structured interval 10, learning rate 0.03 and L2
+0.25 for predicted morphology (Table~\ref{tab:cv}).
+
+\subsection{Final models and test evaluation}
+The selected configurations were retrained on the full training set (435 training and
+48 internal development sentences): Stanza with seeds 42--46 (15 models) and
+UDPipe~1 once per condition (four models). Model files were hashed and recorded before
+any test file was opened. Each model then predicted each test set once, in a single
+run of one script, after a separate written approval; no selection, tuning or
+retraining was based on test results. Stanza seed models are not ensembled: we report
+the mean and sample standard deviation over the five seeds.
 
 \subsection{Evaluation and statistics}
-We report the official CoNLL 2018 LAS and UAS including punctuation
-\cite{zeman-etal-2018-conll}. Paired sentence-level bootstrap confidence intervals and
-paired randomization tests follow \cite{dror-etal-2018-hitchhikers}; $p$-values are
-adjusted with the Holm procedure within each dataset.
-% TODO: Holm (1979) iqtibosini tekshirib refs.bib ga qo'shish.
+\label{sec:eval}
+The primary metric is LAS including punctuation, computed with the official CoNLL 2018
+evaluation script \cite{zeman-etal-2018-conll}; UAS and LAS/UAS without punctuation are
+secondary metrics. Predictions are not post-processed. Trees with a wrong number of
+tokens, not exactly one root, out-of-range heads or cycles count as invalid; a
+\texttt{root} label on a non-root token (or the reverse) is counted separately and
+scored as a label error by the official script.
+
+Significance is assessed with paired, sentence-level tests
+\cite{dror-etal-2018-hitchhikers}: a two-sided paired randomization test and a paired
+percentile bootstrap 95\% confidence interval, each with 10,000 resamples and seed 42.
+The unit is the sentence and the sentence score is the number of correctly attached
+(and labelled) tokens. For Stanza, the counts of the five seeds are summed per
+sentence; the single deterministic UDPipe~1 run is multiplied by five. Six comparisons
+are tested: Stanza gold UPOS vs.\ form only; Stanza gold UPOS+FEATS vs.\ gold UPOS;
+Stanza vs.\ UDPipe~1 in each of the three conditions; and the interaction
+$d_i = (S^{\mathit{feats}}_i - S^{\mathit{upos}}_i) - (U^{\mathit{feats}}_i -
+U^{\mathit{upos}}_i)$, i.e.\ whether adding FEATS changes the score by the same amount
+for both parsers. Each comparison is tested for LAS and UAS (with punctuation), giving
+12 $p$-values per family, adjusted with the Holm procedure. Cross-validation, the
+UzUDT test set (197 sentences) and the UT test set (500 sentences) form separate
+families. The 195-sentence sensitivity view, metrics without punctuation, the UT
+casing check and UDPipe~1 with predicted morphology are reported with bootstrap
+confidence intervals only.
+% TODO: Holm (1979) iqtibosi -- DOI tekshirilmadi (refs.bib dagi izoh).
 
 % =====================================================================
 \section{Results}
