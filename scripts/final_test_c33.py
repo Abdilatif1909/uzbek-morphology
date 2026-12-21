@@ -3,7 +3,8 @@
 Standart rejim — quruq sinov: test fayllari o'rniga V4 fold validation fayllari
 (UzUDT o'rnida fold1_valid, UT o'rnida fold2_valid) ishlatiladi va butun zanjir
 (bashorat -> birlashtirish -> rasmiy baholash -> juftlangan testlar -> hisobot)
-oxirigacha bajariladi. Bu gaplar to'liq train ichida: quruq sinov raqamlari
+oxirigacha bajariladi. `--dry-run-source inner_dev` bilan UzUDT o'rnida
+yakuniy ichki dev (final_dev.conllu, 48 gap; modellar unda o'qitilmagan) olinadi. Fold gaplari to'liq train ichida: quruq sinov raqamlari
 talqin qilinmaydi, faqat zanjirni tekshiradi. Quruq sinovda test fayli yoki
 Tier 1 test natijasiga har qanday murojaat TestAccessError beradi (ochish
 audit hook bilan ham to'siladi).
@@ -56,7 +57,7 @@ CONFIRM_TOKEN = "C33-FINAL-TEST"
 TEST_FILES = frozenset({"uzudt_test.conllu", "ut_test.conllu"})
 FINAL_SOURCES = {"uzudt": "uzudt_test.conllu", "ut": "ut_test.conllu"}
 DRY_RUN_SOURCES = {"uzudt": "fold1_valid.conllu", "ut": "fold2_valid.conllu"}
-DRY_RUN_TIER1_FOLDS = {"uzudt": 1, "ut": 2}
+DRY_RUN_CHOICES = ("folds", "inner_dev")
 FINAL_SENTENCES = {"uzudt": 197, "ut": 500}
 TIER1_FINAL_KEYS = {"uzudt_197": "uzudt_test_all", "uzudt_195": "uzudt_test_without_flagged",
                     "ut_500": "ut_test_all"}
@@ -103,9 +104,27 @@ def checked_split_file(split_dir, v4_manifest, name, final_test):
     return path
 
 
-def source_file(split_dir, v4_manifest, dataset, final_test):
-    name = (FINAL_SOURCES if final_test else DRY_RUN_SOURCES)[dataset]
-    return checked_split_file(split_dir, v4_manifest, name, final_test)
+def inner_dev_file(inner_dir=None, manifest_sha256=None):
+    """Yakuniy ichki dev (48 gap): final manifest SHA-256 va dev fayl SHA-256 tekshiriladi."""
+    inner_dir = Path(inner_dir or train_c33.INNER_FINAL)
+    manifest_path = inner_dir / "manifest.json"
+    if sha256(manifest_path) != (manifest_sha256 or train_c33.INNER_FINAL_MANIFEST_SHA256):
+        raise ValueError("Yakuniy ichki dev manifest SHA-256 mos emas.")
+    dev = json.loads(manifest_path.read_text(encoding="utf-8"))["dev"]
+    path = inner_dir / dev["filename"]
+    if sha256(path) != dev["sha256"]:
+        raise ValueError("final_dev SHA-256 manifestga mos emas.")
+    return path
+
+
+def source_file(split_dir, v4_manifest, dataset, final_test, dry_source="folds"):
+    if final_test:
+        return checked_split_file(split_dir, v4_manifest, FINAL_SOURCES[dataset], True)
+    if dry_source not in DRY_RUN_CHOICES:
+        raise ValueError(f"Noma'lum quruq sinov manbasi: {dry_source}")
+    if dry_source == "inner_dev" and dataset == "uzudt":
+        return inner_dev_file()
+    return checked_split_file(split_dir, v4_manifest, DRY_RUN_SOURCES[dataset], False)
 
 
 def open_guard(event, args):
@@ -262,14 +281,32 @@ def load_tier1(final_test):
 
 
 def tier1_scores(report, final_test):
+    """Haqiqiy rejim: ko'rinish -> qatorlar. Quruq sinov: {"by_id": sent_id -> qator} (5 CV fold)."""
     if final_test:
         return {view: [SentenceCounts(**row) for row in
                        report["final_tests"][key]["evaluation"]["sentence_scores"]]
                 for view, key in TIER1_FINAL_KEYS.items()}
-    runs = {run["fold"]: run for run in report["cv_validation"]["fold_runs"]}
-    rows = {dataset: [SentenceCounts(**row) for row in runs[fold]["evaluation"]["sentence_scores"]]
-            for dataset, fold in DRY_RUN_TIER1_FOLDS.items()}
-    return {"uzudt_197": rows["uzudt"], "uzudt_195": None, "ut_500": rows["ut"]}
+    by_id = {}
+    for run in report["cv_validation"]["fold_runs"]:
+        for row in run["evaluation"]["sentence_scores"]:
+            if row["sent_id"] in by_id:
+                raise ValueError(f"Tier 1 CV da takror gap: {row['sent_id']}")
+            by_id[row["sent_id"]] = SentenceCounts(**row)
+    return {"by_id": by_id}
+
+
+def tier1_views(tier1, orders, keep_195, final_test):
+    out = {}
+    for condition, data in tier1.items():
+        if final_test:
+            filtered = filter_rows(data["uzudt_197"], keep_195)
+            if data["uzudt_195"] != filtered:
+                raise ValueError(f"Tier 1 without_flagged 197 dan filtrlanganiga teng emas: {condition}")
+            out[condition] = data
+        else:
+            out[condition] = {view: [data["by_id"][sent_id] for sent_id, _ in orders[view]]
+                              for view in TIER1_VIEWS}
+    return out
 
 
 # --- Hisob ---------------------------------------------------------------
@@ -396,8 +433,8 @@ def markdown(report):
     title = "C33 quruq sinov (test o'rnida fold validation)" if dry else "C33 yakuniy test natijalari"
     lines = [f"# {title}", ""]
     if dry:
-        lines += ["**Quruq sinov: bu gaplar to'liq train ichida; raqamlar talqin qilinmaydi, faqat",
-                  "zanjir tekshiriladi. Test fayllari ochilmadi.**", ""]
+        lines += [f"**Quruq sinov ({report['dry_run_source']}): {report['interpretation']}.",
+                  "Test fayllari ochilmadi.**", ""]
     lines += [f"- Rejim: `{report['mode']}`; manbalar: " +
               ", ".join(f"{k} → `{v['name']}` ({v['sentences']} gap)" for k, v in report["sources"].items()),
               f"- Model manifesti SHA-256: `{report['inputs']['models_manifest_sha256']}`",
@@ -451,15 +488,21 @@ def parse_args(argv=None):
     parser.add_argument("--final-test", action="store_true",
                         help="Haqiqiy test rejimi (faqat yozma tasdiqdan keyin).")
     parser.add_argument("--confirm", default=None, help=f"Haqiqiy rejimda aynan {CONFIRM_TOKEN}.")
+    parser.add_argument("--dry-run-source", choices=DRY_RUN_CHOICES, default=None,
+                        help="Quruq sinovda UzUDT o'rnida: folds (fold1_valid) yoki inner_dev (final_dev, 48 gap).")
     args = parser.parse_args(argv)
     if args.final_test and args.confirm != CONFIRM_TOKEN:
         parser.error(f"--final-test uchun --confirm {CONFIRM_TOKEN} kerak.")
     if not args.final_test and args.confirm is not None:
         parser.error("--confirm faqat --final-test bilan ishlatiladi.")
+    if args.final_test and args.dry_run_source is not None:
+        parser.error("--dry-run-source faqat quruq sinovda ishlatiladi.")
+    if not args.final_test and args.dry_run_source is None:
+        args.dry_run_source = "folds"
     return args
 
 
-def output_dirs(final_test):
+def output_dirs(final_test, dry_source=None):
     if final_test:
         if FINAL_OUTPUT.exists() or FINAL_WORK.exists():
             raise FileExistsError("Yakuniy test natijasi yoki ish papkasi mavjud: qayta ishga "
@@ -468,7 +511,7 @@ def output_dirs(final_test):
         FINAL_OUTPUT.mkdir(parents=True)
         return FINAL_WORK, FINAL_OUTPUT
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    base = DRY_RUN_ROOT / stamp
+    base = DRY_RUN_ROOT / (stamp if dry_source == "folds" else f"{stamp}-{dry_source}")
     (base / "work").mkdir(parents=True)
     return base / "work", base / "report"
 
@@ -489,13 +532,13 @@ def main(argv=None):
     models = load_models()
     tier1, tier1_inputs = load_tier1(final_test)
     seeds = list(train_c33.STANZA_SEEDS)
-    work, report_dir = output_dirs(final_test)
+    work, report_dir = output_dirs(final_test, args.dry_run_source)
     started = time.monotonic()
     log(f"C33_{mode.upper()}_START pid={os.getpid()} models={len(models)}")
 
     sources, gold_orders = {}, {}
     for dataset in ("uzudt", "ut"):
-        path = source_file(loader.split_dir, v4, dataset, final_test)
+        path = source_file(loader.split_dir, v4, dataset, final_test, args.dry_run_source)
         sentences = _read_sentences(path)
         if final_test and len(sentences) != FINAL_SENTENCES[dataset]:
             raise ValueError(f"{dataset}: gap soni kutilganidan farq qiladi.")
@@ -508,12 +551,7 @@ def main(argv=None):
               for view, (run, subset) in VIEWS.items()}
     if final_test and len(orders["uzudt_195"]) != 195:
         raise ValueError("UzUDT-195 ko'rinishi 195 gap emas.")
-    for c in MAIN_CONDITIONS:
-        filtered = filter_rows(tier1[c]["uzudt_197"], keep["without_flagged"])
-        if not final_test:
-            tier1[c]["uzudt_195"] = filtered
-        elif tier1[c]["uzudt_195"] != filtered:
-            raise ValueError(f"Tier 1 without_flagged 197 dan filtrlanganiga teng emas: {c}")
+    tier1 = tier1_views(tier1, orders, keep["without_flagged"], final_test)
 
     # 1) Barcha bashoratlar (natijalar hali hisoblanmaydi).
     predictions = {}
@@ -564,14 +602,17 @@ def main(argv=None):
     stats = statistics_for(evaluations, orders, tier1, seeds)
     report = {
         "run_id": f"tier23-c33-{mode}", "decision": "C33", "mode": mode,
+        "dry_run_source": args.dry_run_source,
         "test_access": final_test, "policy_sha256": POLICY_SHA256,
         "interpretation": ("final test" if final_test else
-                           "dry run on fold validation sentences contained in training data; not interpretable"),
+                           "UzUDT o'rnida final_dev (48 gap, o'qitilmagan, faqat early stopping); "
+                           "UT o'rnida fold2_valid (train ichida)" if args.dry_run_source == "inner_dev" else
+                           "fold validation gaplari to'liq train ichida; raqamlar talqin qilinmaydi"),
         "sources": {k: {x: v[x] for x in ("name", "sha256", "sentences", "tokens")} for k, v in sources.items()},
         "excluded_for_sensitivity": sorted(excluded),
         "inputs": {"models_manifest_sha256": MODELS_MANIFEST_SHA256,
                    "v4_manifest_sha256": policy["data"]["manifest_sha256"], "tier1": tier1_inputs,
-                   "tier1_source": "final_tests" if final_test else "cv_validation fold_runs"},
+                   "tier1_source": "final_tests" if final_test else "cv_validation fold_runs by sent_id"},
         "method": {"resamples": RESAMPLES, "seed": SEED, "holm_views": list(HOLM_VIEWS),
                    "holm_family": "per dataset: 6 comparisons x LAS/UAS = 12 p",
                    "stanza": "cfg03 seeds 42-46; mean ± SD (ddof=1); paired tests sum over seeds",

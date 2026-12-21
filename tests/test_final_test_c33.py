@@ -44,6 +44,24 @@ class TestFileGuardTest(unittest.TestCase):
                 path = ft.source_file(tmp, manifest, dataset, final_test=False)
                 self.assertEqual(path.name, ft.DRY_RUN_SOURCES[dataset])
 
+    def test_inner_dev_source_checks_final_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "final_dev.conllu").write_text(CONLLU, encoding="utf-8")
+            dev = {"filename": "final_dev.conllu", "sha256": ft.sha256(tmp / "final_dev.conllu")}
+            (tmp / "manifest.json").write_text(ft.json.dumps({"dev": dev}), encoding="utf-8")
+            good = ft.sha256(tmp / "manifest.json")
+            self.assertEqual(ft.inner_dev_file(tmp, good).name, "final_dev.conllu")
+            with self.assertRaises(ValueError):
+                ft.inner_dev_file(tmp, "0" * 64)
+            (tmp / "final_dev.conllu").write_text(CONLLU + CONLLU, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                ft.inner_dev_file(tmp, good)
+        self.assertEqual(ft.parse_args(["--dry-run-source", "inner_dev"]).dry_run_source, "inner_dev")
+        self.assertEqual(ft.parse_args([]).dry_run_source, "folds")
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit):
+            ft.parse_args(["--final-test", "--confirm", ft.CONFIRM_TOKEN, "--dry-run-source", "inner_dev"])
+
     def test_final_test_file_still_needs_manifest_hash(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "uzudt_test.conllu").write_text(CONLLU, encoding="utf-8")
@@ -103,8 +121,11 @@ class Tier1AndViewsTest(unittest.TestCase):
                 for f in range(1, 6)]
         report = NoFinal(cv_validation={"fold_runs": runs}, final_tests={})
         out = ft.tier1_scores(report, final_test=False)
-        self.assertEqual(out["uzudt_197"][0].sent_id, "f1")
-        self.assertEqual(out["ut_500"][0].sent_id, "f2")
+        self.assertEqual(sorted(out["by_id"]), [f"f{f}" for f in range(1, 6)])
+        orders = {"uzudt_197": [("f3", 1), ("f1", 1)], "uzudt_195": [("f1", 1)], "ut_500": [("f2", 1)]}
+        views = ft.tier1_views({"form_only": out}, orders, {"f1"}, final_test=False)["form_only"]
+        self.assertEqual([r.sent_id for r in views["uzudt_197"]], ["f3", "f1"])
+        self.assertEqual([r.sent_id for r in views["ut_500"]], ["f2"])
 
     def test_flagged_ids(self):
         ids = ["s1", "s110", "s2", "s131"]
