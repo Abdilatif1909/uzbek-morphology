@@ -1,0 +1,531 @@
+{
+  "decision": "C30",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "folds": 5,
+  "selection_not_revisited": true,
+  "inputs": {
+    "selection_summary_sha256": "b8e37d23ac3c7def34df93cfc102064ea05368dfff752480ef0179d85b53f910",
+    "search_manifest_sha256": "22613629f0ee195e5bf66228a2849a46e92509d0e2bcff630940ad4191a0b41c",
+    "selected_manifest_sha256": "fd67774fe587d208d80632bb8174fefdea0969da77032a591098eaa4eca26ff8",
+    "selected_budget_sha256": "a02c32dcd3c76c1dab0739d6ed666194c269675b6e576fa82820a54ce41ed414",
+    "v4_manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb"
+  },
+  "verification": {
+    "search_fits_verified": 240,
+    "selected_fits_planned": 45,
+    "selected_fits_verified": 45,
+    "fits_used": 75,
+    "shared_identity": {
+      "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+      "inner_manifest_sha256": "53b873dd44ecf08fb24663c4e172e37546eee5fd6383450c77e3ef0ebd7f8c25",
+      "patch_sha256": "3ae824e7f7673ff30b0d2396293fdac651dda69c42557f9d162fc46199b8ab28",
+      "model_sha256": "26cc711dbf09ce85c7292d6d4e1a4b1a080c999a386019a9b39243ab4765d773",
+      "trainer_sha256": "f922b1fdd63bb145800875db85fdbc7c9d0b019ecea8a5b0220509fb5cb93dbb"
+    },
+    "shared_identity_equal_between_runs": true,
+    "installed_backport_sha256_match": true,
+    "inner_inputs_identical_across_seeds": true,
+    "official_evaluator_sha256": "589506a892ccb4aa8b0164b2dcc6536ecb571441786f0618c0f6328656c1a582",
+    "root_label_check": "recomputed from saved predictions with inspect_predictions",
+    "strict_validator_invalid_sentences": 0,
+    "root_stored_missing": 5,
+    "search_selected_fits_resumed_from_checkpoint": 0,
+    "retried_fits": {
+      "fold3-gold_upos_feats-cfg03-seed44": {
+        "attempts": 5,
+        "interrupted_attempts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "final_attempt_dir": "results\\_stanza_cv_selected_seeds\\fits\\fold3-gold_upos_feats-cfg03-seed44\\attempt005",
+        "manifest_resume_info": null,
+        "result_resumed_from": null,
+        "continuing_from_checkpoint_in_train_log": false,
+        "first_logged_step": 20,
+        "final_global_step": 2400,
+        "prediction_sha256": "8150b82a000c0c55673eb961d531deb1f51207cdfb3e0f0ac23932b1826d440a"
+      }
+    }
+  },
+  "sample_sd_ddof": 1,
+  "results": [
+    {
+      "condition": "form_only",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000
+      },
+      "tokens_per_seed": 5442,
+      "per_seed_pooled": {
+        "42": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3607,
+          "las_correct": 2374,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2736,
+          "nonpunct_las_correct": 1503,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6628077912532158,
+            "las": 0.436236677692025
+          },
+          "without_punct": {
+            "uas": 0.6350974930362117,
+            "las": 0.3488857938718663
+          }
+        },
+        "43": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3555,
+          "las_correct": 2340,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2702,
+          "nonpunct_las_correct": 1488,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6532524807056229,
+            "las": 0.42998897464167585
+          },
+          "without_punct": {
+            "uas": 0.627205199628598,
+            "las": 0.34540389972144847
+          }
+        },
+        "44": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3604,
+          "las_correct": 2381,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2741,
+          "nonpunct_las_correct": 1519,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6622565233370085,
+            "las": 0.43752296949650865
+          },
+          "without_punct": {
+            "uas": 0.6362581244196843,
+            "las": 0.35259981429897863
+          }
+        },
+        "45": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3567,
+          "las_correct": 2378,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2713,
+          "nonpunct_las_correct": 1525,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.655457552370452,
+            "las": 0.43697170158030135
+          },
+          "without_punct": {
+            "uas": 0.6297585886722377,
+            "las": 0.3539925719591458
+          }
+        },
+        "46": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3605,
+          "las_correct": 2373,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2738,
+          "nonpunct_las_correct": 1507,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.6624402793090776,
+            "las": 0.4360529217199559
+          },
+          "without_punct": {
+            "uas": 0.6355617455896008,
+            "las": 0.34981429897864436
+          }
+        }
+      },
+      "across_seeds": {
+        "official_punctuation_included": {
+          "uas": {
+            "mean": 0.6592429253950753,
+            "sd": 0.00453397148498088,
+            "min": 0.6532524807056229,
+            "max": 0.6628077912532158,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.43535464902609333,
+            "sd": 0.0030566523169803786,
+            "min": 0.42998897464167585,
+            "max": 0.43752296949650865,
+            "n": 5
+          }
+        },
+        "without_punct": {
+          "uas": {
+            "mean": 0.6327762302692664,
+            "sd": 0.004043930220562749,
+            "min": 0.627205199628598,
+            "max": 0.6362581244196843,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.3501392757660167,
+            "sd": 0.003354204618047996,
+            "min": 0.34540389972144847,
+            "max": 0.3539925719591458,
+            "n": 5
+          }
+        }
+      },
+      "fold_seed_las": {
+        "mean": 0.43610782313296925,
+        "sd": 0.016361385304447716,
+        "min": 0.4008298755186722,
+        "max": 0.46253746253746253,
+        "n": 25
+      },
+      "root_label_mismatch_tokens_recomputed": 2,
+      "root_label_mismatch_tokens_by_seed": {
+        "42": 0,
+        "43": 1,
+        "44": 1,
+        "45": 0,
+        "46": 0
+      }
+    },
+    {
+      "condition": "gold_upos",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000
+      },
+      "tokens_per_seed": 5442,
+      "per_seed_pooled": {
+        "42": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3882,
+          "las_correct": 2951,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2985,
+          "nonpunct_las_correct": 2054,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7133406835722161,
+            "las": 0.5422638735758912
+          },
+          "without_punct": {
+            "uas": 0.6928969359331476,
+            "las": 0.4767873723305478
+          }
+        },
+        "43": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3842,
+          "las_correct": 2892,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2950,
+          "nonpunct_las_correct": 2001,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7059904446894524,
+            "las": 0.5314222712238148
+          },
+          "without_punct": {
+            "uas": 0.6847725162488394,
+            "las": 0.46448467966573814
+          }
+        },
+        "44": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3878,
+          "las_correct": 2943,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2978,
+          "nonpunct_las_correct": 2043,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7126056596839397,
+            "las": 0.5407938257993384
+          },
+          "without_punct": {
+            "uas": 0.6912720519962859,
+            "las": 0.4742339832869081
+          }
+        },
+        "45": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3826,
+          "las_correct": 2902,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2938,
+          "nonpunct_las_correct": 2014,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7030503491363469,
+            "las": 0.5332598309445057
+          },
+          "without_punct": {
+            "uas": 0.6819870009285051,
+            "las": 0.4675023212627669
+          }
+        },
+        "46": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3844,
+          "las_correct": 2909,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2953,
+          "nonpunct_las_correct": 2018,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7063579566335906,
+            "las": 0.5345461227489894
+          },
+          "without_punct": {
+            "uas": 0.685468895078923,
+            "las": 0.46843082636954503
+          }
+        }
+      },
+      "across_seeds": {
+        "official_punctuation_included": {
+          "uas": {
+            "mean": 0.7082690187431091,
+            "sd": 0.0044890647510775665,
+            "min": 0.7030503491363469,
+            "max": 0.7133406835722161,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.5364571848585079,
+            "sd": 0.004789302513334158,
+            "min": 0.5314222712238148,
+            "max": 0.5422638735758912,
+            "n": 5
+          }
+        },
+        "without_punct": {
+          "uas": {
+            "mean": 0.6872794800371402,
+            "sd": 0.00461166623994676,
+            "min": 0.6819870009285051,
+            "max": 0.6928969359331476,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.4702878365831012,
+            "sd": 0.0050670566278883675,
+            "min": 0.46448467966573814,
+            "max": 0.4767873723305478,
+            "n": 5
+          }
+        }
+      },
+      "fold_seed_las": {
+        "mean": 0.5377046399877666,
+        "sd": 0.023848021152990898,
+        "min": 0.4854771784232365,
+        "max": 0.5684315684315684,
+        "n": 25
+      },
+      "root_label_mismatch_tokens_recomputed": 0,
+      "root_label_mismatch_tokens_by_seed": {
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0
+      }
+    },
+    {
+      "condition": "gold_upos_feats",
+      "configuration_id": "cfg03",
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000
+      },
+      "tokens_per_seed": 5442,
+      "per_seed_pooled": {
+        "42": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3905,
+          "las_correct": 3044,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 3014,
+          "nonpunct_las_correct": 2154,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7175670709298052,
+            "las": 0.5593531789783168
+          },
+          "without_punct": {
+            "uas": 0.6996285979572887,
+            "las": 0.5
+          }
+        },
+        "43": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3931,
+          "las_correct": 3083,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 3044,
+          "nonpunct_las_correct": 2197,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7223447262036016,
+            "las": 0.5665196618890114
+          },
+          "without_punct": {
+            "uas": 0.7065923862581244,
+            "las": 0.5099814298978644
+          }
+        },
+        "44": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3891,
+          "las_correct": 3070,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 2991,
+          "nonpunct_las_correct": 2170,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7149944873208379,
+            "las": 0.5641308342521132
+          },
+          "without_punct": {
+            "uas": 0.6942896935933147,
+            "las": 0.5037140204271123
+          }
+        },
+        "45": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3911,
+          "las_correct": 3083,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 3015,
+          "nonpunct_las_correct": 2187,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7186696067622198,
+            "las": 0.5665196618890114
+          },
+          "without_punct": {
+            "uas": 0.6998607242339833,
+            "las": 0.5076601671309192
+          }
+        },
+        "46": {
+          "sentences": 483,
+          "tokens": 5442,
+          "punct_tokens": 1134,
+          "uas_correct": 3901,
+          "las_correct": 3068,
+          "nonpunct_tokens": 4308,
+          "nonpunct_uas_correct": 3007,
+          "nonpunct_las_correct": 2174,
+          "invalid_tree_count": 0,
+          "official_punctuation_included": {
+            "uas": 0.7168320470415288,
+            "las": 0.563763322307975
+          },
+          "without_punct": {
+            "uas": 0.6980037140204272,
+            "las": 0.5046425255338904
+          }
+        }
+      },
+      "across_seeds": {
+        "official_punctuation_included": {
+          "uas": {
+            "mean": 0.7180815876515987,
+            "sd": 0.0027329647104120756,
+            "min": 0.7149944873208379,
+            "max": 0.7223447262036016,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.5640573318632855,
+            "sd": 0.002930317256549141,
+            "min": 0.5593531789783168,
+            "max": 0.5665196618890114,
+            "n": 5
+          }
+        },
+        "without_punct": {
+          "uas": {
+            "mean": 0.6996750232126276,
+            "sd": 0.004463227565379468,
+            "min": 0.6942896935933147,
+            "max": 0.7065923862581244,
+            "n": 5
+          },
+          "las": {
+            "mean": 0.5051996285979573,
+            "sd": 0.0038233953026712186,
+            "min": 0.5,
+            "max": 0.5099814298978644,
+            "n": 5
+          }
+        }
+      },
+      "fold_seed_las": {
+        "mean": 0.5653363510956556,
+        "sd": 0.022796327641481515,
+        "min": 0.5161825726141079,
+        "max": 0.5925925925925926,
+        "n": 25
+      },
+      "root_label_mismatch_tokens_recomputed": 0,
+      "root_label_mismatch_tokens_by_seed": {
+        "42": 0,
+        "43": 0,
+        "44": 0,
+        "45": 0,
+        "46": 0
+      }
+    }
+  ],
+  "final_test_access": false
+}
