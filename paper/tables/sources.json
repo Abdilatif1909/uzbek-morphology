@@ -1,0 +1,59 @@
+{
+  "generated_by": "paper/make_tables.py",
+  "sources": {
+    "v4_manifest": {
+      "path": "data/splits/v4/manifest.json",
+      "sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb"
+    },
+    "inner_final_manifest": {
+      "path": "data/splits/v4_internal_dev_final/manifest.json",
+      "sha256": "7e9e9a53b8f8d2a838ca76795cf439cb5e5864dae3b12d8d644d6d38d6c7736f"
+    },
+    "stanza_cv": {
+      "path": "results/tier23/stanza/cv_v2_final5/summary.json",
+      "sha256": "25c735857098bc833bd829c0c38b38bd99035487dde5d1c89dfc4d436eb96b71"
+    },
+    "udpipe_cv": {
+      "path": "results/tier23/udpipe1/cv_v2/summary.json",
+      "sha256": "c00eb3b3cd1ffde7787c53ea46eb1c524896479f884e71d8cdf2f33c4971dff5"
+    },
+    "cv_significance": {
+      "path": "results/tier23/cv_significance_c31/significance.json",
+      "sha256": "e62f298b19bfcb50307da28a6378cf487aee85ef2d3c39cff4f0f5412d0c7949"
+    },
+    "cv_deprel": {
+      "path": "results/tier23/deprel_c32/deprel.json",
+      "sha256": "8893f80c6eee25b38d80fd803b7e239d5a51ce149d36f52e050997fefc8a529f"
+    },
+    "models": {
+      "path": "results/tier23/final_c33/models_manifest.json",
+      "sha256": "1848d7e2c00f0e1075ef3f4ece22d88eba42dc34cb319fb667f9f5e6862dd6e5"
+    },
+    "final_test": {
+      "path": "results/tier23/final_test/final_test.json",
+      "sha256": "d9fbb97adb3db5443283635f53ff3c01c858a3cdd727ce92d414517294ee63fe"
+    },
+    "posthoc_coverage": {
+      "path": "results/tier23/posthoc_c34/feats_coverage.json",
+      "sha256": "765391eae8f0c10f4a2e3d784a13ad0b39393512ae4096f5f1cb38668ee5c9c9"
+    },
+    "posthoc_deprel": {
+      "path": "results/tier23/posthoc_c34/deprel_case_poss.json",
+      "sha256": "a1f9dcc177d43db040af7172c500150624ef16fb8ea0ab05ee2a008d8560255d"
+    }
+  },
+  "tables": [
+    "cv.tex",
+    "cv_deprel.tex",
+    "cv_significance.tex",
+    "data.tex",
+    "final.tex",
+    "final_predicted.tex",
+    "final_register.tex",
+    "final_sensitivity.tex",
+    "final_significance.tex",
+    "final_tier1.tex",
+    "posthoc_confusions.tex",
+    "posthoc_signature.tex"
+  ]
+}

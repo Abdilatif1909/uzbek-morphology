@@ -1,0 +1,150 @@
+% Maqola skeleti (ACM acmart, acmsmall). Jadvallar paper/make_tables.py bilan
+% saqlangan natija JSON'laridan yaratiladi; raqamlarni matnga qo'lda kiritmang.
+% Diqqat: ACM TALLIP'ning amaldagi muallif ko'rsatmalari (abstract hajmi, kalit
+% so'zlar, CCS concepts, review rejimi) hali tekshirilmagan (docs/journal_check.md,
+% 0-bosqich bajarilmagan). Quyidagi sozlamalar umumiy acmart standartidir.
+\documentclass[acmsmall,screen,review]{acmart}
+
+\usepackage{booktabs}
+
+\setcopyright{none}            % TODO: jurnal qabul qilgandan keyin ACM ko'rsatmasi bo'yicha
+\acmJournal{TALLIP}            % TODO: TALLIP ko'rsatmasi bilan tekshirish
+\acmYear{2027}                 % TODO
+\acmVolume{1}\acmNumber{1}\acmArticle{1}\acmMonth{1}  % TODO: nashriyot to'ldiradi
+\acmDOI{}                      % TODO
+
+\begin{document}
+
+\title{Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers}
+
+% TODO: mualliflar, affiliatsiya, ORCID (foydalanuvchi to'ldiradi).
+\author{Author Name}
+\affiliation{%
+  \institution{TODO}
+  \country{TODO}}
+
+\begin{abstract}
+TODO: abstract (natijalar yakunlangach; hajmi TALLIP ko'rsatmasidan olinadi).
+\end{abstract}
+
+% TODO: CCS concepts (https://dl.acm.org/ccs) va kalit so'zlar -- tekshirilgandan keyin.
+% \begin{CCSXML} ... \end{CCSXML}
+% \ccsdesc[500]{...}
+\keywords{TODO}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% TODO: muammo; tadqiqot savollari (RQ1: UPOS/FEATS hissasi; RQ2: parser turi va
+% FEATS o'zaro ta'siri); hissalar ro'yxati -- faqat bajarilgan ishlar asosida.
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+% TODO: Turkic/agglutinativ tillarda dependency parsing va morfologik belgilar
+% \cite{eryigit-oflazer-2006-statistical,eryigit-etal-2008-dependency};
+% Universal Dependencies \cite{de-marneffe-etal-2021-universal};
+% o'zbek UD treebanklari \cite{akhundjanova-talamo-2025-universal,ud-uzbek-uzudt};
+% parserlar \cite{straka-strakova-2017-tokenizing,qi-etal-2020-stanza,dozat-manning-2016-biaffine}.
+
+% =====================================================================
+\section{Uzbek Morphology and Parsing Challenges}
+\label{sec:uzbek}
+% TODO: agglutinatsiya, kelishik va egalik qo'shimchalari, so'z tartibi --
+% tekshirilgan manbalar bilan (refs.bib ga qo'shilgandan keyin).
+
+% =====================================================================
+\section{Data}
+\label{sec:data}
+We use two Universal Dependencies treebanks for Uzbek: UzUDT \cite{ud-uzbek-uzudt}
+and UT \cite{akhundjanova-talamo-2025-universal}, UD release 2.19 (Table~\ref{tab:data}).
+% TODO: V4 bo'linishi (leakage auditi, 5 fold, seed 42), UzUDT test'dan chiqarilgan
+% gaplar, sensitivity uchun s110/s131 (C18), apostrof normalizatsiyasi (C3).
+
+\input{tables/data}
+
+% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Input conditions}
+% Faktlar: docs/tier23_policy.json (SHA-256 bee6be2c...), docs/decisions.md.
+Three gold-input conditions are compared: form only, gold UPOS, and gold UPOS+FEATS.
+Model input forms are normalized (NFC, apostrophe normalization, lower-casing); gold
+FORM is kept for evaluation. UDPipe~1 with predicted morphology is reported descriptively.
+% TODO: SuPar chiqarilgani (C33, 8.2-band: FEATS kirish sifatida qo'llab-quvvatlanmaydi).
+
+\subsection{Parsers}
+Stanza 1.15.1 \cite{qi-etal-2020-stanza} with a backported FEATS-embedding fix (C28),
+trained without pretrained word vectors or a transformer encoder; and UDPipe~1
+(\texttt{ufal.udpipe} 1.4.0.1) \cite{straka-strakova-2017-tokenizing}, whose tagger uses
+MorphoDiTa \cite{strakova-etal-2014-open}.
+% TODO: FEATS kodlanishi farqi (results/tier23/posthoc_c34/source_evidence.md):
+% UDPipe -- butun FEATS satri bitta embedding; Stanza -- har kalit alohida embedding.
+
+\subsection{Model selection and final evaluation}
+% Faktlar: C26 (ichki dev), C30 (tanlov), C33 (yakuniy reja).
+Configurations were selected by five-fold cross-validation on UzUDT train
+(Table~\ref{tab:cv}). Final models were trained once on the full training data with a
+48-sentence internal development set used only for early stopping (Stanza: five seeds),
+and evaluated once on each test set.
+
+\subsection{Evaluation and statistics}
+We report the official CoNLL 2018 LAS and UAS including punctuation
+\cite{zeman-etal-2018-conll}. Paired sentence-level bootstrap confidence intervals and
+paired randomization tests follow \cite{dror-etal-2018-hitchhikers}; $p$-values are
+adjusted with the Holm procedure within each dataset.
+% TODO: Holm (1979) iqtibosini tekshirib refs.bib ga qo'shish.
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-validation}
+% TODO: matn (talqin keyin).
+\input{tables/cv}
+\input{tables/cv_significance}
+\input{tables/cv_deprel}
+
+\subsection{Final test}
+% TODO: matn (talqin keyin).
+\input{tables/final}
+\input{tables/final_significance}
+\input{tables/final_sensitivity}
+\input{tables/final_register}
+\input{tables/final_predicted}
+\input{tables/final_tier1}
+
+% =====================================================================
+\section{Post-hoc Analysis}
+\label{sec:posthoc}
+% C34: test ochilgandan keyingi tadqiqiy tahlil; yangi o'qitish/tuning yo'q.
+The analyses in this section were carried out after test access and are exploratory.
+\input{tables/posthoc_signature}
+\input{tables/posthoc_confusions}
+% TODO: UDPipe gold UPOS (cfg07) va gold UPOS+FEATS (cfg08) konfiguratsiyalari farq
+% qiladi; UDPipe FEATS farqi konfiguratsiya ta'siridan ajratilmagan.
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+% TODO
+
+\section{Limitations}
+\label{sec:limitations}
+% TODO: kichik treebanklar; bitta UzUDT bo'linishi; oracle (gold) morfologiya;
+% UDPipe konfiguratsiya farqi; post-hoc tahlil tadqiqiy.
+
+\section{Conclusion}
+\label{sec:conclusion}
+% TODO
+
+\section*{Data and Code Availability}
+% TODO: repozitoriy URL, litsenziyalar (treebanklar CC BY-SA 4.0), pinlangan commitlar.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
