@@ -45,3 +45,5 @@ results/_supar_*/
 !/results/tier23/udpipe1/cv_v2/significance.md
 *.log
 results/_final_c33/
+results/tier23/final_test/predictions/
+results/tier23/final_test/evaluations/
