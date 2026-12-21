@@ -1,0 +1,454 @@
+{
+  "run_id": "tier23-final-c33-train",
+  "decision": "C33",
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "inner_final_manifest_sha256": "7e9e9a53b8f8d2a838ca76795cf439cb5e5864dae3b12d8d644d6d38d6c7736f",
+  "patch_sha256": "3ae824e7f7673ff30b0d2396293fdac651dda69c42557f9d162fc46199b8ab28",
+  "model_sha256": "26cc711dbf09ce85c7292d6d4e1a4b1a080c999a386019a9b39243ab4765d773",
+  "trainer_sha256": "f922b1fdd63bb145800875db85fdbc7c9d0b019ecea8a5b0220509fb5cb93dbb",
+  "test_access": false,
+  "work_manifest_sha256": "42b4a88c242aa3d144baac2c4ab0e4e49389e986cf4fd5b620067294544b9415",
+  "fit_count": 19,
+  "fits": {
+    "stanza-form_only-cfg03-seed42": {
+      "tool": "stanza",
+      "condition": "form_only",
+      "seed": 42,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-form_only-cfg03-seed42\\attempt001\\result.json",
+      "result_sha256": "cd1d22e7749c290e0deebe9d6583628e59af7fa350d05c9ae1493e83bbef7981",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_pt_sha256": "a71168c2d4fd0bd49bbac16f7f668ecc9ab2899da0cd07718d4d7b56d619a84e",
+      "checkpoint_sha256": "c05b297822d501f7b25069074f9c19d9675f005ed33a6e4edf6996e2b199cdcf",
+      "global_step": 5400,
+      "last_best_step": 5400,
+      "best_dev_las": 0.45539033457249073,
+      "training_seconds": 1135.5149999999994
+    },
+    "stanza-form_only-cfg03-seed43": {
+      "tool": "stanza",
+      "condition": "form_only",
+      "seed": 43,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-form_only-cfg03-seed43\\attempt001\\result.json",
+      "result_sha256": "e5257ae754c929539054c8f50c39c08004b2b1be2ccbe90bf6cdb193fa29afd9",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_pt_sha256": "516a2448f65092b4efe8e09485a56b8c8b332e8af719161bb83681cf5c6e3f3f",
+      "checkpoint_sha256": "cef2e141cd64c8fd8a0df64c2938d4165b028bf7864491e2c2f2325c8c1c7383",
+      "global_step": 5300,
+      "last_best_step": 5300,
+      "best_dev_las": 0.46654275092936803,
+      "training_seconds": 1121.5470000000005
+    },
+    "stanza-form_only-cfg03-seed44": {
+      "tool": "stanza",
+      "condition": "form_only",
+      "seed": 44,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-form_only-cfg03-seed44\\attempt001\\result.json",
+      "result_sha256": "23dc30c4025b899bda8011c01a4c5ebbc02bda585c04f372b0608f226a2e9067",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_pt_sha256": "0aa7119e0a78898a86bf7c69733abe8b3b2e68a7729a678f280fb3c8da79277b",
+      "checkpoint_sha256": "48d3705e01beffafd6ee00b131a485dad55e2e676841a8d5771dfccb1d71fba5",
+      "global_step": 3300,
+      "last_best_step": 3300,
+      "best_dev_las": 0.4684014869888476,
+      "training_seconds": 766.9529999999995
+    },
+    "stanza-form_only-cfg03-seed45": {
+      "tool": "stanza",
+      "condition": "form_only",
+      "seed": 45,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-form_only-cfg03-seed45\\attempt001\\result.json",
+      "result_sha256": "a321dd47ec088c54d12ba882d4a0e5b08571b9eef48224ecde3dd33c2de0223c",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_pt_sha256": "1a41edc9ddfb3208dcd1b7a25821d9b144cc7d7e5d21f2ac176381bfaba315c0",
+      "checkpoint_sha256": "bd7068804cb47103e0f50ec596bb1012b3a8aa9adedbb720c163b1039dbdfe27",
+      "global_step": 3700,
+      "last_best_step": 3700,
+      "best_dev_las": 0.4721189591078067,
+      "training_seconds": 832.969000000001
+    },
+    "stanza-form_only-cfg03-seed46": {
+      "tool": "stanza",
+      "condition": "form_only",
+      "seed": 46,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-form_only-cfg03-seed46\\attempt001\\result.json",
+      "result_sha256": "f9d0924af7658ebb68bd123de7d5170305193f4a07c34c199b84d8b263a00ae8",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_pt_sha256": "fee7ddcc5d73ccf7997bd0c15c3d52e8d110414a527178202aaecca933da5488",
+      "checkpoint_sha256": "f9516be3d49b76d81cbfe43e1302b5da816804cbf700e815f0b6cd4b1c2be2b8",
+      "global_step": 3500,
+      "last_best_step": 3500,
+      "best_dev_las": 0.46096654275092935,
+      "training_seconds": 791.4220000000023
+    },
+    "stanza-gold_upos-cfg03-seed42": {
+      "tool": "stanza",
+      "condition": "gold_upos",
+      "seed": 42,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos-cfg03-seed42\\attempt001\\result.json",
+      "result_sha256": "8345a3b03212061cf1d0811f3f8854bdca20c46605dfb7a3ed550b689c0935e9",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_pt_sha256": "a62031081325beee1b88a897ac2c6bde165af328d5d9657025321b95055a4afc",
+      "checkpoint_sha256": "684be4276cc08422f71e0723f1a53af5307dfb49115eb502ce44a4a1ce0088d5",
+      "global_step": 6500,
+      "last_best_step": 6500,
+      "best_dev_las": 0.5631970260223048,
+      "training_seconds": 1325.5
+    },
+    "stanza-gold_upos-cfg03-seed43": {
+      "tool": "stanza",
+      "condition": "gold_upos",
+      "seed": 43,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos-cfg03-seed43\\attempt001\\result.json",
+      "result_sha256": "04bcbbe704fef4fa541f65205b2d7b8d9c3fadbf5d8f7b5a51b43be2013b6a62",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_pt_sha256": "88669dc212fb2f6e7bf1599c6340c3c910f3ab4cf0a3c0a5961c440f200b4863",
+      "checkpoint_sha256": "07048a87918134fe0aeb92aab06ba9e49acac5d75d99d5a62061e462937d6f5c",
+      "global_step": 4800,
+      "last_best_step": 4800,
+      "best_dev_las": 0.550185873605948,
+      "training_seconds": 1028.9219999999987
+    },
+    "stanza-gold_upos-cfg03-seed44": {
+      "tool": "stanza",
+      "condition": "gold_upos",
+      "seed": 44,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos-cfg03-seed44\\attempt001\\result.json",
+      "result_sha256": "b94e64f966ecd63310f913dbf1d49fe3a9168dec15f10b27c522e14cfe11e0d4",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_pt_sha256": "f0ffc33fe696075c83d61eaa4fb0ab4ea2cbd29666b15f60dd3339fd5a64a70f",
+      "checkpoint_sha256": "d34bf5c935fb2379814271147eac4e0229c48548f70147992536f77eede79c78",
+      "global_step": 4600,
+      "last_best_step": 4600,
+      "best_dev_las": 0.5594795539033457,
+      "training_seconds": 993.5929999999989
+    },
+    "stanza-gold_upos-cfg03-seed45": {
+      "tool": "stanza",
+      "condition": "gold_upos",
+      "seed": 45,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos-cfg03-seed45\\attempt001\\result.json",
+      "result_sha256": "efaea5b63a636e2206e62f8e511e91b10804b09df7727b31e44cc9c8ad949cb1",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_pt_sha256": "c270ba24250e2eb9fa2e78f5c4694a27feca7f76fc73a3ab468da8c659a38d91",
+      "checkpoint_sha256": "85c664baf841bbc66ce60b33a64ecbf9a1622ce872b666682e42ab68ec101263",
+      "global_step": 6700,
+      "last_best_step": 6700,
+      "best_dev_las": 0.5669144981412639,
+      "training_seconds": 1359.9379999999983
+    },
+    "stanza-gold_upos-cfg03-seed46": {
+      "tool": "stanza",
+      "condition": "gold_upos",
+      "seed": 46,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos-cfg03-seed46\\attempt001\\result.json",
+      "result_sha256": "ffa84670636d4b53b362bcb8446b72fe808502fd775790b38f58e4e3170f75eb",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_pt_sha256": "2e49b555af25a3f81da46e875449dfdc61e1128e4e5b206648fb3c731a0d33fa",
+      "checkpoint_sha256": "04308099e7530ec3c7eec720917f21ee1a44abc65b78a2f8dbae5a06c40f006f",
+      "global_step": 6000,
+      "last_best_step": 6000,
+      "best_dev_las": 0.5669144981412639,
+      "training_seconds": 1232.125
+    },
+    "stanza-gold_upos_feats-cfg03-seed42": {
+      "tool": "stanza",
+      "condition": "gold_upos_feats",
+      "seed": 42,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos_feats-cfg03-seed42\\attempt001\\result.json",
+      "result_sha256": "da69075dcb170a5496905d0c8d980d9f02bab5aca3930998a34acbe1eef87d2e",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_pt_sha256": "fb5f1f6454baecbb7401c9dc95c46cac244312bc31e7606867106f987298f8c3",
+      "checkpoint_sha256": "5f890fe85104efcd1058a64a17975832044d4fbfc4952648f91b9ae845655577",
+      "global_step": 3000,
+      "last_best_step": 3000,
+      "best_dev_las": 0.5985130111524164,
+      "training_seconds": 733.3589999999986
+    },
+    "stanza-gold_upos_feats-cfg03-seed43": {
+      "tool": "stanza",
+      "condition": "gold_upos_feats",
+      "seed": 43,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos_feats-cfg03-seed43\\attempt001\\result.json",
+      "result_sha256": "ea890873852a1e74686f0a0e9434b2bc4217fef94ca8079e123922b1109d6668",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_pt_sha256": "6e4a5163cbd43f21429afe949c84b86594258d0a9877b6d07dc9b8a7d6e8b11a",
+      "checkpoint_sha256": "1de6a5cc14ad14f63f224a65698ed5b705939a51651469746b73f565727536cd",
+      "global_step": 4000,
+      "last_best_step": 4000,
+      "best_dev_las": 0.5892193308550185,
+      "training_seconds": 914.0619999999999
+    },
+    "stanza-gold_upos_feats-cfg03-seed44": {
+      "tool": "stanza",
+      "condition": "gold_upos_feats",
+      "seed": 44,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos_feats-cfg03-seed44\\attempt001\\result.json",
+      "result_sha256": "a2e1e5aa6b70df0425ba137b30e7482fb0f4847baf8e290be2c17073a6fe93c4",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_pt_sha256": "37d3808c5eca4e5292b7ec9081e38f1aff68cc9aed8d05f7effabf71bb9667b3",
+      "checkpoint_sha256": "225ec7aa57802e40874380e45d81c230c5853ae035a3b6c8f4d92e15d9554db9",
+      "global_step": 2900,
+      "last_best_step": 2900,
+      "best_dev_las": 0.5947955390334573,
+      "training_seconds": 713.1399999999994
+    },
+    "stanza-gold_upos_feats-cfg03-seed45": {
+      "tool": "stanza",
+      "condition": "gold_upos_feats",
+      "seed": 45,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos_feats-cfg03-seed45\\attempt001\\result.json",
+      "result_sha256": "3849731d075b46610ac49b860874f02ae021bfb3def0195b9257f19c496ed767",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_pt_sha256": "2db39c1cbbbe93a53f99997a743f19fa9788bc66ea63b04503fc45b7ebfad0fc",
+      "checkpoint_sha256": "c9ac5e5c0338e87737366b57c771c9da58f9bc349ee11b8de8b1231289735779",
+      "global_step": 3800,
+      "last_best_step": 3800,
+      "best_dev_las": 0.5855018587360595,
+      "training_seconds": 876.030999999999
+    },
+    "stanza-gold_upos_feats-cfg03-seed46": {
+      "tool": "stanza",
+      "condition": "gold_upos_feats",
+      "seed": 46,
+      "configuration": {
+        "hidden_dim": 200,
+        "dropout": 0.5,
+        "max_steps_before_stop": 1000,
+        "index": 3
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\stanza-gold_upos_feats-cfg03-seed46\\attempt001\\result.json",
+      "result_sha256": "6ba17505aa71bc69203a8ee9c3e1444d86a823734c13ed3fc8ef11fe0981b92d",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_pt_sha256": "d30f6886a98ab1e1d003c7a60d167a3b7048dc3ddaafda75b2b1ed605bb13919",
+      "checkpoint_sha256": "1a658fcd2698ad8ee335aa1a263ebf8b1695279795fc9a41854c5f1901e759d4",
+      "global_step": 3500,
+      "last_best_step": 3500,
+      "best_dev_las": 0.570631970260223,
+      "training_seconds": 821.4679999999971
+    },
+    "udpipe-form_only-cfg07": {
+      "tool": "udpipe",
+      "condition": "form_only",
+      "seed": null,
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25,
+        "index": 7
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\udpipe-form_only-cfg07\\attempt001\\result.json",
+      "result_sha256": "5246f2f0a1d3d640e725f03a0929e7ea6943c7c3da3969c8136e0764ee3fba18",
+      "input_sha256": {
+        "train": "aaca76be53eb5f3dcd8f481ed84acc733ee6d77bf8415b43c9d2af8dbe4961ce",
+        "dev": "628defcd32043169a5f5e7223f36ba12b6e4ade90245a69a53c11abb39425ad9"
+      },
+      "model_bin_sha256": "92400f379d6bbd1491f35770089424c0bef107457d994b49877889717cf7b92c",
+      "training_seconds": 46.774405000000115
+    },
+    "udpipe-gold_upos-cfg07": {
+      "tool": "udpipe",
+      "condition": "gold_upos",
+      "seed": null,
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.25,
+        "index": 7
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\udpipe-gold_upos-cfg07\\attempt001\\result.json",
+      "result_sha256": "5a381faecd2c078aa9543cd36cb034ab8ffc25da33c1f6ba20746e6146c6a5b0",
+      "input_sha256": {
+        "train": "e7e73ed2a67e9d65452daf3c31c2662d67e64dd10a23ccc207fcfc79759b5b36",
+        "dev": "fb01fb55d074fda210704485aa8a18d16954edc03be84ad052a390096b87331d"
+      },
+      "model_bin_sha256": "f9ec91d0fca8f0a5deb6cbd0906a676774ff8a17fbb08d21209a9e4ea2a7b844",
+      "training_seconds": 60.05092319999858
+    },
+    "udpipe-gold_upos_feats-cfg08": {
+      "tool": "udpipe",
+      "condition": "gold_upos_feats",
+      "seed": null,
+      "configuration": {
+        "structured_interval": 8,
+        "learning_rate": 0.03,
+        "l2": 0.55,
+        "index": 8
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\udpipe-gold_upos_feats-cfg08\\attempt001\\result.json",
+      "result_sha256": "47042f4082cf67f9dc216c1ea015a3329c84d97048396a40bd89336ba7e6eba3",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_bin_sha256": "f5219c3c9ad89c059f98a202284686a276e89650539bb9190edef12fdc41234c",
+      "training_seconds": 75.2456957000013
+    },
+    "udpipe-predicted_morphology-cfg11": {
+      "tool": "udpipe",
+      "condition": "predicted_morphology",
+      "seed": null,
+      "configuration": {
+        "structured_interval": 10,
+        "learning_rate": 0.03,
+        "l2": 0.25,
+        "index": 11
+      },
+      "attempts": 1,
+      "result": "results\\_final_c33\\fits\\udpipe-predicted_morphology-cfg11\\attempt001\\result.json",
+      "result_sha256": "e85fec02856a70ff5f2385c3a1fe455dfddb261938bc2527ef8b9c3566ec539c",
+      "input_sha256": {
+        "train": "815f3e7a1809c1dc7ae945dacb7c57562cd0d40d13cba4936e84743c07471a51",
+        "dev": "a145a63af64ff59479b5b845fbbcb6837e27a204b91ca3b90dc84482a9dcfdb0"
+      },
+      "model_bin_sha256": "512497983b4a42e1f4ab10ec5e9615dd45e39352a52dd446915ab7d9b5f70410",
+      "training_seconds": 82.35714819999885
+    }
+  }
+}
