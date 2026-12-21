@@ -1,0 +1,997 @@
+{
+  "run_id": "tier23-posthoc-c34-deprel-case-poss",
+  "decision": "C34",
+  "post_hoc": true,
+  "policy_sha256": "bee6be2cc0eef52f0c6800248216eb313a251daaf6f9976fa447fe8d199a2c63",
+  "inputs": {
+    "final_test_json_sha256": "d9fbb97adb3db5443283635f53ff3c01c858a3cdd727ce92d414517294ee63fe",
+    "train": {
+      "name": "final_train.conllu",
+      "sha256": "4cd2a55203669d289b9ca428104aa09e7fff5398e506664f4fae611c325db737",
+      "sentences": 435
+    },
+    "ut": {
+      "name": "ut_test.conllu",
+      "sha256": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0",
+      "sentences": 500
+    }
+  },
+  "definition": {
+    "deprel": "base (before ':')",
+    "confusion": "gold base deprel != predicted base deprel",
+    "stanza": "sum over seeds 42-46"
+  },
+  "distribution": {
+    "Case=Nom": {
+      "train_total": 1002,
+      "ut_total": 1550,
+      "labels": [
+        {
+          "deprel": "nsubj",
+          "train": 323,
+          "ut": 486
+        },
+        {
+          "deprel": "compound",
+          "train": 142,
+          "ut": 298
+        },
+        {
+          "deprel": "nmod",
+          "train": 125,
+          "ut": 270
+        },
+        {
+          "deprel": "obl",
+          "train": 99,
+          "ut": 165
+        },
+        {
+          "deprel": "conj",
+          "train": 44,
+          "ut": 103
+        },
+        {
+          "deprel": "obj",
+          "train": 48,
+          "ut": 63
+        },
+        {
+          "deprel": "flat",
+          "train": 4,
+          "ut": 80
+        },
+        {
+          "deprel": "amod",
+          "train": 50,
+          "ut": 18
+        },
+        {
+          "deprel": "root",
+          "train": 29,
+          "ut": 28
+        },
+        {
+          "deprel": "det",
+          "train": 50,
+          "ut": 1
+        },
+        {
+          "deprel": "acl",
+          "train": 25,
+          "ut": 3
+        },
+        {
+          "deprel": "vocative",
+          "train": 12,
+          "ut": 5
+        },
+        {
+          "deprel": "xcomp",
+          "train": 4,
+          "ut": 13
+        },
+        {
+          "deprel": "appos",
+          "train": 6,
+          "ut": 4
+        },
+        {
+          "deprel": "ccomp",
+          "train": 7,
+          "ut": 2
+        },
+        {
+          "deprel": "parataxis",
+          "train": 6,
+          "ut": 3
+        },
+        {
+          "deprel": "nummod",
+          "train": 7,
+          "ut": 0
+        },
+        {
+          "deprel": "case",
+          "train": 5,
+          "ut": 1
+        },
+        {
+          "deprel": "dep",
+          "train": 6,
+          "ut": 0
+        },
+        {
+          "deprel": "advcl",
+          "train": 5,
+          "ut": 0
+        },
+        {
+          "deprel": "iobj",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "csubj",
+          "train": 2,
+          "ut": 1
+        },
+        {
+          "deprel": "discourse",
+          "train": 3,
+          "ut": 0
+        },
+        {
+          "deprel": "cop",
+          "train": 0,
+          "ut": 2
+        }
+      ]
+    },
+    "Case=Acc": {
+      "train_total": 164,
+      "ut_total": 208,
+      "labels": [
+        {
+          "deprel": "obj",
+          "train": 148,
+          "ut": 155
+        },
+        {
+          "deprel": "conj",
+          "train": 5,
+          "ut": 11
+        },
+        {
+          "deprel": "ccomp",
+          "train": 1,
+          "ut": 12
+        },
+        {
+          "deprel": "xcomp",
+          "train": 1,
+          "ut": 8
+        },
+        {
+          "deprel": "compound",
+          "train": 2,
+          "ut": 4
+        },
+        {
+          "deprel": "obl",
+          "train": 0,
+          "ut": 6
+        },
+        {
+          "deprel": "cop",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "dep",
+          "train": 4,
+          "ut": 0
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "nsubj",
+          "train": 2,
+          "ut": 1
+        },
+        {
+          "deprel": "appos",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "csubj",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "nmod",
+          "train": 0,
+          "ut": 1
+        }
+      ]
+    },
+    "Case=Dat": {
+      "train_total": 138,
+      "ut_total": 274,
+      "labels": [
+        {
+          "deprel": "obl",
+          "train": 107,
+          "ut": 101
+        },
+        {
+          "deprel": "iobj",
+          "train": 2,
+          "ut": 62
+        },
+        {
+          "deprel": "compound",
+          "train": 4,
+          "ut": 38
+        },
+        {
+          "deprel": "obj",
+          "train": 0,
+          "ut": 22
+        },
+        {
+          "deprel": "nmod",
+          "train": 11,
+          "ut": 9
+        },
+        {
+          "deprel": "xcomp",
+          "train": 2,
+          "ut": 16
+        },
+        {
+          "deprel": "conj",
+          "train": 5,
+          "ut": 6
+        },
+        {
+          "deprel": "ccomp",
+          "train": 0,
+          "ut": 6
+        },
+        {
+          "deprel": "acl",
+          "train": 1,
+          "ut": 3
+        },
+        {
+          "deprel": "advcl",
+          "train": 2,
+          "ut": 2
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 3
+        },
+        {
+          "deprel": "appos",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "cop",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "orphan",
+          "train": 2,
+          "ut": 0
+        },
+        {
+          "deprel": "advmod",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "aux",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "nsubj",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "root",
+          "train": 1,
+          "ut": 0
+        }
+      ]
+    },
+    "Case=Loc": {
+      "train_total": 79,
+      "ut_total": 273,
+      "labels": [
+        {
+          "deprel": "obl",
+          "train": 45,
+          "ut": 191
+        },
+        {
+          "deprel": "nmod",
+          "train": 19,
+          "ut": 25
+        },
+        {
+          "deprel": "case",
+          "train": 5,
+          "ut": 20
+        },
+        {
+          "deprel": "conj",
+          "train": 0,
+          "ut": 10
+        },
+        {
+          "deprel": "compound",
+          "train": 1,
+          "ut": 8
+        },
+        {
+          "deprel": "advmod",
+          "train": 4,
+          "ut": 2
+        },
+        {
+          "deprel": "root",
+          "train": 0,
+          "ut": 5
+        },
+        {
+          "deprel": "xcomp",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "advcl",
+          "train": 2,
+          "ut": 1
+        },
+        {
+          "deprel": "amod",
+          "train": 0,
+          "ut": 3
+        },
+        {
+          "deprel": "ccomp",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "appos",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "nsubj",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "nummod",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "parataxis",
+          "train": 1,
+          "ut": 0
+        }
+      ]
+    },
+    "Case=Abl": {
+      "train_total": 58,
+      "ut_total": 106,
+      "labels": [
+        {
+          "deprel": "obl",
+          "train": 39,
+          "ut": 62
+        },
+        {
+          "deprel": "nmod",
+          "train": 10,
+          "ut": 12
+        },
+        {
+          "deprel": "advcl",
+          "train": 4,
+          "ut": 7
+        },
+        {
+          "deprel": "case",
+          "train": 0,
+          "ut": 6
+        },
+        {
+          "deprel": "obj",
+          "train": 0,
+          "ut": 5
+        },
+        {
+          "deprel": "compound",
+          "train": 1,
+          "ut": 3
+        },
+        {
+          "deprel": "conj",
+          "train": 1,
+          "ut": 3
+        },
+        {
+          "deprel": "amod",
+          "train": 1,
+          "ut": 2
+        },
+        {
+          "deprel": "advmod",
+          "train": 1,
+          "ut": 1
+        },
+        {
+          "deprel": "acl",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "ccomp",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "iobj",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "nsubj",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "xcomp",
+          "train": 0,
+          "ut": 1
+        }
+      ]
+    },
+    "Case=Gen": {
+      "train_total": 91,
+      "ut_total": 223,
+      "labels": [
+        {
+          "deprel": "nmod",
+          "train": 72,
+          "ut": 200
+        },
+        {
+          "deprel": "obl",
+          "train": 10,
+          "ut": 2
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 9
+        },
+        {
+          "deprel": "conj",
+          "train": 5,
+          "ut": 3
+        },
+        {
+          "deprel": "nsubj",
+          "train": 4,
+          "ut": 3
+        },
+        {
+          "deprel": "compound",
+          "train": 0,
+          "ut": 5
+        },
+        {
+          "deprel": "appos",
+          "train": 0,
+          "ut": 1
+        }
+      ]
+    },
+    "Poss=Yes": {
+      "train_total": 1,
+      "ut_total": 230,
+      "labels": [
+        {
+          "deprel": "nmod",
+          "train": 0,
+          "ut": 204
+        },
+        {
+          "deprel": "compound",
+          "train": 0,
+          "ut": 8
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 8
+        },
+        {
+          "deprel": "nsubj",
+          "train": 1,
+          "ut": 4
+        },
+        {
+          "deprel": "conj",
+          "train": 0,
+          "ut": 3
+        },
+        {
+          "deprel": "obl",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "appos",
+          "train": 0,
+          "ut": 1
+        }
+      ]
+    },
+    "Number=Plur": {
+      "train_total": 225,
+      "ut_total": 497,
+      "labels": [
+        {
+          "deprel": "nsubj",
+          "train": 75,
+          "ut": 141
+        },
+        {
+          "deprel": "nmod",
+          "train": 41,
+          "ut": 92
+        },
+        {
+          "deprel": "obl",
+          "train": 26,
+          "ut": 90
+        },
+        {
+          "deprel": "obj",
+          "train": 39,
+          "ut": 54
+        },
+        {
+          "deprel": "conj",
+          "train": 13,
+          "ut": 31
+        },
+        {
+          "deprel": "root",
+          "train": 9,
+          "ut": 27
+        },
+        {
+          "deprel": "compound",
+          "train": 1,
+          "ut": 29
+        },
+        {
+          "deprel": "iobj",
+          "train": 2,
+          "ut": 16
+        },
+        {
+          "deprel": "advcl",
+          "train": 4,
+          "ut": 5
+        },
+        {
+          "deprel": "amod",
+          "train": 5,
+          "ut": 1
+        },
+        {
+          "deprel": "cop",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "vocative",
+          "train": 2,
+          "ut": 1
+        },
+        {
+          "deprel": "appos",
+          "train": 1,
+          "ut": 1
+        },
+        {
+          "deprel": "ccomp",
+          "train": 2,
+          "ut": 0
+        },
+        {
+          "deprel": "csubj",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "parataxis",
+          "train": 0,
+          "ut": 2
+        },
+        {
+          "deprel": "acl",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "case",
+          "train": 0,
+          "ut": 1
+        },
+        {
+          "deprel": "dep",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "mark",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "orphan",
+          "train": 1,
+          "ut": 0
+        },
+        {
+          "deprel": "xcomp",
+          "train": 1,
+          "ut": 0
+        }
+      ]
+    },
+    "Number=Sing": {
+      "train_total": 376,
+      "ut_total": 2200,
+      "labels": [
+        {
+          "deprel": "nsubj",
+          "train": 84,
+          "ut": 368
+        },
+        {
+          "deprel": "obl",
+          "train": 20,
+          "ut": 429
+        },
+        {
+          "deprel": "nmod",
+          "train": 16,
+          "ut": 427
+        },
+        {
+          "deprel": "compound",
+          "train": 1,
+          "ut": 341
+        },
+        {
+          "deprel": "root",
+          "train": 161,
+          "ut": 71
+        },
+        {
+          "deprel": "obj",
+          "train": 21,
+          "ut": 188
+        },
+        {
+          "deprel": "conj",
+          "train": 3,
+          "ut": 115
+        },
+        {
+          "deprel": "flat",
+          "train": 0,
+          "ut": 98
+        },
+        {
+          "deprel": "iobj",
+          "train": 0,
+          "ut": 50
+        },
+        {
+          "deprel": "cop",
+          "train": 21,
+          "ut": 7
+        },
+        {
+          "deprel": "case",
+          "train": 0,
+          "ut": 26
+        },
+        {
+          "deprel": "ccomp",
+          "train": 19,
+          "ut": 5
+        },
+        {
+          "deprel": "amod",
+          "train": 0,
+          "ut": 22
+        },
+        {
+          "deprel": "xcomp",
+          "train": 1,
+          "ut": 17
+        },
+        {
+          "deprel": "parataxis",
+          "train": 6,
+          "ut": 8
+        },
+        {
+          "deprel": "advcl",
+          "train": 7,
+          "ut": 6
+        },
+        {
+          "deprel": "aux",
+          "train": 10,
+          "ut": 3
+        },
+        {
+          "deprel": "appos",
+          "train": 1,
+          "ut": 7
+        },
+        {
+          "deprel": "acl",
+          "train": 1,
+          "ut": 5
+        },
+        {
+          "deprel": "vocative",
+          "train": 0,
+          "ut": 4
+        },
+        {
+          "deprel": "det",
+          "train": 2,
+          "ut": 1
+        },
+        {
+          "deprel": "csubj",
+          "train": 1,
+          "ut": 1
+        },
+        {
+          "deprel": "discourse",
+          "train": 1,
+          "ut": 1
+        }
+      ]
+    }
+  },
+  "confusions": {
+    "Case": {
+      "udpipe_gold_upos": {
+        "tokens": 2634,
+        "mislabeled": 1810,
+        "top": [
+          {
+            "gold": "obl",
+            "predicted": "nsubj",
+            "count": 119
+          },
+          {
+            "gold": "nmod",
+            "predicted": "nsubj",
+            "count": 107
+          },
+          {
+            "gold": "nsubj",
+            "predicted": "nmod",
+            "count": 98
+          },
+          {
+            "gold": "nsubj",
+            "predicted": "obl",
+            "count": 98
+          },
+          {
+            "gold": "compound",
+            "predicted": "obl",
+            "count": 93
+          }
+        ]
+      },
+      "udpipe_gold_upos_feats": {
+        "tokens": 2634,
+        "mislabeled": 1847,
+        "top": [
+          {
+            "gold": "nmod",
+            "predicted": "obl",
+            "count": 213
+          },
+          {
+            "gold": "compound",
+            "predicted": "obl",
+            "count": 192
+          },
+          {
+            "gold": "nsubj",
+            "predicted": "obl",
+            "count": 167
+          },
+          {
+            "gold": "obj",
+            "predicted": "obl",
+            "count": 128
+          },
+          {
+            "gold": "nsubj",
+            "predicted": "nmod",
+            "count": 100
+          }
+        ]
+      },
+      "stanza_gold_upos_feats": {
+        "tokens": 13170,
+        "mislabeled": 7177,
+        "top": [
+          {
+            "gold": "compound",
+            "predicted": "nsubj",
+            "count": 600
+          },
+          {
+            "gold": "nmod",
+            "predicted": "nsubj",
+            "count": 499
+          },
+          {
+            "gold": "obl",
+            "predicted": "nsubj",
+            "count": 395
+          },
+          {
+            "gold": "compound",
+            "predicted": "obl",
+            "count": 324
+          },
+          {
+            "gold": "nmod",
+            "predicted": "obl",
+            "count": 294
+          }
+        ]
+      }
+    },
+    "Poss": {
+      "udpipe_gold_upos": {
+        "tokens": 230,
+        "mislabeled": 133,
+        "top": [
+          {
+            "gold": "nmod",
+            "predicted": "nsubj",
+            "count": 44
+          },
+          {
+            "gold": "nmod",
+            "predicted": "amod",
+            "count": 21
+          },
+          {
+            "gold": "nmod",
+            "predicted": "compound",
+            "count": 17
+          },
+          {
+            "gold": "nmod",
+            "predicted": "obl",
+            "count": 14
+          },
+          {
+            "gold": "nmod",
+            "predicted": "det",
+            "count": 6
+          }
+        ]
+      },
+      "udpipe_gold_upos_feats": {
+        "tokens": 230,
+        "mislabeled": 164,
+        "top": [
+          {
+            "gold": "nmod",
+            "predicted": "obl",
+            "count": 110
+          },
+          {
+            "gold": "nmod",
+            "predicted": "nsubj",
+            "count": 24
+          },
+          {
+            "gold": "compound",
+            "predicted": "obl",
+            "count": 6
+          },
+          {
+            "gold": "flat",
+            "predicted": "obl",
+            "count": 5
+          },
+          {
+            "gold": "flat",
+            "predicted": "nmod",
+            "count": 3
+          }
+        ]
+      },
+      "stanza_gold_upos_feats": {
+        "tokens": 1150,
+        "mislabeled": 336,
+        "top": [
+          {
+            "gold": "nmod",
+            "predicted": "obl",
+            "count": 67
+          },
+          {
+            "gold": "nmod",
+            "predicted": "amod",
+            "count": 40
+          },
+          {
+            "gold": "nmod",
+            "predicted": "obj",
+            "count": 38
+          },
+          {
+            "gold": "flat",
+            "predicted": "nmod",
+            "count": 36
+          },
+          {
+            "gold": "nmod",
+            "predicted": "conj",
+            "count": 27
+          }
+        ]
+      }
+    }
+  }
+}

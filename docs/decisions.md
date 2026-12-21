@@ -758,6 +758,12 @@ hisoblanadi:
   p yo'q. Shuningdek UDPipe 1 va Stanza'da FEATS kodlanishi va UDPipe'da
   registr ta'siri manba kodidan tekshiriladi. Natijalar:
   `results/tier23/posthoc_c34/`.
+- Yakuniy tavsifiy tekshiruv (gold Case/Poss/Number bo'yicha DEPREL taqsimoti va
+  UT chalkashliklari): `results/tier23/posthoc_c34/deprel_case_poss.{json,md}`.
+- UDPipe gold_upos (cfg07) va gold_upos_feats (cfg08) konfiguratsiyalari farq
+  qiladi; UDPipe'dagi FEATS farqi konfiguratsiya ta'siridan ajratilmagan
+  (`source_evidence.md`, 4-bo'lim).
+- C34 tahlili yopildi; boshqa post-hoc tahlil yo'q.
 
 ## Ochiq qarorlar
 

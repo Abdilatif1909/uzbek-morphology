@@ -110,3 +110,13 @@ Sanoqlar (saqlangan fayllardan):
 
 Tekshirilmagan: predicted_morphology dagi MorphoDiTa tagger'ning registrga munosabati
 (manba kodi o'qilmadi); Stanza'ning so'z embeddingida registr bilan ishlash.
+
+## 4. Konfiguratsiya farqi (UDPipe)
+
+UDPipe gold_upos (cfg07: structured_interval=8, learning_rate=0.03, l2=0.25) va
+gold_upos_feats (cfg08: structured_interval=8, learning_rate=0.03, l2=0.55)
+konfiguratsiyalari farq qiladi (`results/tier23/final_c33/models_manifest.json`;
+tanlov C30/C31, `results/tier23/udpipe1/cv_v2/summary.json`). Shuning uchun UDPipe'dagi
+gold_upos → gold_upos_feats farqi konfiguratsiya (l2) ta'siridan ajratilmagan.
+Stanza'da uchala sharoit bir xil cfg03 (hidden_dim=200, dropout=0.5,
+max_steps_before_stop=1000), seed 42–46.
