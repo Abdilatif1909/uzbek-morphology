@@ -9,3 +9,5 @@ src/evaluation.py eol=crlf
 src/tier1_baselines.py eol=crlf
 src/tier1_cv_followup.py eol=crlf
 src/v4_data.py eol=crlf
+# Split manifestlari hash bilan tekshiriladi: checkoutda LF saqlanadi.
+data/splits/**/manifest.json -text
