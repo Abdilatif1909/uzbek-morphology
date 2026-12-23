@@ -54,9 +54,9 @@ For Turkish, an agglutinative language related to Uzbek, data-driven dependency 
 improves when sublexical units (inflectional groups) rather than word forms are used as
 parsing units \cite{eryigit-oflazer-2006-statistical,eryigit-etal-2008-dependency}. Work on
 morphologically rich languages more generally has asked how morphological information
-should enter a parser \cite{tsarfaty-etal-2010-statistical}. In neural parsers,
-character-level word representations became a common alternative to explicit features
-\cite{ballesteros-etal-2015-improved}; comparing such models with an oracle that has
+should enter a parser \cite{tsarfaty-etal-2010-statistical}. For neural
+parsers, character-based word representations have been proposed
+\cite{ballesteros-etal-2015-improved}; comparing character-level models with an oracle that has
 access to morphological analysis, \citet{vania-etal-2018-character} found that modelling
 case explicitly still improved their best model.
 
@@ -88,11 +88,11 @@ treebanks: UT, UzUDT and TueCL, a small parallel treebank
 results. \citet{akhundjanova-talamo-2025-universal} trained a parser on up to 400
 sentences of UT while building the treebank. \citet{matlatipov-aripov-2026-uzudt} trained
 Stanza and spaCy models on UzUDT alone and on UzUDT merged with UT, using FastText or
-transformer representations; training on the merged data gave higher LAS. Their data
-split, pretrained resources and input conditions differ from ours, so the scores are not
+transformer representations; training on the merged data gave higher LAS. They also
+note that \texttt{Number[psor]} and \texttt{Evident} are annotated in UzUDT but not in UT.
+Their data split, pretrained resources and input conditions differ from ours, so the scores are not
 directly comparable. To our knowledge, neither paper isolates the contribution of UPOS
-and FEATS to parsing under controlled input conditions, or evaluates a parser trained
-only on UzUDT on UT, which is the focus of this paper.
+and FEATS to parsing under controlled input conditions, which is the focus of this paper.
 
 % =====================================================================
 \section{Uzbek Morphology and Parsing Challenges}
@@ -101,7 +101,7 @@ Uzbek is an agglutinative Turkic language
 \cite{akhundjanova-etal-2025-parallel,matlatipov-aripov-2026-uzudt} in which number,
 possession and case are expressed by suffixes. The possessive construction illustrates why
 these suffixes matter for dependency parsing. The possessed noun carries a possessive
-suffix, and the possessor either carries the genitive suffix \emph{-ning} or appears
+suffix \cite{akhundjanova-etal-2025-parallel}, and the possessor either carries the genitive suffix \emph{-ning} or appears
 without it. Table~\ref{tab:possessive} shows both variants from the two treebanks.
 
 \begin{table}[t]
@@ -633,7 +633,8 @@ consistent with this difference, but encoding alone does not account
 for the pattern: most of the net UDPipe~1 loss on UT falls on tokens whose (UPOS, FEATS)
 signature was seen in training (Section~\ref{sec:posthoc}). Second, the two treebanks
 annotate possession differently (\texttt{Poss=Yes}, mostly together with
-\texttt{Case=Gen}, in UT; \texttt{Person[psor]}/\texttt{Number[psor]} in UzUDT), and frequent features such as
+\texttt{Case=Gen}, in UT; \texttt{Person[psor]}/\texttt{Number[psor]} in UzUDT; the absence of
+\texttt{Number[psor]} in UT is also noted by \citet{matlatipov-aripov-2026-uzudt}), and frequent features such as
 \texttt{Number=Sing} occur with different label distributions. The concentrated loss on
 UT \texttt{Poss} tokens and the shift of their predicted labels towards \texttt{obl}
 are consistent with an effect of these annotation differences, which may affect seen
