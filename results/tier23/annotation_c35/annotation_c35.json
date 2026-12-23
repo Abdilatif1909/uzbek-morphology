@@ -1,0 +1,550 @@
+{
+  "decision": "C35",
+  "note": "Gold annotation counts only; no models, predictions or p-values; performed after test results were seen; C33/C34 unchanged.",
+  "inputs": {
+    "v4_manifest_sha256": "37fa6bbb13f63e9e5fe06d548091051a4f8b349a072123f6b1dacbe75db71beb",
+    "inner_manifest_sha256": "7e9e9a53b8f8d2a838ca76795cf439cb5e5864dae3b12d8d644d6d38d6c7736f",
+    "gold": {
+      "uzudt_train_483": {
+        "name": "uzudt_train.conllu",
+        "sha256": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878"
+      },
+      "ut_test_500": {
+        "name": "ut_test.conllu",
+        "sha256": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0"
+      }
+    },
+    "final_train": {
+      "name": "final_train.conllu",
+      "sha256": "4cd2a55203669d289b9ca428104aa09e7fff5398e506664f4fae611c325db737",
+      "sentences": 435
+    }
+  },
+  "datasets": {
+    "uzudt_train_483": {
+      "sentences": 483,
+      "tokens": 5442,
+      "poss_yes_tokens": 1,
+      "poss_yes_by_case": {
+        "Gen": 0,
+        "other": [
+          [
+            "Nom",
+            1
+          ]
+        ],
+        "other_total": 1,
+        "no_case": 0
+      },
+      "case_gen_tokens": 101,
+      "case_gen_by_poss": {
+        "poss_yes": 0,
+        "no_poss_yes": 101
+      },
+      "psor": {
+        "Person[psor]": {
+          "tokens": 318,
+          "values": [
+            [
+              "3",
+              306
+            ],
+            [
+              "1",
+              8
+            ],
+            [
+              "2",
+              4
+            ]
+          ],
+          "deprel_base": [
+            [
+              "obl",
+              87
+            ],
+            [
+              "obj",
+              64
+            ],
+            [
+              "nsubj",
+              59
+            ],
+            [
+              "nmod",
+              43
+            ],
+            [
+              "conj",
+              20
+            ],
+            [
+              "amod",
+              10
+            ],
+            [
+              "compound",
+              6
+            ],
+            [
+              "root",
+              5
+            ],
+            [
+              "appos",
+              4
+            ],
+            [
+              "parataxis",
+              4
+            ],
+            [
+              "ccomp",
+              3
+            ],
+            [
+              "acl",
+              2
+            ],
+            [
+              "case",
+              2
+            ],
+            [
+              "csubj",
+              2
+            ],
+            [
+              "xcomp",
+              2
+            ],
+            [
+              "advcl",
+              1
+            ],
+            [
+              "advmod",
+              1
+            ],
+            [
+              "dep",
+              1
+            ],
+            [
+              "det",
+              1
+            ],
+            [
+              "vocative",
+              1
+            ]
+          ]
+        },
+        "Number[psor]": {
+          "tokens": 310,
+          "values": [
+            [
+              "Plur,Sing",
+              272
+            ],
+            [
+              "Sing",
+              34
+            ],
+            [
+              "Plur",
+              4
+            ]
+          ],
+          "deprel_base": [
+            [
+              "obl",
+              86
+            ],
+            [
+              "obj",
+              59
+            ],
+            [
+              "nsubj",
+              58
+            ],
+            [
+              "nmod",
+              42
+            ],
+            [
+              "conj",
+              20
+            ],
+            [
+              "amod",
+              10
+            ],
+            [
+              "compound",
+              6
+            ],
+            [
+              "root",
+              5
+            ],
+            [
+              "appos",
+              4
+            ],
+            [
+              "parataxis",
+              4
+            ],
+            [
+              "ccomp",
+              3
+            ],
+            [
+              "acl",
+              2
+            ],
+            [
+              "case",
+              2
+            ],
+            [
+              "csubj",
+              2
+            ],
+            [
+              "xcomp",
+              2
+            ],
+            [
+              "advcl",
+              1
+            ],
+            [
+              "advmod",
+              1
+            ],
+            [
+              "dep",
+              1
+            ],
+            [
+              "det",
+              1
+            ],
+            [
+              "vocative",
+              1
+            ]
+          ]
+        }
+      },
+      "psor_any_tokens": 318,
+      "poss_yes_upos": [
+        [
+          "NOUN",
+          1
+        ]
+      ],
+      "poss_yes_deprel_full": [
+        [
+          "nsubj",
+          1
+        ]
+      ],
+      "poss_yes_examples": [
+        {
+          "sent_id": "s467",
+          "form": "tushim",
+          "feats": "Case=Nom|Number=Sing|Poss=Yes",
+          "deprel": "nsubj",
+          "head_form": "ekan"
+        }
+      ]
+    },
+    "ut_test_500": {
+      "sentences": 500,
+      "tokens": 5930,
+      "poss_yes_tokens": 230,
+      "poss_yes_by_case": {
+        "Gen": 213,
+        "other": [
+          [
+            "Nom",
+            11
+          ]
+        ],
+        "other_total": 11,
+        "no_case": 6
+      },
+      "case_gen_tokens": 223,
+      "case_gen_by_poss": {
+        "poss_yes": 213,
+        "no_poss_yes": 10
+      },
+      "psor": {
+        "Person[psor]": {
+          "tokens": 0,
+          "values": [],
+          "deprel_base": []
+        },
+        "Number[psor]": {
+          "tokens": 0,
+          "values": [],
+          "deprel_base": []
+        }
+      },
+      "psor_any_tokens": 0,
+      "poss_yes_upos": [
+        [
+          "NOUN",
+          160
+        ],
+        [
+          "PROPN",
+          38
+        ],
+        [
+          "PRON",
+          32
+        ]
+      ],
+      "poss_yes_deprel_full": [
+        [
+          "nmod:poss",
+          139
+        ],
+        [
+          "nmod",
+          65
+        ],
+        [
+          "compound",
+          8
+        ],
+        [
+          "flat",
+          8
+        ],
+        [
+          "nsubj",
+          4
+        ],
+        [
+          "conj",
+          3
+        ],
+        [
+          "obl",
+          2
+        ],
+        [
+          "appos",
+          1
+        ]
+      ],
+      "poss_yes_examples": [
+        {
+          "sent_id": "1",
+          "form": "yil",
+          "feats": "Case=Gen|Number=Sing|Poss=Yes",
+          "deprel": "nmod",
+          "head_form": "boshidan"
+        },
+        {
+          "sent_id": "2",
+          "form": "davlatlar",
+          "feats": "Case=Nom|Number=Plur|Poss=Yes",
+          "deprel": "compound",
+          "head_form": "tashkiloti"
+        },
+        {
+          "sent_id": "2",
+          "form": "sammiti",
+          "feats": "Poss=Yes",
+          "deprel": "obl",
+          "head_form": "kelgan"
+        },
+        {
+          "sent_id": "2",
+          "form": "davlat",
+          "feats": "Poss=Yes",
+          "deprel": "nmod",
+          "head_form": "rafiqalari"
+        },
+        {
+          "sent_id": "2",
+          "form": "rahbarlarining",
+          "feats": "Case=Gen|Number=Plur|Poss=Yes",
+          "deprel": "compound",
+          "head_form": "davlat"
+        },
+        {
+          "sent_id": "3",
+          "form": "Respublikasi",
+          "feats": "Case=Nom|Number=Plur|Poss=Yes",
+          "deprel": "compound",
+          "head_form": "Qirgʻiziston"
+        },
+        {
+          "sent_id": "5",
+          "form": "gul",
+          "feats": "Poss=Yes",
+          "deprel": "compound",
+          "head_form": "navlaridan"
+        },
+        {
+          "sent_id": "6",
+          "form": "Rossiya",
+          "feats": "Case=Nom|Number=Sing|Poss=Yes",
+          "deprel": "nmod",
+          "head_form": "fuqarosi"
+        },
+        {
+          "sent_id": "7",
+          "form": "kompaniyasi",
+          "feats": "Poss=Yes",
+          "deprel": "nmod:poss",
+          "head_form": "mansabdorlariga"
+        },
+        {
+          "sent_id": "8",
+          "form": "odamlarning",
+          "feats": "Case=Gen|Number=Plur|Poss=Yes",
+          "deprel": "nmod:poss",
+          "head_form": "hayotiga"
+        }
+      ]
+    }
+  },
+  "ut_poss_signatures_vs_final_train": {
+    "signatures": 20,
+    "signatures_in_final_train": 1,
+    "tokens_in_final_train": 3,
+    "tokens_not_in_final_train": 227,
+    "rows": [
+      {
+        "upos": "NOUN",
+        "feats": "Case=Gen|Number=Sing|Poss=Yes",
+        "tokens": 106,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Case=Gen|Number=Plur|Poss=Yes",
+        "tokens": 39,
+        "in_final_train": false
+      },
+      {
+        "upos": "PROPN",
+        "feats": "Case=Gen|Number=Sing|Poss=Yes",
+        "tokens": 34,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Sing|Person=3|Poss=Yes|PronType=Prs",
+        "tokens": 16,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Case=Nom|Number=Plur|Poss=Yes",
+        "tokens": 5,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Poss=Yes",
+        "tokens": 4,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Plur|Person=3|Poss=Yes|PronType=Prs",
+        "tokens": 4,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Case=Nom|Number=Sing|Poss=Yes",
+        "tokens": 3,
+        "in_final_train": true
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Plur|Person=1|Poss=Yes|PronType=Prs",
+        "tokens": 3,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Sing|Person=1|Poss=Yes|PronType=Prs",
+        "tokens": 3,
+        "in_final_train": false
+      },
+      {
+        "upos": "PROPN",
+        "feats": "Case=Nom|Number=Sing|Poss=Yes",
+        "tokens": 3,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Poss=Yes|PronType=Dem",
+        "tokens": 2,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Abbr=Yes|Case=Gen|Number=Sing|Poss=Yes",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Case=Gen|Poss=Yes",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "NOUN",
+        "feats": "Number=Plur|Poss=Yes",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Plur|Poss=Yes|PronType=Tot",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Sing|Poss=Yes|PronType=Dem",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Case=Gen|Number=Sing|Poss=Yes|PronType=Ind",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "PRON",
+        "feats": "Number=Sing|Person=3|Poss=Yes|PronType=Prs",
+        "tokens": 1,
+        "in_final_train": false
+      },
+      {
+        "upos": "PROPN",
+        "feats": "Case=Gen|Number=Plur|Poss=Yes",
+        "tokens": 1,
+        "in_final_train": false
+      }
+    ]
+  }
+}

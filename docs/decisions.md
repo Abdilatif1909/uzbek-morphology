@@ -773,6 +773,23 @@ hisoblanadi:
   (`source_evidence.md`, 4-bo'lim).
 - C34 tahlili yopildi; boshqa post-hoc tahlil yo'q.
 
+### C35. Gold annotatsiyaning tavsifiy sanog'i
+
+2026-12-23 da foydalanuvchi tasdiqladi. Bu tahlil C33 test natijalari va C34
+post-hoc natijalari ko'rilgandan keyin bajarildi.
+
+- Faqat gold annotatsiyaning tavsifiy sanog'i: UzUDT train (V4, 483 gap) va UT
+  test (V4, 500 gap); imzo tekshiruvi uchun `final_train.conllu` (435 gap, C33).
+  Fayllar SHA-256 V4 va final ichki dev manifestlari bilan tekshiriladi.
+- Sanoqlar: Poss=Yes × Case (Gen, boshqa qiymat, Case yo'q); Case=Gen
+  tokenlarida Poss=Yes bor/yo'q; Person[psor] va Number[psor] bor tokenlar soni va
+  asosiy DEPREL taqsimoti; Poss=Yes tokenlarining UPOS va to'liq DEPREL (subtype
+  bilan) taqsimoti hamda 10 ta misol; UT Poss=Yes tokenlarining (UPOS, FEATS)
+  imzosi `final_train` da bor/yo'qligi.
+- Model, bashorat va p qiymat yo'q; yangi o'qitish yoki test ishga tushirish yo'q.
+  C33 va C34 natijalari o'zgarmaydi. Talqin yo'q.
+- Skript: `src/annotation_c35.py`; natija: `results/tier23/annotation_c35/`.
+
 ## Ochiq qarorlar
 
 - Gold annotation hajmi; pilotning vaqt natijasidan keyin tanlanadi.
