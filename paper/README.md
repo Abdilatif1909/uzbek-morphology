@@ -1,19 +1,18 @@
-# Maqola skeleti (ACM acmart, acmsmall)
+# Paper tables
 
-- `main.tex` — skelet; matnda faqat qarorlarda qayd etilgan faktlar, qolgani TODO.
-- `refs.bib` — faqat 2026-12-21 da rasmiy sahifadan tekshirilgan manbalar
-  (har yozuv ustida URL).
-- `make_tables.py` — barcha jadvallarni saqlangan natija JSON'laridan yaratadi;
-  kirishlar SHA-256 si `tables/sources.json` ga yoziladi.
+- `make_tables.py` builds every table of the paper from the saved result JSON
+  files in `results/`. It writes one LaTeX table file per table to `tables/`
+  and records the SHA-256 hash of each input file in `tables/sources.json`.
+- `tables/` contains the generated tables (`*.tex`) and `sources.json`. The
+  files are generated; edit `make_tables.py` or the result files instead.
 
-Jadvallarni qayta yaratish (loyiha ildizidan):
+To regenerate the tables, run from the repository root:
 
-```
+```powershell
 .\venv\Scripts\python.exe paper\make_tables.py
 ```
 
-Kompilyatsiya uchun TeX distributivi va `acmart` klassi kerak (bu mashinada
-o'rnatilmagan; global o'rnatilmagan). Masalan: `latexmk -pdf main.tex`.
+The script needs only the Python standard library and the result files in
+`results/`; it does not need the treebanks, the trained models or a GPU.
 
-Tekshirilmagan: ACM TALLIP'ning amaldagi muallif ko'rsatmalari
-(`docs/journal_check.md`, 0-bosqich bajarilmagan).
+The LaTeX source of the paper is not included in the release archive.

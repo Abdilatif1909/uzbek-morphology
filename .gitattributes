@@ -43,3 +43,13 @@ docs/master_prompt.md export-ignore
 # Maqola manbasi (jadvallar va make_tables.py arxivda qoladi):
 paper/main.tex export-ignore
 paper/refs.bib export-ignore
+# Dastlabki sinov skriptlari (testlar, README va yakuniy skriptlar ishlatmaydi):
+scripts/fold1_trial_* export-ignore
+scripts/stanza_trial* export-ignore
+scripts/stanza_inner_trial* export-ignore
+scripts/stanza_held_out_eval* export-ignore
+scripts/stanza_eval_fold1* export-ignore
+scripts/stanza_fold1_final_eval* export-ignore
+scripts/stanza_extract_predictions* export-ignore
+scripts/supar_* export-ignore
+scripts/inspect_* export-ignore
