@@ -25,9 +25,19 @@
   \country{TODO}}
 
 \begin{abstract}
-TODO: abstract, 150--200 words; short complete sentences stating objectives,
-results and conclusions; no first person, display mathematics or citations.
-% TALLIP author guidelines; docs/journal_check.md [Q].
+Uzbek is an agglutinative language with small dependency treebanks, and the contribution
+of morphological annotation to parsing it has not been isolated. This study measures how
+gold part-of-speech tags and gold morphological features affect two parsers, UDPipe~1 and
+Stanza, trained on 483 sentences of the UzUDT treebank. Three input conditions are
+compared in cross-validation and in one final evaluation on the UzUDT test set and on a
+second treebank, UT, with paired tests and Holm correction. For Stanza, part-of-speech
+tags raise the labeled attachment score by 10.95 points on UzUDT and 13.85 points on UT.
+Adding morphological features raises it by a further 2.25 and 1.05 points, but lowers the
+unlabeled score on UT. For UDPipe~1, whose selected configurations also differ, the
+labeled score with features is higher on UzUDT and lower on UT, and the difference between the parsers in the effect of features is
+significant only on UT. Exploratory analysis shows that the two treebanks annotate
+possession differently. Gold features are therefore not uniformly beneficial across
+treebanks, and feature inventories should be compared before cross-treebank evaluation.
 \end{abstract}
 
 % TODO: CCS concepts (https://dl.acm.org/ccs) -- ACM umumiy qoidasi: 2 sahifadan
@@ -43,8 +53,41 @@ results and conclusions; no first person, display mathematics or citations.
 % =====================================================================
 \section{Introduction}
 \label{sec:intro}
-% TODO: muammo; tadqiqot savollari (RQ1: UPOS/FEATS hissasi; RQ2: parser turi va
-% FEATS o'zaro ta'siri); hissalar ro'yxati -- faqat bajarilgan ishlar asosida.
+In agglutinative languages, much of the information about grammatical relations is
+carried by suffixes, and morphological structure has been shown to matter for the
+dependency parsing of Turkish
+\cite{eryigit-oflazer-2006-statistical,eryigit-etal-2008-dependency}. For Uzbek, a related
+language, Universal Dependencies (UD) \cite{de-marneffe-etal-2021-universal} treebanks
+have become available only recently
+\cite{akhundjanova-talamo-2025-universal,matlatipov-aripov-2026-uzudt}, and they are small.
+Parsing results have been published for them, but they do not show how much of the
+performance depends on part-of-speech tags (UPOS), how much on morphological features
+(FEATS), or whether the contribution of FEATS holds on a treebank other than the one used
+for training.
+
+This paper addresses two research questions:
+\begin{itemize}
+\item \textbf{RQ1.} How much do gold UPOS and gold FEATS contribute to dependency parsing
+of Uzbek when the parsers are trained on a small treebank?
+\item \textbf{RQ2.} Is the contribution of FEATS the same for two different parsers,
+UDPipe~1 and Stanza?
+\end{itemize}
+
+We train both parsers on UzUDT under three controlled input conditions (word forms only;
+forms and gold UPOS; forms, gold UPOS and gold FEATS) and evaluate them by cross-validation
+and in a single final evaluation on the UzUDT test set and on UT, a treebank that is not
+used for training. The contributions of the paper are:
+\begin{itemize}
+\item a controlled comparison of UPOS and FEATS as parser input for Uzbek, with a
+leakage-audited data split, a model selection policy fixed in advance, paired
+significance tests and a statistical baseline;
+\item evidence that the contribution of FEATS differs between the two test treebanks:
+gold FEATS are associated with higher LAS on UzUDT for both parsers, but on UT with a
+small LAS gain for Stanza and a lower LAS for UDPipe~1;
+\item an exploratory analysis of the UT result, which documents differences in how the two
+treebanks annotate possession and shows that unseen feature combinations alone do not
+account for the UDPipe~1 decrease.
+\end{itemize}
 
 % =====================================================================
 \section{Related Work}
@@ -694,7 +737,21 @@ for parsers with pretrained representations.
 
 \section{Conclusion}
 \label{sec:conclusion}
-% TODO
+We measured the contribution of gold UPOS and gold FEATS to dependency parsing of Uzbek
+with two parsers trained on a small treebank. Regarding RQ1, for Stanza gold UPOS gave the
+larger gain in LAS, and gold FEATS a smaller additional gain, in cross-validation and on
+both test sets; on UT, the additional LAS gain came with a lower UAS. Regarding RQ2, the
+contribution of FEATS did not differ significantly between the parsers in
+cross-validation or on the UzUDT test set, but it did on UT, where UDPipe~1 scored lower
+with gold FEATS than without them. The two UDPipe~1 models also differ in configuration,
+so this decrease cannot be attributed to FEATS alone.
+
+The exploratory analysis showed that the treebanks use different features for possession
+and use shared features with different label distributions. For work that combines or
+compares treebanks of one language, this suggests checking the agreement of their feature
+annotation first. Future work could repeat the UDPipe~1 comparison with a fixed
+configuration, harmonize the FEATS annotation of the two treebanks, and evaluate parsers
+with pretrained representations and predicted morphology.
 
 \section*{Data and Code Availability}
 % TODO: repozitoriy URL, litsenziyalar (treebanklar CC BY-SA 4.0), pinlangan commitlar.
