@@ -23,7 +23,7 @@ authors:
     given-names: "Farrux"
     orcid: "https://orcid.org/0009-0004-9712-564X"
     affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
-doi: "TODO"
+doi: "10.5281/zenodo.25558739"
 repository-code: "https://github.com/Abdilatif1909/uzbek-morphology"
 license:
   - Unlicense
@@ -34,4 +34,3 @@ keywords:
   - Universal Dependencies
   - morphological features
 version: "1.0.0"
-date-released: "TODO"

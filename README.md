@@ -101,4 +101,4 @@ do not need these files, and `paper/make_tables.py`, run without them.
 
 ## Citation
 
-See `CITATION.cff`. TODO: DOI after publication.
+See `CITATION.cff`. Zenodo DOI: [10.5281/zenodo.25558739](https://doi.org/10.5281/zenodo.25558739)

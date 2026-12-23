@@ -38,6 +38,5 @@
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ],
-  "notes": "TODO: DOI is assigned by Zenodo on publication."
+  ]
 }
