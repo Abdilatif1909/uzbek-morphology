@@ -1,14 +1,35 @@
 {
   "title": "Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers (code and derived data)",
   "upload_type": "software",
-  "description": "Code, frozen experimental policy, split manifests, result summaries and paper tables for a controlled comparison of UDPipe 1 and Stanza on the Uzbek UD treebanks UzUDT and UT (UD release 2.19). Project code: The Unlicense (see LICENSE). Files derived from the treebanks, including sentence text, word forms and examples in result files: CC BY-SA 4.0 (see LICENSE-DATA). Third-party code: see THIRD_PARTY.md. The treebanks themselves, CoNLL-U files and trained models are not included. TODO: final description.",
+  "description": "Code, frozen experimental policy, split manifests, result summaries and paper tables for a controlled comparison of UDPipe 1 and Stanza on the Uzbek UD treebanks UzUDT and UT (UD release 2.19). Project code: The Unlicense (see LICENSE). Files derived from the treebanks, including sentence text, word forms and examples in result files: CC BY-SA 4.0 (see LICENSE-DATA). Third-party code: see THIRD_PARTY.md. The treebanks themselves, CoNLL-U files and trained models are not included.",
   "creators": [
     {
-      "name": "TODO, TODO",
-      "orcid": "TODO",
-      "affiliation": "TODO"
+      "name": "Meyliyev, Abdilatif",
+      "orcid": "0009-0009-1308-2862",
+      "affiliation": "University of Information Technologies and Management, Qarshi, Uzbekistan"
+    },
+    {
+      "name": "Ortikov, Mironshox",
+      "orcid": "0000-0003-0214-8466",
+      "affiliation": "University of Information Technologies and Management, Qarshi, Uzbekistan"
+    },
+    {
+      "name": "Eshqobilov, Shaxboz",
+      "orcid": "0009-0002-4451-6511",
+      "affiliation": "University of Information Technologies and Management, Qarshi, Uzbekistan"
+    },
+    {
+      "name": "Kayumova, Nasiba",
+      "orcid": "0000-0002-4026-0902",
+      "affiliation": "University of Information Technologies and Management, Qarshi, Uzbekistan"
+    },
+    {
+      "name": "Ishkobilov, Farrux",
+      "orcid": "0009-0004-9712-564X",
+      "affiliation": "University of Information Technologies and Management, Qarshi, Uzbekistan"
     }
   ],
+  "version": "1.0.0",
   "license": "unlicense",
   "keywords": ["Uzbek", "dependency parsing", "Universal Dependencies", "morphological features"],
   "related_identifiers": [

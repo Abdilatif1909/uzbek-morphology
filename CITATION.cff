@@ -3,10 +3,26 @@ message: "If you use this code or data, please cite it as below."
 title: "Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers (code and derived data)"
 type: software
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    orcid: "https://orcid.org/TODO"
-    affiliation: "TODO"
+  - family-names: "Meyliyev"
+    given-names: "Abdilatif"
+    orcid: "https://orcid.org/0009-0009-1308-2862"
+    affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
+  - family-names: "Ortikov"
+    given-names: "Mironshox"
+    orcid: "https://orcid.org/0000-0003-0214-8466"
+    affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
+  - family-names: "Eshqobilov"
+    given-names: "Shaxboz"
+    orcid: "https://orcid.org/0009-0002-4451-6511"
+    affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
+  - family-names: "Kayumova"
+    given-names: "Nasiba"
+    orcid: "https://orcid.org/0000-0002-4026-0902"
+    affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
+  - family-names: "Ishkobilov"
+    given-names: "Farrux"
+    orcid: "https://orcid.org/0009-0004-9712-564X"
+    affiliation: "University of Information Technologies and Management, Qarshi, Uzbekistan"
 doi: "TODO"
 repository-code: "https://github.com/Abdilatif1909/uzbek-morphology"
 license:
@@ -17,5 +33,5 @@ keywords:
   - dependency parsing
   - Universal Dependencies
   - morphological features
-version: "TODO"
+version: "1.0.0"
 date-released: "TODO"

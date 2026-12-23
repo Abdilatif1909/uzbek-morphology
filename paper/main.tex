@@ -16,13 +16,48 @@
 
 \begin{document}
 
-\title{Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers}
+\title[Morphological Features in Low-Resource Uzbek Dependency Parsing]{Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers}
 
-% TODO: mualliflar, affiliatsiya, ORCID (foydalanuvchi to'ldiradi).
-\author{Author Name}
+\author{Abdilatif Meyliyev}
+\authornote{Corresponding author.}
+\orcid{0009-0009-1308-2862}
+\email{abdulatif1909@gmail.com}
 \affiliation{%
-  \institution{TODO}
-  \country{TODO}}
+  \institution{University of Information Technologies and Management}
+  \city{Qarshi}
+  \country{Uzbekistan}}
+
+\author{Mironshox Ortikov}
+\orcid{0000-0003-0214-8466}
+\email{mironshoh5500@gmail.com}
+\affiliation{%
+  \institution{University of Information Technologies and Management}
+  \city{Qarshi}
+  \country{Uzbekistan}}
+
+\author{Shaxboz Eshqobilov}
+\orcid{0009-0002-4451-6511}
+\email{eshqobilov2016@gmail.com}
+\affiliation{%
+  \institution{University of Information Technologies and Management}
+  \city{Qarshi}
+  \country{Uzbekistan}}
+
+\author{Nasiba Kayumova}
+\orcid{0000-0002-4026-0902}
+\email{kayumovanasiba2468@gmail.com}
+\affiliation{%
+  \institution{University of Information Technologies and Management}
+  \city{Qarshi}
+  \country{Uzbekistan}}
+
+\author{Farrux Ishkobilov}
+\orcid{0009-0004-9712-564X}
+\email{farruxishqobilov@gmail.com}
+\affiliation{%
+  \institution{University of Information Technologies and Management}
+  \city{Qarshi}
+  \country{Uzbekistan}}
 
 \begin{abstract}
 Uzbek is an agglutinative language with small dependency treebanks, and the contribution
@@ -40,13 +75,31 @@ possession differently. Gold features are therefore not uniformly beneficial acr
 treebanks, and feature inventories should be compared before cross-treebank evaluation.
 \end{abstract}
 
-% TODO: CCS concepts (https://dl.acm.org/ccs) -- ACM umumiy qoidasi: 2 sahifadan
-% uzun maqolalar uchun majburiy [Q]. Kalit so'zlar ("Additional Keywords and
-% Phrases"): umumiy atamalar (computer, system, automatic) va xususiy qisqartmalarsiz [Q];
-% aniq soni topilmadi [T].
-% \begin{CCSXML} ... \end{CCSXML}
-% \ccsdesc[500]{...}
-\keywords{TODO}
+% CCS: https://dl.acm.org/ccs
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179.10010185</concept_id>
+<concept_desc>Computing methodologies~Phonology / morphology</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+<concept>
+<concept_id>10010147.10010178.10010179.10010186</concept_id>
+<concept_desc>Computing methodologies~Language resources</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Computing methodologies~Natural language processing}
+\ccsdesc[300]{Computing methodologies~Phonology / morphology}
+\ccsdesc[300]{Computing methodologies~Language resources}
+
+\keywords{Uzbek, dependency parsing, Universal Dependencies, morphological features, low-resource languages, cross-treebank evaluation}
 
 \maketitle
 
@@ -456,7 +509,6 @@ intervals in the table.
 
 \input{tables/cv}
 \input{tables/cv_significance}
-\input{tables/cv_deprel}
 
 \subsection{Final test}
 \label{sec:results-test}
@@ -532,9 +584,6 @@ only on UT ($+5.82$, $[+4.74, +6.91]$).
 
 \input{tables/final}
 \input{tables/final_significance}
-\input{tables/final_sensitivity}
-\input{tables/final_register}
-\input{tables/final_predicted}
 \input{tables/final_tier1}
 
 % =====================================================================
@@ -635,7 +684,6 @@ the signature groups (227 of them have an unseen signature and three a seen one)
 their difference must not be added to the group differences.
 
 \input{tables/posthoc_signature}
-\input{tables/posthoc_confusions}
 
 % =====================================================================
 \section{Discussion}
@@ -754,9 +802,40 @@ configuration, harmonize the FEATS annotation of the two treebanks, and evaluate
 with pretrained representations and predicted morphology.
 
 \section*{Data and Code Availability}
-% TODO: repozitoriy URL, litsenziyalar (treebanklar CC BY-SA 4.0), pinlangan commitlar.
+The code, the frozen experimental policies, the decision log, the split manifests, the
+result summaries and the scripts that generate the tables are archived on Zenodo
+(\url{https://doi.org/ZENODO-DOI-TODO}). The project code is released under The Unlicense,
+and files derived from the treebanks under CC BY-SA 4.0. The source treebanks, the
+CoNLL-U files and the trained models are not included. The treebanks are available from
+Universal Dependencies under CC BY-SA 4.0; we used UD\_Uzbek-UzUDT at commit
+\texttt{170a1b3} and UD\_Uzbek-UT at commit \texttt{95d31e8} (release 2.19), and the
+scripts rebuild the splits from these commits and check them against recorded hashes.
+
+\section*{Use of Generative AI}
+Generative AI tools were used in this work. GitHub Copilot, OpenAI Codex and Claude
+(Anthropic) were used to write and test the code for data processing, training,
+evaluation and analysis. Claude was also used to search and check literature, to propose
+exploratory analyses, and to draft and edit the text of the paper. The experimental
+decisions were approved by the authors and recorded with dates in the decision log. The
+authors reviewed the code, the results and the text, and take full responsibility for the
+content.
+
+\section*{Funding}
+This research received no external funding.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
+
+\appendix
+\section{Additional Tables}
+\label{sec:appendix}
+This appendix contains the descriptive and exploratory tables referred to in
+Sections~\ref{sec:results} and~\ref{sec:posthoc}.
+
+\input{tables/cv_deprel}
+\input{tables/final_sensitivity}
+\input{tables/final_register}
+\input{tables/final_predicted}
+\input{tables/posthoc_confusions}
 
 \end{document}
