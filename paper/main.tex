@@ -26,8 +26,8 @@
 
 \begin{abstract}
 TODO: abstract, 150--200 words; short complete sentences stating objectives,
-results and conclusions; no first person, display mathematics or citations
-(TALLIP author guidelines; docs/journal_check.md [Q]).
+results and conclusions; no first person, display mathematics or citations.
+% TALLIP author guidelines; docs/journal_check.md [Q].
 \end{abstract}
 
 % TODO: CCS concepts (https://dl.acm.org/ccs) -- ACM umumiy qoidasi: 2 sahifadan
@@ -88,8 +88,7 @@ normalization (see below), whitespace collapsing and case folding, as the Jaccar
 similarity of character 3-gram sets (threshold $0.85$); sentences contained in another
 sentence were checked in a separate containment audit. Four UzUDT test sentences were
 removed from the evaluation set, while their training counterparts were kept in
-training: \texttt{s132} (identical to train \texttt{s443} after apostrophe
-normalization), \texttt{s130} (near pair of \texttt{s442}, Jaccard $0.882$),
+training: \texttt{s132} (same sentence text as train \texttt{s443}), \texttt{s130} (near pair of \texttt{s442}, Jaccard $0.882$),
 \texttt{s129} (contained in \texttt{s441}) and \texttt{s117} (contained in
 \texttt{s439}). The resulting split (V4) has 483 training sentences (5,442 tokens),
 197 UzUDT test sentences (2,112 tokens) and 500 UT test sentences (5,930 tokens). After
@@ -120,11 +119,11 @@ sentences.
 \paragraph{Normalization and casing.}
 Model input forms are normalized in the order: Unicode NFC,
 apostrophe normalization, and lower-casing. Apostrophe normalization maps an
-apostrophe-like character after \emph{o/g/O/G} to U+02BB and after any other Latin
-letter (word-internally or word-finally) to U+02BC; other cases are left unchanged and
-flagged. Lower-casing was chosen because capitalized forms are rare in the UzUDT
-training data: 0.09\% of FORM tokens contain an uppercase letter and no sentence
-starts with an uppercase letter, compared with 15.56\% and 98.4\% in UT. The original
+apostrophe-like character after \emph{o/g/O/G} to U+02BB and between any other Latin
+letter and a following Latin letter to U+02BC; other cases, including word-final
+apostrophes after other letters, are left unchanged and flagged. Lower-casing was chosen because capitalized forms are rare in the UzUDT
+training data: 0.09\% of the FORM tokens that contain letters have an uppercase letter,
+and no sentence starts with an uppercase letter, compared with 15.56\% and 98.4\% in UT. The original
 FORM is preserved in all gold and output files and is used for evaluation. As a
 robustness check, the same lower-cased models are also applied to UT with its original
 casing (NFC and apostrophe normalization only).
@@ -137,12 +136,15 @@ casing (NFC and apostrophe normalization only).
 % Faktlar: docs/tier23_policy.json (SHA-256 bee6be2c..., 2026-11-20 da muzlatilgan),
 % docs/decisions.md (C23--C33), results/tier23/*/cv_v2/summary.md,
 % results/tier23/posthoc_c34/source_evidence.md, src/tier23_common.py.
-All parser settings, hyperparameter grids, input conditions, the model selection rule
-and the final-test procedure were fixed in a written experimental policy before
-cross-validation started. Decisions taken after the freeze that refine its application
+For UDPipe~1 and Stanza, the hyperparameter grids, fixed settings, input conditions,
+the model selection rule and the basic final-test rules were fixed in a written
+experimental policy before cross-validation started. Decisions taken after the freeze that refine its application
 (internal development sets, the significance-test family, the final-test plan) are
-logged with dates in the project repository. The test sets were not accessed during
-cross-validation or model selection.
+logged with dates in the project repository. The statistical baseline
+(Section~\ref{sec:baseline}) has no tuned hyperparameters and followed its own policy,
+frozen earlier; it was evaluated on both test sets before the policy for UDPipe~1 and
+Stanza was frozen, so baseline test scores were known at that point. No UDPipe~1 or
+Stanza model was applied to the test sets during cross-validation or model selection.
 
 \subsection{Input conditions}
 Three input conditions are compared, all with gold tokenization:
@@ -157,6 +159,23 @@ conditions. In addition, UDPipe~1 is run with \textbf{predicted morphology}: its
 tagger is trained on the same training data only, and the parser receives the
 predicted UPOS and FEATS. This condition is reported descriptively and is not part of
 the significance tests.
+
+\subsection{Statistical baseline}
+\label{sec:baseline}
+% Faktlar: docs/tier1_policy.json (SHA-256 b6490ec0...), docs/decisions.md (C21, C22).
+The baseline (Tier~1 in the tables) is a deterministic frequency model. For each
+dependent--head pair it uses the most frequent head offset observed in training, and it
+builds a single-rooted tree from the root outwards, adding at each step the matching arc
+with the highest training frequency; when no arc matches, the unattached token nearest to
+the root is attached to the nearest token already in the tree. For testing, the frequency
+tables are built from all 483 training sentences. Labels are looked up by the input key of the condition (form,
+UPOS, or UPOS and FEATS), backing off to UPOS for unseen FEATS and then to the most
+frequent non-root label. With gold UPOS the root is the last verb or auxiliary, a
+linguistic prior chosen without reference to validation results; otherwise it is the
+last non-punctuation token. Punctuation is identified from the characters of the form and
+attached to the root. The first baseline test run stopped with a file-name error before
+a complete report was written; after the fix, cross-validation and the test run were
+repeated with unchanged model rules.
 
 \subsection{Parsers}
 \paragraph{UDPipe 1.}
@@ -214,6 +233,9 @@ full Stanza search exceeded the 12-hour threshold set in the policy, the search 
 seeds 42 and 43 (240 fits); the selected configuration was then also trained with seeds
 44--46 (45 further fits) to obtain a five-seed cross-validation estimate. UDPipe~1
 cross-validation comprised 240 fits (12 configurations, four conditions, five folds).
+An earlier UDPipe~1 cross-validation had used the outer validation fold for early
+stopping; it was replaced by the run reported here, which uses the internal development
+sets with the same grid and selection rule.
 All fits completed; three Stanza fits that had first been rejected because of a
 \texttt{root} label on a non-root token were re-evaluated from their saved predictions
 under the rule in Section~\ref{sec:eval}, without retraining. The selected configurations are hidden dimension 200, dropout 0.5 and
@@ -226,8 +248,9 @@ UPOS) or 0.55 (gold UPOS+FEATS), and structured interval 10, learning rate 0.03 
 The selected configurations were retrained on the full training set (435 training and
 48 internal development sentences): Stanza with seeds 42--46 (15 models) and
 UDPipe~1 once per condition (four models). Model files were hashed and recorded before
-any test file was opened. Each model then predicted each test set once, in a single
-run of one script, after a separate written approval; no selection, tuning or
+these models were applied to any test file. Each model then predicted the UzUDT test set
+once and the UT test set twice (lower-cased and original casing), in a single run of one
+script, after a separate written approval; no selection, tuning or
 retraining was based on test results. Stanza seed models are not ensembled: we report
 the mean and sample standard deviation over the five seeds.
 

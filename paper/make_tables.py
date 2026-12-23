@@ -108,7 +108,7 @@ def t_data():
          "final test"],
     ]
     excluded = ", ".join(v4["excluded_from_primary_test"])
-    return table("data", "Data partitions (V4 split, UD release " + esc(v4["release"]) + ").", "lrrl",
+    return table("data", "Data partitions (V4 split, release " + esc(v4["release"]) + ").", "lrrl",
                  ["Partition", "Sentences", "Tokens", "Use"], rows,
                  f"UzUDT test sentences {esc(excluded)} are excluded from the V4 primary test.")
 

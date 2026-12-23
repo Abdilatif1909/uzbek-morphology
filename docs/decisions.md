@@ -33,6 +33,14 @@ R1 belgilar `o/g/O/G` dan keyin U+02BB, boshqa lotin harfidan keyin
 belgilanadi. Dalil: [apostrof hisoboti](../results/apostrophe_report.json),
 commit `376dfe4`.
 
+Izoh (2026-12-23): yuqoridagi "so'z ichida yoki oxirida" iborasi
+[normalizatsiya kodiga](../src/normalize_apostrophes.py) (`normalize`) mos emas.
+Kodda `o/g/O/G` dan keyingi belgi U+02BB ga o'tadi; boshqa lotin harfidan
+keyingi belgi faqat undan keyin ham lotin harfi kelsa (so'z ichida) U+02BC ga
+o'tadi. So'z oxiridagi belgi (`o/g/O/G` dan keyingisidan tashqari)
+o'zgarmaydi va R2 deb belgilanadi. Kod va ma'lumotlar o'zgartirilmadi;
+yuqoridagi matn tarix uchun saqlanadi.
+
 ### C4. UD validatsiyasi qaydi
 
 Rasmiy UD validator `tools` commit
