@@ -13,7 +13,10 @@ distributions, examples and evaluation reports in data/splits/ and results/.
 The source treebanks themselves (data/raw/) and the derived CoNLL-U files
 (data/normalized/, data/splits/**/*.conllu) are not included in this
 repository; they are rebuilt from the pinned sources by the scripts (see
-README_RUN.md).
+README_RUN.md). CoNLL-U files from early cross-validation trials
+(results/tier23/udpipe1/predictions/, results/tier3_stanza/,
+results/tier4_supar/) remain in the Git repository but are excluded from the
+release archive; they are also covered by this license.
 
 Source treebanks (Universal Dependencies release 2.19)
 ------------------------------------------------------

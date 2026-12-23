@@ -11,3 +11,34 @@ src/tier1_cv_followup.py eol=crlf
 src/v4_data.py eol=crlf
 # Split manifestlari hash bilan tekshiriladi: checkoutda LF saqlanadi.
 data/splits/**/manifest.json -text
+# Zenodo/release arxividan chiqariladi (git archive); fayllar Git'da qoladi.
+# Treebankdan olingan CoNLL-U fayllar (faqat .conllu bor papkalar):
+results/tier23/udpipe1/predictions export-ignore
+results/tier3_stanza export-ignore
+results/tier4_supar export-ignore
+# Shaxsiy yo'l bor erta trial skriptlar va mashina hujjati:
+scripts/_supar_train_fold1.bat export-ignore
+scripts/fold1_trial_supar.bat export-ignore
+scripts/fold1_trial_supar_cli.py export-ignore
+scripts/stanza_fold1_trial.py export-ignore
+scripts/stanza_fold1_trial_v2.py export-ignore
+scripts/stanza_trial_v3.py export-ignore
+scripts/stanza_trial_v4.py export-ignore
+scripts/supar_fold1_trial.py export-ignore
+scripts/supar_fold1_trial_bat.py export-ignore
+scripts/supar_trial_v10.py export-ignore
+scripts/supar_trial_v2.py export-ignore
+scripts/supar_trial_v3.py export-ignore
+scripts/supar_trial_v4.py export-ignore
+docs/machine_check_*.md export-ignore
+# Ichki ish fayllari:
+AGENTS.md export-ignore
+.github export-ignore
+CHECKPOINT_STANZA_EVAL.md export-ignore
+logs_stanza_fold1_v2.log export-ignore
+logs_supar_fold1_minimal.log export-ignore
+docs/*.docx export-ignore
+docs/journal_check.md export-ignore
+# Maqola manbasi (jadvallar va make_tables.py arxivda qoladi):
+paper/main.tex export-ignore
+paper/refs.bib export-ignore

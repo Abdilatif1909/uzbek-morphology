@@ -33,17 +33,19 @@ test view (leakage audit; see `docs/decisions.md`). Results are in
 | Path | Content |
 |---|---|
 | `src/` | Normalization, splits, evaluation, training/evaluation workers, analyses |
-| `scripts/` | Setup, final training and the single final-test script (`final_test_c33.py`); `fold1_*`, `*_trial*` files are early pipeline trials |
+| `scripts/` | Setup, final training and the single final-test script (`final_test_c33.py`) |
 | `tests/` | Unit tests (`pytest tests`) |
 | `docs/` | Decision log (`decisions.md`), frozen policies (`tier1_policy.json`, `tier23_policy.json`), audits and plans (mostly in Uzbek) |
 | `data/splits/` | Split manifests with sentence IDs and SHA-256 hashes (CoNLL-U files are rebuilt locally) |
 | `results/` | Cross-validation, final-test and post-hoc summaries (JSON/Markdown) |
-| `paper/` | LaTeX source (`main.tex`, `refs.bib`) and `make_tables.py` |
+| `paper/` | `make_tables.py` and the generated tables (`paper/tables/`) |
 | `patches/` | Stanza pull request 1753 backport |
 
-Not included: the source treebanks (`data/raw/`), derived CoNLL-U files,
-trained models and checkpoints, test-set predictions with gold columns
-(`results/tier23/final_test/predictions/`, `evaluations/`), and local logs.
+Not included: the source treebanks (`data/raw/`), CoNLL-U files, trained
+models and checkpoints, test-set predictions with gold columns
+(`results/tier23/final_test/predictions/`, `evaluations/`), local logs, early
+pipeline-trial scripts, internal working notes and the LaTeX source of the
+paper.
 
 ## Getting the data
 
@@ -75,15 +77,21 @@ every output hash with `data/splits/v4/manifest.json`. Parser environments
 
 `paper/make_tables.py` regenerates all tables in `paper/tables/` from the saved
 result JSON files and records their SHA-256 hashes in `paper/tables/sources.json`.
-Compiling the paper requires a TeX distribution with the `acmart` class.
 
 ## Licenses
 
-- Code: MIT License (`LICENSE`).
-- Files derived from the UD treebanks (manifests, result reports, examples):
-  CC BY-SA 4.0 (`LICENSE-DATA`), with attribution to UD_Uzbek-UzUDT and
-  UD_Uzbek-UT.
-- Third-party components: `THIRD_PARTY.md`.
+- Project code (`src/`, `scripts/`, `tests/`, `paper/make_tables.py` and
+  similar files written for this project): The Unlicense (`LICENSE`).
+  The Unlicense applies only to this project code. It does not apply to data
+  derived from the treebanks or to third-party code.
+- Data derived from the UD treebanks: CC BY-SA 4.0 (`LICENSE-DATA`), with
+  attribution to UD_Uzbek-UzUDT and UD_Uzbek-UT. This includes split
+  manifests with sentence IDs and every result file that contains treebank
+  text, such as example sentences, word forms, tokens, label counts and
+  evaluation reports in `results/`.
+- Third-party code (the Stanza patch in `patches/`, the downloaded CoNLL 2018
+  evaluation script, pip packages): under its own license, see
+  `THIRD_PARTY.md`.
 
 ## Citation
 

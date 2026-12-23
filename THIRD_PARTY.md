@@ -22,7 +22,7 @@ Licenses were checked against the sources below on 2026-12-23.
 | `ufal.udpipe` | 1.4.0.1 | MPL 2.0 | https://pypi.org/project/ufal.udpipe/1.4.0.1/ |
 | `stanza` | 1.15.1 (with the patch above) | Apache 2.0 | https://pypi.org/project/stanza/1.15.1/ |
 | `supar` | 1.1.4 (pinned in the policy; not used in the paper) | MIT | https://pypi.org/project/supar/1.1.4/ |
-| `conllu` | 6.0.0 (`requirements.txt`) | MIT | https://pypi.org/project/conllu/ (checked for the current release, 6.1.1) |
+| `conllu` | 6.0.0 (`requirements.txt`) | MIT | https://pypi.org/pypi/conllu/6.0.0/json (`license` field: "The MIT License (MIT) Copyright (c) 2016 Emil Stenström") |
 
 Other pinned dependencies (`numpy`, `pandas`, PyTorch and their dependencies)
 are listed in `requirements*.txt` and `results/tier23/udpipe1/cv_v2/env_freeze.txt`;
