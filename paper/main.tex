@@ -503,8 +503,9 @@ The following gold-annotation counts were made after the test results had been s
 (C35); they involve no model or prediction. In UT, 230 tokens carry \texttt{Poss=Yes},
 213 of them together with \texttt{Case=Gen}. In the UzUDT training data (483
 sentences), \texttt{Poss=Yes} occurs once, and none of the 101 \texttt{Case=Gen}
-tokens carries it; UzUDT instead marks the possessor with \texttt{Person[psor]} and
-\texttt{Number[psor]} (318 tokens with at least one of them), which do not occur in UT.
+tokens carries it. UzUDT instead encodes the person and number of the possessor with
+\texttt{Person[psor]} and \texttt{Number[psor]} (318 tokens with at least one of them);
+these features do not occur in UT.
 For 227 of the 230 UT \texttt{Poss=Yes} tokens, the (UPOS, FEATS) signature does not
 occur in the final training data. \texttt{Number=Sing} occurs on 376 tokens in the
 final training data, 42.8\% of them labelled \texttt{root}, and on 2,200 tokens in UT,
@@ -516,7 +517,7 @@ UPOS+FEATS ($-214$). By signature group, tokens with an unseen signature go from
 355 ($-51$) and tokens with a seen signature from 1,886 to 1,723 ($-163$);
 \texttt{Poss} tokens go from 66 to 20 ($-46$). The \texttt{Poss} tokens overlap with
 the signature groups (227 of them have an unseen signature and three a seen one), so
-these differences are not additive.
+their difference must not be added to the group differences.
 
 \input{tables/posthoc_signature}
 \input{tables/posthoc_confusions}
@@ -528,9 +529,9 @@ these differences are not additive.
 % "Domain" o'rniga "treebank": janr va annotatsiya ta'siri ajratilmagan.
 
 \paragraph{Contribution of UPOS.}
-Gold UPOS gives the largest and most consistent change in our experiments. For
-Stanza, the only parser for which this comparison is part of the Holm families, gold
-UPOS increases both LAS and UAS over form-only input in cross-validation and on both
+For Stanza, adding gold UPOS changes LAS more than adding gold FEATS on top of it, in
+cross-validation and on both test sets. Stanza is also the only parser for which this
+comparison is part of the six-comparison Holm families. Gold UPOS increases both LAS and UAS over form-only input in cross-validation and on both
 test sets, with confidence intervals that exclude zero in all three
 (Sections~\ref{sec:results-cv} and~\ref{sec:results-test}).
 
@@ -557,10 +558,10 @@ either as a cause. First, the parsers encode FEATS differently: UDPipe~1 maps th
 FEATS string to one embedding, with a zero vector for unseen strings, whereas Stanza
 embeds each feature separately (Section~\ref{sec:setup}). The UDPipe~1 decrease on UT is
 consistent with this difference, but encoding alone does not account
-for the pattern: most of the tokens that UDPipe~1 loses on UT have a (UPOS, FEATS)
-signature seen in training (Section~\ref{sec:posthoc}). Second, the two treebanks
-annotate possession differently (\texttt{Poss=Yes} with \texttt{Case=Gen} in UT;
-\texttt{Person[psor]}/\texttt{Number[psor]} in UzUDT), and frequent features such as
+for the pattern: most of the net UDPipe~1 loss on UT falls on tokens whose (UPOS, FEATS)
+signature was seen in training (Section~\ref{sec:posthoc}). Second, the two treebanks
+annotate possession differently (\texttt{Poss=Yes}, mostly together with
+\texttt{Case=Gen}, in UT; \texttt{Person[psor]}/\texttt{Number[psor]} in UzUDT), and frequent features such as
 \texttt{Number=Sing} occur with different label distributions. The concentrated loss on
 UT \texttt{Poss} tokens and the shift of their predicted labels towards \texttt{obl}
 are consistent with an effect of these annotation differences, which may affect seen
