@@ -1,0 +1,72 @@
+{
+  "decision": "C35 addendum (2026-12-23)",
+  "note": "Gold annotation counts only; no models, predictions or p-values; performed after test results were seen; C33/C34 unchanged.",
+  "selection": "FORM.lower() ends with 'ning'; base DEPREL nmod; UPOS in NOUN, PROPN, PRON",
+  "inputs": {
+    "uzudt_train_483": {
+      "name": "uzudt_train.conllu",
+      "sha256": "476479be0fb99c6badee78b6f35f2f40850e7c72f94a89671d6ea63e1c09a878"
+    },
+    "ut_test_500": {
+      "name": "ut_test.conllu",
+      "sha256": "478183ef09cea1e82ddb1f19a1c37e7198968b7f3c72dba1a0b5139fe222dbc0"
+    }
+  },
+  "datasets": {
+    "uzudt_train_483": {
+      "tokens": 107,
+      "case_gen": 75,
+      "feats_empty": 29,
+      "other": 3,
+      "other_feats": [
+        [
+          "Case=Nom",
+          1
+        ],
+        [
+          "PronType=Prs",
+          1
+        ],
+        [
+          "PronType=Prs|Reflex=Yes",
+          1
+        ]
+      ],
+      "by_upos": [
+        [
+          "NOUN",
+          76
+        ],
+        [
+          "PRON",
+          30
+        ],
+        [
+          "PROPN",
+          1
+        ]
+      ]
+    },
+    "ut_test_500": {
+      "tokens": 153,
+      "case_gen": 153,
+      "feats_empty": 0,
+      "other": 0,
+      "other_feats": [],
+      "by_upos": [
+        [
+          "NOUN",
+          107
+        ],
+        [
+          "PRON",
+          24
+        ],
+        [
+          "PROPN",
+          22
+        ]
+      ]
+    }
+  }
+}

@@ -39,3 +39,19 @@ def test_count_and_signatures(tmp_path):
 
 def test_md_feats_escapes_pipe():
     assert c35.md_feats("Case=Gen|Poss=Yes") == "Case=Gen\\|Poss=Yes"
+
+
+def test_ning_count(tmp_path):
+    text = """# sent_id = a
+1\tuyning\tuy\tNOUN\t_\tCase=Gen\t2\tnmod:poss\t_\t_
+2\tmening\tmen\tPRON\t_\t_\t3\tnmod:poss\t_\t_
+3\tkitobning\tkitob\tNOUN\t_\tCase=Nom\t0\troot\t_\t_
+4\totaning\tota\tNOUN\t_\tPronType=Prs\t3\tnmod\t_\t_
+5\tbuning\tbu\tDET\t_\tCase=Gen\t3\tnmod\t_\t_
+
+"""
+    path = tmp_path / "n.conllu"
+    path.write_text(text, encoding="utf-8")
+    r = c35.ning_count(c35.read_conllu(path))
+    assert (r["tokens"], r["case_gen"], r["feats_empty"], r["other"]) == (3, 1, 1, 1)
+    assert r["other_feats"] == [["PronType=Prs", 1]]

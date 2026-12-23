@@ -789,6 +789,11 @@ post-hoc natijalari ko'rilgandan keyin bajarildi.
 - Model, bashorat va p qiymat yo'q; yangi o'qitish yoki test ishga tushirish yo'q.
   C33 va C34 natijalari o'zgarmaydi. Talqin yo'q.
 - Skript: `src/annotation_c35.py`; natija: `results/tier23/annotation_c35/`.
+- Qo'shimcha (2026-12-23, foydalanuvchi tasdiqladi; faqat gold sanoq, test natijalari
+  ko'rilgandan keyin): UzUDT train (483) va UT test (500) da FORM `-ning` bilan
+  tugagan, asosiy DEPREL `nmod` bo'lgan NOUN/PROPN/PRON tokenlar soni; shundan
+  Case=Gen bor, FEATS `_`, boshqa. Skript: `src/annotation_c35.py --ning`;
+  natija: `results/tier23/annotation_c35/ning_feats.{json,md}`.
 
 ## Ochiq qarorlar
 

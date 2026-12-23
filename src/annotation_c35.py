@@ -221,5 +221,60 @@ def main():
     print("C35 hisobot yozildi:", OUTPUT.relative_to(ROOT))
 
 
+NING_UPOS = ("NOUN", "PROPN", "PRON")
+
+
+def ning_count(sentences):
+    """C35 qo'shimcha (2026-12-23): FORM -ning bilan tugagan, asosiy DEPREL nmod bo'lgan
+    NOUN/PROPN/PRON tokenlar; FEATS bo'yicha: Case=Gen bor, FEATS "_", boshqa."""
+    rows = [t for _, toks in sentences for t in toks
+            if t["form"].lower().endswith("ning") and base(t["deprel"]) == "nmod" and t["upos"] in NING_UPOS]
+    gen = sum(1 for t in rows if feats_dict(t["feats"]).get("Case") == "Gen")
+    empty = sum(1 for t in rows if t["feats"] == "_")
+    other = [t for t in rows if t["feats"] != "_" and feats_dict(t["feats"]).get("Case") != "Gen"]
+    return {"tokens": len(rows), "case_gen": gen, "feats_empty": empty, "other": len(other),
+            "other_feats": ordered(Counter(t["feats"] for t in other)),
+            "by_upos": ordered(Counter(t["upos"] for t in rows))}
+
+
+def ning_main():
+    paths, _, v4, _ = check_inputs()
+    data = {d: read_conllu(p) for d, p in paths.items()}
+    report = {
+        "decision": "C35 addendum (2026-12-23)",
+        "note": "Gold annotation counts only; no models, predictions or p-values; "
+                "performed after test results were seen; C33/C34 unchanged.",
+        "selection": "FORM.lower() ends with 'ning'; base DEPREL nmod; UPOS in NOUN, PROPN, PRON",
+        "inputs": {d: {"name": p.name, "sha256": sha256(p)} for d, p in paths.items()},
+        "datasets": {d: ning_count(s) for d, s in data.items()},
+    }
+    lines = ["# C35 qo'shimcha: -ning bilan tugagan nmod tokenlarining FEATS'i", "",
+             "**Faqat gold annotatsiya (2026-12-23). Model, bashorat va p qiymat yo'q; C33/C34 "
+             "o'zgarmaydi. Test natijalari ko'rilgandan keyin bajarilgan. Talqin yo'q.**", "",
+             "- Tanlov: FORM (kichik harfda) `ning` bilan tugaydi; asosiy DEPREL `nmod`; "
+             "UPOS NOUN, PROPN yoki PRON.", ""]
+    for d, src in report["inputs"].items():
+        lines.append(f"- {d}: `{src['name']}`, SHA-256 `{src['sha256'][:12]}…` (V4 manifest bilan tekshirildi).")
+    lines += ["", "| Dataset | Token | Case=Gen bor | FEATS `_` | Boshqa |", "|---|---:|---:|---:|---:|"]
+    lines += [f"| {d} | {r['tokens']} | {r['case_gen']} | {r['feats_empty']} | {r['other']} |"
+              for d, r in report["datasets"].items()]
+    for d, r in report["datasets"].items():
+        lines += ["", f"## {d}", "", "| UPOS | Token |", "|---|---:|"]
+        lines += [f"| {k} | {v} |" for k, v in r["by_upos"]]
+        if r["other_feats"]:
+            lines += ["", "\"Boshqa\" FEATS:", "", "| FEATS | Token |", "|---|---:|"]
+            lines += [f"| `{md_feats(k)}` | {v} |" for k, v in r["other_feats"]]
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with (OUTPUT / "ning_feats.json").open("x", encoding="utf-8", newline="\n") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    with (OUTPUT / "ning_feats.md").open("x", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+    print("C35 qo'shimcha yozildi:", OUTPUT.relative_to(ROOT))
+
+
 if __name__ == "__main__":
-    main()
+    if "--ning" in sys.argv[1:]:
+        ning_main()
+    else:
+        main()

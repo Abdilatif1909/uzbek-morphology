@@ -49,35 +49,107 @@ results and conclusions; no first person, display mathematics or citations.
 % =====================================================================
 \section{Related Work}
 \label{sec:related}
-% TODO: Turkic/agglutinativ tillarda dependency parsing va morfologik belgilar
-% \cite{eryigit-oflazer-2006-statistical,eryigit-etal-2008-dependency};
-% Universal Dependencies \cite{de-marneffe-etal-2021-universal};
-% o'zbek UD treebanklari \cite{akhundjanova-talamo-2025-universal,ud-uzbek-uzudt};
-% parserlar \cite{straka-strakova-2017-tokenizing,qi-etal-2020-stanza,dozat-manning-2016-biaffine}.
-% morfologik boy tillar va belgi darajasidagi modellar \cite{tsarfaty-etal-2010-statistical,
-% ballesteros-etal-2015-improved,vania-etal-2018-character};
-% o'zbek NLP \cite{matlatipov-aripov-2026-uzudt,salaev-2024-uzmorphanalyser,
-% sharipov-etal-2023-uzbektagger,sharipov-etal-2022-tagged}.
+\paragraph{Morphology in dependency parsing.}
+For Turkish, an agglutinative language related to Uzbek, data-driven dependency parsing
+improves when sublexical units (inflectional groups) rather than word forms are used as
+parsing units \cite{eryigit-oflazer-2006-statistical,eryigit-etal-2008-dependency}. Work on
+morphologically rich languages more generally has asked how morphological information
+should enter a parser \cite{tsarfaty-etal-2010-statistical}. In neural parsers,
+character-level word representations became a common alternative to explicit features
+\cite{ballesteros-etal-2015-improved}; comparing such models with an oracle that has
+access to morphological analysis, \citet{vania-etal-2018-character} found that modelling
+case explicitly still improved their best model.
+
+\paragraph{Gold and predicted annotation.}
+Several studies separate the effect of gold and predicted input. Gold UPOS tags help
+neural UD parsers much more than predicted tags, which need a very high accuracy to be
+useful \cite{anderson-gomez-rodriguez-2020-frailty}, although predicted tags can be
+somewhat helpful for low-resource treebanks \cite{anderson-etal-2021-falta}. For
+morphological features, \citet{klemen-etal-2022-enhancing} report gains from predicted
+features in LSTM-based parsers, but no significant gains in BERT-based parsers, which
+improve only with manually annotated features. We therefore treat gold UPOS and FEATS as
+oracle conditions and report predicted morphology separately.
+
+\paragraph{Differences between treebanks.}
+UD treebanks of the same language can differ in domain, genre and annotation, which makes
+their joint use for training an open question \cite{stymne-etal-2018-parser}. For Turkish,
+unifying the annotation scheme across treebanks was reported to improve parsing
+\cite{turk-etal-2022-resources}, and inconsistent annotation has been noted for Turkic
+treebanks as a group \cite{akhundjanova-etal-2025-parallel}.
+
+\paragraph{Uzbek resources and parsing.}
+% Uchta o'zbek treebanki: https://universaldependencies.org/ (UD_Uzbek-TueCL, UD_Uzbek-UT,
+% UD_Uzbek-UzUDT; tekshirildi 2026-12-23).
+Earlier Uzbek work includes a rule-based part-of-speech tagger
+\cite{sharipov-etal-2023-uzbektagger}, a tagged corpus \cite{sharipov-etal-2022-tagged}
+and a morphological analyser \cite{salaev-2024-uzmorphanalyser}. UD contains three Uzbek
+treebanks: UT, UzUDT and TueCL, a small parallel treebank
+\cite{akhundjanova-etal-2025-parallel}. The papers on the first two report parsing
+results. \citet{akhundjanova-talamo-2025-universal} trained a parser on up to 400
+sentences of UT while building the treebank. \citet{matlatipov-aripov-2026-uzudt} trained
+Stanza and spaCy models on UzUDT alone and on UzUDT merged with UT, using FastText or
+transformer representations; training on the merged data gave higher LAS. Their data
+split, pretrained resources and input conditions differ from ours, so the scores are not
+directly comparable. To our knowledge, neither paper isolates the contribution of UPOS
+and FEATS to parsing under controlled input conditions, or evaluates a parser trained
+only on UzUDT on UT, which is the focus of this paper.
 
 % =====================================================================
 \section{Uzbek Morphology and Parsing Challenges}
 \label{sec:uzbek}
-% TODO: agglutinatsiya, kelishik va egalik qo'shimchalari, so'z tartibi --
-% tekshirilgan manbalar bilan (refs.bib ga qo'shilgandan keyin).
+Uzbek is an agglutinative Turkic language
+\cite{akhundjanova-etal-2025-parallel,matlatipov-aripov-2026-uzudt} in which number,
+possession and case are expressed by suffixes. The possessive construction illustrates why
+these suffixes matter for dependency parsing. The possessed noun carries a possessive
+suffix, and the possessor either carries the genitive suffix \emph{-ning} or appears
+without it. Table~\ref{tab:possessive} shows both variants from the two treebanks.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Possessive constructions in the two treebanks with gold FEATS: \emph{odamlarning hayotiga} `to people's life', \emph{Rossiya fuqarosi} `citizen of Russia', \emph{inson qalbi} `human heart'.}
+\label{tab:possessive}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Source & Possessor & FEATS & Possessed noun & FEATS \\
+\midrule
+UT 8 & \emph{odamlarning} & \texttt{Case=Gen} & \emph{hayotiga} & \texttt{Case=Dat} \\
+ & & \texttt{Number=Plur} & & \texttt{Number=Sing} \\
+ & & \texttt{Poss=Yes} & & \\
+UT 6 & \emph{Rossiya} & \texttt{Case=Nom} & \emph{fuqarosi} & \texttt{Case=Nom} \\
+ & & \texttt{Number=Sing} & & \texttt{Number=Plur} \\
+ & & \texttt{Poss=Yes} & & \\
+UzUDT s219 & \emph{inson} & \texttt{Case=Nom} & \emph{qalbi} & \texttt{Case=Nom} \\
+ & & & & \texttt{Number[psor]=Plur,Sing} \\
+ & & & & \texttt{Person[psor]=3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two points are relevant for this study. First, a possessor without \emph{-ning} has the
+same form as a nominative noun, so its own suffixes do not distinguish it from a subject;
+the evidence for the relation is on the possessed noun. Second, the treebanks encode the
+construction differently: in these examples, UT marks the possessor with
+\texttt{Poss=Yes} and leaves the possessive suffix of the possessed noun unmarked, whereas
+UzUDT marks the possessed noun with \texttt{Person[psor]} and \texttt{Number[psor]}.
+Section~\ref{sec:posthoc} gives counts for the two treebanks.
 
 % =====================================================================
 \section{Data}
 \label{sec:data}
 % Faktlar: docs/decisions.md (C3, C5, C13--C19), data/splits/v4/manifest.json
 % (SHA-256 37fa6bbb...), results/case_domain_audit.md, docs/split_protocol.md.
-We use the two Uzbek treebanks of Universal Dependencies (UD)
+% TueCL: https://github.com/UniversalDependencies/UD_Uzbek-TueCL (README va stats.xml:
+% 148 gap; tekshirildi 2026-12-23).
+We use two of the Uzbek treebanks of Universal Dependencies (UD)
 \cite{de-marneffe-etal-2021-universal} from release 2.19: UzUDT
 \cite{ud-uzbek-uzudt,matlatipov-aripov-2026-uzudt} and UT
 \cite{akhundjanova-talamo-2025-universal} (Table~\ref{tab:data}). Both are distributed
 under CC BY-SA 4.0. According to the treebank metadata, UzUDT consists of fiction and
 academic text (genre \texttt{fiction academic}), and UT of 250 news and 250 fiction
 sentences (genre \texttt{news fiction}). All UzUDT training data come from the UzUDT
-train file; UT has only a test file and is used for evaluation only. The raw treebank
+train file; UT has only a test file and is used for evaluation only. The third Uzbek UD treebank, TueCL (148 sentences of a parallel
+treebank) \cite{akhundjanova-etal-2025-parallel}, is not used. The raw treebank
 files are not modified; all derived files are produced by scripts from pinned treebank
 revisions and recorded with SHA-256 hashes in a split manifest.
 
@@ -600,6 +672,11 @@ descriptively.
 \item \emph{UDPipe~1 configurations.} The UDPipe~1 gold UPOS and gold UPOS+FEATS models
 differ in configuration (cfg07 vs.\ cfg08), so the UDPipe~1 FEATS effect and the
 interaction are not separated from the configuration effect.
+\item \emph{Incomplete gold FEATS.} Gold FEATS are not always complete. In the UzUDT
+training data, 107 NOUN, PROPN or PRON tokens with the basic label \texttt{nmod} end in
+\emph{-ning}; 75 of them carry \texttt{Case=Gen}, 29 have no FEATS and 3 have other
+FEATS without \texttt{Case=Gen}. In UT, all 153 such tokens carry
+\texttt{Case=Gen}. These counts were made after the test results had been seen.
 \item \emph{Confounding in UT.} UT differs from UzUDT in genre, annotation and casing;
 these factors cannot be separated with the available data.
 \item \emph{Post-selection tests.} The cross-validation significance tests use the same
