@@ -287,7 +287,7 @@ confidence intervals only.
 % Raqamlar: paper/tables/*.tex (make_tables.py, tables/sources.json) va
 % results/tier23/final_test/final_test.json. Talqin Discussion bo'limida.
 We first report cross-validation, then the single final test evaluation. Within each
-part, we separate the pre-specified tests of the Holm family (six comparisons $\times$
+part, we separate the tests of the Holm family (six comparisons $\times$
 LAS/UAS, 12 $p$-values per family) from results that are descriptive only (bootstrap
 confidence intervals, no $p$-values). All differences are in percentage points (pp);
 positive values mean that the first-named system or condition scores higher. With
@@ -304,7 +304,9 @@ predicted morphology reaches 48.79 LAS.
 
 \paragraph{Holm family.}
 Table~\ref{tab:cv_sig} reports the paired tests. Because the configurations were
-selected on the same cross-validation predictions, these tests are post-selection. For
+selected on the same cross-validation predictions, these tests are post-selection; the
+family of six comparisons was fixed after the cross-validation scores were known and
+before the final test. For
 Stanza, gold UPOS increases LAS by $+10.11$ (95\% CI $[+9.18, +11.07]$) and UAS by
 $+4.90$ over form only, and adding gold FEATS increases LAS by $+2.76$
 ($[+2.02, +3.50]$) and UAS by $+0.98$ ($[+0.32, +1.64]$); all four Holm-adjusted
@@ -321,8 +323,11 @@ significant.
 For UDPipe~1, the gold UPOS and gold UPOS+FEATS scores come from different selected
 configurations (cfg07 and cfg08, which differ in L2: 0.25 vs.\ 0.55). The UDPipe~1
 change from gold UPOS to gold UPOS+FEATS (51.05 to 54.91 LAS) therefore combines the
-input change with a configuration change; this single-parser comparison is not one of
-the six tested comparisons. Table~\ref{tab:cv_deprel} breaks the LAS change from gold
+input change with a configuration change. This single-parser comparison is not one of
+the six comparisons above. It was tested in an earlier, separate analysis of the
+UDPipe~1 cross-validation (four comparisons $\times$ LAS/UAS, its own Holm family of 8
+$p$-values, also post-selection): $+3.86$ LAS ($[+2.47, +5.24]$, Holm $p = 0.0008$) and
+$+1.21$ UAS ($[+0.00, +2.46]$, Holm $p = 0.058$). Table~\ref{tab:cv_deprel} breaks the LAS change from gold
 UPOS to gold UPOS+FEATS down by gold dependency label (labels with at least 30 tokens).
 The largest increases for Stanza are on \texttt{xcomp} ($+10.45$), \texttt{nummod}
 ($+10.21$), \texttt{acl} ($+6.67$), \texttt{obj} ($+6.62$) and \texttt{advcl}

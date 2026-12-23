@@ -207,7 +207,7 @@ def t_descriptive():
         "UT test (last four rows).", rows)
     rows = [r for view in ("uzudt_197", "ut_500") for r in stats["tier1"][view] if r["metric"] == "LAS"]
     out["final_tier1.tex"] = ci_table(
-        "final_tier1", "Neural and transition-based parsers versus the Tier 1 baseline (LAS, descriptive): "
+        "final_tier1", "Stanza and UDPipe 1 versus the Tier 1 baseline (LAS, descriptive): "
         "UzUDT test (first six rows) and UT test (last six rows).", rows)
     return out
 
