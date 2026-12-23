@@ -496,18 +496,122 @@ tokens for one Stanza model (gold UPOS+FEATS, seed 42). In the UDPipe~1 source c
 an embedding lookup that fails for a form with uppercase letters is retried with
 lower-cased letters; the training input contains no uppercase forms.
 
+\paragraph{Annotation differences.}
+% Manba: results/tier23/annotation_c35/annotation_c35.{json,md} (C35),
+% results/tier23/posthoc_c34/deprel_case_poss.md, feats_coverage.json.
+The following gold-annotation counts were made after the test results had been seen
+(C35); they involve no model or prediction. In UT, 230 tokens carry \texttt{Poss=Yes},
+213 of them together with \texttt{Case=Gen}. In the UzUDT training data (483
+sentences), \texttt{Poss=Yes} occurs once, and none of the 101 \texttt{Case=Gen}
+tokens carries it; UzUDT instead marks the possessor with \texttt{Person[psor]} and
+\texttt{Number[psor]} (318 tokens with at least one of them), which do not occur in UT.
+For 227 of the 230 UT \texttt{Poss=Yes} tokens, the (UPOS, FEATS) signature does not
+occur in the final training data. \texttt{Number=Sing} occurs on 376 tokens in the
+final training data, 42.8\% of them labelled \texttt{root}, and on 2,200 tokens in UT,
+3.2\% of them labelled \texttt{root}.
+
+In counts of correctly attached and labelled tokens (recomputed from the saved
+per-group LAS values), UDPipe~1 on UT goes from 2,292 with gold UPOS to 2,078 with gold
+UPOS+FEATS ($-214$). By signature group, tokens with an unseen signature go from 406 to
+355 ($-51$) and tokens with a seen signature from 1,886 to 1,723 ($-163$);
+\texttt{Poss} tokens go from 66 to 20 ($-46$). The \texttt{Poss} tokens overlap with
+the signature groups (227 of them have an unseen signature and three a seen one), so
+these differences are not additive.
+
 \input{tables/posthoc_signature}
 \input{tables/posthoc_confusions}
 
 % =====================================================================
 \section{Discussion}
 \label{sec:discussion}
-% TODO
+% Yangi raqam yo'q: faqat Results va Post-hoc bo'limlaridagi natijalarga havola.
+% "Domain" o'rniga "treebank": janr va annotatsiya ta'siri ajratilmagan.
+
+\paragraph{Contribution of UPOS.}
+Gold UPOS gives the largest and most consistent change in our experiments. For
+Stanza, the only parser for which this comparison is part of the Holm families, gold
+UPOS increases both LAS and UAS over form-only input in cross-validation and on both
+test sets, with confidence intervals that exclude zero in all three
+(Sections~\ref{sec:results-cv} and~\ref{sec:results-test}).
+
+\paragraph{Contribution of FEATS.}
+The effect of adding gold FEATS to gold UPOS depends on the test treebank. On UzUDT,
+LAS increases for Stanza in cross-validation and on the test set; the small UAS
+increase seen in cross-validation is not confirmed on the test set. On UT, Stanza LAS
+increases slightly while UAS decreases, and UDPipe~1 scores lower in both LAS and UAS
+with gold FEATS than without them. Adding FEATS is therefore not uniformly beneficial
+across the two treebanks in our setting.
+
+\paragraph{Parser type and FEATS (RQ2).}
+The interaction between parser and FEATS is not significant in cross-validation or on
+the UzUDT test set, and is significant only on UT, where the FEATS-related change is
+more favourable for Stanza than for UDPipe~1. This comparison must be read with one
+qualification: the UDPipe~1 gold UPOS and gold UPOS+FEATS models were selected
+independently and differ in their L2 setting (cfg07 vs.\ cfg08), so the UDPipe~1 side
+of the interaction combines the input change with a configuration change. Our design
+does not separate the two.
+
+\paragraph{Possible explanations.}
+Two differences may contribute to the UT result, and our analyses do not establish
+either as a cause. First, the parsers encode FEATS differently: UDPipe~1 maps the whole
+FEATS string to one embedding, with a zero vector for unseen strings, whereas Stanza
+embeds each feature separately (Section~\ref{sec:setup}). The UDPipe~1 decrease on UT is
+consistent with this difference, but encoding alone does not account
+for the pattern: most of the tokens that UDPipe~1 loses on UT have a (UPOS, FEATS)
+signature seen in training (Section~\ref{sec:posthoc}). Second, the two treebanks
+annotate possession differently (\texttt{Poss=Yes} with \texttt{Case=Gen} in UT;
+\texttt{Person[psor]}/\texttt{Number[psor]} in UzUDT), and frequent features such as
+\texttt{Number=Sing} occur with different label distributions. The concentrated loss on
+UT \texttt{Poss} tokens and the shift of their predicted labels towards \texttt{obl}
+are consistent with an effect of these annotation differences, which may affect seen
+and unseen signatures alike. Since UT also differs from UzUDT in genre and casing,
+these factors are confounded in our data, and we refer to the UT differences as
+treebank differences rather than domain effects.
+
+\paragraph{Predicted morphology.}
+With UDPipe~1, predicted morphology from a tagger trained on the same data scores above
+form-only input on both test sets, with confidence intervals that exclude zero. On UT, the LAS difference between gold
+UPOS+FEATS and predicted morphology is not established (its confidence interval
+includes zero), while UAS is higher with predicted morphology. These comparisons are
+descriptive, and the predicted-morphology model uses yet another selected configuration
+(cfg11).
+
+\paragraph{Practical implication.}
+When morphological features are used as parser input and the parser is evaluated on a
+different treebank of the same language, the feature inventories and their use in the
+two treebanks should be compared before the evaluation, for example the features used
+to mark possession and the signatures that do not occur in training. In our data, gold
+FEATS were associated with higher LAS on UzUDT and lower LAS on UT for UDPipe~1, subject
+to the configuration caveat above.
 
 \section{Limitations}
 \label{sec:limitations}
-% TODO: kichik treebanklar; bitta UzUDT bo'linishi; oracle (gold) morfologiya;
-% UDPipe konfiguratsiya farqi; post-hoc tahlil tadqiqiy.
+\begin{itemize}
+\item \emph{Data size.} The training data are small (483 sentences), and so are the
+test sets (197 and 500 sentences); confidence intervals are correspondingly wide for
+small token groups.
+\item \emph{Single split.} All results are based on one train--test split of UzUDT and
+one set of five cross-validation folds.
+\item \emph{Oracle input.} The main conditions use gold tokenization and gold (oracle)
+UPOS and FEATS; they show the potential contribution of morphology, not the performance
+of a full pipeline. Predicted morphology is evaluated for UDPipe~1 only and
+descriptively.
+\item \emph{UDPipe~1 configurations.} The UDPipe~1 gold UPOS and gold UPOS+FEATS models
+differ in configuration (cfg07 vs.\ cfg08), so the UDPipe~1 FEATS effect and the
+interaction are not separated from the configuration effect.
+\item \emph{Confounding in UT.} UT differs from UzUDT in genre, annotation and casing;
+these factors cannot be separated with the available data.
+\item \emph{Post-selection tests.} The cross-validation significance tests use the same
+predictions that were used to select configurations.
+\item \emph{Baseline timing.} The statistical baseline was evaluated on the test sets
+before the policy for UDPipe~1 and Stanza was frozen, so its test scores were known
+when that policy was written.
+\item \emph{Post-hoc analyses.} The analyses in Section~\ref{sec:posthoc}, including
+the gold-annotation counts, were carried out after test access and are exploratory.
+\item \emph{Model scope.} Stanza was trained without pretrained word vectors and
+without a transformer encoder, and only two parsers were compared; results may differ
+for parsers with pretrained representations.
+\end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
