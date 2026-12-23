@@ -1,41 +1,90 @@
-# Uzbek Morphology Project
+# Morphological features in low-resource Uzbek dependency parsing
 
-This project focuses on the morphological analysis of the Uzbek language. It aims to provide tools and resources for processing and analyzing Uzbek linguistic data, particularly in the context of Universal Dependencies (UD) frameworks.
+Code, frozen experimental policy, split manifests, result summaries and paper
+tables for the paper *Morphological Features in Low-Resource Uzbek Dependency
+Parsing: A Controlled Comparison of Statistical and Neural Parsers* (in
+preparation).
 
-## Project Structure
+The study compares UDPipe 1 (`ufal.udpipe` 1.4.0.1) and Stanza 1.15.1 (with a
+backported FEATS-embedding fix) under three gold-input conditions (form only,
+gold UPOS, gold UPOS+FEATS). Models are trained on the UzUDT training data and
+evaluated once on the UzUDT and UT test sets of Universal Dependencies
+release 2.19. UDPipe 1 with predicted morphology and a statistical baseline are
+reported descriptively.
 
-- **.github/**: Contains GitHub-related files, including instructions for using GitHub Copilot.
-- **docs/**: Documentation files, including master prompts, journal checks, and literature references.
-- **data/**: 
-  - **raw/**: Contains raw datasets for UD_Uzbek-UzUDT and UD_Uzbek-UT.
-  - **processed/**: Will hold processed data files after analysis.
-- **src/**: Contains source code, including scripts for analyzing treebanks.
-- **configs/**: Configuration files for project settings.
-- **experiments/**: Files related to experiments conducted during the project.
-- **results/**: Contains results from analyses, including dataset audits.
-- **paper/**: Directory for papers or publications resulting from the project.
+## Data partitions
 
-## Getting Started
+From `paper/tables/data.tex` (V4 split, UD release 2.19):
 
-1. Clone the repository to your local machine.
-2. Navigate to the project directory.
-3. Follow the instructions in the `.github/copilot-instructions.md` for setting up your development environment.
+| Partition | Sentences | Tokens | Use |
+|---|---:|---:|---|
+| UzUDT train (CV, 5 folds) | 483 | 5442 | model selection (CV) |
+| final train | 435 | – | final models |
+| internal dev | 48 | – | early stopping only |
+| UzUDT test | 197 | 2112 | final test |
+| UT test | 500 | 5930 | final test |
 
-## Data Sources
+UzUDT test sentences s117, s129, s130 and s132 are excluded from the primary
+test view (leakage audit; see `docs/decisions.md`). Results are in
+`paper/tables/` and `results/tier23/`.
 
-Data sources are documented in `docs/data_sources.md`, including versioning information for cloned repositories.
+## Repository layout
 
-## Usage
+| Path | Content |
+|---|---|
+| `src/` | Normalization, splits, evaluation, training/evaluation workers, analyses |
+| `scripts/` | Setup, final training and the single final-test script (`final_test_c33.py`); `fold1_*`, `*_trial*` files are early pipeline trials |
+| `tests/` | Unit tests (`pytest tests`) |
+| `docs/` | Decision log (`decisions.md`), frozen policies (`tier1_policy.json`, `tier23_policy.json`), audits and plans (mostly in Uzbek) |
+| `data/splits/` | Split manifests with sentence IDs and SHA-256 hashes (CoNLL-U files are rebuilt locally) |
+| `results/` | Cross-validation, final-test and post-hoc summaries (JSON/Markdown) |
+| `paper/` | LaTeX source (`main.tex`, `refs.bib`) and `make_tables.py` |
+| `patches/` | Stanza pull request 1753 backport |
 
-Run the `src/audit_treebanks.py` script to analyze .conllu files and generate statistics. Results will be saved in `results/dataset_audit.md`.
+Not included: the source treebanks (`data/raw/`), derived CoNLL-U files,
+trained models and checkpoints, test-set predictions with gold columns
+(`results/tier23/final_test/predictions/`, `evaluations/`), and local logs.
 
-Kuchli kompyuterga ko'chirish va V4 ma'lumotini qayta yaratish bo'yicha
-[README_RUN.md](README_RUN.md) ga qarang.
+## Getting the data
 
-## Contributing
+The treebanks are cloned from their pinned commits and the splits are rebuilt
+and checked against the committed manifests:
 
-Contributions are welcome! Please refer to the project's guidelines in the documentation.
+- UD_Uzbek-UzUDT, commit `170a1b303619b58273b4bc84fe45c241a039101f`
+- UD_Uzbek-UT, commit `95d31e8a28d999365c5f241d6a2731745ce70234`
 
-## License
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\setup.ps1
+```
 
-This project is licensed under the MIT License. See the LICENSE file for more details.
+`scripts/setup.ps1` creates `venv`, installs `requirements.txt`, clones the
+treebanks, runs apostrophe normalization and rebuilds the V4 split, comparing
+every output hash with `data/splits/v4/manifest.json`. Parser environments
+(`venv-udpipe`, `venv-stanza`) and GPU setup are described in `README_RUN.md`
+(in Uzbek). The CoNLL 2018 evaluation script is downloaded to
+`data/external/conll18_ud_eval.py` and checked by SHA-256
+(`src/evaluation.py`).
+
+## Tests and tables
+
+```powershell
+.\venv\Scripts\python.exe -m pytest tests
+.\venv\Scripts\python.exe paper\make_tables.py
+```
+
+`paper/make_tables.py` regenerates all tables in `paper/tables/` from the saved
+result JSON files and records their SHA-256 hashes in `paper/tables/sources.json`.
+Compiling the paper requires a TeX distribution with the `acmart` class.
+
+## Licenses
+
+- Code: MIT License (`LICENSE`).
+- Files derived from the UD treebanks (manifests, result reports, examples):
+  CC BY-SA 4.0 (`LICENSE-DATA`), with attribution to UD_Uzbek-UzUDT and
+  UD_Uzbek-UT.
+- Third-party components: `THIRD_PARTY.md`.
+
+## Citation
+
+See `CITATION.cff`. TODO: DOI after publication.

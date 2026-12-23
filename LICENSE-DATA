@@ -1,0 +1,36 @@
+Data license: Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+
+Copyright (c) 2026 TODO: copyright holder (for the derived data and annotations
+added in this repository), together with the authors of the source treebanks.
+
+Scope
+-----
+This license applies to all files in this repository that contain or are
+derived from the text or annotation of the source treebanks below, for
+example sentence IDs, sentence text, word forms, annotation counts, label
+distributions, examples and evaluation reports in data/splits/ and results/.
+The source treebanks themselves (data/raw/) and the derived CoNLL-U files
+(data/normalized/, data/splits/**/*.conllu) are not included in this
+repository; they are rebuilt from the pinned sources by the scripts (see
+README_RUN.md).
+
+Source treebanks (Universal Dependencies release 2.19)
+------------------------------------------------------
+1. UD_Uzbek-UzUDT
+   https://github.com/UniversalDependencies/UD_Uzbek-UzUDT
+   commit 170a1b303619b58273b4bc84fe45c241a039101f
+   License: CC BY-SA 4.0 (LICENSE.txt of the treebank)
+
+2. UD_Uzbek-UT
+   https://github.com/UniversalDependencies/UD_Uzbek-UT
+   commit 95d31e8a28d999365c5f241d6a2731745ce70234
+   License: CC BY-SA 4.0 (LICENSE.txt of the treebank)
+
+Changes made: apostrophe normalization (R1/R2), lower-casing of model input
+forms, train/test/fold splits and exclusion of four UzUDT test sentences
+(s117, s129, s130, s132) from the primary test view; see docs/decisions.md.
+The original FORM values are not changed in gold or output files.
+
+Under CC BY-SA 4.0, you must give appropriate credit to the source treebanks,
+indicate changes, and distribute derived data under the same license.

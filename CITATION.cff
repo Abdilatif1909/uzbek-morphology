@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers (code and derived data)"
+type: software
+authors:
+  - family-names: "TODO"
+    given-names: "TODO"
+    orcid: "https://orcid.org/TODO"
+    affiliation: "TODO"
+doi: "TODO"
+repository-code: "https://github.com/Abdilatif1909/uzbek-morphology"
+license:
+  - MIT
+  - CC-BY-SA-4.0
+keywords:
+  - Uzbek
+  - dependency parsing
+  - Universal Dependencies
+  - morphological features
+version: "TODO"
+date-released: "TODO"

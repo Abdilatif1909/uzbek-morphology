@@ -1,0 +1,27 @@
+{
+  "title": "Morphological Features in Low-Resource Uzbek Dependency Parsing: A Controlled Comparison of Statistical and Neural Parsers (code and derived data)",
+  "upload_type": "software",
+  "description": "Code, frozen experimental policy, split manifests, result summaries and paper tables for a controlled comparison of UDPipe 1 and Stanza on the Uzbek UD treebanks UzUDT and UT (UD release 2.19). Code: MIT License. Files derived from the treebanks: CC BY-SA 4.0 (see LICENSE-DATA). The treebanks themselves and trained models are not included. TODO: final description.",
+  "creators": [
+    {
+      "name": "TODO, TODO",
+      "orcid": "TODO",
+      "affiliation": "TODO"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["Uzbek", "dependency parsing", "Universal Dependencies", "morphological features"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Abdilatif1909/uzbek-morphology",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "TODO: paper DOI",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "TODO: DOI is assigned by Zenodo on publication."
+}
