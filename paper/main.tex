@@ -284,15 +284,132 @@ confidence intervals only.
 % =====================================================================
 \section{Results}
 \label{sec:results}
+% Raqamlar: paper/tables/*.tex (make_tables.py, tables/sources.json) va
+% results/tier23/final_test/final_test.json. Talqin Discussion bo'limida.
+We first report cross-validation, then the single final test evaluation. Within each
+part, we separate the pre-specified tests of the Holm family (six comparisons $\times$
+LAS/UAS, 12 $p$-values per family) from results that are descriptive only (bootstrap
+confidence intervals, no $p$-values). All differences are in percentage points (pp);
+positive values mean that the first-named system or condition scores higher. With
+10,000 resamples, the smallest attainable unadjusted $p$-value is $1/10\,001$ and the
+smallest Holm-adjusted value in a family of 12 is $12/10\,001 \approx 0.0012$; the
+tables round $p$-values to three decimals.
 
 \subsection{Cross-validation}
-% TODO: matn (talqin keyin).
+\label{sec:results-cv}
+Table~\ref{tab:cv} gives pooled cross-validation scores of the selected configurations.
+For Stanza, LAS is 43.54 (form only), 53.65 (gold UPOS) and 56.41 (gold UPOS+FEATS),
+mean over seeds 42--46; for UDPipe~1 it is 41.35, 51.05 and 54.91. UDPipe~1 with
+predicted morphology reaches 48.79 LAS.
+
+\paragraph{Holm family.}
+Table~\ref{tab:cv_sig} reports the paired tests. Because the configurations were
+selected on the same cross-validation predictions, these tests are post-selection. For
+Stanza, gold UPOS increases LAS by $+10.11$ (95\% CI $[+9.18, +11.07]$) and UAS by
+$+4.90$ over form only, and adding gold FEATS increases LAS by $+2.76$
+($[+2.02, +3.50]$) and UAS by $+0.98$ ($[+0.32, +1.64]$); all four Holm-adjusted
+$p$-values are $\leq 0.013$. Stanza scores higher than UDPipe~1 in LAS in all three
+conditions ($+2.19$, $+2.60$ and $+1.50$); the difference is significant after Holm
+correction for form only and gold UPOS, but not for gold UPOS+FEATS (unadjusted
+$p = 0.034$, Holm $p = 0.103$). The UAS differences between the parsers ($+5.14$,
+$+3.41$, $+3.18$) are all significant. The interaction, i.e.\ the difference between
+the parsers in the change from gold UPOS to gold UPOS+FEATS, is $-1.10$ LAS
+($[-2.65, +0.43]$, Holm $p = 0.332$) and $-0.23$ UAS (Holm $p = 0.756$); it is not
+significant.
+
+\paragraph{Descriptive.}
+For UDPipe~1, the gold UPOS and gold UPOS+FEATS scores come from different selected
+configurations (cfg07 and cfg08, which differ in L2: 0.25 vs.\ 0.55). The UDPipe~1
+change from gold UPOS to gold UPOS+FEATS (51.05 to 54.91 LAS) therefore combines the
+input change with a configuration change; this single-parser comparison is not one of
+the six tested comparisons. Table~\ref{tab:cv_deprel} breaks the LAS change from gold
+UPOS to gold UPOS+FEATS down by gold dependency label (labels with at least 30 tokens).
+The largest increases for Stanza are on \texttt{xcomp} ($+10.45$), \texttt{nummod}
+($+10.21$), \texttt{acl} ($+6.67$), \texttt{obj} ($+6.62$) and \texttt{advcl}
+($+6.56$); for UDPipe~1 on \texttt{obl} ($+13.64$), \texttt{acl} and \texttt{ccomp}
+(both $+11.76$), \texttt{nmod} ($+10.22$) and \texttt{advcl} ($+10.09$). Decreases
+occur for both parsers on \texttt{conj} (Stanza $-2.69$, UDPipe~1 $-1.49$) and
+\texttt{det} ($-0.65$, $-3.23$), for Stanza only on \texttt{case} and \texttt{punct},
+and for UDPipe~1 only on \texttt{advmod}, \texttt{cc}, \texttt{parataxis},
+\texttt{cop} and \texttt{root}. This breakdown is descriptive and has no confidence
+intervals in the table.
+
 \input{tables/cv}
 \input{tables/cv_significance}
 \input{tables/cv_deprel}
 
 \subsection{Final test}
-% TODO: matn (talqin keyin).
+\label{sec:results-test}
+Table~\ref{tab:final} gives the final test scores. All predicted trees are valid, and no
+prediction has a \texttt{root} label on a non-root token or a non-\texttt{root} label on
+the root (0 tokens for every model and test view).
+
+On the UzUDT test set (197 sentences), Stanza obtains 41.91, 52.86 and 55.11 LAS in the
+form-only, gold-UPOS and gold-UPOS+FEATS conditions, and UDPipe~1 obtains 36.41, 46.92
+and 50.00. On the UT test set (500 sentences), Stanza obtains 29.85, 43.70 and 44.75 LAS
+and UDPipe~1 23.49, 38.65 and 35.04. On UT, UDPipe~1 thus scores lower with gold
+UPOS+FEATS than with gold UPOS (35.04 vs.\ 38.65 LAS; 51.06 vs.\ 56.21 UAS), and Stanza
+scores lower in UAS with gold UPOS+FEATS than with gold UPOS (59.88 vs.\ 61.50).
+
+\paragraph{Holm family.}
+Table~\ref{tab:final_sig} reports the pre-specified paired tests, with a separate
+Holm family of 12 $p$-values for each test set.
+
+\emph{UzUDT test.} For Stanza, gold UPOS increases LAS by $+10.95$
+($[+9.26, +12.62]$) and UAS by $+6.59$ over form only, and adding gold FEATS increases
+LAS by $+2.25$ ($[+1.14, +3.33]$); the change in UAS, $-0.45$ ($[-1.53, +0.62]$, Holm
+$p = 0.862$), is not significant. Stanza scores higher than UDPipe~1 in all three
+conditions, by $+5.50$, $+5.94$ and $+5.11$ LAS and $+4.95$, $+5.67$ and $+3.76$ UAS
+(Holm $p \leq 0.0024$). The interaction is not significant: $-0.82$ LAS
+($[-3.02, +1.28]$, Holm $p = 0.862$) and $-1.91$ UAS ($[-4.20, +0.32]$, Holm
+$p = 0.296$).
+
+\emph{UT test.} For Stanza, gold UPOS increases LAS by $+13.85$ ($[+12.86, +14.84]$)
+and UAS by $+9.06$ over form only. Adding gold FEATS increases LAS by $+1.05$
+($[+0.41, +1.70]$, Holm $p = 0.0025$) and decreases UAS by $-1.62$
+($[-2.25, -0.98]$, Holm $p = 0.0012$). Stanza scores higher than UDPipe~1 in all three
+conditions, by $+6.36$, $+5.05$ and $+9.71$ LAS and $+7.60$, $+5.29$ and $+8.81$ UAS.
+The interaction is significant: $+4.66$ LAS ($[+3.33, +6.01]$) and $+3.52$ UAS
+($[+2.13, +4.90]$), both with Holm $p = 0.0012$. All twelve UT comparisons are
+significant after Holm correction.
+
+In summary of the Holm family, the interaction is not significant in cross-validation
+or on the UzUDT test set, and is $+4.66$ LAS on the UT test set.
+
+\paragraph{Descriptive.}
+The following results are outside the Holm families and have no $p$-values; where an
+interval is given, it is a paired bootstrap 95\% confidence interval.
+\begin{itemize}
+\item \emph{UDPipe~1, gold UPOS to gold UPOS+FEATS.} As in cross-validation, the two
+UDPipe~1 models use different configurations (cfg07 and cfg08). The change is from
+46.92 to 50.00 LAS on UzUDT and from 38.65 to 35.04 LAS on UT. This comparison was not
+part of the Holm family on either test set, no confidence interval was computed for it,
+and the input change is not separated from the configuration change.
+\item \emph{Sensitivity view} (UzUDT, 195 sentences without \texttt{s110} and
+\texttt{s131}; Table~\ref{tab:final_sensitivity}). All differences have the same sign as
+on the 197-sentence set; for example, Stanza gold UPOS+FEATS minus gold UPOS is $+2.26$
+LAS ($[+1.17, +3.36]$) and the interaction is $-0.79$ LAS ($[-2.96, +1.33]$).
+\item \emph{Metrics without punctuation} (Table~\ref{tab:final}). For example, Stanza
+LAS without punctuation is 46.77 and 49.76 on UzUDT and 40.73 and 42.25 on UT with gold
+UPOS and gold UPOS+FEATS; for UDPipe~1 it is 39.85 and 44.24 on UzUDT and 35.33 and
+31.30 on UT.
+\item \emph{UT casing check} (Table~\ref{tab:final_register}). For UDPipe~1 with gold
+input and with form only, the scores with lower-cased and original-case input are
+identical. For Stanza, lower-cased minus original-case LAS ranges from $-0.13$
+($[-0.21, -0.05]$, gold UPOS+FEATS) to $+0.06$ (form only). For UDPipe~1 with predicted
+morphology it is $+0.62$ LAS ($[+0.20, +1.05]$).
+\item \emph{UDPipe~1 with predicted morphology} (Table~\ref{tab:final_predicted}). LAS
+is 44.65 on UzUDT and 34.65 on UT, $+8.24$ ($[+5.58, +10.72]$) and $+11.16$
+($[+10.00, +12.35]$) above form only. Gold UPOS+FEATS is $+5.35$ LAS
+($[+3.13, +7.70]$) above predicted morphology on UzUDT; on UT the LAS difference is
+$+0.39$ ($[-0.91, +1.72]$) and the UAS difference $-1.85$ ($[-3.28, -0.41]$).
+\item \emph{Statistical baseline} (Table~\ref{tab:final_tier1}). The baseline obtains
+26.61, 28.60 and 34.04 LAS on UzUDT and 17.67, 23.05 and 23.17 on UT in the three
+conditions. Both parsers score higher than the baseline in every condition on both test
+sets, with confidence intervals above zero; the smallest difference is UDPipe~1 form
+only on UT ($+5.82$, $[+4.74, +6.91]$).
+\end{itemize}
+
 \input{tables/final}
 \input{tables/final_significance}
 \input{tables/final_sensitivity}
