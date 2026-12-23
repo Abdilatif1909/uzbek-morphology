@@ -16,11 +16,6 @@
       "identifier": "https://github.com/Abdilatif1909/uzbek-morphology",
       "relation": "isSupplementTo",
       "scheme": "url"
-    },
-    {
-      "identifier": "TODO: paper DOI",
-      "relation": "isSupplementTo",
-      "scheme": "doi"
     }
   ],
   "notes": "TODO: DOI is assigned by Zenodo on publication."

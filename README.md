@@ -78,6 +78,12 @@ every output hash with `data/splits/v4/manifest.json`. Parser environments
 `paper/make_tables.py` regenerates all tables in `paper/tables/` from the saved
 result JSON files and records their SHA-256 hashes in `paper/tables/sources.json`.
 
+In a copy made from the release archive, some tests fail until the CoNLL 2018
+evaluation script (`data/external/conll18_ud_eval.py`), the rebuilt split
+files (`data/splits/v4/*.conllu`, created by `scripts/setup.ps1`) and the
+parser environments (`venv`, `venv-stanza`) have been restored. The tests that
+do not need these files, and `paper/make_tables.py`, run without them.
+
 ## Licenses
 
 - Project code (`src/`, `scripts/`, `tests/`, `paper/make_tables.py` and

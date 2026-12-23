@@ -39,6 +39,7 @@ logs_stanza_fold1_v2.log export-ignore
 logs_supar_fold1_minimal.log export-ignore
 docs/*.docx export-ignore
 docs/journal_check.md export-ignore
+docs/master_prompt.md export-ignore
 # Maqola manbasi (jadvallar va make_tables.py arxivda qoladi):
 paper/main.tex export-ignore
 paper/refs.bib export-ignore
