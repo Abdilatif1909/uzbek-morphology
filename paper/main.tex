@@ -426,11 +426,78 @@ only on UT ($+5.82$, $[+4.74, +6.91]$).
 \section{Post-hoc Analysis}
 \label{sec:posthoc}
 % C34: test ochilgandan keyingi tadqiqiy tahlil; yangi o'qitish/tuning yo'q.
+% Manba: paper/tables/posthoc_*.tex, results/tier23/posthoc_c34/
+% (feats_coverage.md, deprel_case_poss.md, source_evidence.md).
 The analyses in this section were carried out after test access and are exploratory.
+They use only the saved final-test predictions; no model was retrained or re-run, and
+no $p$-values are computed. Confidence intervals, where given, are percentile bootstrap
+95\% intervals over sentences containing at least one token of the group (10,000
+resamples), paired for differences between the gold UPOS and gold UPOS+FEATS
+conditions. LAS is computed per token as in the official metric (correct head and
+basic label); Stanza counts are summed over the five seeds. The UDPipe~1 gold UPOS
+(cfg07) and gold UPOS+FEATS (cfg08) models differ in configuration (L2 0.25 vs.\
+0.55), so for UDPipe~1 the effect of adding FEATS is not separated from the effect of
+the configuration in any of the analyses below. Recomputed overall LAS values equal
+those of Table~\ref{tab:final} for all eight parser--condition--test-set combinations.
+
+\paragraph{Seen and unseen feature signatures.}
+Table~\ref{tab:posthoc_signature} splits test tokens by whether their (UPOS, FEATS)
+signature occurs in the final training data (435 sentences; 243 distinct signatures).
+On UT, 1,233 of 5,930 tokens have an unseen signature; on UzUDT, 136 of 2,112. In
+terms of UDPipe~1's FEATS vocabulary (whole FEATS strings), 1,170 UT tokens and 127
+UzUDT tokens carry a FEATS string that does not occur in training.
+
+On UT, the UDPipe~1 change from gold UPOS to gold UPOS+FEATS is negative for both
+groups: $-3.47$ LAS ($[-4.77, -2.15]$) on tokens with a seen signature (40.15 to
+36.68) and $-4.14$ LAS ($[-6.70, -1.56]$) on tokens with an unseen signature (32.93
+to 28.79). The decrease is therefore not limited to tokens with unseen signatures. For
+Stanza on UT, the change is $+0.23$ ($[-0.51, +0.96]$) on seen and $+4.18$
+($[+2.68, +5.71]$) on unseen signatures. On UzUDT, the change is positive in all four
+cells: Stanza $+1.99$ ($[+0.90, +3.09]$) seen and $+6.03$ ($[+2.17, +9.86]$) unseen;
+UDPipe~1 $+3.14$ ($[+1.22, +5.16]$) seen and $+2.21$ ($[-3.55, +8.47]$) unseen.
+
+\paragraph{Individual features on UT.}
+Splitting UT tokens by feature (a token is counted once for each feature it carries),
+the largest UDPipe~1 decrease among features with at least 100 tokens is for
+\texttt{Poss} (230 tokens,
+all with \texttt{Poss=Yes}, a value that occurs once in the final training data): LAS
+falls from 28.70 to 8.70 ($-20.00$, $[-26.15, -13.91]$). For Stanza, LAS on the same
+tokens is 54.09 and 56.61 ($+2.52$, $[-1.08, +6.08]$). UDPipe~1 also decreases on
+\texttt{Case} ($-4.52$, $[-6.36, -2.67]$; 2,634 tokens), \texttt{Number} ($-4.63$,
+$[-6.43, -2.82]$; 2,697 tokens) and \texttt{VerbForm} ($-2.48$, $[-4.75, -0.22]$; 926
+tokens), whereas Stanza increases on \texttt{Case} ($+1.84$, $[+0.70, +2.98]$) and
+\texttt{Number} ($+1.76$, $[+0.64, +2.89]$). In the gold annotation, 204 of the 230 UT
+\texttt{Poss} tokens (88.7\%) are labelled \texttt{nmod}.
+
+\paragraph{Label confusions on UT.}
+Table~\ref{tab:posthoc_confusions} lists the five most frequent confusions between the
+gold and predicted basic label (regardless of head) for UT tokens with \texttt{Case} or
+\texttt{Poss}. For \texttt{Poss} tokens, the most frequent UDPipe~1 confusion with gold
+UPOS is \texttt{nmod}$\to$\texttt{nsubj} (44 tokens, 19.13\%), and with gold UPOS+FEATS
+it is \texttt{nmod}$\to$\texttt{obl} (110 tokens, 47.83\%; 14 tokens, 6.09\%, with gold
+UPOS). The number of \texttt{Poss} tokens with a wrong label is 133 with gold UPOS and
+164 with gold UPOS+FEATS. For Stanza with gold UPOS+FEATS, the most frequent
+\texttt{Poss} confusion is also \texttt{nmod}$\to$\texttt{obl} (67 of 1,150 token
+instances over five seeds, 5.83\%). For \texttt{Case} tokens, the most frequent
+UDPipe~1 confusions with gold UPOS+FEATS all have \texttt{obl} or \texttt{nmod} as the
+predicted label (\texttt{nmod}$\to$\texttt{obl} 213, \texttt{compound}$\to$\texttt{obl}
+192, \texttt{nsubj}$\to$\texttt{obl} 167, \texttt{obj}$\to$\texttt{obl} 128,
+\texttt{nsubj}$\to$\texttt{nmod} 100, of 2,634 tokens); with gold UPOS, three of the
+five have \texttt{nsubj} or \texttt{nmod} as the predicted label and two have
+\texttt{obl}. For Stanza with gold UPOS+FEATS, the most frequent \texttt{Case}
+confusion is \texttt{compound}$\to$\texttt{nsubj} (4.56\%).
+
+\paragraph{UDPipe~1 and input casing.}
+The identical UDPipe~1 scores for lower-cased and original-case UT input with gold
+morphology and with form only (Table~\ref{tab:final_register}) were checked in the
+saved predictions: no token differs in head or label between the two inputs for these
+three models, compared with 546 tokens for UDPipe~1 with predicted morphology and 75
+tokens for one Stanza model (gold UPOS+FEATS, seed 42). In the UDPipe~1 source code,
+an embedding lookup that fails for a form with uppercase letters is retried with
+lower-cased letters; the training input contains no uppercase forms.
+
 \input{tables/posthoc_signature}
 \input{tables/posthoc_confusions}
-% TODO: UDPipe gold UPOS (cfg07) va gold UPOS+FEATS (cfg08) konfiguratsiyalari farq
-% qiladi; UDPipe FEATS farqi konfiguratsiya ta'siridan ajratilmagan.
 
 % =====================================================================
 \section{Discussion}
